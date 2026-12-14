@@ -139,3 +139,33 @@ Next — Isolate ABI cost with direct AIR reading the MSC heap, stress special v
 From research, /opt/homebrew/opt/llvm/bin/llvm-as direct/artifacts/gemm.ll -o direct/artifacts/gemm-opaque.bc && direct/artifacts/build/bin/llc -march=air -O2 -filetype=obj direct/artifacts/gemm-opaque.bc -o direct/artifacts/fork-gemm.metallib. STUDY_DIRECT=direct/artifacts/fork-gemm.metallib python3 replay/scripts/run.py forkGemm current-guard current-select 44 wide-64-520-128 layout-8-32-8 wide-64-1536-128. Repeat with gemm.metallib, directEdge current current-select 3 layout-edge-{initial,multiply,add,random,zero}.
 
 Next — Compare direct AIR with heap and root indirection in the same dispatch.
+
+### 2026-12-14 23:02:23 · direct · Segment heap is not the large MatMul cost in the raw-pointer control
+From research, air/scripts/py direct/scripts/heap.py. STUDY_DIRECT=direct/artifacts/gemm.metallib python3 replay/scripts/run.py abi heap current-select 80 wide-64-520-128 wide-64-1536-128 layout-128-256-64 layout-8-32-8 wide-80-264-72. The dxil slot now holds independent heap code.
+
+Next — Characterize texture-buffer fences separately through a differential diagnostic on disjoint inputs.
+
+### 2026-12-14 23:02:59 · air · Texture-buffer fence ablation is small after narrowing
+python3 air/scripts/fences.py replay/artifacts/current-{select,typed}. python3 replay/scripts/run.py fenceread current-select current-select-read 48 wide-64-520-128 wide-64-1536-128 layout-128-256-64. Also fenceall with -all and fenceOrig typed/-read 36 samples. Only for disjoint replay allocations.
+
+Next — Run the vector kernel via RGBA16Float heap texture views, with and without fences, and separate arithmetic costs.
+
+### 2026-12-14 23:03:42 · direct · Fences dominate vector texture kernel but barely affect translated one
+air/scripts/py direct/scripts/views.py. Set STUDY_DIRECT=direct/artifacts/gemm.metallib and run python3 replay/scripts/run.py view heap view 96 wide-64-520-128 wide-64-1536-128 layout-128-256-64 layout-8-32-8 wide-80-264-72 then viewf view viewf. Same descriptor heap. Read RGBA16Float through AIR texture intrinsics.
+
+Next — Separate input and output fences and check location and interactions with loop structure on actual MSC AIR.
+
+### 2026-12-14 23:04:35 · direct · Per-iteration input fences isolate the vector slowdown
+air/scripts/py direct/scripts/views.py. With STUDY_DIRECT as for abi, for v in inputs product before run python3 replay/scripts/run.py view-$v view-$v view 72 wide-64-520-128 wide-64-1536-128 layout-128-256-64. Also viewEdge current viewf 2 layout-edge-{initial,multiply,add,random,zero}.
+
+Next — Port the measured NaN sign select to the existing guarded DXIL lowering in a throwaway compiler copy and compare to postprocessing.
+
+### 2026-12-14 23:05:32 · msc · Isolated WinMac DXIL sign-select prototype emits
+From research python3 msc/scripts/lowering.py >msc/raw/lowering.log 2>&1. Apply the native RNE option from 5ba47ffb to a disposable 781f76d workspace, change the known-nearest path to select the signed quiet payload only on NaN. All other modes retain fallback.
+
+Next — Compile through PR58 MSC and compare ordinary and special-value matrices to both stock and guarded code.
+
+### 2026-12-14 23:06:36 · msc · Measured DXIL variant retains most of the AIR gain
+python3 msc/scripts/convert.py dguard dselect. With STUDY_DIRECT=direct/artifacts/gemm.metallib run python3 replay/scripts/run.py dxsign dguard dselect 72 and the six four cases. dxsignBack dselect dguard 84, dxsignAIR dselect current-select 84 with K1536, K520, K128 and dxsignEdge current dselect 3 with five edges. cargo test --offline --manifest-path msc/artifacts/compiler/Cargo.toml -p winmac-shader --lib f16_host_tests. agx/scripts/extract replay/artifacts/{dguard,dselect}.metallib.archive.
+
+Next — Checkpoint results and add an independent raw-data verifier. Next assess stronger proof of conversion semantics and recurrence cost.

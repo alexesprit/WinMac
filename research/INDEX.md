@@ -65,3 +65,15 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-14 22:59:10 · direct — Four-way MatMul exact on six fixtures
 
 - 2026-12-14 23:01:26 · direct — LLVM fork executes vector GEMM and special values pass on typed path
+
+- 2026-12-14 23:02:23 · direct — Segment heap is not the large MatMul cost in the raw-pointer control
+
+- 2026-12-14 23:02:59 · air — Texture-buffer fence ablation is small after narrowing
+
+- 2026-12-14 23:03:42 · direct — Fences dominate vector texture kernel but barely affect translated one
+
+- 2026-12-14 23:04:35 · direct — Per-iteration input fences isolate the vector slowdown
+
+- 2026-12-14 23:05:32 · msc — Isolated WinMac DXIL sign-select prototype emits
+
+- 2026-12-14 23:06:36 · msc — Measured DXIL variant retains most of the AIR gain

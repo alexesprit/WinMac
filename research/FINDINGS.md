@@ -54,4 +54,16 @@
 
 - **direct · Four-way MatMul exact on six fixtures** Verified guards, stable CPU and cross-path equality on six finite PR58 fixtures. Wide K=520 medians 1444.8 / 392.2 / 43.0 / 43.1 µs. C independently emits typed vector AIR using the D algorithm and simple buffers. It is a control and not an automatic decompiler.
 
-- **direct · LLVM fork executes vector GEMM and special values pass on typed path** Verified all fork outputs on three CPU-referenced shapes, median 55.292 and 118.188 µs for K520 and 1536. Typed direct matches 65,536/65,536 bytes on each of five edge cases against DXIL. No independent edge CPU oracle.
+- **direct · LLVM fork executes vector GEMM and special values pass on typed path** Verified all fork outputs on three CPU-referenced shapes, median 55.292 and 118.188 µs for K520 and 1536. Typed direct matches 65,536/65,536 half values on each of five edge cases against DXIL. No independent edge CPU oracle.
+
+- **direct · Segment heap is not the large MatMul cost in the raw-pointer control** Verified exact on all five shapes. Preliminary median K520 44.229 µs heap vs 43.417 direct, K1536 122 vs 119.958. Heap reads 24-byte entries from buffer 0 and segment root at 2, with the original useResource list and barriers. Both use raw pointers, excluding texture view cost.
+
+- **air · Texture-buffer fence ablation is small after narrowing** Verified A/B full bytes equal. The separate upstream half4 failure at K1536 remains. Preliminary K1536 1018→993 µs removing eight read-only fences, 1018→988 removing all twelve. Stock typed 3800→3757. No general alias proof.
+
+- **direct · Fences dominate vector texture kernel but barely affect translated one** Verified both pairs exact on all five. Preliminary K1536 121.5 raw heap →135.25 texture, 135.646→842.958 µs adding a fence before every read, unlike the MSC ablation. Corrected previous units to half values.
+
+- **direct · Per-iteration input fences isolate the vector slowdown** Verified all exact vs paired baseline, including five edge cases with viewf. Preliminary K1536 medians input-only 836 vs 136 µs, output-only 145 vs 137, single pair before loop 136 vs 137. Source analysis explains different exposure. The translated cooperative LDS loop advances K by 64 (current-select.ll lines 135,6189), direct by 4, both with eight static input reads. No timing extrapolation across algorithms.
+
+- **msc · Isolated WinMac DXIL sign-select prototype emits** Verified builds and rooted DXIL generation 56,348 bytes dguard, 55,144 dselect. No runtime edits. Numerical and GPU evidence pending.
+
+- **msc · Measured DXIL variant retains most of the AIR gain** Verified 10 tests pass. Exact outputs on 6 finite CPU fixtures and against stock on 5 edge fixtures. Archived bodies 29022→26826 bytes, AIR select 26838. Preliminary K1536 1171.021→1026.875 µs, reversed 1165.875→1034.687. Paired AIR select 1015.75 vs DXIL select 1034.604. No CPU truth on edge fixtures. Evidence for known-RNE-only experiment, no general release.
