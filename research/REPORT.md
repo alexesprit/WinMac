@@ -1,6 +1,6 @@
 # WinMac shader translation on Apple M5 Pro
 
-**Recommendation.** Carry the gated, signed NaN selection experiment forward in WinMac's FP16 lowering. On an aligned MatMul replay this retained the result bits tested and reduced GPU time by another **11–13%** versus the previous local native guard. Keep the existing path as fallback. Try the bounded two-slot vote allocation on more Wave64 workloads. The evidence for a generic direct AIR backend is weaker. The fastest matrix paths change the algorithm, memory traffic and arithmetic representation together.
+**Recommendation.** The strongest new result is a [use analysis in the WinMac emitter](#moving-the-proof-to-winmac). On M5 Pro the translated half-to-float operation loses NaN payloads. The prototype retains repairs for raw uses and removes 192 of 208 on MatMul. The resulting archived main is identical to the successful AIR experiment. At 64 × 1536 × 128 the tagged compiler measured **189 µs**, signed selection **1,033 µs** and unmodified WinMac about **3,783 µs** in paired offline comparisons. These are workload numbers. Keep the existing path for unsupported contexts. The [Wave64 work](#2-wave64-vote-scratch) is independent.
 
 [Commands and input provenance](REPRODUCE.md) · [Backend architecture](ARCHITECTURE.md) · [Native evidence](agx/README.md) · [Raw replay index](replay/raw/summary.csv) · [Chronology](PROGRESS.md)
 
@@ -151,13 +151,6 @@
 
 **Hypothesis.** Lane-local traversal deserves investigation only if the loop body is independent across lanes, preserves per-lane ordering and has no derivative, collective, uniform-index or shared side-effect dependency. The adaptive heuristic often loses to always-lane traversal and has no universal advantage. For Gather, seek representative classification inputs and texture locality evidence. The two current generic changes do not hit its seven programs.
 
-## Next decisions
-
-1. Exercise the known-RNE DXIL path on additional raw stores and producers, with signed zero, exceptional data and mode changes. Keep it opt-in while the full arithmetic and device contract is unresolved.
-2. Validate two-slot vote interference on another independently replayable shader and divergent loop shapes. Preserve trailing barriers on collisions and arbitrary unsupported forms. Measure each application against any existing upstream reuse.
-3. Acquire offline resource-complete Resolve and Gather fixtures through a separately authorized capture effort. Start with an affected Resolve such as 4653. Keep the current DXIL/MSC path as reference.
-4. Use the AIR and AGX tools for diagnosis. A full backend remains lower priority until a matched lowering and ABI show a reproducible advantage.
-
 ## Full native-program controls
 
 **Verified.** The [straight-line prototype](ARCHITECTURE.md#end-to-end-compute-slice) now accepts ten complete synthetic compute programs, including group indexing, descriptor loads, x4 buffer addressing and storage. Against actual WinMac DXIL → MSC, all ten matched bit for bit across 1,048,576 words each. See [controls](direct/raw/gfx/), [rounding](direct/raw/exceptional/) and [commands](REPRODUCE.md#full-synthetic-gfx10-programs). The packed and round-toward-zero programs used the fallback. Under the same valid descriptors, both rooted and CBV variants of the unsigned fixture yielded a 186-byte archived main. Dynamic direct AIR matched the 122-byte earlier folded main. These streaming tests do not establish a throughput gain.
@@ -177,3 +170,31 @@
 **Preliminary GPU timing.** The [first pair](replay/raw/immediate.log) used 64 samples, [the second](replay/raw/packed2.log) 72 with the middle case retimed at 92.38 and 225.46. The [reverse comparison](replay/raw/packedCurrent.log) measured 188.77 vs 3783.13 µs for packed vs reconstructed stock at K1536. Direct vector AIR was 119.5 µs there. Generalization beyond these data and device is open.
 
 **Verified.** All six shapes matched CPU bits, five exceptional inputs matched stock bits with guards, three GFX10 controls matched stock and the CPU model. The 16 remaining repairs protect values reaching raw output. See [reproduction](REPRODUCE.md#eliminate-corrections-with-no-observable-raw-bits). **Unverified.** Other Apple devices, target families, compilation contexts and versions may preserve payloads or fold away conversions. This is an opt-in research result on the local toolchain.
+
+## Moving the proof to WinMac
+
+**Verified.** [The isolated pass](msc/src/demand.rs) tags native nearest-even repairs at construction. It examines all live users before serialization, with inactive modes, unknown operations and raw effects left on the prior path. Whole-half NaN alternatives may traverse a mask that preserves them, a disjoint OR/XOR, selects and phis or disappear on a complete overwrite. It accepts the measured `dx.op.legacyF16ToF32` opcode 131 as the terminal consumer. The tag only applies in known RNE mode on the local signed branch. With the option off the generated MatMul DXIL matched dselect exactly.
+
+| Stage | Signed compiler | Tagged compiler |
+|---|---:|---:|
+| Rooted DXIL bytes | 55144 | 45876 |
+| MSC library bytes | 35364 | 25812 |
+| Signed corrections | 208 | 16 |
+| Archived main bytes | 26826 | 11962 |
+| K520 µs | 397.27 | 77.63 |
+| K1536 µs | 1032.92 | 189.13 |
+
+**Verified and preliminary.** The [archived main](msc/raw/demand-agx.log) matches the AIR rewrite byte for byte. [Numerical](replay/raw/demand.log) and [exceptional](replay/raw/demandEdge.log) cases matched stock under the same rules as above. [Reverse](replay/raw/demandRev.log) gave 190.33 µs for edited AIR and 190.17 for the emitter at K1536. This provides a practical upstream location without patching a shader or modifying the working compiler.
+
+**Verified.** For one complete GFX10 narrow-then-widen shader, every one of the 2³² FP32 patterns matched a CPU RNE conversion with explicit canonical NaN, on stock, the tagged compiler and unguarded direct AIR. [512 chunks per variant](msc/raw/float-scan.csv) include the 16,777,214 FP32 NaN patterns and all signed zeros, infinities and halfway values. This test says nothing about keeping a raw NaN unchanged. Additional [synthetic compositions](msc/raw/composed-gpu.log) exercised eight independent arithmetic, packing and payload-bit programs, 1,048,576 output words each, all exact versus translated stock. **Preliminary.** A 12-step serial packed FMA chain measured 364 → 75 → 30 µs for stock → signed → tagged. A 31-step mixed chain measured 515 → 119 → 36. Short programs were noisy even when code hashes were identical.
+
+**Verified static evidence.** The [coverage scan](msc/raw/demand-summary.txt) checked the actual bitcode returned after translation retries. Of 770 compute inputs, 217 had a live native conversion. The rule removed 1,261 of 2,606 repairs on 155 inputs. Of 744 active inputs, 143 were affected. Of 124 Resolve variants, 67 were affected with 383 removable sites. Gather had none among seven inputs. [Ten pairs](msc/raw/demand-panel.csv) reached strict archive hits. Five Resolve and three active examples had different native bodies at unchanged threadgroup memory. Two controls had identical bodies. These numbers establish reach only.
+
+**Limitations.** No title-wide speedup, cross-device widening contract or exact console behavior follows. Keep the feature gated and run the [same probes](REPRODUCE.md#tagged-winmac-pass-and-cross-program-checks) on each compiler/device combination. The proof is relative to the translated reference and a measured widening boundary. Native conversions can move or combine. Preserve the original lowering as the fallback.
+
+## Next decisions
+
+1. Exercise the known-RNE DXIL path on additional raw stores and producers, with signed zero, exceptional data and mode changes. Keep it opt-in while the full arithmetic and device contract is unresolved.
+2. Validate two-slot vote interference on another independently replayable shader and divergent loop shapes. Preserve trailing barriers on collisions and arbitrary unsupported forms. Measure each application against any existing upstream reuse.
+3. Acquire offline resource-complete Resolve and Gather fixtures through a separately authorized capture effort. Start with an affected Resolve such as 4653. Keep the current DXIL/MSC path as reference.
+4. Use the AIR and AGX tools for diagnosis. A full backend remains lower priority until a matched lowering and ABI show a reproducible advantage.

@@ -1,6 +1,6 @@
-# Resume from 2026-12-14 23:45:33 UTC
+# Resume from 2026-12-14 23:53:36 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Commands run from repository root unless noted. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — air · Demand tests and differential evidence preserved
+Last checkpoint — msc · Eight independent composition tests passed
 
-Next — Switch to MSC and implement the proof before serialization in an isolated compiler. Check exact DXIL, AIR, archives, raw controls and timings.
+Next — Preserve the tagged result. Test masked constant shifts, identify additional reachable families, and check whether more changes affect GPU time before extending the pass.

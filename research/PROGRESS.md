@@ -284,3 +284,28 @@ Next — Add graph counterexamples and preserve the AIR milestone, then test the
 air/scripts/py air/scripts/demand_test.py, python3 scripts/verify.py from research/. Recorded scripts and command sequence in REPRODUCE.md. Runner now reports per-path bit equality, independent of the intentional bare failure.
 
 Next — Switch to MSC and implement the proof before serialization in an isolated compiler. Check exact DXIL, AIR, archives, raw controls and timings.
+
+### 2026-12-14 23:47:47 · msc · Rust emitter removes the same 192 sites, identical AGX main
+From research/ run python3 msc/scripts/demand_build.py, python3 msc/scripts/convert.py demand, same with --synthetic arithmetic.demand rne.demand round.demand mixed.demand split.demand. CHECK_VARIANTS=demand python3 direct/scripts/full_run.py demand 5 round mixed split arithmetic rne. Replay manifests demand, demandEdge and demandRev. See msc/raw/demand-{build,msc,agx}.log and replay/raw/demand*.log.
+
+Next — Count eligible sites in the 217 f16-bearing compute inputs. Separate successful compilation from execution, check returned variants, add randomized semantic tests and hostile NaN contexts.
+
+### 2026-12-14 23:49:05 · msc · Returned-module coverage across the compute set
+python3 msc/scripts/demand_census.py --build then python3 msc/scripts/demand_summary.py. Match the exact returned DXIL bitcode after upstream retries, using the prior signed and two-slot experiment as baseline. See msc/raw/demand-{count.csv,count.log,summary.txt}.
+
+Next — Run paired pipeline-only archives for Resolve and active samples. Then validate with hostile conversion and packed arithmetic contexts using full synthetic programs.
+
+### 2026-12-14 23:50:11 · msc · Ten paired archive comparisons across affected and unaffected programs
+python3 msc/scripts/demand_panel.py emit then python3 msc/scripts/demand_panel.py run using archive-panel. Compare identical root layout, thread dimensions and two-slot policy. See msc/raw/demand-{panel.csv,panel.log,emitted.log}.
+
+Next — Test raw f32 NaNs and chained packed operations on synthetic input and retain differential failures. Preserve the isolated Rust pass with its caveats.
+
+### 2026-12-14 23:53:03 · msc · Complete 32-bit input sweep for narrow then widen
+python3 msc/scripts/widen_scan.py --run, 512 chunks of 8,388,608 raw words in the full GFX10 round program, 115 seconds. Check every word vs CPU IEEE half conversion plus explicit positive canonical f32 NaN, guards on unused descriptors. msc/raw/float-scan.csv and .log. Verify with python3 scripts/verify.py.
+
+Next — Execute the eight synthetic composed cases and inspect constant-masked shift misses. Validate actual contexts where necessary.
+
+### 2026-12-14 23:53:36 · msc · Eight independent composition tests passed
+python3 msc/scripts/composition.py build then convert, python3 direct/scripts/full_run.py composed 5 probe_{serial,mac,short,long,pack,escape,feedback,expose}. Full results in direct/raw/composed/ and msc/raw/composed-*.log. Every half in both slots and mixed exceptional inputs for long chains. Stock as differential oracle.
+
+Next — Preserve the tagged result. Test masked constant shifts, identify additional reachable families, and check whether more changes affect GPU time before extending the pass.

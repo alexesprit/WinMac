@@ -7,6 +7,9 @@ folder=base/'replay/artifacts'
 if sys.argv[1:2]==['--synthetic']:
     folder=base/'direct/artifacts/full'
     del sys.argv[1]
+elif sys.argv[1:2]==['--demand-panel']:
+    folder=work/'demand-panel'
+    del sys.argv[1]
 elif sys.argv[1:2]==['--panel']:
     folder=work/'panel'
     del sys.argv[1]

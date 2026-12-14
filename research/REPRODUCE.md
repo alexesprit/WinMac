@@ -185,3 +185,43 @@ agx/scripts/extract replay/artifacts/{dselect,immediate,packed2}.metallib.archiv
 ```
 
 Per-site decisions are in the .decisions.json siblings of the output libraries. For exceptional inputs, compare the whole saved payload with the baseline and check guards. These inputs deliberately violate the finite CPU acceptance criteria. The fourth library of the synthetic controls is the intentional bare negative test. Columns 5 and 6 should recover all raw bits. Confirm by comparing each directory's 5.out and 6.out with 1.out.
+
+## Tagged WinMac pass and cross-program checks
+
+First create the private signed tree and full synthetic programs described above. All examples run from research/. The helper adds tags inside the private signed emitter only, then runs the proof before the optional cleanup passes and serialization. `STUDY_DEMAND=1` opts in for that copy. The normal tree has no switch.
+
+```sh
+python3 msc/scripts/demand_build.py
+python3 msc/scripts/convert.py demand
+python3 msc/scripts/convert.py --synthetic arithmetic.demand rne.demand round.demand mixed.demand split.demand
+CHECK_VARIANTS=demand python3 direct/scripts/full_run.py check-emitter 5 round mixed split arithmetic rne
+export STUDY_DIRECT="$PWD/direct/artifacts/gemm.metallib"
+python3 replay/scripts/run.py check-emitter dselect demand 80 wide-64-520-128 wide-64-1536-128 layout-64-128-128 layout-8-32-8 layout-128-256-64 wide-80-264-72
+python3 replay/scripts/run.py check-emitter-edge current demand 4 layout-edge-{initial,multiply,add,random,zero}
+python3 replay/scripts/run.py check-emitter-reverse demand packed2 64 wide-64-1536-128 wide-64-520-128 layout-64-128-128
+agx/scripts/extract replay/artifacts/{dselect,packed2,demand}.metallib.archive
+cmp replay/artifacts/{packed2,demand}.metallib.archive.bin
+```
+
+[Full-domain scan](msc/scripts/widen_scan.py) uses the generated full-program runner and cached libraries. Run `python3 msc/scripts/widen_scan.py --run` once for 512 chunks, about two minutes here, or set `NAN_ONLY=1` for the two infinity/NaN chunks. The script protects existing output files. Use a fresh name or move the earlier measurements aside for a deliberate repeat. Inspect [chunk results](msc/raw/float-scan.csv) and `python3 scripts/verify.py`. Variant 1 is stock, 2 is the tagged pass, 3 is direct bare AIR. GPU timestamps here are diagnostics.
+
+The coverage run needs the prior joined.csv and candidate-match tree from recover.py. It reuses the exact module matcher to count live sites after candidate selection. Preserve the old data under a new name before measuring a changed pass. Only previously counted f16 inputs are reevaluated.
+
+```sh
+python3 msc/scripts/demand_census.py --build
+python3 msc/scripts/demand_summary.py
+python3 msc/scripts/demand_panel.py emit
+python3 msc/scripts/demand_panel.py run
+```
+
+The last command uses the archive-panel executable above. [Paired archives](msc/raw/demand-panel.csv) preserve root and thread geometry. No dispatch. The active set and RT sets overlap.
+
+For the independent program compositions use the same private encoder trees and libraries.
+
+```sh
+python3 msc/scripts/composition.py build
+python3 msc/scripts/composition.py convert
+python3 direct/scripts/full_run.py check-composition 5 probe_{serial,mac,short,long,pack,escape,feedback,expose}
+```
+
+The [generator](msc/src/composition.rs) uses four x4 lanes per thread for serial FMA, changing packed operands, propagation of raw bits and bitwise payload tests. Inputs for packed chains include every half pattern in each half, a deterministic exceptional panel and pseudorandom words. The original full-program runner rotates paths. Timings use 12 post-warmup command buffers per path with 16 dispatches and inter-dispatch buffer barriers each. The oracle for these probes is stock WinMac. See [GPU log](msc/raw/composed-gpu.log) and [saved buffers](direct/raw/composed/).

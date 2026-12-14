@@ -114,8 +114,54 @@ def full_programs():
             log=json.loads((R/f'direct/artifacts/full/{case}.{mode}.decisions.json').read_text())
             assert sum(r['replace'] for r in log)==expected
     print('770 emitter checks, 28 archives, 10 full direct translations, 2 fallbacks and 3 observability controls passed')
+def demand():
+    assert sha(R/'replay/artifacts/dselect.dxil')==sha(R/'replay/artifacts/demand-off.dxil')
+    assert sha(R/'replay/artifacts/packed2.metallib.archive.bin')==sha(R/'replay/artifacts/demand.metallib.archive.bin')
+    for case,n in [('round',5),('mixed',5),('split',5),('arithmetic',3),('rne',4)]:
+        d=R/'direct/raw/demand'/case
+        assert sha(d/'1.out')==sha(d/f'{n}.out')
+        checks=[r for r in rows(d/'samples.csv') if r['path'].endswith('.demand.metallib')]
+        assert len(checks)==14 and all(int(x['errors'])==0 for x in checks)
+    base={r['hash']:r for r in rows('msc/raw/joined.csv') if int(r['f16'])}
+    data=rows('msc/raw/demand-count.csv')
+    assert len(data)==len(base)==217
+    assert {r['hash'] for r in data}==set(base)
+    assert all(base[r['hash']]['f16']==r['signed']==r['f16'] for r in data)
+    assert sum(int(r['removed']) for r in data)==1261
+    panel=rows('msc/raw/demand-panel.csv')
+    assert len(panel)==20
+    for a,b in zip(panel[::2],panel[1::2]):
+        assert a['hash']==b['hash'] and a['threads']==b['threads'] and a['tg']==b['tg']
+        assert (a['hash256']==b['hash256'])==(a['removed']=='0')
+        assert int(a['air_nan'])-int(b['air_nan'])==int(a['removed'])
+        for r in (a,b):
+            assert r['hash256']==sha(R/'msc/artifacts/demand-panel'/(r['hash']+'-'+r['variant']+'.metallib.archive.bin'))
+    print('Tagged pass matched archived AIR candidate, 5 controls, 217 live counts, 10 paired archives')
+def composition():
+    for case in ('serial','mac','short','long','pack','escape','feedback','expose'):
+        d=R/'direct/raw/composed'/('probe_'+case)
+        assert sha(d/'1.out')==sha(d/'2.out')==sha(d/'3.out')
+        data=rows(d/'samples.csv')
+        assert len(data)==42 and all(r['errors']=='0' for r in data)
+        for ext in ('.dxil','.metallib.archive.bin'):
+            left,right=[R/'direct/artifacts/full'/('probe_'+case+'.'+v+ext) for v in ('signed','demand')]
+            assert (sha(left)==sha(right))==(case in ('pack','escape'))
+    print('8 composed shader programs match stock, 2 byte-identical controls')
+def sweep():
+    data=rows('msc/raw/float-scan.csv')
+    assert len(data)==512*3
+    for k,r in enumerate(data):
+        assert int(r['chunk'])==k//3 and int(r['variant'])==1+k%3
+        assert int(r['first'],16)==(k//3)<<23
+        assert r['errors']==r['guard_errors']=='0'
+    for j in (255,511):
+        assert all(r['lastout']=='7fc00000' for r in data[3*j:3*j+3])
+    print('All 2^32 f32 inputs checked on 3 paths')
 if __name__=='__main__':
     replay()
     native()
     conversion()
     full_programs()
+    demand()
+    sweep()
+    composition()

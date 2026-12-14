@@ -8,7 +8,24 @@ def build():
     s=s.replace('#include "oracle.h"','#include <stdint.h>\n#include <string.h>\n#include <stdlib.h>\n#include <math.h>\n#include "oracle.h"')
     s=s.replace('    uint64_t heap[]={x.gpuAddress,0,n*4,y.gpuAddress,0,n*4};','''
     const char *name=getenv("PROGRAM");
-    BOOL differential=!strcmp(name,"arithmetic");
+    BOOL composition=!strncmp(name,"probe_",6);
+    BOOL differential=!strcmp(name,"arithmetic")||composition;
+    if(composition && (!strcmp(name,"probe_long") || !strcmp(name,"probe_serial") ||
+                      !strcmp(name,"probe_mac") || !strcmp(name,"probe_short"))){
+        // Place every half input in both positions. Mix finite operands and
+        // signed exceptional inputs with exact 1.5, 683/1024 and a min subnormal.
+        const uint16_t mix[]={0,0x8000,1,0x8001,0x7c00,0xfc00,0x7d01,0xfe25,
+                              0x3e00,0x3956,0x3c00,0xbc00,0x03ff,0x0400,0x7bff,0xfbff};
+        for(unsigned h=0;h<65536;h++){
+            a[4*h]=h|((65535-h)<<16);
+            a[4*h+1]=0x39563e00;
+            a[4*h+2]=0x00010001;
+            a[4*h+3]=0x3c00bc00;
+            a[4*(65536+h)]=(h<<16)|h;
+            for(int l=0;l<3;l++)a[4*(65536+h)+l+1]=
+                mix[(h>>(4*l))&15] | ((uint32_t)mix[(h>>(12-4*l))&15]<<16);
+        }
+    }
     if(!strcmp(name,"widen"))for(int l=0;l<65536;l++)a[l]=(uint32_t)l;
     unsigned slot=atoi(getenv("SLOT"));
     check(slot<=5,nil,"slot");
@@ -54,14 +71,16 @@ if __name__=='__main__':
         out=root/'direct/raw'/tag/name
         out.mkdir(parents=True)
         libs=[d/(name+'.metallib')]
-        if name in ('arithmetic','rne','mixed','round','split'):libs.append(d/(name+'.signed.metallib'))
-        if name not in ('arithmetic','rtz'):libs.append(d/(name+'.air.metallib'))
+        if name.startswith('probe_'):
+            libs.extend(d/(name+'.'+v+'.metallib') for v in ('signed','demand'))
+        elif name in ('arithmetic','rne','mixed','round','split'):libs.append(d/(name+'.signed.metallib'))
+        if not name.startswith('probe_') and name not in ('arithmetic','rtz'):libs.append(d/(name+'.air.metallib'))
         if name in ('mixed','round','split'):libs.append(d/(name+'.bare.metallib'))
         if name=='uint':libs.append(root/'air/artifacts/uint-base.dxil.metallib')
         for variant in os.environ.get('CHECK_VARIANTS','').split():
             libs.append(d/(name+'.'+variant+'.metallib'))
         env=dict(os.environ,PROGRAM=name,SLOT=slot,DEST=str(out))
-        if name in ('rne','rtz','arithmetic','mixed','round','split'):env['ROUND_TEST']='1'
+        if name.startswith('probe_') or name in ('rne','rtz','arithmetic','mixed','round','split'):env['ROUND_TEST']='1'
         with (out/'samples.csv').open('w') as log,(out/'run.log').open('w') as err:
             sp.run([d/'run',*libs],stdout=log,stderr=err,env=env,check=True)
         recs=list(csv.DictReader((out/'samples.csv').open()))

@@ -12,7 +12,7 @@ Each directory contains src and scripts plus local-only raw measurements and art
 
 - rt — Resolve and Gather analysis, synthetic masks
 
-**Leading results** — Signed NaN selection saved a further 11–13% on aligned MatMul over the prior guard. HairOnly scratch coloring saved 2–5% on reversed replay. Both require more validation before runtime use. See [local per-mode medians](replay/raw/summary.csv).
+**Leading results** — [FP16 use analysis](REPORT.md#moving-the-proof-to-winmac) reached the same 11,962-byte AGX main from AIR or from WinMac, at 189 µs vs 3,783 µs stock for a 64 × 1536 × 128 replay. [Two-slot Wave64 votes](REPORT.md#2-wave64-vote-scratch) improved full HairOnly by about 8% on offline replay. See the [replay table](replay/raw/summary.csv), [coverage](msc/raw/demand-summary.txt) and [synthetic controls](direct/raw/). All results are local to this M5 Pro and input set.
 
 ## Status updates (latest per direction wins)
 
@@ -129,3 +129,13 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-14 23:44:45 · air — Packed flow preserves all 16 escaping repairs
 
 - 2026-12-14 23:45:33 · air — Demand tests and differential evidence preserved
+
+- 2026-12-14 23:47:47 · msc — Rust emitter removes the same 192 sites, identical AGX main
+
+- 2026-12-14 23:49:05 · msc — Returned-module coverage across the compute set
+
+- 2026-12-14 23:50:11 · msc — Ten paired archive comparisons across affected and unaffected programs
+
+- 2026-12-14 23:53:03 · msc — Complete 32-bit input sweep for narrow then widen
+
+- 2026-12-14 23:53:36 · msc — Eight independent composition tests passed
