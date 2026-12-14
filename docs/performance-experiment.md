@@ -110,13 +110,15 @@ in the shared settings for a separate presentation comparison.
 
 ## Launch profiles
 
-From the experiment branch, use the path to your own game executable.
+From the experiment branch, each profile uses the default title path from
+`~/WinMac/launch-repo`. To override it, pass the absolute path to your own game
+executable after the profile name.
 
 ```sh
-tools/macos/experiment.sh BASELINE "$exe"
-tools/macos/experiment.sh CPU "$exe"
-tools/macos/experiment.sh GPU "$exe"
-tools/macos/experiment.sh ALL "$exe"
+tools/macos/experiment.sh BASELINE
+tools/macos/experiment.sh CPU
+tools/macos/experiment.sh GPU
+tools/macos/experiment.sh ALL
 ```
 
 | Profile | Switches enabled by the preset |
@@ -126,7 +128,8 @@ tools/macos/experiment.sh ALL "$exe"
 | GPU | `WINMAC_METAL_AMBIENT_SIMD_GATHER`, `WINMAC_MATMUL_25`, `WINMAC_MASK_27`, `WINMAC_LIGHTLIST_30`, `WINMAC_METAL_AMBIENT_CACHED_GROUPS`, `WINMAC_SHADOW_26`, `WINMAC_EXCHANGE_28` |
 | ALL | CPU + GPU, plus the two presentation switches when frame generation is active |
 
-Use `--check` in place of the executable to verify a profile without Wine.
+Use `--check` after the profile name to verify it and print the default title
+path without starting Wine.
 To isolate a switch, set it to `0` before launching its profile or ALL.
 The launch wrapper clears `WINMAC_SET` so a named switch set cannot alter the
 comparison. It uses the existing Wine, settings, save and shader cache under

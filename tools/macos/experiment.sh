@@ -14,6 +14,18 @@ default() { [[ ${!1+x} ]] || export "$1=$2"; }
 winpath() { printf 'Z:%s' "$(printf '%s' "$1" | tr '/' '\\\\')"; }
 
 install=${WINMAC_INSTALL_DIR:-"$HOME/WinMac"}
+installed_title() {
+    local title
+    [[ -r $install/launch-repo ]] || return 1
+    # Read the assignment as data. launch-repo itself starts the game.
+    title=$(sed -n 's/^default_exe="\([^"]*\)"$/\1/p' "$install/launch-repo")
+    case "$title" in
+        '$HOME/'*) title="$HOME/${title#*/}" ;;
+    esac
+    [[ $title == /* && -f $title ]] || return 1
+    printf '%s\n' "$title"
+}
+
 build_root=$root
 if [[ $mode == BASELINE ]]; then
     build_root=$root/target/experiment/baseline
@@ -87,10 +99,19 @@ fi
 
 if [[ ${1:-} == --check ]]; then
     printf '%s runtime: %s\n' "$mode" "$build_root"
+    if title=$(installed_title); then
+        printf 'Default title: %s\n' "$title"
+    else
+        printf 'Default title unavailable in %s/launch-repo\n' "$install"
+    fi
     for option in "${cpu[@]}" "${gpu[@]}" "${presentation[@]}" WINMAC_METALFX_FG; do
         printf '%s=%s\n' "$option" "${!option}"
     done
     exit 0
+fi
+if [[ $# == 0 ]]; then
+    title=$(installed_title) || fail "No default title found in $install/launch-repo. Supply the absolute path to your game executable."
+    set -- "$title"
 fi
 [[ ${1:-} == /* && -f $1 ]] || fail "Supply the absolute path to your game executable."
 default WINMAC_GAME_DIR "$(winpath "$(dirname "$1")")"
