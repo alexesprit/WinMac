@@ -105,6 +105,14 @@ def full_programs():
                 for h,u in enumerate(struct.unpack_from('<65536I',base)):
                     val=struct.unpack('<e',struct.pack('<H',h))[0]
                     assert u==(0x7fc00000 if math.isnan(val) else struct.unpack('<I',struct.pack('<f',val))[0])
+    for label,mode,n in [('uses','immediate',170),('packedUses','packed2',192)]:
+        log=json.loads((R/f'replay/artifacts/{mode}.decisions.json').read_text())
+        assert len(log)==208 and sum(r['replace'] for r in log)==n
+        for case,expected in [('round',4),('mixed',0),('split',2)]:
+            d=R/'direct/raw'/label/case
+            assert (d/'1.out').read_bytes()==(d/'5.out').read_bytes()
+            log=json.loads((R/f'direct/artifacts/full/{case}.{mode}.decisions.json').read_text())
+            assert sum(r['replace'] for r in log)==expected
     print('770 emitter checks, 28 archives, 10 full direct translations, 2 fallbacks and 3 observability controls passed')
 if __name__=='__main__':
     replay()

@@ -163,3 +163,17 @@
 **Verified.** The [straight-line prototype](ARCHITECTURE.md#end-to-end-compute-slice) now accepts ten complete synthetic compute programs, including group indexing, descriptor loads, x4 buffer addressing and storage. Against actual WinMac DXIL → MSC, all ten matched bit for bit across 1,048,576 words each. See [controls](direct/raw/gfx/), [rounding](direct/raw/exceptional/) and [commands](REPRODUCE.md#full-synthetic-gfx10-programs). The packed and round-toward-zero programs used the fallback. Under the same valid descriptors, both rooted and CBV variants of the unsigned fixture yielded a 186-byte archived main. Dynamic direct AIR matched the 122-byte earlier folded main. These streaming tests do not establish a throughput gain.
 
 **Verified, local toolchain only.** DXIL legacy widening and direct fpext canonicalized all 2,046 half NaNs to positive 0x7fc00000. The other 63,490 encodings matched exact IEEE expansion. The host cast differed on 32,720 output words including repeats. Removing all NaN fixups before an immediate widen matched stock on the full rounding corpus. Storing raw components broke 5,609 words in both the shared-value and independent-value controls, all on raw components. This motivates a use-by-use check before skipping a fixup. It gives no general permission to replace narrowings.
+
+## Observable FP16 payloads
+
+**Verified.** [AIR use analysis](air/scripts/demand.py) matches the complete signed NaN repair and native conversion of the same f32 value. The simple condition requires that every path through truncation and bitcast end in the measured widening intrinsic. The expanded rule follows whole 16-bit slices through disjoint packing, mask kills, selects, aligned shifts and loop phis. Partial overlap and unknown consumers retain the repair. It handles NaNs by distinguishing the places their bits can escape. It leaves the FP32 operations, rounding points and final raw half stores intact.
+
+| M64 N128 | K520 µs | K1536 µs | Repairs kept | Archived main bytes |
+|---|---:|---:|---:|---:|
+| Signed WinMac | 397.00 | 1031.73 | 208 | 26826 |
+| Widening only | 91.81 | 224.88 | 38 | 13814 |
+| Packed flow | 77.63 | 188.88 | 16 | 11962 |
+
+**Preliminary GPU timing.** The [first pair](replay/raw/immediate.log) used 64 samples, [the second](replay/raw/packed2.log) 72 with the middle case retimed at 92.38 and 225.46. The [reverse comparison](replay/raw/packedCurrent.log) measured 188.77 vs 3783.13 µs for packed vs reconstructed stock at K1536. Direct vector AIR was 119.5 µs there. Generalization beyond these data and device is open.
+
+**Verified.** All six shapes matched CPU bits, five exceptional inputs matched stock bits with guards, three GFX10 controls matched stock and the CPU model. The 16 remaining repairs protect values reaching raw output. See [reproduction](REPRODUCE.md#eliminate-corrections-with-no-observable-raw-bits). **Unverified.** Other Apple devices, target families, compilation contexts and versions may preserve payloads or fold away conversions. This is an opt-in research result on the local toolchain.

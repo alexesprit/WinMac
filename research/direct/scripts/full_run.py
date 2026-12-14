@@ -58,6 +58,8 @@ if __name__=='__main__':
         if name not in ('arithmetic','rtz'):libs.append(d/(name+'.air.metallib'))
         if name in ('mixed','round','split'):libs.append(d/(name+'.bare.metallib'))
         if name=='uint':libs.append(root/'air/artifacts/uint-base.dxil.metallib')
+        for variant in os.environ.get('CHECK_VARIANTS','').split():
+            libs.append(d/(name+'.'+variant+'.metallib'))
         env=dict(os.environ,PROGRAM=name,SLOT=slot,DEST=str(out))
         if name in ('rne','rtz','arithmetic','mixed','round','split'):env['ROUND_TEST']='1'
         with (out/'samples.csv').open('w') as log,(out/'run.log').open('w') as err:
@@ -68,5 +70,5 @@ if __name__=='__main__':
             cases=[r for r in recs if r['path']==str(lib)]
             assert len(cases)==14
             hashes.append(hashlib.sha256((out/f'{i}.out').read_bytes()).hexdigest())
-            print(name,lib.name,len(set(hashes))==1,max(int(r['errors']) for r in cases),round(st.median(float(r['us']) for r in cases[2:]),2),flush=True)
+            print(name,lib.name,hashes[-1]==hashes[0],max(int(r['errors']) for r in cases),round(st.median(float(r['us']) for r in cases[2:]),2),flush=True)
         sp.run([root/'agx/scripts/extract',*[str(l)+'.archive' for l in libs]],stdout=(out/'native.log').open('w'),check=True)

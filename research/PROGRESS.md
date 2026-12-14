@@ -269,3 +269,18 @@ Next — Save executable checks for the full programs. Move to a per-site observ
 python3 research/scripts/verify.py re-read all saved output words and timing errors. See ARCHITECTURE.md and REPRODUCE.md in research/.
 
 Next — Switch to AIR. Prove which packed 16-bit slices reach only widening and test against raw references.
+
+### 2026-12-14 23:43:18 · air · Immediate widening removes 170 of 208 repairs
+Use air/scripts/py air/scripts/demand.py replay/artifacts/dselect replay/artifacts/immediate immediate. Repeat with direct/artifacts/full/{round,mixed,split}.signed and .immediate. CHECK_VARIANTS=immediate python3 direct/scripts/full_run.py uses 5 round mixed split. STUDY_DIRECT=direct/artifacts/gemm.metallib python3 replay/scripts/run.py immediate dselect immediate 64 [six shapes in manifest]. Run immediateEdge current immediate 3 [five layout-edge cases]. See air/raw/{demand-build,immediate-native}.log, replay/raw/immediate* and direct/raw/uses. Run from research/.
+
+Next — Trace packed, PHI and select uses, test a conservative extension and move to WinMac pre-serialization after the GPU result.
+
+### 2026-12-14 23:44:45 · air · Packed flow preserves all 16 escaping repairs
+air/scripts/py air/scripts/demand.py replay/artifacts/dselect replay/artifacts/packed2 packed. Extend proof to disjoint OR, constant masks, 16-bit shifts, PHIs, select and truncation. Initial packed recognized 190, adding a bounded OR zero check finds two more. Repeat for three signed controls, CHECK_VARIANTS=packed2 python3 direct/scripts/full_run.py packedUses 5 round mixed split. Replay manifests packed2, packedEdge and packedCurrent, STUDY_DIRECT=direct/artifacts/gemm.metallib. See air/raw/packed* and direct/raw/packedUses.
+
+Next — Add graph counterexamples and preserve the AIR milestone, then test the equivalent generic tagged Rust pass before DXIL emission.
+
+### 2026-12-14 23:45:33 · air · Demand tests and differential evidence preserved
+air/scripts/py air/scripts/demand_test.py, python3 scripts/verify.py from research/. Recorded scripts and command sequence in REPRODUCE.md. Runner now reports per-path bit equality, independent of the intentional bare failure.
+
+Next — Switch to MSC and implement the proof before serialization in an isolated compiler. Check exact DXIL, AIR, archives, raw controls and timings.

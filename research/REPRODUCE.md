@@ -161,4 +161,27 @@ python3 direct/scripts/full_run.py check-gfx 5 uint logic chain float fma widen 
 python3 direct/scripts/full_run.py check-edges 5 round mixed split
 ```
 
-See direct/src/synthetic.rs for fixture generation, direct/src/oracle.h for CPU expectations, direct/artifacts/full for each stage and direct/raw/{gfx,exceptional}/PROGRAM for outputs and timing. Columns in the console give program, library, bit equality against stock across paths so far, worst oracle mismatch count and median µs after two warmups. The first saved output is the stock reference. The first 65,536 widening inputs cover all half encodings. The CPU cast preserves NaN payload here. The narrow-widen oracle explicitly assumes Apple canonicalization. The packed arithmetic reference is stock WinMac alone.
+See direct/src/synthetic.rs for fixture generation, direct/src/oracle.h for CPU expectations, direct/artifacts/full for each stage and direct/raw/{gfx,exceptional}/PROGRAM for outputs and timing. Columns in the console give program, library, bit equality against stock for this path (earlier runs printed a cumulative comparison), worst oracle mismatch count and median µs after two warmups. The first saved output is the stock reference. The first 65,536 widening inputs cover all half encodings. The CPU cast preserves NaN payload here. The narrow-widen oracle explicitly assumes Apple canonicalization. The packed arithmetic reference is stock WinMac alone.
+
+## Eliminate corrections with no observable raw bits
+
+Use the signed-selection build (dselect). Run from research/. Scripts refuse to replace existing replay result directories. Change labels on reruns.
+
+```sh
+air/scripts/py air/scripts/demand_test.py
+air/scripts/py air/scripts/demand.py replay/artifacts/dselect replay/artifacts/immediate immediate
+air/scripts/py air/scripts/demand.py replay/artifacts/dselect replay/artifacts/packed2 packed
+for n in round mixed split; do
+  air/scripts/py air/scripts/demand.py direct/artifacts/full/$n.signed direct/artifacts/full/$n.immediate immediate
+  air/scripts/py air/scripts/demand.py direct/artifacts/full/$n.signed direct/artifacts/full/$n.packed2 packed
+done
+CHECK_VARIANTS='immediate packed2' python3 direct/scripts/full_run.py check-demand 5 round mixed split
+export STUDY_DIRECT="$PWD/direct/artifacts/gemm.metallib"
+python3 replay/scripts/run.py check-imm dselect immediate 64 wide-64-520-128 wide-64-1536-128 layout-64-128-128 layout-8-32-8 layout-128-256-64 wide-80-264-72
+python3 replay/scripts/run.py check-pack immediate packed2 72 wide-64-520-128 wide-64-1536-128 layout-64-128-128 layout-8-32-8 layout-128-256-64 wide-80-264-72
+python3 replay/scripts/run.py check-pack-edge current packed2 4 layout-edge-{initial,multiply,add,random,zero}
+python3 replay/scripts/run.py check-pack-base packed2 current 64 wide-64-1536-128 wide-64-520-128 layout-64-128-128
+agx/scripts/extract replay/artifacts/{dselect,immediate,packed2}.metallib.archive
+```
+
+Per-site decisions are in the .decisions.json siblings of the output libraries. For exceptional inputs, compare the whole saved payload with the baseline and check guards. These inputs deliberately violate the finite CPU acceptance criteria. The fourth library of the synthetic controls is the intentional bare negative test. Columns 5 and 6 should recover all raw bits. Confirm by comparing each directory's 5.out and 6.out with 1.out.

@@ -123,3 +123,9 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-14 23:40:32 · direct — Narrow then widen and raw-bit counterexamples
 
 - 2026-12-14 23:41:27 · direct — Audited complete direct programs and negative controls
+
+- 2026-12-14 23:43:18 · air — Immediate widening removes 170 of 208 repairs
+
+- 2026-12-14 23:44:45 · air — Packed flow preserves all 16 escaping repairs
+
+- 2026-12-14 23:45:33 · air — Demand tests and differential evidence preserved
