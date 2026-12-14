@@ -1,4 +1,6 @@
 # M5 Pro compiler study
+[Report](REPORT.md) · [Commands](REPRODUCE.md) · [Architecture](ARCHITECTURE.md)
+
 [Chronology](PROGRESS.md) · [Evidence](FINDINGS.md) · [Handoff](RESUME.md)
 
 Each directory contains src and scripts plus local-only raw measurements and artifacts. All runs are offline. No runtime edits.
@@ -7,6 +9,10 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - direct — alternative emission and WinMac frontend analysis
 - msc — attribution against equivalent implementations
 - replay — offline correctness and GPU comparisons
+
+- rt — Resolve and Gather analysis, synthetic masks
+
+**Leading results** — Signed NaN selection saved a further 11–13% on aligned MatMul over the prior guard. HairOnly scratch coloring saved 2–5% on reversed replay. Both require more validation before runtime use. See [local per-mode medians](replay/raw/summary.csv).
 
 ## Status updates (latest per direction wins)
 
@@ -77,3 +83,11 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-14 23:05:32 · msc — Isolated WinMac DXIL sign-select prototype emits
 
 - 2026-12-14 23:06:36 · msc — Measured DXIL variant retains most of the AIR gain
+
+- 2026-12-14 23:07:50 · audit — Independent saved-result audit passes
+
+- 2026-12-14 23:09:14 · architecture — Frontend reuse boundary and upstream comparison
+
+- 2026-12-14 23:11:18 · inventory — Local decoder and input backups checked
+
+- 2026-12-14 23:14:08 · report — Performance and ABI comparison recorded

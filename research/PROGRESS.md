@@ -169,3 +169,23 @@ Next — Compile through PR58 MSC and compare ordinary and special-value matrice
 python3 msc/scripts/convert.py dguard dselect. With STUDY_DIRECT=direct/artifacts/gemm.metallib run python3 replay/scripts/run.py dxsign dguard dselect 72 and the six four cases. dxsignBack dselect dguard 84, dxsignAIR dselect current-select 84 with K1536, K520, K128 and dxsignEdge current dselect 3 with five edges. cargo test --offline --manifest-path msc/artifacts/compiler/Cargo.toml -p winmac-shader --lib f16_host_tests. agx/scripts/extract replay/artifacts/{dguard,dselect}.metallib.archive.
 
 Next — Checkpoint results and add an independent raw-data verifier. Next assess stronger proof of conversion semantics and recurrence cost.
+
+### 2026-12-14 23:07:50 · audit · Independent saved-result audit passes
+python3 scripts/verify.py. Inspect replay/raw/summary.csv. Recompute file hashes, whole output equality, medians from samples, guards, CPU comparisons, region logs, target pairs and raw conversion counters.
+
+Next — Publish the reproducibility map and architecture assessment locally. Probe the FP16 correctness boundary with a broader front-end sample.
+
+### 2026-12-14 23:09:14 · architecture · Frontend reuse boundary and upstream comparison
+Read prepare_for, range, ir, structure, resource, io, emit_form_with and the DXIL modules plus the pinned AIR target. See ARCHITECTURE.md. Saved recent public pull descriptions in replay/raw/upstream.tsv using gh api repos/sahib453/WinMac/pulls with state all and per_page 100.
+
+Next — Document local data sources and commands. Then improve the controlled frontend comparison.
+
+### 2026-12-14 23:11:18 · inventory · Local decoder and input backups checked
+python3 scripts/bootstrap.py and python3 agx/scripts/tools.py. Compare agx/raw/decoder-copy with the original logs. See REPRODUCE.md for per-direction run order.
+
+Next — Write an evidence summary, then improve the front-end and Wave64 experiments.
+
+### 2026-12-14 23:14:08 · report · Performance and ABI comparison recorded
+See REPORT.md, ARCHITECTURE.md and REPRODUCE.md. agx/scripts/extract direct/artifacts/fork-gemm.metallib.archive reports 1378 main bytes, vs typed 1412 and handwritten 1368. Locate the verified HairOnly VSH2 by 281473-byte size and PR converter SHA-256.
+
+Next — Generate the PR71 upstream variants from verified input, test scratch in conjunction, inspect actual static TG allocations, and finish AGX and RT sections.

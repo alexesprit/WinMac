@@ -1,0 +1,121 @@
+# Reproducing the M5 Pro experiments
+
+Commands below use Bash from the repository's **research** subdirectory. Start with the audit. Archived reports are already present here. A source-only checkout cannot recreate the private fixtures without the owner's local inputs.
+
+```bash
+cd research
+python3 scripts/bootstrap.py
+python3 scripts/verify.py
+python3 agx/scripts/test.py | tail -4
+```
+
+The verifier reads the saved data without compiling or running GPU code. It regenerates [summary.csv](replay/raw/summary.csv) from trial arrays and hashes full output files. Each replay directory has a manifest with the invocation and library digests, per-case logs and a directory per fixture with report.json, buffers and optional resolved images. Use a **fresh label** for every new run. An existing label is refused. Some build scripts refresh local generated binaries and sidecars. Preserve the current raw results when making changes.
+
+## Local dependencies and boundaries
+
+- Measured on Apple M5 Pro, macOS 26.6.2 build 25G83, SDK 27.2, system Clang, Rust 1.99.1. A standalone process needs access to Metal. The sandbox returned no usable device. No Wine process or game launch is needed. The converter and DXC helper are x86_64 and use the installed Rosetta and D3DMetal resource directory under `~/WinMac/runtime/wine-cx/lib/external/D3DMetal.framework/Versions/A/Resources`.
+- Base 781f76d. The local Git object database also needs 8d32b8d (replay), 174dd03 (RT study) and 5ba47ffb (guarded conversion). [Local inputs](agx/raw/local-sources.txt) records full revisions and file digests. Bootstrap copies missing prerequisites only. It reads the prior AGX study from Orca scratch, synthetic conversion from `/tmp/winmac-apple10-experiments`, original HairOnly libraries and fixtures from `/tmp/replay71-results`, and four decoder source trees under `/tmp/m5-*`. The retained [study](agx/artifacts/study/Report.md), [tools](agx/artifacts/tools/), [air inputs](air/artifacts/) and [replay inputs](replay/artifacts/) are sufficient after those temporary directories are lost.
+- The private MatMul input is `~/WinMac/reports/compiler-next/containers/f8425d3c03df62a0.cdxil`. RT emission additionally needs the profile in [build.py](rt/scripts/build.py). The converter dump program uses `~/WinMac/reports/compiler-next/dump.cpp`. These paths are local. Never commit or send any of the resulting raw or artifact trees. Check `git status --short --untracked-files=all` before committing sources.
+- For the already prepared machine, skip installation and rebuilding unless needed. First builds may download only llvmlite 0.43.0 or the pinned LLVM fork and private build dependencies. The python wrapper uses the system Python and local wheel. Xcode's component tools live beside `xcrun -f metal-as`. A plain `xcrun metal` lookup was misleading on this installation.
+
+## Single compute library and four-path unsigned conversion
+
+```bash
+bash air/scripts/start.sh
+bash direct/scripts/run.sh
+air/scripts/py air/scripts/round.py
+ROUND_TEST=1 msc/artifacts/run air/artifacts/{guard,select,unsafe,uno}.metallib
+agx/scripts/extract air/artifacts/{uint-base.dxil,typed,scale}.metallib.archive
+```
+
+Use [container_air.py](air/scripts/container_air.py) to unwrap and repack one MTLB entry. [transform.py](air/scripts/transform.py) modes typed, scale and fold select identity, the controlled behavioral edit and the algebraic edit. Inspect .original.ll, .ll, .bc, .metallib, .archive, .archive.obj and .archive.bin from each stem. The last file is the archived main. The intentionally unsafe mode in round.py is a negative control. The modern reassembly failure is saved in [air/raw](air/raw/). No need to repeat it.
+
+## MatMul and lighting
+
+```bash
+python3 replay/scripts/build.py
+(cd direct && cargo run --offline --target-dir artifacts/cargo --bin matrix -- \
+  ~/WinMac/reports/compiler-next/containers/f8425d3c03df62a0.cdxil)
+bash replay/scripts/convert.sh
+for s in current A-hair A-nohair; do
+  air/scripts/py air/scripts/transform.py replay/artifacts/$s.metallib replay/artifacts/$s-typed typed
+done
+air/scripts/py air/scripts/narrow.py replay/artifacts/current guard select uno
+python3 air/scripts/scratch.py replay/artifacts/A-hair storage color unique single
+python3 replay/scripts/edges.py
+air/scripts/py direct/scripts/views.py
+python3 air/scripts/fences.py replay/artifacts/current-{select,typed}
+python3 msc/scripts/lowering.py
+python3 msc/scripts/convert.py dguard dselect
+cargo test --offline --manifest-path msc/artifacts/compiler/Cargo.toml -p winmac-shader --lib f16_host_tests
+```
+
+The upstream runner is materialized with git archive inside [replay/artifacts/tool](replay/artifacts/tool/). [build.py](replay/scripts/build.py) applies the local edits with checks for a single occurrence. [run.py](replay/scripts/run.py) takes label, original library stem, second stem, trial count and one or more fixtures. Absolute paths are derived from replay/artifacts. For other libraries copy them there under unique stems and verify ABI compatibility first. The script clears inherited WINMAC and MTL options. Run label examples below are distinct from the recorded ones.
+
+```bash
+export STUDY_DIRECT=direct/artifacts/gemm.metallib
+python3 replay/scripts/run.py check-four current current-select 36 \
+  layout-64-128-128 wide-64-520-128 wide-64-1536-128 layout-128-256-64 layout-8-32-8 wide-80-264-72
+python3 replay/scripts/run.py check-dx dguard dselect 48 wide-64-1536-128 wide-64-520-128
+python3 replay/scripts/run.py check-edge current dselect 3 layout-edge-{initial,multiply,add,random,zero}
+python3 replay/scripts/run.py check-views view viewf 36 wide-64-1536-128
+unset STUDY_DIRECT
+python3 replay/scripts/run.py check-hair A-hair A-hair-color 120 center full scattered multi corner edge
+python3 replay/scripts/run.py check-back A-hair-color A-hair 120 full multi
+```
+
+With STUDY_DIRECT, slots dxil/candidate use the original heap encoder and direct/reference use the standalone buffer encoder. Without it the upstream half4 comparator occupies the extra MatMul slot. The names of the two input files in the manifest take precedence over slot names. The heap and view controls occupy the dxil slot in some runs. Edge fixtures deliberately put a sentinel in the expected output, so only differential comparisons and guards apply. At K1536 an optional half4 mismatch also makes the overall report fail. Inspect the per-mode results in both cases. For lighting, multi selects the center fixture and the two-light mode. PR71 uses synthetic resources, including the masks and sampler state.
+
+## LLVM backend
+
+```bash
+bash direct/scripts/build.sh
+bash direct/scripts/test-llvm.sh
+msc/artifacts/run direct/artifacts/{fork0,fork2,two,c}.metallib
+/opt/homebrew/opt/llvm/bin/llvm-as direct/artifacts/gemm.ll -o direct/artifacts/gemm-opaque.bc
+direct/artifacts/build/bin/llc -march=air -O2 -filetype=obj \
+  direct/artifacts/gemm-opaque.bc -o direct/artifacts/fork-gemm.metallib
+STUDY_DIRECT=direct/artifacts/fork-gemm.metallib python3 replay/scripts/run.py check-fork \
+  dguard dselect 36 wide-64-520-128 layout-8-32-8 wide-64-1536-128
+```
+
+The source and build tree are already retained. Avoid competing with the LLVM build when measuring small timing differences.
+
+## RT controls and actual container comparison
+
+```bash
+python3 rt/scripts/adaptive.py
+(cd rt/artifacts && ./bench mask.metal > ../raw/check-adaptive.csv)
+python3 rt/scripts/med.py rt/raw/check-adaptive.csv
+python3 rt/scripts/build.py
+bash rt/scripts/convert.sh
+for dx in rt/artifacts/*.dxil; do
+  stem=${dx%.dxil}
+  python3 air/scripts/passes.py "$stem" "$stem-cse" 'function(early-cse,instcombine,simplifycfg,gvn,dce)'
+done
+xcrun clang -O2 -fobjc-arc -framework Foundation -framework Metal rt/src/archive.m -o rt/artifacts/archive
+rt/artifacts/archive rt/artifacts/????????????????*.metallib
+agx/scripts/extract rt/artifacts/*.metallib.archive
+agx/scripts/extract replay/artifacts/{current,current-typed,A-hair,A-hair-typed,A-hair-color,current-select}.metallib.archive
+python3 msc/scripts/stages.py
+```
+
+First run the MatMul and lighting identity controls if their .archive sidecars are missing. Use the same pass list for current and A-hair to regenerate the CSE controls. The four captured RT entries only create pipelines. The synthetic mask experiment is the only RT execution here.
+
+## AGX controls
+
+```bash
+python3 agx/scripts/build.py
+python3 agx/scripts/corpus.py
+python3 agx/scripts/deltas.py
+python3 agx/scripts/swap.py
+python3 agx/scripts/test.py
+python3 agx/scripts/tools.py
+xcrun clang -O2 -fobjc-arc -framework Foundation -framework Metal agx/src/constants.m -o agx/artifacts/constants
+agx/artifacts/constants
+agx/artifacts/constants opposite
+agx/scripts/extract agx/artifacts/spec{0,1}.archive
+python3 agx/scripts/cross.py > agx/raw/check-cross.csv
+```
+
+The corpus driver accepts names to run a subset. Rebuild only when changing tools, fixtures or hypotheses. The first saved corpus log has 103 entries, the held-out log adds 12. The swap runner changes standalone synthetic copies using a known equal-length compiler result and runs the original descriptor in a new process. It refuses broad changes. Do not point it at game archives. The cross test needs the primary and transformed replay and RT archives from the previous sections.

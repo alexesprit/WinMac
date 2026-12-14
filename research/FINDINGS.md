@@ -67,3 +67,11 @@
 - **msc · Isolated WinMac DXIL sign-select prototype emits** Verified builds and rooted DXIL generation 56,348 bytes dguard, 55,144 dselect. No runtime edits. Numerical and GPU evidence pending.
 
 - **msc · Measured DXIL variant retains most of the AIR gain** Verified 10 tests pass. Exact outputs on 6 finite CPU fixtures and against stock on 5 edge fixtures. Archived bodies 29022→26826 bytes, AIR select 26838. Preliminary K1536 1171.021→1026.875 µs, reversed 1165.875→1034.687. Paired AIR select 1015.75 vs DXIL select 1034.604. No CPU truth on edge fixtures. Evidence for known-RNE-only experiment, no general release.
+
+- **audit · Independent saved-result audit passes** Verified first 137 reports, 74 ordinary CPU, 31 differential edge, 32 lighting. All A/B slots and direct/reference outputs agree. Ten differences confined to the additional half4 comparator, including six 1-element K1536 errors. Bare narrowing still fails the stand-alone conversion corpus even with edge MatMul passes. Synthetic edge aggregate match is intentionally false.
+
+- **architecture · Frontend reuse boundary and upstream comparison** Source analysis places the backend seam after resource and guard analysis, before DXIL-valued semantic lowering. PR95 adds a bridge timing test. PR75 covers class tests, normalization and med3. Neither replaces the PR71 replay or the FP16 and scratch experiments.
+
+- **inventory · Local decoder and input backups checked** Verified four copied decoder sources run independently of /tmp and reproduce the first-instruction failures and timeout on rsum. The copied Mesa subtree contains its ISA tools only. Preserved private inputs under ignored paths.
+
+- **report · Performance and ABI comparison recorded** Verified both local HairOnly VSH2 hits match the exact e073d4e5… SHA in PR71. This enables testing interaction with the upstream sampler reuse variant. The missing MatMul VSH2 is a different artifact.
