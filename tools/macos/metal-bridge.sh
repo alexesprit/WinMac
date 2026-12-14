@@ -517,6 +517,19 @@ static int residency_trace_enabled(void)
     return enabled;
 }
 
+static _Atomic u64 res_revision, res_applied;
+static u64 res_batch;
+static int schedule_residency(void)
+{
+    static dispatch_once_t once;
+    static int on;
+    dispatch_once(&once, ^{
+        const char *value = getenv("WINMAC_METAL_RESIDENCY_SKIP_CLEAN");
+        on = value && !strcmp(value, "1") && res_queue_on() && detach_on();
+        if (value) fprintf(stderr, "winmac_metal: skip clean residency checks=%d\n", on);
+    });
+    return on;
+}
 // Called with residency_lock held: applies the pending changes to the set.
 static void drain_pending_residency(NSUInteger *changes)
 {
@@ -525,6 +538,7 @@ static void drain_pending_residency(NSUInteger *changes)
     os_unfair_lock_lock(&pend_lock);
     adds = pend_add; removes = pend_remove;
     pend_add = nil; pend_remove = nil;
+    if (schedule_residency()) res_batch = atomic_load(&res_revision);
     os_unfair_lock_unlock(&pend_lock);
     if (changes) {
         changes[0] = adds.count;
@@ -539,8 +553,22 @@ static void drain_pending_residency(NSUInteger *changes)
     }
 }
 
+static void remove_mfx_allocation(id<MTLAllocation> allocation)
+{
+    [residency removeAllocation:allocation];
+    if (schedule_residency()) {
+        residency_dirty = 1;
+        atomic_fetch_add(&res_revision, 1);
+    }
+}
+
 static void flush_residency(unsigned phase)
 {
+    int gate = schedule_residency();
+    if (gate) {
+        u64 applied = atomic_load(&res_applied);
+        if (applied == atomic_load(&res_revision)) return;
+    }
     int trace = residency_trace_enabled();
     NSUInteger changes[2] = {0};
     u64 asked = trace ? now_ns() : 0;
@@ -566,6 +594,7 @@ static void flush_residency(unsigned phase)
         }
         if (phase) commit_took(began, phase == 3 ? "background" : "submit");
     }
+    if (gate) atomic_store(&res_applied, res_batch);
     os_unfair_lock_unlock(&residency_lock);
     if (trace && kept-asked >= 1000000) {
         fprintf(stderr,"residency41 slow ns=%llu phase=%u adds=%lu removes=%lu lock_us=%llu drain_us=%llu commit_us=%llu request_us=%llu total_us=%llu\n",
@@ -586,6 +615,7 @@ static void unresident(id<MTLAllocation> allocation)
             if (!pend_remove) pend_remove = [NSMutableArray new];
             [pend_remove addObject:allocation];
         }
+        if (schedule_residency()) atomic_fetch_add(&res_revision, 1);
         os_unfair_lock_unlock(&pend_lock);
         return;
     }
@@ -635,6 +665,7 @@ static void make_resident(id<MTLAllocation> allocation)
         u64 t1 = t0 ? now_ns() : 0;
         if (!pend_add) pend_add = [NSMutableSet new];
         [pend_add addObject:allocation];
+        if (schedule_residency()) atomic_fetch_add(&res_revision, 1);
         os_unfair_lock_unlock(&pend_lock);
         if (t0) {
             atomic_fetch_add(&rs_ns[0], t1 - t0); atomic_fetch_add(&rs_n[0], 1);
@@ -1939,7 +1970,7 @@ static id<MTLTexture> mfx_ensure_private_tex(
     if (*slot) {
         if (cb_retain) [cb_retain addObject:*slot];
         os_unfair_lock_lock(&residency_lock);
-        [residency removeAllocation:*slot];
+        remove_mfx_allocation(*slot);
         os_unfair_lock_unlock(&residency_lock);
         *slot = nil;
     }
@@ -2955,6 +2986,7 @@ static NTSTATUS resident(void *p)
         }
         // Attached to the queue or not: what is in flight was prepared before this buffer was in the set.
         keep_resident();
+        if (schedule_residency()) atomic_store(&res_applied, res_batch);
         os_unfair_lock_unlock(&residency_lock);
     }
     return 0;
@@ -4483,7 +4515,7 @@ static id<MTLTexture> ensure_mfx_out(NSUInteger w, NSUInteger h, MTLTextureUsage
     if (mfx_out) {
         [cb_retain addObject:mfx_out];
         os_unfair_lock_lock(&residency_lock);
-        [residency removeAllocation:mfx_out];
+        remove_mfx_allocation(mfx_out);
         os_unfair_lock_unlock(&residency_lock);
         mfx_out = nil;
     }
