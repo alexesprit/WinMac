@@ -1,0 +1,59 @@
+--- a/src/core.cpp
++++ b/src/core.cpp
+@@ -4,6 +4,7 @@
+ #define VICEHOOK_BUILDING
+ #include <windows.h>
+ #include <psapi.h>
++#include <winternl.h>
+ #include <share.h>
+ #include <tlhelp32.h>
+
+@@ -403,7 +404,30 @@
+         } else {
+             ++it;
+         }
++    }
++}
++
++// CrossOver on Apple Silicon can return host GS data from the x64 GetCurrentFiber
++// intrinsic. Ask Wine for its Windows TEB and read the current fiber at each switch.
++void* currentScriptFiber() {
++    static HMODULE ntdll = GetModuleHandleW(L"ntdll.dll");
++    static bool wine = GetProcAddress(ntdll, "wine_get_version") != nullptr;
++    if (!wine) return GetCurrentFiber();
++    using Query = NTSTATUS (NTAPI*)(HANDLE, ULONG, void*, ULONG, ULONG*);
++    static Query query = reinterpret_cast<Query>(GetProcAddress(ntdll, "NtQueryInformationThread"));
++    struct BasicInfo {
++        NTSTATUS status;
++        NT_TIB* tib;
++        HANDLE processId, threadId;
++        ULONG_PTR affinity;
++        LONG priority, basePriority;
++    };
++    static thread_local NT_TIB* tib = nullptr;
++    if (!tib && query) {
++        BasicInfo info{};
++        if (query(GetCurrentThread(), 0, &info, sizeof(info), nullptr) == 0) tib = info.tib;
+     }
++    return tib ? tib->FiberData : nullptr;
+ }
+
+ void runScripts() {
+@@ -412,7 +436,7 @@
+         for (auto s : g_pending) g_scripts.push_back(s);
+         g_pending.clear();
+     }
+-    g_tickFiber = IsThreadAFiber() ? GetCurrentFiber() : ConvertThreadToFiber(nullptr);
++    g_tickFiber = IsThreadAFiber() ? currentScriptFiber() : ConvertThreadToFiber(nullptr);
+     if (!g_tickFiber) return;
+     ULONGLONG now = GetTickCount64();
+     for (auto s : g_scripts) {
+@@ -813,7 +837,7 @@
+
+ VH_API void scriptWait(DWORD ms) {
+     Script* s = g_current;
+-    if (!s || GetCurrentFiber() != s->fiber) return;  // not inside a script fiber
++    if (!s || currentScriptFiber() != s->fiber) return;  // not inside a script fiber
+     s->wakeAt = GetTickCount64() + ms;
+     SwitchToFiber(g_tickFiber);
+ }
