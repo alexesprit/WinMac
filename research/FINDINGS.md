@@ -13,3 +13,27 @@
 - **msc · Four paths match, streaming timings noisy** Verified CPU equality. A/B/C/D medians 35.79/35.17/33.41/44.06 µs, native main lengths 186/122/84/166. Overlap precludes a speed claim. WinMac lower.rs:7508 introduces decomposition for WARP. MSC retains it. C bypasses dynamic descriptor selection.
 
 - **replay · MatMul ABI identified, exact VSH2 absent** Verified local rooted DXIL 90564 bytes 428010019af0ee3a vs PR58 e78e489732c0cf68. Same 16² B,C,A,params layout by inspection. Explicitly label alternate input. Apple 32023.922 available via sibling of xcrun -f metal-as. metal-objdump lacks agx3 instruction printer.
+
+- **replay · Real shader controls pass PR58/68/71** Verified. Rendered outputs match bytewise for single and multi-light HairOnly. MatMul stable, guards intact, 8192/8192 CPU matches per shape. GPU times affected by concurrent LLVM build. Strict archive lookup enabled for alternate libraries.
+
+- **air · Apple CSE pipeline largely neutral** Verified outputs and strict hits. Hair library 228232→185384 B, main 151514→151378 with 13 relocations in original. 463 barriers/197 ballots survive. Paired medians within 2% in all patterns. Matrix main 78554→78658, effectively flat. Build load concurrent.
+
+- **direct · Experimental LLVM backend builds and runs** Verified. Pinned imperatormk d817b702, LLVM 23.0.0git AIR-only llc, -O0/-O2 MTLB from opaque IR with prebuilt kernel metadata both pass strict hits and bit comparisons. Reversed stream trial A/B/C/D 17.69/17.83/17.58/19.59 µs confirms no useful B win.
+
+- **direct · Generic argument-buffer path runs, nested and texture paths limited** Verified. Both pre-baked fork outputs and independent emitter share identical 84-byte main. Automatic kernel metadata handles two device pointers in a 16-byte argument buffer, max 1024 vs 64. Generic constant heap indirection failed in ValueEnumerator::addType/ptrTypeIdx. Apple reader rejects fork MatMul texture argument inferred as i32 pointer. Do not submit that file.
+
+- **replay · NaN-only sign reconstruction promising** Verified all A/B outputs equal CPU, intact guards. K=520 current 1447→guard 446→select 393 µs and K=1536 3789→1160→1012. Preliminary 11–13% extra win selecting original sign/payload only on NaN. Aggregate K=1536 exit 2 is separate half4 MSL 1/8192 error, reference exact. Unsafe diagnostic 77 µs K=520 lacks NaN guarantee.
+
+- **replay · Sign-select speedup survives reversal** Verified. All six shapes matched guard bytewise. 392.375 vs 445 µs K=520, 1018.354 vs 1160.208 K=1536. Candidate 26838 vs 28980 main bytes. Only half4 triggered aggregate failure at K=1536.
+
+- **replay · Special values in MatMul compared** Verified byte equality to stock for guard, select and even the unguarded diagnostic. These edge fixtures replace expected with an initial sentinel. Aggregate failure is intentional. Use vs_dxil, actual buffers and guards. Matrix stores can obscure NaN differences.
+
+- **air · Raw conversion disproves unchecked narrowing** Verified. Of 1048576 words, guard/select/orderedness test zero errors, bare fptrunc 11176 errors. 0x7fc02000 expected 7e01 got 7e00. Matrix comparison alone missed it. No unguarded production change.
+
+- **air · Unordered compare inconclusive** Verified equal outputs. Relative to integer NaN test, fcmp uno ranged from 3.1% faster to 1.8% slower. Retain integer condition for now.
+
+- **agx · 103 controlled kernels CPU-checked** Verified all 64 active lanes and 448 guard slots per case. Isolated 10-byte unsigned reduction region uses 27 00 04 0a 27 80 a3 02 00 02 for rsum. Shifted selector relative to G17g descriptors needs cross-checks.
+
+- **agx · 66 compiler-derived archive substitutions executed** Verified reduction selector and exclusive mode in two sources, fixed lane and XOR immediate edits, FP32 add/FMA signs, FP16 add/multiply, logic, load/store offsets and TG neighbor choices. Probe mem_none vs mem_threadgroup has identical arithmetic and cannot prove ordering.
+
+- **agx · Region recognizer checks 115 kernels and prior controls** Verified 8 held-out immediates and cross-half barrier chains 1/2/4/8 plus all 103 initial cases and four prior collectives. Public G17g tool consumes 12 bytes at rsum+40 instead of the candidate 10-byte region. applegpu/profiler miss first word. Mesa test times out. Preliminary 459 barrier signatures in HairOnly vs 463 AIR calls.

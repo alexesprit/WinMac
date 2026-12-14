@@ -17,6 +17,24 @@ int main(int argc,char **argv){@autoreleasepool{
     int j=3;
     for(int e=24;e<32;e++)for(int k=0;k<1000;k++)for(int t=-1;t<=1;t++)
         a[j++]=(1u<<e)+(2*k+1)*(1u<<(e-24))+t;
+    BOOL rounding=getenv("ROUND_TEST")!=NULL;
+    if(rounding){
+        j=0;
+        for(unsigned h=0;h<65536;h++){
+            _Float16 v;uint16_t bits=h;memcpy(&v,&bits,2);
+            float f=v;uint32_t u;memcpy(&u,&f,4);
+            a[j++]=u;
+            if((h&0x7fff)<0x7c00){
+                bits=h+1;memcpy(&v,&bits,2);
+                float next=(h&0x7fff)==0x7bff?copysignf(65536,f):(float)v;
+                float mid=(f+next)*0.5f;memcpy(&u,&mid,4);
+                a[j++]=u-1;a[j++]=u;a[j++]=u+1;
+            }
+        }
+        for(uint32_t sign=0;sign<2;sign++)for(unsigned m=0;m<1024;m++)
+            for(unsigned l=0;l<3;l++)a[j++]=(sign<<31)|0x7f800000|(m<<13)|(l==2?8191:l);
+        fprintf(stderr,"edge words=%d\n",j);
+    }
     uint64_t heap[]={x.gpuAddress,0,n*4,y.gpuAddress,0,n*4};
     uint32_t zero[8]={};
     NSMutableArray *ps=[NSMutableArray array];
@@ -50,7 +68,9 @@ int main(int argc,char **argv){@autoreleasepool{
         id<MTLCommandBuffer> cb=[q commandBuffer];
         id<MTLComputeCommandEncoder> e=[cb computeCommandEncoder];
         [e setComputePipelineState:ps[i-1]];
-        [e setBytes:heap length:sizeof heap atIndex:0];
+        uint64_t pair[]={x.gpuAddress,y.gpuAddress};
+        if ([@(argv[i]).lastPathComponent isEqual:@"two.metallib"]) [e setBytes:pair length:sizeof pair atIndex:0];
+        else [e setBytes:heap length:sizeof heap atIndex:0];
         [e setBytes:zero length:sizeof zero atIndex:1];
         [e setBytes:zero length:sizeof zero atIndex:2];
         [e useResource:x usage:MTLResourceUsageRead];[e useResource:y usage:MTLResourceUsageWrite];
@@ -64,9 +84,16 @@ int main(int argc,char **argv){@autoreleasepool{
         BOOL scale=strstr(argv[i],"scale.")!=NULL;
         for(int l=0;l<n;l++){
             float want=scale?(float)((a[l]>>16)*32768u+(a[l]&65535u)):(float)a[l];
-            uint32_t v;memcpy(&v,&want,4);errors+=v!=b[l];
+            uint32_t v;memcpy(&v,&want,4);
+            if(rounding){
+                float f;memcpy(&f,a+l,4);_Float16 h=f;
+                uint16_t u;memcpy(&u,&h,2);
+                v=(a[l]&0x7fffffff)>0x7f800000 ? ((a[l]>>16)&32768)|32256|((a[l]>>13)&511) : u;
+                if(!t && v!=b[l] && errors<4)fprintf(stderr,"%s %08x expected=%04x got=%04x\n",argv[i],a[l],v,b[l]);
+            }
+            errors+=v!=b[l];
         }
         printf("%d,%s,%.5f,%u,%08x\n",t,argv[i],(cb.GPUEndTime-cb.GPUStartTime)*1e6/16,errors,b[1]);
-        if(errors)return 2;
+        if(errors && !rounding)return 2;
     }
 }}
