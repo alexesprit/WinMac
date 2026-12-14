@@ -113,3 +113,13 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-14 23:28:27 · msc — All 770 compute inputs accounted for
 
 - 2026-12-14 23:30:46 · msc — 28 strict hits beyond original replay pair
+
+- 2026-12-14 23:33:42 · direct — Full WinMac synthetic probes generated from native programs
+
+- 2026-12-14 23:36:44 · direct — Full programs reach AIR assembly
+
+- 2026-12-14 23:39:29 · direct — Seven full programs matched with descriptors 5 and 6
+
+- 2026-12-14 23:40:32 · direct — Narrow then widen and raw-bit counterexamples
+
+- 2026-12-14 23:41:27 · direct — Audited complete direct programs and negative controls

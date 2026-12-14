@@ -244,3 +244,28 @@ Next — Build the 11-input panel of both variants including four mixed, positiv
 python3 msc/scripts/panel.py emit. xcrun clang -O2 -fobjc-arc -framework Foundation -framework Metal msc/src/panel.m -o msc/artifacts/archive-panel and python3 msc/scripts/panel.py run. See msc/raw/{panel.csv,panel-emission.log,panel-build.log}. Fixed group dimensions from DXC NumThreads.
 
 Next — Use a complete synthetic GFX10 buffer program to compare the direct slice against actual WinMac output, and strengthen FP16 validation.
+
+### 2026-12-14 23:33:42 · direct · Full WinMac synthetic probes generated from native programs
+python3 direct/scripts/full.py in a private copy of the signed emitter, then python3 msc/scripts/convert.py --synthetic uint logic chain float fma widen rtz rne rne.signed arithmetic arithmetic.signed. See direct/raw/full-{fixtures,msc}.log. Corrected the unsupported synthetic VOP2 opcode using gfx10/opcodes.rs.
+
+Next — Use semantic inputs and tracked descriptors to implement the supported single-block cases. Compare the old and new MSC binaries at the main and output level.
+
+### 2026-12-14 23:36:44 · direct · Full programs reach AIR assembly
+python3 direct/scripts/full.py and air/scripts/py direct/scripts/full_air.py. See direct/artifacts/full and direct/raw/full-code.log. Replace the prior hand-specified load/store pattern by tracked table offsets, explicit group index, descriptor root CBV and SSA values.
+
+Next — Check actual GPU outputs with heap slots 5/6 and guards on unused slots. Compare raw NaN, subnormal and integer output words with WinMac.
+
+### 2026-12-14 23:39:29 · direct · Seven full programs matched with descriptors 5 and 6
+From research/ run python3 direct/scripts/full_run.py gfx 5 uint and then repeat with logic float fma chain rne widen rtz arithmetic. Compare 1,048,576 output words against WinMac and CPU, perturb descriptor slots, check guards. See direct/raw/gfx/{uint,logic,float,fma,chain,rne,widen,rtz,arithmetic}/ and gfx*.log.
+
+Next — Probe narrowing immediately followed by widening, then test demand for payload bits across packed arithmetic in the replay.
+
+### 2026-12-14 23:40:32 · direct · Narrow then widen and raw-bit counterexamples
+Added synthetic round, mixed and split GFX10 programs. From research/ run python3 direct/scripts/full.py, air/scripts/py direct/scripts/full_air.py, python3 msc/scripts/convert.py --synthetic round round.signed mixed mixed.signed split split.signed, python3 direct/scripts/full_run.py exceptional 5 round mixed split. Converter requires outside-sandbox GPU access. Logs direct/raw/full-edges* and exceptional/. Compare CPU RNE with Apple canonical widening, stock WinMac, signed WinMac, guarded direct and unguarded direct.
+
+Next — Save executable checks for the full programs. Move to a per-site observability analysis and run MatMul.
+
+### 2026-12-14 23:41:27 · direct · Audited complete direct programs and negative controls
+python3 research/scripts/verify.py re-read all saved output words and timing errors. See ARCHITECTURE.md and REPRODUCE.md in research/.
+
+Next — Switch to AIR. Prove which packed 16-bit slices reach only widening and test against raw references.

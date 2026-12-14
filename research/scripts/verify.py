@@ -1,5 +1,5 @@
 """Audit the local measurement bundle without executing candidate code."""
-import collections,csv,hashlib,json,math,statistics as stats,sys
+import struct,collections,csv,hashlib,json,math,statistics as stats,sys
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
 assert __debug__, 'run without -O'
@@ -75,7 +75,39 @@ def conversion():
         for r in res:
             assert int(r['errors'])==(11176 if 'unsafe' in r['path'] else 0),(f,r)
     print('Conversion checks passed, including expected bare fptrunc failures')
+def full_programs():
+    table=rows('msc/raw/joined.csv')
+    assert len(table)==770 and all(r['status']=='ok' for r in table)
+    panel=rows('msc/raw/panel.csv')
+    assert len(panel)==28 and all(int(r['main_B'])>0 for r in panel)
+    cases={'gfx':dict(uint=3,logic=2,chain=2,float=2,fma=2,rne=3,widen=2,rtz=1,arithmetic=2),
+           'exceptional':dict(mixed=4,round=4,split=4)}
+    for label,items in cases.items():
+        for n,count in items.items():
+            d=R/'direct/raw'/label/n
+            data=rows(d/'samples.csv')
+            status=(R/'direct/artifacts/full'/(n+'.status')).read_text()
+            assert (status=='accepted')==(n not in ('rtz','arithmetic'))
+            assert len(data)==count*14
+            assert len(set(r['path'] for r in data))==count
+            for r in data:
+                err=32720 if n=='widen' else 5609 if n in ('mixed','split') and '.bare.' in r['path'] else 0
+                assert int(r['errors'])==err and float(r['us'])>0,(n,r)
+            base=(d/'1.out').read_bytes()
+            assert len(base)==4<<20
+            for j in range(2,count+1):
+                cmp=(d/f'{j}.out').read_bytes()
+                if j==4 and n in ('mixed','split'):
+                    a,b=[memoryview(buf).cast('I') for buf in (base,cmp)]
+                    assert [sum(x!=y for x,y in zip(a[k::4],b[k::4])) for k in range(4)]==[2841,0,2768,0]
+                else:assert base==cmp,(n,j)
+            if n=='widen':
+                for h,u in enumerate(struct.unpack_from('<65536I',base)):
+                    val=struct.unpack('<e',struct.pack('<H',h))[0]
+                    assert u==(0x7fc00000 if math.isnan(val) else struct.unpack('<I',struct.pack('<f',val))[0])
+    print('770 emitter checks, 28 archives, 10 full direct translations, 2 fallbacks and 3 observability controls passed')
 if __name__=='__main__':
     replay()
     native()
     conversion()
+    full_programs()

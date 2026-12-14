@@ -4,7 +4,10 @@ import subprocess as sp,os,sys
 base=Path(__file__).resolve().parents[2]
 work=base/'msc/artifacts'
 folder=base/'replay/artifacts'
-if sys.argv[1:2]==['--panel']:
+if sys.argv[1:2]==['--synthetic']:
+    folder=base/'direct/artifacts/full'
+    del sys.argv[1]
+elif sys.argv[1:2]==['--panel']:
     folder=work/'panel'
     del sys.argv[1]
 inputs=[(folder/f'{v}.dxil').resolve(strict=True) for v in sys.argv[1:]]

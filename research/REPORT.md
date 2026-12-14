@@ -157,3 +157,9 @@
 2. Validate two-slot vote interference on another independently replayable shader and divergent loop shapes. Preserve trailing barriers on collisions and arbitrary unsupported forms. Measure each application against any existing upstream reuse.
 3. Acquire offline resource-complete Resolve and Gather fixtures through a separately authorized capture effort. Start with an affected Resolve such as 4653. Keep the current DXIL/MSC path as reference.
 4. Use the AIR and AGX tools for diagnosis. A full backend remains lower priority until a matched lowering and ABI show a reproducible advantage.
+
+## Full native-program controls
+
+**Verified.** The [straight-line prototype](ARCHITECTURE.md#end-to-end-compute-slice) now accepts ten complete synthetic compute programs, including group indexing, descriptor loads, x4 buffer addressing and storage. Against actual WinMac DXIL → MSC, all ten matched bit for bit across 1,048,576 words each. See [controls](direct/raw/gfx/), [rounding](direct/raw/exceptional/) and [commands](REPRODUCE.md#full-synthetic-gfx10-programs). The packed and round-toward-zero programs used the fallback. Under the same valid descriptors, both rooted and CBV variants of the unsigned fixture yielded a 186-byte archived main. Dynamic direct AIR matched the 122-byte earlier folded main. These streaming tests do not establish a throughput gain.
+
+**Verified, local toolchain only.** DXIL legacy widening and direct fpext canonicalized all 2,046 half NaNs to positive 0x7fc00000. The other 63,490 encodings matched exact IEEE expansion. The host cast differed on 32,720 output words including repeats. Removing all NaN fixups before an immediate widen matched stock on the full rounding corpus. Storing raw components broke 5,609 words in both the shared-value and independent-value controls, all on raw components. This motivates a use-by-use check before skipping a fixup. It gives no general permission to replace narrowings.

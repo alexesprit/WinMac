@@ -148,3 +148,17 @@ python3 agx/scripts/link.py
 ```
 
 The private VSH2 is read from the verified copy at replay/artifacts/hair.vsh2 or its original scratch location. The coverage set requires the earlier local work.csv in compiler-next and hot.csv from the RT setup. For the [panel](msc/raw/panel.csv), a is default, h is signed selection, v is two-slot scratch, hv is both. The 15.0 minimum-target translator error in [link.csv](agx/raw/link.csv) is excluded by default.
+
+## Full synthetic GFX10 programs
+
+From research/ after msc/scripts/lowering.py created the private signed emitter and the typed Python environment is ready. Build for the local SDK. Converter and GPU runners require Metal access. The two labels below are fresh to protect the recorded gfx and exceptional runs.
+
+```sh
+python3 direct/scripts/full.py
+air/scripts/py direct/scripts/full_air.py
+python3 msc/scripts/convert.py --synthetic uint logic chain float fma widen rtz rne rne.signed arithmetic arithmetic.signed round round.signed split split.signed mixed mixed.signed
+python3 direct/scripts/full_run.py check-gfx 5 uint logic chain float fma widen rtz rne arithmetic
+python3 direct/scripts/full_run.py check-edges 5 round mixed split
+```
+
+See direct/src/synthetic.rs for fixture generation, direct/src/oracle.h for CPU expectations, direct/artifacts/full for each stage and direct/raw/{gfx,exceptional}/PROGRAM for outputs and timing. Columns in the console give program, library, bit equality against stock across paths so far, worst oracle mismatch count and median µs after two warmups. The first saved output is the stock reference. The first 65,536 widening inputs cover all half encodings. The CPU cast preserves NaN payload here. The narrow-widen oracle explicitly assumes Apple canonicalization. The packed arithmetic reference is stock WinMac alone.
