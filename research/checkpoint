@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+stamp=$(date -u '+%F %T')
+printf '\n### %s · %s · %s\n%s\n\nNext — %s\n' "$stamp" "$1" "$2" "$3" "$5" >> PROGRESS.md
+printf '\n- **%s · %s** %s\n' "$1" "$2" "$4" >> FINDINGS.md
+printf '\n- %s · %s — %s\n' "$stamp" "$1" "$2" >> INDEX.md
+printf '# Resume from %s UTC\nRead INDEX.md and the last entries of PROGRESS.md. Commands run from repository root unless noted. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.\n\nLast checkpoint — %s · %s\n\nNext — %s\n' "$stamp" "$1" "$2" "$5" > RESUME.md
