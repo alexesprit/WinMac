@@ -75,3 +75,15 @@
 - **inventory · Local decoder and input backups checked** Verified four copied decoder sources run independently of /tmp and reproduce the first-instruction failures and timeout on rsum. The copied Mesa subtree contains its ISA tools only. Preserved private inputs under ignored paths.
 
 - **report · Performance and ABI comparison recorded** Verified both local HairOnly VSH2 hits match the exact e073d4e5… SHA in PR71. This enables testing interaction with the upstream sampler reuse variant. The missing MatMul VSH2 is a different artifact.
+
+- **replay · PR71 source variants and original fingerprint recovered** Verified original rooted DXIL identical to retained A-hair.dxil, 281460 bytes. Uniform, ballot, lighting and multi variants converted. Identical analysis finds 143, 143, 138, 128 pairs with four colors and one self-edge each. metal-binary-perf only advertises loading times.
+
+- **replay · Upstream combinations agree, allocation cost measured** Verified all 16 pairs exact. Strict state reports A 1520, colored 1536, unique 2672 static bytes. PR71 multi 1376→1408. MatMul translated paths 16384 vs 0 direct. Preliminary PR68 lighting full 580→533, two-light 126→115 µs. PR71 multi full 556→527 and two-light 120→119, a much smaller effect.
+
+- **replay · PR71 reversed and combined results complete** Verified PR71 causal split. Reversing multi sampler variant improves full 552.875→524.0 µs but two-light 119.75→119 is marginal. PR68 lighting still 124.56→116.23. Entire stock→PR71+color stack 632.812→523.521 full and 137.646→116.813 two-light, mostly prior work. All outputs agree.
+
+- **msc · Semantic vote tags agree with AIR and respect a storage cap** Verified. Original rooted outputs reproduce HairOnly and NoHair bytewise. NoHair unchanged enabled. The annotated compiler found 145 sites, 175 directed edges. Caps 1/2/3/4 remove 31/114/143/144 trailing barriers. Caps 4 and 8 identical. All 65536 directed graphs of order 4 times four budgets satisfy the collision check. This tests the coloring invariant, not GPU convergence.
+
+- **msc · Pre-DXIL vote allocation works on hardware** Verified all 16 pairs exact, no memory increase for 1/2, +16 bytes for 3/4. Preliminary full 634→640 one, 632→583 two, 631→600 three, 633→598 four. Two-slot scattered 94→100 potentially slower, recheck. G17S barrier signatures 429/347/317/316 vs 459.
+
+- **msc · Two slots lead the paired HairOnly comparison** Verified all outputs exact. Preliminary two slots in reverse order full 631→583, two-light 138→127, center 93→90, scattered 79→75 µs. Earlier scattered loss did not repeat. Two vs four slots full 582 vs 596, two-light 127 vs 130. More removed barriers did not predict faster GPU execution.

@@ -189,3 +189,33 @@ Next — Write an evidence summary, then improve the front-end and Wave64 experi
 See REPORT.md, ARCHITECTURE.md and REPRODUCE.md. agx/scripts/extract direct/artifacts/fork-gemm.metallib.archive reports 1378 main bytes, vs typed 1412 and handwritten 1368. Locate the verified HairOnly VSH2 by 281473-byte size and PR converter SHA-256.
 
 Next — Generate the PR71 upstream variants from verified input, test scratch in conjunction, inspect actual static TG allocations, and finish AGX and RT sections.
+
+### 2026-12-14 23:15:15 · replay · PR71 source variants and original fingerprint recovered
+python3 replay/scripts/pr71.py. python3 msc/scripts/convert.py pr-{uniform,ballot,lighting,multi}. python3 air/scripts/scratch.py replay/artifacts/pr-multi color and other three. See replay/raw/pr71-*.log. The upstream generator is extracted byte-for-byte from 8d32b8d.
+
+Next — Compare each combination with its uncolored version and measure static threadgroup memory from strict archive hits.
+
+### 2026-12-14 23:16:04 · replay · Upstream combinations agree, allocation cost measured
+for v in uniform ballot lighting multi run python3 replay/scripts/run.py combo-$v pr-$v pr-$v-color 192 full multi center scattered. xcrun clang -O2 -fobjc-arc -framework Foundation -framework Metal replay/src/stats.m -o replay/artifacts/stats. Run with dimensions and .metallib paths. See replay/raw/{combo.log,threadgroup.csv,matrix-tg.csv}.
+
+Next — Reverse and mix controls against A, record how much survives. Check extra mask fixtures.
+
+### 2026-12-14 23:16:52 · replay · PR71 reversed and combined results complete
+python3 replay/scripts/run.py combo-back pr-multi-color pr-multi 236 multi full scattered center corner edge. Also combo-light-back pr-lighting-color pr-lighting 224 and combo-stack A-hair pr-multi-color 220 with multi full center. Byte-compare combo outputs to scratch-back/*/candidate.bin.
+
+Next — Move the scratch proof upstream into the isolated WinMac emitter and check generated DXIL rather than relying on a textual AIR edit.
+
+### 2026-12-14 23:19:40 · msc · Semantic vote tags agree with AIR and respect a storage cap
+python3 msc/scripts/vote.py. Use cargo test --offline --manifest-path msc/artifacts/vote/Cargo.toml -p winmac-shader --lib vote_coloring_all_four_site_directed_graphs. Compare nohair-v{0,4} and hair-v{4,8}. See msc/raw/vote3.log and vote-test.log.
+
+Next — Check correctness, timing, native hashes and memory use per budget. Add convergence and shape stress beyond two lights.
+
+### 2026-12-14 23:20:27 · msc · Pre-DXIL vote allocation works on hardware
+python3 msc/scripts/convert.py hair-v{1,2,3,4} then for i in 1 2 3 4 run python3 replay/scripts/run.py dx-v$i A-hair hair-v$i 144 full multi center scattered. replay/artifacts/stats 8 8 and agx/scripts/extract on the four .metallib files and .archive sidecars. See replay/raw/dx-{votes.log,tg.csv}, msc/raw/vote-native.txt.
+
+Next — Recheck order and count eligible active workloads to constrain claims of generality.
+
+### 2026-12-14 23:21:04 · msc · Two slots lead the paired HairOnly comparison
+python3 replay/scripts/run.py vote-back hair-v2 A-hair 280 scattered multi full center corner edge and vote-cap hair-v4 hair-v2 248 full multi center scattered. See replay/raw/vote-{back,cap}.log.
+
+Next — Census the captured active compute set at the emitted module boundary to find related workloads for the FP16 and scratch experiments.

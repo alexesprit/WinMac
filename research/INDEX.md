@@ -91,3 +91,15 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-14 23:11:18 · inventory — Local decoder and input backups checked
 
 - 2026-12-14 23:14:08 · report — Performance and ABI comparison recorded
+
+- 2026-12-14 23:15:15 · replay — PR71 source variants and original fingerprint recovered
+
+- 2026-12-14 23:16:04 · replay — Upstream combinations agree, allocation cost measured
+
+- 2026-12-14 23:16:52 · replay — PR71 reversed and combined results complete
+
+- 2026-12-14 23:19:40 · msc — Semantic vote tags agree with AIR and respect a storage cap
+
+- 2026-12-14 23:20:27 · msc — Pre-DXIL vote allocation works on hardware
+
+- 2026-12-14 23:21:04 · msc — Two slots lead the paired HairOnly comparison
