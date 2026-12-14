@@ -69,7 +69,7 @@ RUST
 }
 fn main() { memory::check(); }
 RUST
-} | rustc --edition=2024 --target x86_64-apple-darwin -O -D warnings - -o "$work/check"
+} | rustc --edition=2024 -O -D warnings - -o "$work/check"
 WINMAC_METAL_REUSE_PINS=0 "$work/check"
 WINMAC_METAL_REUSE_PINS=1 "$work/check"
 echo 'Pin merge checks passed'

@@ -104,7 +104,7 @@ def parse(lines, sustain=None, residency=None):
             sweeps.append(numbers(line))
         elif "metal queue timing" in line:
             row = numbers(line)
-            submissions.append((row["frame"], 0, row["combined"], row["words"],
+            submissions.append((row["frame"], row.get("detached", 0), row["combined"], row["words"],
                                 row["requested"], row["queued"], row["picked"],
                                 row["released"], row["entered"], row["returned"]))
         elif " flow936 " in line:

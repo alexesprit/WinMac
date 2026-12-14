@@ -2,7 +2,8 @@
 set -eu
 cd "$(dirname "$0")/../../.."
 work=$(mktemp -d "${TMPDIR:-/tmp}/winmac-cadence.XXXXXX")
-trap 'rm -f "$work/check"; rmdir "$work"' EXIT
+trap 'rm -f "$work/check" "$work/matrix.h"; rmdir "$work"' EXIT
+sh tools/macos/matmul-source.sh > "$work/matrix.h"
 {
     sed -n '/^#import <AppKit\/AppKit.h>/,/^OBJC$/ { /^OBJC$/!p; }' tools/macos/metal-bridge.sh
     cat <<'TEST'
@@ -39,7 +40,7 @@ int main(int argc, char **argv)
 }
 TEST
 } | /usr/bin/clang -arch x86_64 -mmacosx-version-min=15.0 -fobjc-arc -x objective-c - \
-    -iquote tools/metal/frame-replay -iquote tools/metal/bridge \
+    -iquote "$work" -iquote tools/metal/bridge -iquote tools/metal/frame-replay \
     -framework Metal -framework MetalFX -framework QuartzCore -framework Foundation -framework AppKit -o "$work/check"
 unset WINMAC_METALFX_FG_ADAPTIVE
 "$work/check" 0

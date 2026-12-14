@@ -8,6 +8,7 @@ if [[ $# -gt 1 || ! "$rounds" =~ ^[1-9][0-9]{0,3}$ ]]; then
 fi
 work=$(mktemp -d "${TMPDIR:-/tmp}/winmac-textures.XXXXXX")
 trap 'rm -rf "$work"' EXIT
+sh tools/macos/matmul-source.sh > "$work/matrix.h"
 {
     sed -n '/^#import <AppKit\/AppKit.h>/,/^OBJC$/ { /^OBJC$/!p; }' tools/macos/metal-bridge.sh
     cat <<'OBJC'
@@ -103,7 +104,7 @@ int main(int argc, char **argv)
 }
 OBJC
 } | /usr/bin/clang -arch x86_64 -mmacosx-version-min=15.0 -O2 -fobjc-arc -x objective-c - \
-    -iquote tools/metal/frame-replay -iquote tools/metal/bridge \
+    -iquote "$work" -iquote tools/metal/bridge -iquote tools/metal/frame-replay \
     -framework Metal -framework MetalFX -framework QuartzCore -framework Foundation -framework AppKit -o "$work/check"
 export WINMAC_METAL_RESIDENCY_QUEUE=1 WINMAC_METAL_RESIDENCY_DETACH=1
 unset WINMAC_METAL_CPU_TIMES WINMAC_PACE_32 WINMAC_METAL_RESIDENCY_KEEP WINMAC_METAL_HITCH_MS

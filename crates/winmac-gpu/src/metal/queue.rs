@@ -769,7 +769,7 @@ fn workers() {
             let Some(m) = super::metal() else { return };
             let mut scratch = Vec::new();
             loop {
-                let (picked, frame, combined);
+                let (picked, frame, combined, detached_release);
                 let job = {
                     let mut q = SUBMIT.lock().unwrap_or_else(|e| e.into_inner());
                     while q.is_empty() {
@@ -783,7 +783,6 @@ fn workers() {
                     }
                     picked = trace_clock();
                     frame = if picked != 0 { crate::frame::current() } else { 0 };
-                    let followers = q.len();
                     let limit = merge_window(&q, wider);
                     let mut locked = if detach {
                         debug_assert!(detached.is_empty());
@@ -793,7 +792,9 @@ fn workers() {
                     } else {
                         Some(q)
                     };
+                    detached_release = if detach { trace_clock() } else { 0 };
                     let q = locked.as_deref_mut().unwrap_or(&mut detached);
+                    let followers = q.len();
                     // Coalesce an Uploads job with an immediately-following non-empty Batch,
                     // and coalesce back-to-back queued non-empty Batches within the window so
                     // steady-state CB count stays low while an idle queue still commits immediately.
@@ -837,7 +838,7 @@ fn workers() {
                     combined = 1 + (followers - q.len());
                     job
                 };
-                let released = trace_clock();
+                let released = if detach { detached_release } else { trace_clock() };
                 match job {
                     SubmitJob::Batch { seq, words, keep_bytes, owed } => {
                         if words.is_empty() {
@@ -869,6 +870,7 @@ fn workers() {
                             tracing::info!(
                                 frame,
                                 combined,
+                                detached = u8::from(detach),
                                 words = words.len(),
                                 requested = owed.requested_at,
                                 queued = owed.queued_at,

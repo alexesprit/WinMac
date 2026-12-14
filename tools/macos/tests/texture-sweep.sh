@@ -150,5 +150,5 @@ fn main() {
 }
 RUST
 } > "$work/main.rs"
-rustc --edition=2024 --target x86_64-apple-darwin -O -D warnings "$work/main.rs" -o "$work/check"
+rustc --edition=2024 -O -D warnings "$work/main.rs" -o "$work/check"
 WINMAC_METAL_MEMLOG=1 "$work/check"

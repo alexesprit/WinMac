@@ -19,6 +19,8 @@ trap 'rm -f "$work/check"; rmdir "$work"' EXIT
 }
 @end
 
+typedef uint64_t u64;
+
 static uint64_t now_ns(void) { return 42; }
 OBJC
     sed -n '/^static BOOL fg_drawable_fallback(void)/,/^}/p' tools/macos/metal-bridge.sh
@@ -35,11 +37,13 @@ int main(int argc, char **argv) {
             BOOL want_fg = (mask & 4) != 0;
             struct { uint64_t waited_ns; } args = {0}, *a = &args;
             uint64_t asked = 10;
+            uint64_t before_fg = 0;
 OBJC
     sed -n '/id<CAMetalDrawable> drawable_interp = want_fg/,/^        if (!drawable) {$/ {
         /^        if (!drawable) {$/!p
     }' tools/macos/metal-bridge.sh
     cat <<'OBJC'
+            assert(real_ns == 42);
             BOOL rescue = enabled && want_fg && layer.first && !layer.second;
             assert(layer.calls == (want_fg ? 2 : 1));
             assert(args.waited_ns == 32);

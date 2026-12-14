@@ -229,7 +229,7 @@ If memory is tight or textures turn to coloured noise:
 | `WINMAC_METAL_AMBIENT_DEPTH_CACHE` | on for estimated lighting on native Metal | Set `0` to disable. Saves the 160×90 gather depths in a 56.25 KiB GPU buffer for the immediately following estimated lighting pass. Reuse requires the same depth texture and constants. Compiles two additional pipelines on first use and falls back to the original paths if unavailable. |
 | `WINMAC_METAL_AMBIENT_CACHED_GROUPS` | off | With `WINMAC_METAL_AMBIENT_DEPTH_CACHE=1`, set to `1` to use 16×48 groups for cached shading only, falling back to 8×8 if unsupported. Overrides `WINMAC_METAL_AMBIENT_LARGE_GROUPS` only for that pass. |
 | `WINMAC_METAL_AMBIENT_UNROLL` | on for estimated lighting | `0` restores the compiler default. The launcher asks Metal to unroll the estimated lighting gather loop six iterations at a time. Keeps all 2,304 cells per point. |
-| `WINMAC_METAL_AMBIENT_SIMD_GATHER` | off | Set `WINMAC_METAL_AMBIENT_DEPTH_CACHE=0` to use the uncached gather. `1` assigns one 32-lane SIMD group to each estimated lighting point. Keeps all 2,304 samples but changes floating-point summation order. The unroll setting applies only to the original gather, which remains the fallback when the SIMD pipeline is unavailable. |
+| `WINMAC_METAL_AMBIENT_SIMD_GATHER` | off | `1` assigns one 32-lane SIMD group to each estimated lighting point. Lane zero also saves depth when the depth cache is active. Keeps all 2,304 samples but changes floating-point summation order. The unroll setting applies only to the scalar gather, which remains the fallback when the SIMD pipeline is unavailable. |
 | `WINMAC_AUDIO_STEADY` | on for native Metal | Retry a full spatial audio buffer at 1 ms intervals for up to 40 ms. Set `0` to return the error immediately. |
 | `WINMAC_AUDIO_PRIORITY` | on for native Metal | The title's mixer thread on macOS's real-time policy and the audio decoder threads at high priority. With `WINMAC_PROCESS_PRIORITY` it keeps the mixer at its 187.5 blocks a second while other programs load every core. `0` turns it off; `WINMAC_AUDIO_RT=0` keeps the mixer off the real-time policy. |
 | `WINMAC_PROCESS_PRIORITY` | on for native Metal | The process above normal priority and out of the efficiency mode, so other programs' work does not hold its threads back. `0` turns it off. |
@@ -430,7 +430,7 @@ The worker records the current frame at selection time. It may differ
 from the displayed frame. Timestamps must be monotonic within a batch.
 Out-of-order batches count toward `invalid` and are excluded from timing
 distributions. Older `flow936` records are accepted, including their
-detached-merge flag. The new records describe the standard locked merge.
+detached-merge flag. The current records report detached merges and measure lock release before the private merge.
 Do not add overlapping intervals or independently computed percentiles.
 
 ### Metal command buffer timing

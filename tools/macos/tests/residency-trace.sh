@@ -3,6 +3,7 @@ set -eu
 cd "$(dirname "$0")/../../.."
 work=$(mktemp -d "${TMPDIR:-/tmp}/winmac-residency-trace.XXXXXX")
 trap 'rm -rf "$work"' EXIT
+sh tools/macos/matmul-source.sh > "$work/matrix.h"
 {
     printf '%s\n' '#include <assert.h>' 'static unsigned long long tick, step;' \
         'static unsigned long long test_clock(void) { return tick += step; }'
@@ -39,7 +40,7 @@ int main(void)
 }
 OBJC
 } | /usr/bin/clang -arch x86_64 -mmacosx-version-min=15.0 -fobjc-arc -x objective-c - \
-    -iquote tools/metal/frame-replay -iquote tools/metal/bridge \
+    -iquote "$work" -iquote tools/metal/bridge -iquote tools/metal/frame-replay \
     -framework Metal -framework MetalFX -framework QuartzCore -framework Foundation -framework AppKit -o "$work/check"
 unset WINMAC_METAL_RESIDENCY_TRACE WINMAC_METAL_CPU_TIMES WINMAC_METAL_HITCH_MS
 export WINMAC_METAL_RESIDENCY_QUEUE=1 WINMAC_METAL_RESIDENCY_DETACH=1 WINMAC_METAL_ASYNC_RESIDENCY=0

@@ -3,6 +3,7 @@ set -eu
 cd "$(dirname "$0")/../../.."
 work=$(mktemp -d "${TMPDIR:-/tmp}/winmac-trace.XXXXXX")
 trap 'rm -rf "$work"' EXIT
+sh tools/macos/matmul-source.sh > "$work/matrix.h"
 {
     sed -n '/^#import <AppKit\/AppKit.h>/,/^OBJC$/ { /^OBJC$/!p; }' tools/macos/metal-bridge.sh
     cat <<'TEST'
@@ -51,7 +52,7 @@ int main(int argc, char **argv)
 }
 TEST
 } | /usr/bin/clang -arch x86_64 -mmacosx-version-min=15.0 -fobjc-arc -x objective-c - \
-    -iquote tools/metal/frame-replay -framework Metal -framework MetalFX \
+    -iquote "$work" -iquote tools/metal/bridge -iquote tools/metal/frame-replay -framework Metal -framework MetalFX \
     -framework QuartzCore -framework Foundation -framework AppKit -o "$work/test"
 export WINMAC_METAL_CAPTURE="$work" MTL_CAPTURE_ENABLED=1
 unset WINMAC_TRACE_AT
