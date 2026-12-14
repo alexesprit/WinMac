@@ -325,3 +325,16 @@ Look for `light30: light-list HairOnly active=1`. An early cache miss
 defers compilation until first use, even if the uniform variant is cached.
 Missing or invalid files fall back to the uniform variant when enabled,
 then to the original pipeline. Unset both light-list variables to disable.
+
+## Experimental shadow mask dispatch
+
+On macOS 26 or later, set `WINMAC_MASK_27=1` before launch to try smaller
+dispatch grids for two shadow mask passes. Unset it and restart to disable.
+The original shaders still compute the masks. A GPU scan uses the tile
+classification texture to trim the right and bottom of a 104×58 grid.
+After three scans retain more than half the grid, that pass skips scanning
+for 60 eligible dispatches and runs the full grid.
+
+In `mask27:` logs, `pipeline=1` means the scan compiled. `trim`, `full`
+and `extent` count reduced grids, full grids and fallbacks for undersized
+textures. Scans add work and can slow down widely scattered masks.
