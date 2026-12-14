@@ -339,3 +339,18 @@ for 60 eligible dispatches and runs the full grid.
 In `mask27:` logs, `pipeline=1` means the scan compiled. `trim`, `full`
 and `extent` count reduced grids, full grids and fallbacks for undersized
 textures. Scans add work and can slow down widely scattered masks.
+
+## Reserve a Metal pipeline worker
+
+Set `WINMAC_METAL_RESERVE_WORKER=1` before launch to keep one worker
+available for pipelines requested by draws or dispatches. The native
+Metal backend needs at least three workers in the regular pool. Check
+the `Metal pipeline workers` log for `dedicated=true`. The reservation
+takes effect at frame 1200, when that worker next checks the queue.
+Until then, all workers can run background jobs.
+
+This can shorten waits when background compilation fills the pool.
+It can also slow background preparation because one worker may sit idle.
+Work already in progress runs to completion. Screen-pass workers, cache
+miss handling and wait budgets are unchanged. Unset the variable or set
+it to `0` and restart to restore the default.
