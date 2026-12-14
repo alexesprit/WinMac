@@ -103,3 +103,13 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-14 23:20:27 · msc — Pre-DXIL vote allocation works on hardware
 
 - 2026-12-14 23:21:04 · msc — Two slots lead the paired HairOnly comparison
+
+- 2026-12-14 23:23:16 · msc — Coverage scan in progress, multiple candidate modules detected
+
+- 2026-12-14 23:24:59 · agx — Saved translator stages preserve external sampler relocations
+
+- 2026-12-14 23:27:30 · msc — All 340 multi-emission inputs disambiguated
+
+- 2026-12-14 23:28:27 · msc — All 770 compute inputs accounted for
+
+- 2026-12-14 23:30:46 · msc — 28 strict hits beyond original replay pair

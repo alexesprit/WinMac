@@ -1,6 +1,6 @@
 # WinMac shader translation on Apple M5 Pro
 
-**Recommendation.** Carry the gated, signed NaN selection experiment forward in WinMac's FP16 lowering. On an aligned MatMul replay this retained the result bits tested and reduced GPU time by another **11–13%** versus the previous local native guard. Keep the existing path as fallback. Test vote scratch allocation next. The evidence for a generic direct AIR backend is weaker. The fastest matrix paths change the algorithm, memory traffic and arithmetic representation together.
+**Recommendation.** Carry the gated, signed NaN selection experiment forward in WinMac's FP16 lowering. On an aligned MatMul replay this retained the result bits tested and reduced GPU time by another **11–13%** versus the previous local native guard. Keep the existing path as fallback. Try the bounded two-slot vote allocation on more Wave64 workloads. The evidence for a generic direct AIR backend is weaker. The fastest matrix paths change the algorithm, memory traffic and arithmetic representation together.
 
 [Commands and input provenance](REPRODUCE.md) · [Backend architecture](ARCHITECTURE.md) · [Native evidence](agx/README.md) · [Raw replay index](replay/raw/summary.csv) · [Chronology](PROGRESS.md)
 
@@ -80,6 +80,21 @@
 
 **Preliminary.** The [160-sample forward](replay/raw/scratch-color/) and [320-sample reverse](replay/raw/scratch-back/) runs agree in direction. [Storage alone](replay/raw/scratch-storage/), [one slot](replay/raw/scratch-single/) and [one allocation per site](replay/raw/scratch-unique/) do not reliably reproduce the gain. The [storage control](replay/raw/scratch-control/) also isolates barrier removal. **Hypothesis.** A small interference graph in WinMac could reuse the allocation across proven exchange regions. It must prove that the trailing rendezvous has no other memory-order or execution obligation, preserve convergent entry and handle every loop backedge. Image equality alone cannot exclude a race.
 
+### Moving the proof into WinMac
+
+**Verified.** [The isolated emitter](msc/scripts/vote.py) records private vote sites in lockstep_stay. [The pass](msc/src/vote.rs) checks the store, two group barriers and intervening reads, tracks first possible conflicts through branches and backedges, and partitions slots within the remaining LDS budget. Any conflict that still uses the same slot retains its trailing barrier. All 65,536 directed graphs of four sites were checked at budgets 1–4 for this assignment invariant. It says nothing about unmodeled memory effects. With the pass disabled the regenerated HairOnly and NoHair DXIL match the originals. NoHair does not change when enabled.
+
+| Slot cap | Trailing barriers removed | Static threadgroup bytes | Archived main bytes | Full stock → candidate | Two-light stock → candidate |
+|---|---:|---:|---:|---:|---:|
+| 1 | 31 | 1520 | 151618 | 634.02 → 639.52 | 137.42 → 139.69 |
+| 2 | 114 | 1520 | 151438 | 632.42 → 583.13 | 138.50 → 127.79 |
+| 3 | 143 | 1536 | 150334 | 631.42 → 599.88 | 138.06 → 131.33 |
+| 4 | 144 | 1536 | 150354 | 633.35 → 598.23 | 137.00 → 129.81 |
+
+**Preliminary.** Two slots lead the [144-trial comparison](replay/raw/dx-votes.log). A scattered loss in that run reversed on [280 trials](replay/raw/vote-back/) to 79.08 → 74.75. Full and two-light checks reproduced at 630.88 → 583.02 and 137.54 → 127.38. In [direct competition](replay/raw/vote-cap/) two slots beat four on full (582.44 vs 595.63) and multi (127.38 vs 130.25), with little difference on center and scattered. All corresponding output files match. A one-slot result removes barriers yet loses time. The four-slot AIR control used 1,536 bytes vs 2,672 for unique arrays. [HairOnly allocations](replay/raw/threadgroup.csv) and [DXIL cap allocations](replay/raw/dx-tg.csv) are strict pipeline queries. The [matrix states](replay/raw/matrix-tg.csv) separately confirm 16 KiB for translated code and zero static threadgroup bytes in the direct controls.
+
+**Verified and preliminary.** The exact PR71 HairOnly VSH2 was recovered by SHA-256. [The upstream example](replay/scripts/pr71.py) reproduced the retained original DXIL byte for byte. Applying the same four-slot AIR procedure to uniform, ballot, lighting and multi yielded identical images in all 16 initial pairs, also matching the saved stock images. On top of the lighting variant the reversed two-light test was 124.56 → 116.23. On top of PR71 sampler reuse the same change was marginal at 119.75 → 119.00, while full coverage went from 552.88 → 524.00. The [combined comparison](replay/raw/combo-stack/) came to 632.81 → 523.52 full and 137.65 → 116.81 two-light. Much of that aggregate benefit belongs to the upstream changes.
+
 ## 3. AIR round trip, converter and backend
 
 **Verified.** Extract the wrapped bitcode from one MSC-produced compute entry. Preserve unrelated metadata and the resource ABI. Reassemble typed LLVM with llvmlite 0.43 or Apple's metal-opt, restore the 20-byte wrapper and 16-byte padding, update section sizes, MDSZ, HASH over the wrapped section, UUID and trailing reflection offset when present. Load through Metal, save the descriptor to an archive and reopen it with strict lookup. A controlled high-word scale edit changed UINT_MAX output from 0x4f800000 to the predicted 0x4f000080. The archived main changed at four zero-based byte offsets, 151, 157, 163 and 169. Identity reserialization produced identical archived mains on all seven controls below.
@@ -99,3 +114,46 @@
 **Verified and source.** For unsigned-to-float, [WinMac](../crates/winmac-shader/src/emit/lower.rs#L7509) decomposes the input into two exact 16-bit pieces for WARP. MSC preserves the arithmetic. [Folded AIR](air/scripts/fold.py), a [WinMac SSA to AIR probe](direct/src/main.rs) and handwritten MSL all matched the independent CPU reference. The four archived mains were 186 / 122 / 84 / 166 bytes. The reversed streaming medians were 17.69 / 17.83 / 17.58 / 19.59 µs, with 16 dispatches per measurement. This is a useful control for semantic equivalence. There is no demonstrated speedup from that fold.
 
 **Verified.** The [experimental LLVM AIR backend](https://github.com/imperatormk/llvm-project/tree/metal-target-poc) emitted loadable libraries for the conversion and the independent vector algorithm. The latter matched the three tested CPU shapes. Its main was 1,378 bytes vs 1,412 via the separate typed writer. Nested heap and texture recovery exposed failures. [Architecture and limitations](ARCHITECTURE.md) explains the distinction between the small translated slice and the manually generated AIR control.
+
+### Reach of the two changes
+
+**Verified.** [The scan](msc/scripts/census.py) uses the earlier local activity trace's 744 distinct active compute inputs, all 131 historical RT entries and the MatMul anchor, 770 distinct total. The same translation options as the replay emitter were used throughout. Live casts are counted after liveness analysis. Vote sites and trailing barriers removed are counted before dead-code elimination. WinMac can emit several candidate forms. [Exact bitcode matching](msc/scripts/recover.py) identified the selected module for 340 ambiguous rows and [one timeout retry](msc/scripts/retry.py) completed the set. These are conditional opportunities under these options. No per-frame gain is inferred from a static count. [Joined data](msc/raw/joined.csv).
+
+| Set | Number | With eligible RNE casts | Live casts | With vote sites | Sites | Trailing barriers removed at cap 2 |
+|---|---:|---:|---:|---:|---:|---:|
+| Earlier active compute | 744 | 199 | 2,345 | 34 | 2,643 | 1,872 |
+| Resolve | 124 | 89 | 463 | 0 | 0 | 0 |
+| Gather | 7 | 0 | 0 | 0 | 0 | 0 |
+| Distinct union with MatMul | 770 | 217 | 2,606 | 34 | 2,643 | 1,872 |
+
+**Verified, compilation only.** The [11-input panel](msc/raw/panel.csv) rebuilt 34 rooted variants. For two negative controls, all four forms returned byte-identical DXIL. There were 28 strict pipeline hits after deduplicating those controls. Every DXIL barrier count equaled the corresponding AIR count. Four active inputs had both changes. On 0a5d the combined form kept all 196 new FP16 casts, reduced barriers from 158 to 141 and changed main size from 114,792 to 66,050 bytes. On 4653 Resolve the baseline already had 18 AIR fptrunc operations and no such DXIL casts. The RNE variant added 45 at both stages. Its main changed from 272,448 to 256,468 bytes. The highest-profile 9a6e control was unchanged. These are promising targets for a future resource capture. Correctness and timings for these additional shaders remain unverified.
+
+## 4. Native evidence and its limits
+
+**Verified.** The [native report](agx/README.md) lists the 115 controlled programs, 66 execution-tested substitutions and selected byte positions for floating point, integer, SIMD, memory, predicates and barriers. The [template scanner](agx/scripts/regions.py) deliberately leaves unresolved regions alone. For shader 5567 it finds 1,044 candidate threadgroup rendezvous signatures against 1,016 AIR barrier calls. An exact mapping cannot be assumed even where a signature is predictive on the controls. There is no validated general branch, register-allocation or issue-slot decoder here.
+
+**Verified.** The 123 identical-input offline target pairs produced the same main on G17g and G17S. The local runtime agreed on 122. Resolve differed by 66 bytes far from the visible sampler relocation. Neither selecting the archived AIR slice nor switching SDK versions removed that difference. Saved translator and package stages preserved the unresolved sampler relocations. Opposite function-constant archive keys missed as expected. **Unverified.** No exact driver-linked code image was obtained. Archived main lengths include padding and say little about execution frequency.
+
+## 5. Ray-tracing-related workloads
+
+**Source.** The retained stock profile under the primary checkout's bench-logs/rt-profile-stock-20261214-125816 spans approximately 531 frames. Its isolated encoders inflate dispatch costs and can change overlap. The family table ranks 124 Resolve hashes at 11.7073 ms per frame and seven Gather hashes at 4.9072. These historical measurements select workloads only. They cannot be added to predict a new frame time.
+
+**Verified.** The three Gather anchors retain 39–40 sample calls and 22–27 first-lane operations from DXIL into AIR. Resolve 9a6e retains 144 samples, 17 first-lane operations, 14 wave ORs and three ballots. Apple cleanup grew each archived main slightly. There were no complete binding-matched captures to dispatch these actual shaders safely. The local temporal resolve34 experiment covers a different shader.
+
+**Verified and preliminary.** The [extended mask study](rt/scripts/adaptive.py) uses 32,768 lanes, eight masks each, nine distributions, two lookup layouts and 12 rotated samples with three dispatches each. All outputs matched the wave-union loop. One tested rule stays wave-uniform and selects lane-local traversal when the union population exceeds twice the largest per-lane population. [All medians](rt/raw/medians.csv).
+
+| Scattered table case | Union | Per lane | Ratio rule |
+|---|---:|---:|---:|
+| Up to two random bits | 138.17 | 38.21 | 38.19 |
+| Shared dense | 142.61 | 134.07 | 136.24 |
+| Independent dense | 217.83 | 211.11 | 207.83 |
+| Sparse and dense groups | 190.66 | 106.31 | 132.88 |
+
+**Hypothesis.** Lane-local traversal deserves investigation only if the loop body is independent across lanes, preserves per-lane ordering and has no derivative, collective, uniform-index or shared side-effect dependency. The adaptive heuristic often loses to always-lane traversal and has no universal advantage. For Gather, seek representative classification inputs and texture locality evidence. The two current generic changes do not hit its seven programs.
+
+## Next decisions
+
+1. Exercise the known-RNE DXIL path on additional raw stores and producers, with signed zero, exceptional data and mode changes. Keep it opt-in while the full arithmetic and device contract is unresolved.
+2. Validate two-slot vote interference on another independently replayable shader and divergent loop shapes. Preserve trailing barriers on collisions and arbitrary unsupported forms. Measure each application against any existing upstream reuse.
+3. Acquire offline resource-complete Resolve and Gather fixtures through a separately authorized capture effort. Start with an affected Resolve such as 4653. Keep the current DXIL/MSC path as reference.
+4. Use the AIR and AGX tools for diagnosis. A full backend remains lower priority until a matched lowering and ABI show a reproducible advantage.

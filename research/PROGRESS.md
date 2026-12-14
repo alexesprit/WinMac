@@ -219,3 +219,28 @@ Next — Recheck order and count eligible active workloads to constrain claims o
 python3 replay/scripts/run.py vote-back hair-v2 A-hair 280 scattered multi full center corner edge and vote-cap hair-v4 hair-v2 248 full multi center scattered. See replay/raw/vote-{back,cap}.log.
 
 Next — Census the captured active compute set at the emitted module boundary to find related workloads for the FP16 and scratch experiments.
+
+### 2026-12-14 23:23:16 · msc · Coverage scan in progress, multiple candidate modules detected
+python3 msc/scripts/census.py --build started, appending per-shader status in msc/raw/coverage.csv. The scan covers 744 previously active compute containers plus distinct hot RT entries and MatMul. See msc/scripts/recover.py for the second pass.
+
+Next — Wait for the existing coverage process, then run recover.py only on ambiguous cases and measure linked bitcode. Do not launch a duplicate scan.
+
+### 2026-12-14 23:24:59 · agx · Saved translator stages preserve external sampler relocations
+python3 agx/scripts/link.py. Baseline log agx/raw/link.csv. Inspect agx/artifacts/link/*/{translate-*,final.gpu} with xcrun otool -rv on the extracted objects. Used -save-temps -j 1 and varied source and SDK. Deployment target 15.0 caused -5 and is skipped on rerun.
+
+Next — Check first scan completion and resolve ambiguous sites. Next test more exact native fields with a separate held-out corpus.
+
+### 2026-12-14 23:27:30 · msc · All 340 multi-emission inputs disambiguated
+python3 msc/scripts/recover.py then python3 msc/scripts/count.py. The second pass records each writer output, extracts the returned DXBC/DXIL bitcode payload and requires an exact match with unique counts. python3 msc/scripts/retry.py running for one earlier timeout.
+
+Next — Finish the timeout retry. Compare selected affected Resolve and additional Wave64 libraries through actual MSC and strict archive preparation. Keep these results distinct from executed timings.
+
+### 2026-12-14 23:28:27 · msc · All 770 compute inputs accounted for
+python3 msc/scripts/retry.py then python3 msc/scripts/count.py >msc/raw/coverage-summary.txt. A single timeout retried at 150 seconds, identifying the second of two modules. See msc/raw/{joined,matched,retry}.csv.
+
+Next — Build the 11-input panel of both variants including four mixed, positive Resolve and unaffected Gather controls. Compare control hashes, TG use and native effects.
+
+### 2026-12-14 23:30:46 · msc · 28 strict hits beyond original replay pair
+python3 msc/scripts/panel.py emit. xcrun clang -O2 -fobjc-arc -framework Foundation -framework Metal msc/src/panel.m -o msc/artifacts/archive-panel and python3 msc/scripts/panel.py run. See msc/raw/{panel.csv,panel-emission.log,panel-build.log}. Fixed group dimensions from DXC NumThreads.
+
+Next — Use a complete synthetic GFX10 buffer program to compare the direct slice against actual WinMac output, and strengthen FP16 validation.

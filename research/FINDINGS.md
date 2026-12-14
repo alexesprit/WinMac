@@ -87,3 +87,13 @@
 - **msc · Pre-DXIL vote allocation works on hardware** Verified all 16 pairs exact, no memory increase for 1/2, +16 bytes for 3/4. Preliminary full 634→640 one, 632→583 two, 631→600 three, 633→598 four. Two-slot scattered 94→100 potentially slower, recheck. G17S barrier signatures 429/347/317/316 vs 459.
 
 - **msc · Two slots lead the paired HairOnly comparison** Verified all outputs exact. Preliminary two slots in reverse order full 631→583, two-light 138→127, center 93→90, scattered 79→75 µs. Earlier scattered loss did not repeat. Two vs four slots full 582 vs 596, two-light 127 vs 130. More removed barriers did not predict faster GPU execution.
+
+- **msc · Coverage scan in progress, multiple candidate modules detected** Verified from logs that one input can reach several write_with_uses calls. Mark such rows multiple rather than count a discarded candidate. First-pass line count should reach 771 including header.
+
+- **agx · Saved translator stages preserve external sampler relocations** Verified six translate/package pairs, byte-identical mains and same 1 or 13 unresolved sampler relocation records. Archive AIR slice and original library, SDK 27.0/27.2 produce identical offline outputs. Resolve still 66 differing bytes vs runtime at 53538..53623. No post-link equivalence. Deployment 15.0 terminated without diagnostic for both.
+
+- **msc · All 340 multi-emission inputs disambiguated** Verified 340/340 ambiguous cases resolved. Provisional 743/744 active inputs complete. 199 with RNE sites and 34 vote allocations. All 131 historical RT entries complete, 89 of 124 Resolve contain 463 total RNE casts and no Gather or Resolve have vote coloring. The 9a6e entry is unaffected by both.
+
+- **msc · All 770 compute inputs accounted for** Verified eligible native fptrunc in 199 of 744 earlier active compute shaders, 2345 surviving casts. 34 have marked vote patterns, 2643 sites and 1872 trailing barriers dropped before DCE at cap two. Four overlap. Both counts are conditional on fixed compiler options and the active list, not GPU cost or fleet coverage.
+
+- **msc · 28 strict hits beyond original replay pair** Verified 34 rooted outputs, 28 libraries after checking two unchanged controls. All hit strict replay archives. 4653 Resolve 45 extra casts in AIR and main 272448→256468. All four mixed cases compile both transformations together. 5567 has 1016 barrier calls vs 1044 native signature candidates, so static scans cannot count calls. No dispatch or time claim.

@@ -119,3 +119,32 @@ python3 agx/scripts/cross.py > agx/raw/check-cross.csv
 ```
 
 The corpus driver accepts names to run a subset. Rebuild only when changing tools, fixtures or hypotheses. The first saved corpus log has 103 entries, the held-out log adds 12. The swap runner changes standalone synthetic copies using a known equal-length compiler result and runs the original descriptor in a new process. It refuses broad changes. Do not point it at game archives. The cross test needs the primary and transformed replay and RT archives from the previous sections.
+
+## Additional compiler and upstream checks
+
+Run the earlier lowering build first. The examples below recreate isolated compiler copies and generated examples under msc/artifacts. The coverage scripts reuse prior rows and retry only ambiguous or timed-out inputs. The ordinary audit does not need another scan.
+
+```bash
+python3 replay/scripts/pr71.py
+python3 msc/scripts/convert.py pr-{uniform,ballot,lighting,multi}
+for v in uniform ballot lighting multi; do
+  python3 air/scripts/scratch.py "replay/artifacts/pr-$v" color
+done
+python3 replay/scripts/run.py check-combo pr-multi pr-multi-color 144 full multi center scattered
+python3 msc/scripts/vote.py
+cargo test --offline --manifest-path msc/artifacts/vote/Cargo.toml -p winmac-shader --lib vote_coloring_all_four_site_directed_graphs
+python3 msc/scripts/convert.py hair-v{1,2,3,4}
+python3 replay/scripts/run.py check-vote hair-v2 A-hair 160 full multi center scattered corner edge
+xcrun clang -O2 -fobjc-arc -framework Foundation -framework Metal replay/src/stats.m -o replay/artifacts/stats
+replay/artifacts/stats 8 8 replay/artifacts/{A-hair,hair-v2}.metallib
+python3 msc/scripts/census.py
+python3 msc/scripts/recover.py
+python3 msc/scripts/retry.py
+python3 msc/scripts/count.py
+python3 msc/scripts/panel.py emit
+xcrun clang -O2 -fobjc-arc -framework Foundation -framework Metal msc/src/panel.m -o msc/artifacts/archive-panel
+python3 msc/scripts/panel.py run
+python3 agx/scripts/link.py
+```
+
+The private VSH2 is read from the verified copy at replay/artifacts/hair.vsh2 or its original scratch location. The coverage set requires the earlier local work.csv in compiler-next and hot.csv from the RT setup. For the [panel](msc/raw/panel.csv), a is default, h is signed selection, v is two-slot scratch, hv is both. The 15.0 minimum-target translator error in [link.csv](agx/raw/link.csv) is excluded by default.

@@ -12,6 +12,9 @@ def edit(p,old,new):
 def prepare():
     sp.run(['tar','-xf','-','-C',a],input=git('archive','781f76d','Cargo.toml','Cargo.lock','crates/winmac-shader','crates/winmac-metal-host','crates/winmac-metal-proto'),check=True)
     edit(a/'Cargo.toml','"crates/*", "apps/*", "xtask"','"crates/*"')
+    install(a)
+
+def install(a,census=False,compile_runner=True):
     emit=a/'crates/winmac-shader/src/emit'
     examples=emit.parents[1]/'examples'
     (examples/'study_layout.rs').write_bytes(git('show','781f76d:crates/winmac-gpu/src/pipeline/layout.rs'))
@@ -28,7 +31,14 @@ def prepare():
             self.s.m.color_votes(left, limit.parse().unwrap());
         }
         Ok(Lowered {''')
-    sp.run(['cargo','build','--offline','--quiet','-p','winmac-shader','--example','vote_emit'],cwd=a,check=True)
+    if census:
+        edit(examples/'vote_emit.rs','halves_exchange:true','native_f16_rne:true, halves_exchange:true')
+        edit(emit/'bitcode.rs','        let (live, layout) = (&plan.live, &plan.layout);','''        let (live, layout) = (&plan.live, &plan.layout);
+        let count = |p: fn(&Op) -> bool| self.insts.iter().zip(live).filter(|(i,l)| **l && p(&i.op)).count();
+        let f16 = count(|op| matches!(op,Op::Cast(Cast::FpTrunc,_,)));
+        let nbar = self.insts.iter().zip(live).filter(|(i,l)| **l && matches!(i.op, Op::Call(f,_) if self.funcs[f as usize].name=="dx.op.barrier")).count();
+        eprintln!("written f16={f16} barriers={nbar}");''')
+    if compile_runner:sp.run(['cargo','build','--offline','--quiet','-p','winmac-shader','--example','vote_emit'],cwd=a,check=True)
 def emit(h,name,caps):
     fixture=Path.home()/'WinMac/reports/compiler-next/containers'/(h+'.cdxil')
     out=here.parent/'replay/artifacts'

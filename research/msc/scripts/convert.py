@@ -3,8 +3,12 @@ from pathlib import Path
 import subprocess as sp,os,sys
 base=Path(__file__).resolve().parents[2]
 work=base/'msc/artifacts'
-inputs=[(base/'replay/artifacts'/f'{v}.dxil').resolve(strict=True) for v in sys.argv[1:]]
-assert inputs and all(f.read_bytes()[:4]==b'DXBC' and f.parent==base/'replay/artifacts' for f in inputs)
+folder=base/'replay/artifacts'
+if sys.argv[1:2]==['--panel']:
+    folder=work/'panel'
+    del sys.argv[1]
+inputs=[(folder/f'{v}.dxil').resolve(strict=True) for v in sys.argv[1:]]
+assert inputs and all(f.read_bytes()[:4]==b'DXBC' and f.parent==folder for f in inputs)
 s=sp.check_output(['sed','-n',r'/^{$/,/ -o "\$work\/convert"$/p','tools/macos/matmul-convert.sh'],cwd=base.parent,text=True)
 assert s.count('data.length!=66612')==1
 s=s.replace('data.length!=66612',''.join(f'data.length!={v.stat().st_size} && ' for v in inputs)+'data.length!=66612')
