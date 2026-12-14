@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+tool="$(dirname "$0")/../artifacts/study/controlled/metal-archive-extractor"
+for file do
+  "$tool" --extract-compute "$file.obj" "$file"
+  "$tool" --extract-main-shader "$file.bin" "$file.obj"
+  wc -c "$file.bin"
+  shasum -a 256 "$file.bin"
+  xcrun otool -r "$file.obj" | head -12
+done
