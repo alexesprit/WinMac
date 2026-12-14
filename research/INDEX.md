@@ -47,3 +47,21 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-14 22:49:04 · agx — 66 compiler-derived archive substitutions executed
 
 - 2026-12-14 22:50:14 · agx — Region recognizer checks 115 kernels and prior controls
+
+- 2026-12-14 22:51:37 · replay — Colored vote scratch improves initial HairOnly runs
+
+- 2026-12-14 22:52:32 · replay — Reverse HairOnly confirms direction
+
+- 2026-12-14 22:53:23 · rt — Adaptive traversal works in a synthetic lane-local body
+
+- 2026-12-14 22:54:52 · rt — 12 real pipelines compiled with strict hits
+
+- 2026-12-14 22:56:23 · agx — Offline G17g and G17S comparison enabled
+
+- 2026-12-14 22:57:14 · agx — Matched AIR offline G17g vs G17S
+
+- 2026-12-14 22:57:40 · agx — Specialization strict misses and unresolved Resolve discrepancy
+
+- 2026-12-14 22:59:10 · direct — Four-way MatMul exact on six fixtures
+
+- 2026-12-14 23:01:26 · direct — LLVM fork executes vector GEMM and special values pass on typed path

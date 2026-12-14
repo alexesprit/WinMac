@@ -1,3 +1,6 @@
 artifacts/
 raw/
 __pycache__/
+
+# Recreated by rt/scripts/build.py from a local source revision
+direct/src/bin/hot.rs

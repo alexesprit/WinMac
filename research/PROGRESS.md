@@ -94,3 +94,48 @@ Next — Check constrained region recognizer against held-out kernels and instru
 python3 research/agx/scripts/corpus.py steps{1,2,4,8} {lane,mask}{5,9,19,30}, test.py and tools.py. See agx/raw/{heldout.log,regions.log,rsum.*}. regions.py scans even offsets without claiming total coverage.
 
 Next — Try private per-site scratch and selectively remove the post-read barrier when storage lifetime and other threadgroup effects permit. Verify with strict archives. Keep synchronization experiment local.
+
+### 2026-12-14 22:51:37 · replay · Colored vote scratch improves initial HairOnly runs
+air/scripts/py air/scripts/scratch.py replay/artifacts/A-hair single color unique storage. For each v, python3 replay/scripts/run.py scratch-$v A-hair A-hair-$v 160 center multi full scattered. See replay/raw/partition.log, scratch-native.txt and scratch-*.
+
+Next — Reverse order and test whether NoHair has a matching pattern. Inspect if transformations preserve barriers required by other accesses.
+
+### 2026-12-14 22:52:32 · replay · Reverse HairOnly confirms direction
+python3 replay/scripts/run.py scratch-back A-hair-color A-hair 320 scattered full multi center corner edge and scratch-control A-hair-storage A-hair-color 200 center multi full scattered. See replay/raw/scratch-*. NoHair typed control has zero @lockstep and workgroup barrier calls.
+
+Next — Switch to Resolve/Gather. Existing rt-study/hot at 174dd03 already disproves dead OR for speed. Evaluate adaptive mask traversal and actual Apple compilation. Original /tmp/rt-stock-profile-20261214-125816/1-A/metal is empty.
+
+### 2026-12-14 22:53:23 · rt · Adaptive traversal works in a synthetic lane-local body
+python3 research/rt/scripts/adaptive.py then from research/rt/artifacts run ./bench mask.metal and python3 ../scripts/med.py ../raw/adaptive.csv. Reuses 174dd03 mask study with 3 adaptive variants, 9 distributions × 2 localities × 6 modes × 12 timed rotations. Also rt/scripts/build.py regenerated rooted DXIL from four retained containers.
+
+Next — Build real RT archives and compare DXIL, AIR, AGX; avoid unbound dispatch. Retain raw results and check GPU frequency variation.
+
+### 2026-12-14 22:54:52 · rt · 12 real pipelines compiled with strict hits
+bash research/rt/scripts/convert.sh reuses the converter and local DXC. From research run rt/artifacts/archive rt/artifacts/*.metallib (clang -O2 -fobjc-arc -framework Foundation -framework Metal rt/src/archive.m), agx/scripts/extract rt/artifacts/*.archive, python3 msc/scripts/stages.py. See msc/raw/stages.csv, rt/raw/{archives.log,native.txt,passes.log}.
+
+Next — Study archived relocations and specialization with Apple utilities. Extend strongest generic experiments and document reproduction.
+
+### 2026-12-14 22:56:23 · agx · Offline G17g and G17S comparison enabled
+Use sibling metal-nt of xcrun -f metal-as with -platform_version macos 26.6 27.0 and -N pipeline.mtlp-json. See agx/scripts/cross.py. agx/raw/nt.txt and assembly.log retain unsuccessful options.
+
+Next — Finish cross.csv and test descriptor/function-constant specialization separately.
+
+### 2026-12-14 22:57:14 · agx · Matched AIR offline G17g vs G17S
+python3 research/agx/scripts/cross.py > research/agx/raw/cross.csv. Exact input SHA and main SHA per target. Compare synthetic archive slices, four replay and four RT libraries. Native outputs in agx/artifacts/cross.
+
+Next — Probe Resolve without requiredThreads and verify function-constant keys.
+
+### 2026-12-14 22:57:40 · agx · Specialization strict misses and unresolved Resolve discrepancy
+Compile agx/src/constants.m and rt/src/archive.m with xcrun clang -O2 -fobjc-arc -framework Foundation -framework Metal. Run agx/artifacts/constants then constants opposite in separate processes. NO_SHAPE=1 rt/artifacts/archive agx/artifacts/9a6e-unfixed.metallib on duplicate Resolve. See agx/raw/{specialization.log,spec.txt,unfixed.log}.
+
+Next — Build an independent AIR MatMul reference against the PR58 numeric layout and characterize D. Keep it explicitly separate from generic RDNA2 translation.
+
+### 2026-12-14 22:59:10 · direct · Four-way MatMul exact on six fixtures
+air/scripts/py direct/scripts/gemm.py and python3 replay/scripts/build.py. STUDY_DIRECT=direct/artifacts/gemm.metallib python3 replay/scripts/run.py four current current-select 72 layout-64-128-128 wide-64-520-128 wide-64-1536-128 layout-128-256-64 layout-8-32-8 wide-80-264-72. See replay/raw/four and direct/raw/gemm.txt.
+
+Next — Isolate ABI cost with direct AIR reading the MSC heap, stress special values and try fork writer for vector GEMM.
+
+### 2026-12-14 23:01:26 · direct · LLVM fork executes vector GEMM and special values pass on typed path
+From research, /opt/homebrew/opt/llvm/bin/llvm-as direct/artifacts/gemm.ll -o direct/artifacts/gemm-opaque.bc && direct/artifacts/build/bin/llc -march=air -O2 -filetype=obj direct/artifacts/gemm-opaque.bc -o direct/artifacts/fork-gemm.metallib. STUDY_DIRECT=direct/artifacts/fork-gemm.metallib python3 replay/scripts/run.py forkGemm current-guard current-select 44 wide-64-520-128 layout-8-32-8 wide-64-1536-128. Repeat with gemm.metallib, directEdge current current-select 3 layout-edge-{initial,multiply,add,random,zero}.
+
+Next — Compare direct AIR with heap and root indirection in the same dispatch.

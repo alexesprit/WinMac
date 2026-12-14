@@ -30,6 +30,23 @@ edit(f,'BOOL converted=[mode','BOOL converted=[mode isEqual:@"candidate"] || [mo
 edit(f,'originalPipeline(gpu)','originalPipeline(gpu,[mode isEqual:@"candidate"])')
 edit(f,'@"e78e489732c0cf68"','@"external-see-manifest"')
 edit(f,'stats[@"diff"]=diff;', 'stats[@"samples_ms"]=results[mode][@"times"]; stats[@"diff"]=diff;')
+edit(f,'@[@"dxil",@"candidate",@"half4",@"reference"]','(getenv("STUDY_DIRECT") ? @[@"dxil",@"candidate",@"direct",@"reference"] : @[@"dxil",@"candidate",@"half4",@"reference"])')
+edit(f,'id<MTLComputePipelineState> state=converted ? originalPipeline(gpu,[mode isEqual:@"candidate"]) :\n            [gpu newComputePipelineStateWithFunction:function error:&error];','''id<MTLComputePipelineState> state=nil;
+        if (converted) state=originalPipeline(gpu,[mode isEqual:@"candidate"]);
+        else if (getenv("STUDY_DIRECT") && ([mode isEqual:@"direct"] || [mode isEqual:@"reference"])) {
+            NSString *p=@(getenv("STUDY_DIRECT"));
+            if ([mode isEqual:@"direct"]) {
+                id<MTLLibrary> alt=[gpu newLibraryWithURL:[NSURL fileURLWithPath:p] error:&error];
+                check(alt!=nil,error.description);
+                function=[alt newFunctionWithName:@"gemm"];
+            } else p=[p stringByAppendingString:@".reference"];
+            MTLComputePipelineDescriptor *desc=[MTLComputePipelineDescriptor new];
+            desc.computeFunction=function;
+            desc.requiredThreadsPerThreadgroup=MTLSizeMake(16,16,1);
+            desc.maxTotalThreadsPerThreadgroup=256;
+            studyArchive(gpu,desc,p);
+            state=[gpu newComputePipelineStateWithDescriptor:desc options:MTLPipelineOptionFailOnBinaryArchiveMiss reflection:nil error:&error];
+        } else state=[gpu newComputePipelineStateWithFunction:function error:&error];''')
 # Run just the original compilation block. No runtime setup or cache edits.
 script=(out/'tools/macos/frame-replay.sh').read_text().split('if [ "${1:-}" = trace')[0]
 build=out/'tools/macos/build-local.sh'

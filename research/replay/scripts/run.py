@@ -6,11 +6,12 @@ a=root/'artifacts'
 tool=a/'tool/target/frame-replay'
 env={k:v for k,v in os.environ.items() if not k.startswith(('MTL_','WINMAC_'))}
 label,first,other,n,*cases=sys.argv[1:]
+if 'STUDY_DIRECT' in env:env['STUDY_DIRECT']=str(Path(env['STUDY_DIRECT']).resolve(strict=True))
 dest=root/'raw'/label;dest.mkdir()
 def lib(v):return a/(v+'.metallib')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 env.update(WINMAC_REPLAY_METALLIB=str(lib(first)),WINMAC_REPLAY_CANDIDATE=str(lib(other)))
-(dest/'manifest.json').write_text(json.dumps(dict(argv=sys.argv,libs={v:sha(lib(v)) for v in (first,other)},tool=sha(tool)),indent=2))
+(dest/'manifest.json').write_text(json.dumps(dict(argv=sys.argv,libs={v:sha(lib(v)) for v in (first,other)},tool=sha(tool),direct=sha(Path(env["STUDY_DIRECT"])) if "STUDY_DIRECT" in env else None),indent=2))
 for case in cases:
     with tempfile.TemporaryDirectory(dir='/private/tmp') as work:
         out=Path(work)/'result'
@@ -24,7 +25,12 @@ for case in cases:
                     sp.run([tool,'matmul-'+mode,f,*shape],check=True,env=env,stdout=log,stderr=log)
                     shutil.copy(f,fixture)
                 cmd=['compare-dxil']
-            else:cmd=['compare-multi' if case=='multi' else 'compare-mask-lighting','nohair' if case=='empty' else 'hair']
+            else:
+                if not fixture.exists():
+                    f=Path(work)/fixture.name
+                    sp.run([tool,'masks',f,case],check=True,env=env,stdout=log,stderr=log)
+                    shutil.copy(f,fixture)
+                cmd=['compare-multi' if case=='multi' else 'compare-mask-lighting','nohair' if case=='empty' else 'hair']
             run=sp.run([tool,*cmd,fixture,n,out],env=env,stdout=log,stderr=log)
         folder=dest/case
         if out.is_dir():shutil.copytree(out,folder)

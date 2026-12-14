@@ -37,3 +37,21 @@
 - **agx · 66 compiler-derived archive substitutions executed** Verified reduction selector and exclusive mode in two sources, fixed lane and XOR immediate edits, FP32 add/FMA signs, FP16 add/multiply, logic, load/store offsets and TG neighbor choices. Probe mem_none vs mem_threadgroup has identical arithmetic and cannot prove ordering.
 
 - **agx · Region recognizer checks 115 kernels and prior controls** Verified 8 held-out immediates and cross-half barrier chains 1/2/4/8 plus all 103 initial cases and four prior collectives. Public G17g tool consumes 12 bytes at rsum+40 instead of the candidate 10-byte region. applegpu/profiler miss first word. Mesa test times out. Preliminary 459 barrier signatures in HairOnly vs 463 AIR calls.
+
+- **replay · Colored vote scratch improves initial HairOnly runs** Verified exact resolved output. 145 paired vote sites, 175 possible next writes, four slots and one retained self-edge barrier. 463→319 AIR calls, 459→316 candidate native signatures. Preliminary 1.7–5.7% faster. Same barrier count with unique storage fails to reproduce benefit. Storage-only and single-slot controls generally slower.
+
+- **replay · Reverse HairOnly confirms direction** Verified bytewise agreement on 6 reverse cases. Full 601.54 vs 635.88 µs and two-light 132.27 vs 138.60. Assigning four scratch arrays is a modest directional win with barrier removal. The upstream site is Lower::lockstep_stay in emit/lower/exchange.rs.
+
+- **rt · Adaptive traversal works in a synthetic lane-local body** Verified outputs equal original union loop. Random two-bit scattered 138→38 µs with ratio cutoff, shared dense 143→136, mixed sparse/dense 191→133. Per-lane sometimes faster. Not proof for derivative or collective-using bodies. Prior 174dd03 already tested duplicate OR elimination.
+
+- **rt · 12 real pipelines compiled with strict hits** Verified. Unmodified typed AIR gives byte-identical main on all seven cases. Resolve 144 samples, 17 first-lane, 14 OR in both DXIL and AIR. Gather 39–40 samples retained. Hair 463 barriers and 197 ballots already in DXIL. Apple cleanup slightly increases all four RT main sizes. No safe full RT replay with original inputs available.
+
+- **agx · Offline G17g and G17S comparison enabled** Verified subtype 339 and 355 offline GPU_EXECUTE, identical 186-byte synthetic MSC conversion body and local runtime. Extracted runtime MTLB slice avoids frontend drift. Default target rejected AIR 2.7 and -S did not print native instructions.
+
+- **agx · Matched AIR offline G17g vs G17S** Verified 123/123 identical mains across offline targets, 122/123 match runtime. Resolve 288446 bytes both, 66 mismatched bytes in [53538,53624), far from text relocation 0x231a − main 0x2300. HairOnly has 13 external sampler index relocations within main. Hardware parity outside sample unknown.
+
+- **agx · Specialization strict misses and unresolved Resolve discrepancy** Verified both specialized archives produce 64 correct results, distinct 26/30 byte mains and opposite keys miss. Removing the shape constraint leaves runtime Resolve unchanged. Offline discrepancy persists. No exact post-link buffer obtained.
+
+- **direct · Four-way MatMul exact on six fixtures** Verified guards, stable CPU and cross-path equality on six finite PR58 fixtures. Wide K=520 medians 1444.8 / 392.2 / 43.0 / 43.1 µs. C independently emits typed vector AIR using the D algorithm and simple buffers. It is a control and not an automatic decompiler.
+
+- **direct · LLVM fork executes vector GEMM and special values pass on typed path** Verified all fork outputs on three CPU-referenced shapes, median 55.292 and 118.188 µs for K520 and 1536. Typed direct matches 65,536/65,536 bytes on each of five edge cases against DXIL. No independent edge CPU oracle.
