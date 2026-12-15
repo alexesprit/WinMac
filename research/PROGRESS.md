@@ -6214,3 +6214,58 @@ Next — Run saved-evidence audit and document this transfer. Next exercise mixe
 bash msc/scripts/sign_gather_audit.sh audit > msc/raw/view/gather/audit.log. GATHER-KEY.md lists commands and scope.
 
 Next — Test the opposite sign dynamically on synthetic mixed-format bindings. Validate class payloads as finite normal values, ensure no extra memory or output ownership risk in the CPU interpreter and run only admitted snapshots, including fallback.
+
+### 2026-12-15 21:52:01 · msc · Mixed format fixture exercised every polarity in the independent model
+python3 msc/scripts/mix_probe.py run cpu. Reuse family_typed interpreter and marker, add a separate class record and normalize the upper class payload. msc/raw/view/mixed/87df99711607dd60-cpu.csv.
+
+Next — Compile all four static choices and both late diagnostic programs. Validate exact root and typed operands before runtime selection.
+
+### 2026-12-15 21:53:55 · msc · Mixed input choices survive both routes into compiled archives
+python3 msc/scripts/mix_compile.py run PHASE for emit msc direct check trace native. msc/raw/view/mixed/*-{ir,trace,native}.csv. Reuse family_typed inserts and extend the separate buffer for list records.
+
+Next — Check actual signatures at Metal encode time and exercise fallback and matching dispatches in each layout. Revisit native deltas with full archive records.
+
+### 2026-12-15 21:54:56 · msc · Standalone host links the exact compiler key checker
+python3 msc/scripts/mix_device.py run build. Link msc/src/view_live.rs with the same view_key.rs, compile retained placement and typed host copies with msc/src/view_encode.inc. msc/raw/view/mixed/host-1.csv.
+
+Next — Exercise all four requests per layout in both compilers, verify selected index and run device and CPU record comparisons.
+
+### 2026-12-15 21:55:54 · msc · Both float branches observed on device with checked fallback
+python3 msc/scripts/mix_device.py run pilot. msc/raw/view/mixed/mix-87df-ff-trace/verification.csv and run.log. Dense 1,024 groups with a nonzero normal alpha marker and finite class payload.
+
+Next — Exercise the remaining three polarities and every intact build. Preserve the native component comparison.
+
+### 2026-12-15 21:56:53 · msc · All four type layouts passed direct and MSC with live selection
+python3 msc/scripts/mix_device.py run trace then run plain. msc/raw/view/mixed/87df99711607dd60-{trace,plain}-verify.csv. The initial float pilot is reused.
+
+Next — Record native main and preamble factorization. Check space and share only synthetic, byte-identical test outputs on this APFS volume. Test transfer to a second shared-storage program.
+
+### 2026-12-15 21:57:30 · msc · Checksum inventory before sharing duplicate synthetic planes
+python3 msc/scripts/view_clones.py placement scan and gather scan. Per-file ledgers under air/raw/placement/ and msc/raw/view/gather/. Independent of the earlier RT plane study.
+
+Next — Reuse exact APFS clone checks on these two fixed file sets and recheck the immutable ledgers. No device work during sharing.
+
+### 2026-12-15 21:57:56 · msc · Only the list choice changes the 87df preamble
+python3 msc/scripts/mix_native.py run. msc/raw/view/mixed/87df99711607dd60-components.csv. Predict ii from ff, if, fi for intact and diagnostic builds. Compare aligned bytes and counts of missing 16-byte windows.
+
+Next — Prediction before transfer to 8a7b shared storage — intact main groups 0011, prefix 0101 and metadata 0000 across ff, if, fi, ii on both routes. Diagnostic mains may differ at disjoint sites. Validate on an independent graph.
+
+### 2026-12-15 21:58:32 · msc · APFS sharing verified before the shared-output transfer
+python3 msc/scripts/view_clones.py AREA share then audit for placement and gather. In parallel with CPU-only preparation of mix_probe.py run cpu 8a7b, mix_compile.py run emit and direct 8a7b and mix_device.py run build 8a7b. Retain msc/raw/view/*plane* and gather/plane-*.
+
+Next — Compile, archive and score the shared-storage holdout before dispatch.
+
+### 2026-12-15 21:59:12 · msc · 8a7b falsifies the ordinary main prediction
+python3 msc/scripts/mix_compile.py run PHASE 8a7b for msc check trace native, then mix_native.py run 8a7b. msc/raw/view/mixed/components-shared.log.
+
+Next — Run both 8a7b device panels. Compare relocation offsets relative to the start of each main.
+
+### 2026-12-15 22:00:19 · msc · Mixed guard holds on shared outputs and relocations normalize
+python3 msc/scripts/mix_device.py run trace 8a7b then run plain 8a7b. python3 msc/scripts/mix_offsets.py run 87df 8a7b. msc/raw/view/mixed/*-{offsets,verify}.csv.
+
+Next — Audit and link the evidence. Next investigate late Metal function constants in original MSC and direct AIR to avoid multiplying translation work for known inputs.
+
+### 2026-12-15 22:01:02 · msc · Mixed-format study audited before AIR specialization work
+bash msc/scripts/mix_audit.sh audit > msc/raw/view/mixed/audit.log. MIXED.md gives the separate diagnostic ABI and exact runtime guard limits.
+
+Next — Switch to AIR. Study optional Metal function constants in MSC and direct modules so a single library can retain dynamic fallback and multiple keys. Reuse the constant and replay hosts.
