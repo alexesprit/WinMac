@@ -849,3 +849,15 @@ python3 direct/scripts/rt_oracle.py
 ```
 
 For offline review, use only rt_compare.py audit, rt_four.py check and rt_oracle.py. They require the retained local sidecars and regenerate the CSV summaries. [Interpretation](RT-SSA.md).
+
+## Resolve widening attribution
+
+Use the same Apple MetalToolchain bin on PATH as for AIR repacking. Requires the [131 RT graphs](RT-SSA.md) and the [bounded loop](SLICE.md). Full programs are compiled only. The loop uses the original five-descriptor driver with the mixed and short tables.
+
+```sh
+python3 air/scripts/rtcv.py inventory report
+python3 air/scripts/rtcv_loop.py build bench audit
+python3 air/scripts/rtcv_native.py build archive audit summary
+```
+
+Only bench and archive need device access. Rerun audit on saved data. To make new timing runs use new labels in rtcv_loop.py and preserve the original control references. The [interpretation](WIDEN.md) separates widened calls from native code.

@@ -657,3 +657,19 @@
 - **direct · Deterministic four-path controls** Verified identical SSA, layout and DXIL on re-emission for four programs. All four cleanup variants have identical native main hashes to the corresponding MSC program. Single-run costs are retained as diagnostics only.
 
 - **direct · Full RT backend and quad probe milestone** Verified material saved for all 131 strict pipeline reloads and 84 controlled runs. Direct selection remains experimental.
+
+- **air · Single-pass widening attribution** Verified 309 MSC → 235 early-CSE in 9a6e, the same as the retained longer cleanup and direct 309 → 235. A single pass suffices on the anchor. No timing result.
+
+- **air · Widening from 131 graphs to AIR** Verified IR only. Resolve has 22,376 widenings each in SSA, DXIL and unoptimized direct, 22,375 in MSC, 16,574 cleaned direct. Early CSE on MSC yields 16,548, matching cleaned direct individually for 114/124, changing 12,031 loads and 174 fma calls as well. Local matching alone saves 4,314 with 49 half literal calls intentionally excluded. Gather stays 48. The prior isolated Resolve loop has 18 duplicate widenings of 46.
+
+- **air · Isolated Resolve reduction disappears at final compile** Verified negative. Widenings 46 original, 28 after local commoning, 24 after early-CSE and 24 after the combined pipeline. All five produce the exact same 8,636 archived bytes. 240 saved arrays match including both orders and old reference. No machine-code basis for optimizing this loop this way. See rt/raw/cv-{mix,short}.csv.
+
+- **air · Start full widening archive panel** Preliminary. First 24/372 PSOs succeeded. The loop had identical archive mains and median paired changes under one percent. No general speed finding.
+
+- **rt · Static Gather descriptor feasibility** Verified graph facts. 776d and 8bbc each have 52 heap slots, 11 raw tables, eight static samplers, one format-driven buffer view choice, ten output textures, six backedges and a single dynamic raw-buffer offset. A bound-checked synthetic fixture now looks feasible. No captured launch arguments are present.
+
+- **rt · Host instruction stream and static bounds** Verified on graph. Both 232-block programs have 209 raw loads, highest exclusive end 3,412 within each planned 32 KiB slot. Exactly 17 image reads by coordinate and 12 image writes require dynamic checks. Stream includes 9,425 operations after static handle resolution. No GPU or arithmetic result yet.
+
+- **rt · Draft bounded host data for the two Gather variants** Source only. Inputs are not yet approved by the host run. Stream files and static checks are retained. Full widening archive job completed 372/372.
+
+- **air · All 124 Resolve widening controls preserve archived native bodies** Verified. Every text-only and isolated reuse main is identical to its original. Early-CSE changes only a5dc by −12 bytes. Zero exact native synthetic conversion probe forms applied, so no native conversion count is implied. The direct −521,584 aggregate bytes need other explanations.

@@ -1644,3 +1644,43 @@ Next — Save RT-SSA.md and probe reproduction commands. Test the conversion inv
 RT-SSA.md and REPRODUCE.md include source boundary, compile-only qualification, failed probe, corrected layout, raw links and commands.
 
 Next — Switch to AIR. Identify causes of the 5,801-call widening difference. Test MSC-only cleanup, compare native bodies and assess where it can matter on hardware.
+
+### 2026-12-15 05:09:08 · air · Single-pass widening attribution
+metal-opt -S -passes=function(early-cse) rt/artifacts/9a6eb0b35e956927-typed.bc -o air/artifacts/rtcv/early.ll. Compare with retained multi-pass -cse.ll and raw and cleaned graph modules.
+
+Next — Run a static widening inventory for 131 direct vs MSC and isolated early-CSE. Use small controls to separate value commoning from hardware wins.
+
+### 2026-12-15 05:12:19 · air · Widening from 131 graphs to AIR
+Test whether direct code wins by generating fewer calls or by later cleanup. Run python3 air/scripts/rtcv.py inventory report with MetalToolchain bin on PATH. See air/raw/rtcv/calls.csv. Value-number identical casts, masks and shifts for same-block reuse on pure widening calls. Compare the separate Apple early-cse pass.
+
+Next — Build isolated widening, identical text control and early-CSE archives. Test the actual 21-block loop on the GPU.
+
+### 2026-12-15 05:13:58 · air · Isolated Resolve reduction disappears at final compile
+Use the original 21-block Resolve loop. python3 air/scripts/rtcv_loop.py build then bench audit. Run both previously CPU-checked record tables with 12 masks in each order and compare all original payloads, guards, order and PSO hashes.
+
+Next — Full-library archive panel in progress. Find out whether the result holds when register pressure and layout change in the full kernel.
+
+### 2026-12-15 05:14:38 · air · Start full widening archive panel
+python3 air/scripts/rtcv_native.py build completed. Running archive, with strict 32-wide PSO checks and separate control, local and early-CSE main extractions. WIDEN.md summarizes completed loop and IR work.
+
+Next — Resume shell 98185 for the full panel, then python3 air/scripts/rtcv_native.py audit summary. Meanwhile inspect Gather resource and control safety without dispatch.
+
+### 2026-12-15 05:16:42 · rt · Static Gather descriptor feasibility
+python3 rt/scripts/whole.py evaluates resource expressions from the 32-byte constant block and inventories uses in rt/raw/whole/. Restrict to the two high-cost Gather programs with a single dynamic raw address.
+
+Next — Build a host simulation with bounds checks and write tracking. Separate static evidence from replay claims. PSO job 98185 still active.
+
+### 2026-12-15 05:18:07 · rt · Host instruction stream and static bounds
+python3 rt/scripts/whole_code.py compiles each of the two local late SSA graphs to a host instruction stream and checks masks, alignments and offsets. See rt/raw/whole/*-memory.csv and *-texture.csv.
+
+Next — Use one deterministic fixture generator for both the host and standalone Metal driver. Check the 70-element table, all image operations, loop counts and transitive writer uniqueness.
+
+### 2026-12-15 05:18:57 · rt · Draft bounded host data for the two Gather variants
+rt/src/whole_data.hpp defines the deterministic classification list and distinct test buffers and images for the 32 by 32 group limit. The 3 by 3 ownership test uses unique exact local extrema.
+
+Next — Finish AIR archive audit. Return to the CPU interpreter for all dynamic controls before any dispatch.
+
+### 2026-12-15 05:19:37 · air · All 124 Resolve widening controls preserve archived native bodies
+python3 air/scripts/rtcv_native.py archive audit summary. All 372 new strict PSOs passed. air/raw/rtcv/native.csv contains all 620 hash records. See WIDEN.md.
+
+Next — Continue the two whole Gather fixtures. rt/scripts/whole_code.py generates a checked SSA interpreter stream. CPU simulation is still required for the fixtures before running a kernel.

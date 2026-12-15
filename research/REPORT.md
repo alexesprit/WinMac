@@ -246,3 +246,5 @@
 ### Follow-up on typed resource reads
 
 **Verified.** An [experimental WinMac reader proof](READERS.md) preserves C as a UAV while requesting SRVs for the two read-only descriptors. On the three-column shader MSC drops 56 of 72 input/output texture fences. Its archive exactly matches the controlled AIR deletion. [Binding tests](replay/raw/shapes/guard/decisions.csv) covered positive decisions, fallback, true overlaps and 297 invalid CPU records. **Preliminary.** On top of the half-use result the R16 M53 median falls from 14.92/14.80 to 10.04/10.01 µs. Prioritize trusted resource qualification over unconditional removal of memory dependencies. The initial proof reaches 13 of 770 inputs in the compute panel, no Resolve or Gather.
+
+**Verified negative.** [Resolve widening](WIDEN.md) removes 4,314 repeated conversions without changing any of the 124 M5 archive mains. A separate isolated Resolve loop agrees across all five builds.
