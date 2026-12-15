@@ -2779,3 +2779,18 @@ Next — Follow up with matched tile shape tests and an isolated MSL volume writ
 Regenerate the 20-case index then audit saved clocks, executable and library hashes, output images, list permutations and runtime switch pairs. python3 rt/scripts/column_suite.py audit.
 
 Next — Preserve the first milestone and isolate the volume writes in a synthetic MSL writer using the validated host program and prior stock outputs.
+
+### 2026-12-15 09:20:55 · rt · The volume fixture reconstructs from a compact column record
+Instrument the existing Gather interpreter at both volume stores. python3 rt/scripts/store_records.py run and audit. Save writer, pixel, alpha threshold and original GPU colors for an isolated schedule reference.
+
+Next — Use direct MSL texture arguments and replay the same logical writes for isolated timing evidence.
+
+### 2026-12-15 09:23:11 · rt · MSL store-only replay reproduces the expensive schedules
+Use 48-byte input records, direct texture parameters and a single MSL PSO. Dispatch matching 1,024 groups, time eight sets on an isolated command, compare every voxel. python3 rt/scripts/store_bench.py audit pilot second.
+
+Next — Test the same native writer with physical X/Z changes. Distinguish dense packing vs order and test sparse, nonuniform ownership when scheduling equivalent writes.
+
+### 2026-12-15 09:23:49 · rt · MSL inversion separates direction of stores from lane population
+Use the same MSL main with a uniform switch between XYZ and ZYX, modes 3 private and 0 shared in reverse order. python3 rt/scripts/store_bench.py audit layout layout-rev.
+
+Next — Try a guarded emission of records to a temporary buffer and a dense end pass. Include clearing, a dependency, both dispatches, archive capture and full 10-image comparison. Preserve original single-pass fallback.

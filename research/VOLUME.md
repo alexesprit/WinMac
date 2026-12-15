@@ -38,3 +38,20 @@
 | 3 private reversed | 321.8 | 268.4 | 323.2 | 347.0 | 1,282.3 |
 
 **Preliminary.** Preserving spatial proximity matters more here than a preference for any one tiling. Sorting or producing a new tile list is not timed. The real classification order is unknown. The current data do not justify reordering arbitrary dispatches, changing shader interfaces or adding an unconditional compiler pass.
+
+## Handwritten Metal isolates the stores
+
+**Verified.** [The interpreter trace](rt/scripts/store_records.py) found 242 groups with two writers, 462 with three, 110 with four and 210 with six. Each owner of column (x,y) has pixel (3x+2,3y+2). In modes 0 and 3 the start and threshold are both zero. A 48-byte input record holds the location, threshold, valid flag and two colors. The colors come from the first layer of the previous complete MSC output. Every higher layer and the entire stored alpha pattern are checked. This is a reference for writing, with no independent shading calculations.
+
+[One MSL main](rt/src/store.metal) uses two explicit texture arguments, the records and four flags. It compiles to an i64 ballot with three vector shuffles for the cooperative path. Both paths store two float4 values. The [driver](rt/src/store_host.inc) checks original outputs including padding, using 1,024 groups and eight independent copies. Four panels reproduce the same archived main beginning `f747a917351b`. Sorting active records by destination and leaving the remainder inactive costs no timed GPU work to construct the records in this experiment.
+
+**Preliminary µs.** In original dimensions [mode 0](rt/raw/store/pilot/scores.csv) and [mode 3](rt/raw/store/second/scores.csv), row takes 39 and 40, Morton 66 and 80, scattered 1,045 and 1,181, cooperative 1,688 and 2,103, and presorted dense 27 and 26. Write scheduling alone reproduces the expensive cases. Absolute differences between this slice and the full shader cannot be subtracted to obtain shading cost.
+
+| 86 × 43 × 86 | Mode 3 private XYZ | Mode 3 private ZYX | Mode 0 shared XYZ | Mode 0 shared ZYX |
+|---|---:|---:|---:|---:|
+| Sparse row | 38.9 | 70.1 | 38.7 | 72.6 |
+| Dense row | 24.0 | 997.4 | 24.3 | 958.8 |
+| Cooperative | 1,718.7 | 156.7 | 1,693.1 | 153.7 |
+| Scattered | 993.8 | 467.2 | 1,020.1 | 478.4 |
+
+[Regular](rt/raw/store/layout/scores.csv) and [reverse](rt/raw/store/layout-rev/scores.csv) schedule order. The physical layout preference for the ordinary row path changes between the isolated writer and the full heavy shader. A locally attractive access schedule can lose once the preceding work changes.

@@ -1309,3 +1309,22 @@ python3 rt/scripts/column_suite.py run
 ```
 
 Run outputs, native code, input lists, normalized and raw texture bytes are in `rt/artifacts/flow/<tag>`. Commands, clocks, digests and scores are in `rt/raw/flow/<tag>`. The different measurement hosts use different reset schedules. Compare within panels.
+
+## MSL volume replay
+
+First run the original list-order panels above. Reuse the Metal toolchain PATH.
+
+```sh
+python3 rt/scripts/store_records.py run
+python3 rt/scripts/store_bench.py metal host
+python3 rt/scripts/store_bench.py run pilot 0 0 72 8 lane-row lane-morton lane-col lane-block lane-random team-row lane-dense
+python3 rt/scripts/store_bench.py run second 3 0 72 8 lane-dense team-row lane-random lane-block lane-col lane-morton lane-row
+python3 rt/scripts/store_bench.py run layout 3 1 86 8 lane-row lane-row-axis lane-dense lane-dense-axis team-row team-row-axis lane-random lane-random-axis
+python3 rt/scripts/store_bench.py run layout-rev 0 0 86 8 lane-random-axis lane-random team-row-axis team-row lane-dense-axis lane-dense lane-row-axis lane-row
+metal-opt -S rt/artifacts/store/store.air -o rt/artifacts/store/store.ll
+# Retained data only
+python3 rt/scripts/store_records.py audit
+python3 rt/scripts/store_bench.py audit pilot second layout layout-rev
+```
+
+The run arguments are tag, whole-program input profile, private texture flag, physical depth, number of trials and ordered schedule list. See `rt/raw/store` for timings and writer ownership and `rt/artifacts/store` for inputs, AIR, PSOs and physical readbacks.
