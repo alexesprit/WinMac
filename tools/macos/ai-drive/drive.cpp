@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <vector>
 
 namespace {
@@ -11,6 +12,8 @@ struct Route {
     unsigned long long model;
     float heading, speed;
     std::vector<Vector3> points;
+    std::vector<bool> passive;
+    size_t scoreGate = 0; // Zero retains scoring from departure for older routes.
 };
 
 bool loadRoute(FILE *f, Route &r) {
@@ -18,16 +21,31 @@ bool loadRoute(FILE *f, Route &r) {
         !std::isfinite(r.heading) || !(r.speed >= 2 && r.speed <= 25))
         return false;
     Vector3 p{};
-    int fields;
-    while ((fields = fscanf(f, "%f %f %f", &p.x, &p.y, &p.z)) == 3) {
+    char first;
+    while (fscanf(f, " %c", &first) == 1) {
+        ungetc(first, f);
+        const bool passive = first == 'v' || first == 's';
+        if (passive) {
+            char tag[6]{};
+            if (r.points.empty() || fscanf(f, "%5s", tag) != 1 ||
+                std::strcmp(tag, first == 'v' ? "via" : "score") != 0)
+                return false;
+            if (first == 's') {
+                if (r.scoreGate) return false;
+                r.scoreGate = r.points.size();
+            }
+        }
+        if (fscanf(f, "%f %f %f", &p.x, &p.y, &p.z) != 3)
+            return false;
         if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z) ||
             r.points.size() >= 64)
             return false;
         if (!r.points.empty() && std::hypot(p.x - r.points.back().x, p.y - r.points.back().y) < 25)
             return false;
         r.points.push_back(p);
+        r.passive.push_back(passive);
     }
-    return fields == EOF && !ferror(f) && r.points.size() >= 2;
+    return !ferror(f) && r.points.size() >= 2 && !r.passive.back();
 }
 
 bool exists(Entity e) { return e.valid() && ENTITY::DOES_ENTITY_EXIST(e); }
@@ -35,6 +53,30 @@ bool modelMatches(Entity car, const Route &route) {
     // Kerosene uses the whole 64-bit model key. The generated Hash return truncates it.
     return exists(car) && vh::invoke<uint64_t>(0x6DEF2C9A2589560Cull, car) == route.model;
 }
+bool atNoon() {
+    return CLOCK::GET_CLOCK_HOURS() == 12 && CLOCK::GET_CLOCK_MINUTES() == 0;
+}
+
+// Build 1.0.2.1 returns a managed array: five header cells, then Entity pairs.
+// Copy the game-owned data before making another native call.
+const char *checkTraffic(Ped driver, Vehicle car) {
+    alignas(16) uint64_t buffer[8]{};
+    PED::GET_PED_NEARBY_VEHICLES(driver, reinterpret_cast<Any>(buffer));
+    uint64_t header[5]{};
+    HANDLE process = GetCurrentProcess();
+    if (!ReadProcessMemory(process, reinterpret_cast<void *>(buffer[0]), header, sizeof(header), nullptr)
+        || header[2] > 512)
+        return "traffic_observation_failed";
+    std::vector<Entity> vehicles(header[2]);
+    if (!vehicles.empty() && !ReadProcessMemory(process, reinterpret_cast<void *>(buffer[0] + sizeof(header)),
+                                                vehicles.data(), vehicles.size() * sizeof(Entity), nullptr))
+        return "traffic_observation_failed";
+    for (const auto vehicle : vehicles)
+        if (vehicle != car && exists(vehicle))
+            return "traffic_present";
+    return nullptr;
+}
+
 void driveTo(Ped ped, Vehicle car, Vector3 target, float speed) {
     constexpr int style = 786603; // Kerosene Calm
     TASK::TASK_VEHICLE_DRIVE_TO_COORD(ped, car, target, speed, 1, 0, style, 7.5f, -1.f);
@@ -59,7 +101,11 @@ const char *run(FILE *out, const Route &route) {
     constexpr uint64_t required[] = {
         0xE9500D321E10C3EDULL, // CLEAR_PED_TASKS
         0xD1F0E9882BD42914ULL, // DOES_ENTITY_EXIST
-        0xC9BAE7E4AD0BA2FCULL, // GET_CLOSEST_VEHICLE
+        0x05DEF27D30079634ULL, // GET_PED_NEARBY_VEHICLES
+        0x04D21127C5AD3A60ULL, // SET_CLOCK_TIME
+        0x6D40C881B2E5A6F3ULL, // PAUSE_CLOCK
+        0x3D4E6E6637D30DF7ULL, // GET_CLOCK_HOURS
+        0x47DC2440B1E9DDCEULL, // GET_CLOCK_MINUTES
         0x6C660BB25792A0F9ULL, // GET_ENTITY_COORDS
         0x91D0AAF83DCF226AULL, // GET_ENTITY_HEADING
         0x6DEF2C9A2589560CULL, // GET_ENTITY_MODEL
@@ -98,14 +144,9 @@ const char *run(FILE *out, const Route &route) {
     car = PED::GET_VEHICLE_PED_IS_USING(ped, FALSE);
     const char *source = "seated";
     if (!modelMatches(car, route) || VEHICLE::GET_PED_IN_VEHICLE_SEAT(car, -1) != ped) {
-        // Query near the restored player, then verify model and vacancy independently.
-        car = VEHICLE::GET_CLOSEST_VEHICLE(ENTITY::GET_ENTITY_COORDS(ped, FALSE), 30.f, 0, 70);
-        source = "nearby";
-        if (!modelMatches(car, route) || VEHICLE::GET_PED_IN_VEHICLE_SEAT(car, -1).valid()) {
-            if (!spawnVehicle(route.model, start, route.heading, &car) || !modelMatches(car, route))
-                return "vehicle_unavailable";
-            source = "spawned";
-        }
+        if (!spawnVehicle(route.model, start, route.heading, &car) || !modelMatches(car, route))
+            return "vehicle_unavailable";
+        source = "spawned";
     }
     mark(out, "vehicle", source);
     if (VEHICLE::GET_PED_IN_VEHICLE_SEAT(car, -1) != ped)
@@ -116,7 +157,16 @@ const char *run(FILE *out, const Route &route) {
     ENTITY::SET_ENTITY_COORDS(car, start, FALSE, FALSE, FALSE, FALSE, -1.f);
     ENTITY::SET_ENTITY_HEADING(car, route.heading);
     VEHICLE::SET_VEHICLE_FORWARD_SPEED(car, 0.f, FALSE);
+    CLOCK::SET_CLOCK_TIME(12, 0, 0, FALSE);
+    CLOCK::PAUSE_CLOCK(TRUE, FALSE);
+    struct ClockHold {
+        ~ClockHold() { CLOCK::PAUSE_CLOCK(FALSE, FALSE); }
+    } clockHold;
     WAIT(2000);
+    if (!atNoon())
+        return "clock_mismatch";
+    if (auto reason = checkTraffic(ped, car))
+        return reason;
     auto p = ENTITY::GET_ENTITY_COORDS(car, FALSE);
     const float angle = std::remainder(ENTITY::GET_ENTITY_HEADING(car) - route.heading, 6.2831853f);
     if (!(std::hypot(p.x - start.x, p.y - start.y) < 4 && std::abs(p.z - start.z) < 4 &&
@@ -124,7 +174,9 @@ const char *run(FILE *out, const Route &route) {
           VEHICLE::GET_PED_IN_VEHICLE_SEAT(car, -1) == ped))
         return "start_mismatch";
 
-    mark(out, "start", "ready");
+    mark(out, "departure", "noon_clear");
+    if (!route.scoreGate)
+        mark(out, "start", "departure");
     const char *result = "complete";
     for (size_t i = 1; i < route.points.size(); ++i) {
         const auto a = route.points[i - 1], b = route.points[i];
@@ -132,13 +184,27 @@ const char *run(FILE *out, const Route &route) {
         const float len = std::hypot(dx, dy);
         float best = 0;
         auto lastProgress = GetTickCount64();
-        driveTo(ped, car, b, route.speed);
+        // Road samples shape the observed corridor. Only destinations issue AI tasks.
+        if (!route.passive[i - 1]) {
+            size_t target = i;
+            while (route.passive[target])
+                ++target;
+            driveTo(ped, car, route.points[target], route.speed);
+        }
         while (true) {
             WAIT(250);
             const auto now = GetTickCount64();
             if (ped != PLAYER::PLAYER_PED_ID() || !exists(car) || ENTITY::IS_ENTITY_DEAD(ped) ||
                 VEHICLE::GET_PED_IN_VEHICLE_SEAT(car, -1) != ped) {
                 result = "lost_driver";
+                break;
+            }
+            if (!atNoon()) {
+                result = "clock_mismatch";
+                break;
+            }
+            if (auto reason = checkTraffic(ped, car)) {
+                result = reason;
                 break;
             }
             p = ENTITY::GET_ENTITY_COORDS(car, FALSE);
@@ -149,7 +215,9 @@ const char *run(FILE *out, const Route &route) {
                 break;
             }
             const float along = ((p.x - a.x) * dx + (p.y - a.y) * dy) / len;
-            const float t = std::clamp(along / len, 0.f, 1.f);
+            // A passive gate is a line across the road. A sample can land beyond it.
+            const float t = route.passive[i] ? std::max(0.f, along / len)
+                                             : std::clamp(along / len, 0.f, 1.f);
             const float cross = std::hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
             fprintf(out, "sample %zu %.2f %.2f %.2f %.2f %.2f %.2f\n", i, p.x, p.y, p.z, speed,
                     along, cross);
@@ -161,7 +229,12 @@ const char *run(FILE *out, const Route &route) {
                 result = "off_route";
                 break;
             }
-            if (std::hypot(p.x - b.x, p.y - b.y) <= 9 && std::abs(p.z - b.z) <= 4) {
+            if (route.passive[i] && along >= len) {
+                if (i == route.scoreGate)
+                    mark(out, "start", "road_gate");
+                break;
+            }
+            if (!route.passive[i] && std::hypot(p.x - b.x, p.y - b.y) <= 9 && std::abs(p.z - b.z) <= 4) {
                 mark(out, "gate", "reached");
                 break;
             }

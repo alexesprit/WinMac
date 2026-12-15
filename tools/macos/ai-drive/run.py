@@ -46,17 +46,26 @@ def metrics(log, start_ms, end_ms):
     return dict(frames=frames, seconds=seconds, fps=frames/seconds, gpu_ms=gpu_total/frames)
 
 
-def outcome(events, log):
+def outcome(events, log, gated_route):
     marks = {}
     for line in events.splitlines():
         fields = line.split()
-        if len(fields) == 3 and fields[0] in ("start", "end", "result"):
+        if len(fields) == 3 and fields[0] in ("departure", "start", "end", "result"):
             marks[fields[0]] = (int(fields[1]), fields[2])
     reason = marks["result"][1]
     if reason != "complete":
         return {"status": reason}
     if marks["end"][1] != "complete":
         raise ValueError("missing_completion")
+    if marks.get("departure", (0, ""))[1] != "noon_clear":
+        return {"status": "environment_unconfirmed"}
+    expected_start = "road_gate" if gated_route else "departure"
+    if "start" not in marks or marks["start"][1] != expected_start:
+        return {"status": "missing_score_start"}
+    if not marks["departure"][0] <= marks["start"][0] < marks["end"][0]:
+        return {"status": "invalid_score_window"}
+    if not re.search(r"^population +crowd density [^\n]*, traffic density 0 \(", log, re.M):
+        return {"status": "zero_traffic_hook_unconfirmed"}
     return dict(status="complete", **metrics(log, marks["start"][0], marks["end"][0]))
 
 
@@ -88,9 +97,10 @@ def main():
     subprocess.run(["cp", "-cR", str(a.prefix.resolve()), str(prefix)], check=True)
     shutil.copytree(a.seed, out / "data")
     shutil.copyfile(a.route, out / "route.txt")
+    gated_route = "score" in (out / "route.txt").read_text().split()
     env = dict(os.environ, WINEPREFIX=str(prefix), WINMAC_DATA_DIR=wine_path(out/"data"),
                WINMAC_AI_ROUTE=wine_path(out/"route.txt"), WINMAC_AI_EVENTS=wine_path(events),
-               WINMAC_METALFX_FG="0")
+               WINMAC_METALFX_FG="0", WINMAC_TRAFFIC_DENSITY="0")
     previous = env.get("WINEDLLOVERRIDES", "")
     env["WINEDLLOVERRIDES"] = previous + (";" if previous else "") + "xinput1_4=n,b"
     deadline = time.monotonic() + a.timeout
@@ -103,7 +113,7 @@ def main():
                 content = events.read_text() if events.exists() else ""
                 if re.search(r"^result .*\n", content, re.M):
                     try:
-                        result = outcome(content, logfile.read_text(errors="replace"))
+                        result = outcome(content, logfile.read_text(errors="replace"), gated_route)
                     except (KeyError, ValueError) as exc:
                         result = {"status": "invalid_metrics", "detail": str(exc)}
                     break
