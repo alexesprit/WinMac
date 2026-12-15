@@ -69,11 +69,13 @@ static id<MTLComputePipelineState> air_pipeline(id<MTLDevice> gpu, const void *b
         return nil;
     }
     NSString *shader = row[@"shader"], *family = row[@"family"], *hash = row[@"metallib"];
+    id buffer_mask = row[@"buffer_mask"];
     NSString *why = nil;
     if (![shader isKindOfClass:NSString.class] || ![family isKindOfClass:NSString.class] ||
         ![hash isKindOfClass:NSString.class] || hash.length != 64 ||
         [hash rangeOfCharacterFromSet:[[NSCharacterSet characterSetWithCharactersInString:@"0123456789abcdef"] invertedSet]].location != NSNotFound ||
-        ![row[@"width"] isKindOfClass:NSNumber.class] || ![row[@"shared"] isKindOfClass:NSNumber.class])
+        ![row[@"width"] isKindOfClass:NSNumber.class] || ![row[@"shared"] isKindOfClass:NSNumber.class] ||
+        (buffer_mask && (![buffer_mask isKindOfClass:NSNumber.class] || ![buffer_mask isEqual:@7])))
         why = @"manifest entry";
     else if (air_list_contains(deny, shader, family) || (allow && !air_list_contains(allow, shader, family)))
         why = @"filter";
@@ -96,7 +98,30 @@ static id<MTLComputePipelineState> air_pipeline(id<MTLDevice> gpu, const void *b
     dispatch_data_t raw = dispatch_data_create(data.bytes, data.length, nil, DISPATCH_DATA_DESTRUCTOR_DEFAULT);
     id<MTLLibrary> library = [gpu newLibraryWithData:raw error:&error];
     id<MTLFunction> function = [library newFunctionWithName:@"main"];
-    id<MTLComputePipelineState> pipeline = function ? [gpu newComputePipelineStateWithFunction:function error:&error] : nil;
+    id<MTLComputePipelineState> pipeline = nil;
+    if (function && buffer_mask) {
+        MTLComputePipelineDescriptor *descriptor = [MTLComputePipelineDescriptor new];
+        descriptor.computeFunction = function;
+        MTLComputePipelineReflection *reflection = nil;
+        pipeline = [gpu newComputePipelineStateWithDescriptor:descriptor options:MTLPipelineOptionBindingInfo
+                                                  reflection:&reflection error:&error];
+        if (pipeline) {
+            unsigned found = 0;
+            for (id<MTLBinding> binding in reflection.bindings) {
+                if (binding.type != MTLBindingTypeBuffer || binding.index >= 3 || (found & (1u << binding.index))) {
+                    found = 0;
+                    break;
+                }
+                found |= 1u << binding.index;
+            }
+            if (found != [buffer_mask unsignedIntValue]) {
+                fprintf(stderr, "winmac_metal: direct-air fallback shader=%s reason=binding reflection\n", shader.UTF8String);
+                return nil;
+            }
+        }
+    } else if (function) {
+        pipeline = [gpu newComputePipelineStateWithFunction:function error:&error];
+    }
     NSUInteger count = [threads[0] unsignedIntegerValue] * [threads[1] unsignedIntegerValue] * [threads[2] unsignedIntegerValue];
     if (!pipeline || count > pipeline.maxTotalThreadsPerThreadgroup || pipeline.threadExecutionWidth != [row[@"width"] unsignedIntegerValue] ||
         pipeline.staticThreadgroupMemoryLength != [row[@"shared"] unsignedIntegerValue]) {

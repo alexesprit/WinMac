@@ -8,8 +8,9 @@ import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
-REVISION = "bdfc562"
-VALIDATED_GATHER = {"776d835da5ffa646", "8bbcbda6008eaa37"}
+from gather_evidence import stock_evidence
+
+REVISION = "878f0632d656996e4d432a016ab340e01a2c3754"
 LIGHTING = {
     "0a5ecfee6b79e13b": ("A-hair", "light-hair-0", 1520),
     "5cf00dc39042edaf": ("A-nohair", "light-nohair-0", 16),
@@ -43,6 +44,9 @@ def import_candidates(research, out, exporter, containers):
     evidence = direct / "raw/rt"
     graphs, builds, pipelines = (table(evidence / f"{name}.csv") for name in ("graphs", "build", "archive"))
     series = table(rt / "raw/series.csv")
+    gather = stock_evidence(research)
+    if set(gather) != {shader for shader, row in series.items() if row["family"] == "Gather"}:
+        raise ValueError("Gather evidence does not cover the retained stock set")
     siblings = rt / "raw/siblings"
     with (siblings / "complete-effects.csv").open() as stream:
         tested_resolve = {row["hash"] for row in csv.DictReader(stream)
@@ -60,7 +64,7 @@ def import_candidates(research, out, exporter, containers):
     references = out / "references"
     references.mkdir(exist_ok=True)
 
-    def add(shader, family, lib, dxil, threads, width, shared, validated, expected_root=None):
+    def add(shader, family, lib, dxil, threads, width, shared, validated, expected_root=None, *, buffer_mask=None):
         artifact = lib.read_bytes()
         reference = dxil.read_bytes()
         root = source_part(reference, b"RTS0")
@@ -70,6 +74,8 @@ def import_candidates(research, out, exporter, containers):
         key = sha(reference)
         record = dict(shader=shader, family=family, metallib=digest, threads=threads,
                       width=width, shared=shared, validated=validated)
+        if buffer_mask is not None:
+            record["buffer_mask"] = buffer_mask
         manifest[f"{original_ids[shader]}:{key}"] = record
         (out / f"{digest}.metallib").write_bytes(artifact)
         (references / f"{shader}.dxil").write_bytes(reference)
@@ -92,7 +98,12 @@ def import_candidates(research, out, exporter, containers):
         inventory[shader] = dict(graph=True, air_verified=True, metallib=True, pipeline=True,
                                  reference_abi=True, family=row["family"], mode=int(row["mode"]),
                                  graph_sha256=graph["ssa"])
-        validated = shader in VALIDATED_GATHER
+        validated = shader in gather
+        if validated:
+            proof = gather[shader]
+            if (proof["stock_library"] != build["lib"] or proof["graph"] != graph["ssa"]):
+                raise ValueError(f"{shader}: stock Gather evidence is for a different build")
+            inventory[shader]["stock_gather_evidence"] = proof
         if shader in tested_resolve:
             trials = siblings.glob(f"clock-{shader[:4]}-*-256-*/direct-stock.metallib")
             validated = any(sha(trial.read_bytes()) == pipeline["lib"] for trial in trials)
@@ -100,7 +111,8 @@ def import_candidates(research, out, exporter, containers):
                 raise ValueError(f"{shader}: differential panel library not found")
         inventory[shader]["validated_fixture"] = validated
         add(shader, row["family"], lib, dxil, list(map(int, row["geometry"].split("x"))),
-            int(pipeline["width"]), int(pipeline["tg"]), validated, root)
+            int(pipeline["width"]), int(pipeline["tg"]), validated, root,
+            buffer_mask=gather.get(shader, {}).get("buffer_mask"))
 
     for shader, (ref, label, shared) in LIGHTING.items():
         graph = direct / "artifacts/module" / f"{label}.ssa"

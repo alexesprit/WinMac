@@ -1,5 +1,5 @@
 #!/bin/bash
-# Manual launcher for the experiment. All runtime writes stay in the supplied folder.
+# Manual launcher using the installed WinMac configuration and play prefix.
 set -euo pipefail
 umask 077
 repo=$(cd "$(dirname "$0")/../../.." && pwd)
@@ -19,21 +19,23 @@ fi
 case "$mode" in
     baseline|capture) export WINMAC_DIRECT_AIR=0 ;;
     validated|experimental)
-        test -s "$work/seed/manifest-v1.json"
-        export WINMAC_DIRECT_AIR="$mode" WINMAC_DIRECT_AIR_DIR="$work/seed"
+        export WINMAC_DIRECT_AIR="$mode" WINMAC_DIRECT_AIR_DIR="${WINMAC_DIRECT_AIR_DIR:-$work/seed}"
+        test -s "$WINMAC_DIRECT_AIR_DIR/manifest-v1.json"
         ;;
     *) echo "Expected capture, baseline, validated or experimental" >&2; exit 2 ;;
 esac
-test -x "$repo/target/metal/x86_64-unix/winmac_metal.so"
-test -s "$repo/target/metal/x86_64-windows/winmac_metal.dll"
+export BRIDGE_DIR="${BRIDGE_DIR:-metal}"
+bridge="$repo/target/$BRIDGE_DIR"
+test -x "$bridge/x86_64-unix/winmac_metal.so"
+test -s "$bridge/x86_64-windows/winmac_metal.dll"
 runtime="${WINMAC_EXPERIMENT_INSTALL:-$HOME/WinMac}"
 export WINE="$runtime/runtime/wine-cx/bin/wine"
-export WINEPREFIX="$work/prefix"
+export WINEPREFIX="$runtime/prefixes/play"
 test -x "$WINE"
-mkdir -p "$work/cache" "$work/metal-cache" "$work/data" "$work/tmp"
-if [ ! -f "$WINEPREFIX/system.reg" ]; then
-    cp -cR "$runtime/prefixes/play" "$WINEPREFIX"
-fi
+test -f "$runtime/config.toml" || { echo "Installed WinMac configuration missing: $runtime/config.toml" >&2; exit 1; }
+test -f "$WINEPREFIX/system.reg" || { echo "Installed Wine play prefix missing: $WINEPREFIX" >&2; exit 1; }
+test -d "$runtime/data" || { echo "Installed WinMac data directory missing: $runtime/data" >&2; exit 1; }
+mkdir -p "$work/cache" "$work/metal-cache" "$work/tmp"
 
 winpath() { printf 'Z:'; printf '%s' "$1" | tr / '\\'; }
 run=$(mktemp -d "$work/$mode.XXXXXX")
@@ -43,10 +45,10 @@ export WINMAC_CONFIG="$(winpath "$runtime/config.toml")"
 export WINMAC_GAME_DIR="$(winpath "$(dirname "$exe")")"
 export WINMAC_CACHE_DIR="$(winpath "$work/cache")"
 export WINMAC_METAL_CACHE="$work/metal-cache"
-export WINMAC_DATA_DIR="$(winpath "$work/data")"
+export WINMAC_DATA_DIR="$(winpath "$runtime/data")"
 export WINMAC_MSC_LIB="$runtime/runtime/wine-cx/lib/external/D3DMetal.framework/Versions/A/Resources/libmetalirconverter.dylib"
-export WINMAC_PREWARM=0 WINMAC_LOG=info WINMAC_GPU=metal WINMAC_METAL=0 BRIDGE_DIR=metal
-export WINMAC_METAL_DLL="$(winpath "$repo/target/metal/x86_64-windows/winmac_metal.dll")"
+export WINMAC_PREWARM=0 WINMAC_LOG=info WINMAC_GPU=metal WINMAC_METAL=0
+export WINMAC_METAL_DLL="$(winpath "$bridge/x86_64-windows/winmac_metal.dll")"
 export WINMAC_HELPER_DXC="$runtime/runtime/dxc-d3dmetal"
 export DXC_LIB="$(dirname "$WINMAC_MSC_LIB")/libdxcompiler.dylib"
 export WINMAC_WORKLOAD_STATS=1

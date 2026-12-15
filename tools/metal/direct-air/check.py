@@ -65,15 +65,14 @@ def run_smoke(args):
     check("validation-gate", "fixture validation", patch={"validated": False})
     check("experimental", "selected", mode="experimental", patch={"validated": False})
 
-    # Compile one retained pipeline per family with the real bridge. Game-derived
-    # kernels are never dispatched by this offline check.
+    # Create the retained pipelines through the real bridge without dispatching them.
     seed = args.work / "seed"
     if not (seed / "manifest-v1.json").exists():
         return
     checked = set()
     for key, row in json.loads((seed / "manifest-v1.json").read_text())["pipelines"].items():
         family = row["family"]
-        if family in checked or not row["validated"]:
+        if not row["validated"] or (family in checked and not (args.all_gather and family == "Gather")):
             continue
         checked.add(family)
         reference = seed / "references" / f"{row['shader']}.dxil"
@@ -81,10 +80,10 @@ def run_smoke(args):
         cmd = [args.work / "smoke", args.bridge, reference, key.split(":")[0], "pso-only"]
         done = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=30)
         trace = done.stdout + done.stderr
-        (out / f"retained-{family.lower()}.log").write_text(trace)
+        (out / f"retained-{family.lower()}-{row['shader']}.log").write_text(trace)
         assert done.returncode == 0 and "direct-air selected" in trace, (family, trace)
         assert "direct-air completed" not in trace, (family, trace)
-        print(f"{family}: selected and created retained PSO", flush=True)
+        print(f"{family} {row['shader']}: selected and created retained PSO", flush=True)
 
 
 def run_psos(args):
@@ -113,6 +112,7 @@ def main():
     p.add_argument("bridge", type=Path)
     p.add_argument("converter", type=Path)
     p.add_argument("--psos", action="store_true")
+    p.add_argument("--all-gather", action="store_true", help="create every validated Gather PSO")
     args = p.parse_args()
     run_smoke(args)
     if args.psos:

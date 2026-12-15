@@ -1,6 +1,6 @@
 # Direct AIR in-game proof of concept
 
-The experimental build is in the `direct-air-poc` worktree. Its runnable Windows executable and Wine Metal bridge are under `target/`. All game-derived experiment data, copied caches and the isolated Wine prefix for this run are under `/private/tmp/winmac-direct-air.ilAAv8`. The only workload used to date is retained from earlier runs. In-game execution is awaiting a manual test.
+The experimental build is in the `direct-air-poc` worktree. Its runnable Windows executable and Wine Metal bridge are under `target/`. Experiment artifacts, caches, and logs are under `/private/tmp/winmac-direct-air.ilAAv8`. The launcher uses the installed WinMac configuration, play prefix, and data directory in place. The offline census used retained workloads. In-game execution is awaiting a manual test.
 
 ## Manual runs
 
@@ -30,7 +30,7 @@ WINMAC_DIRECT_AIR_ALLOW=Lighting \
   tools/metal/direct-air/play.sh validated "$work" "$WINMAC_GAME_EXE"
 ```
 
-The launcher defaults to `RAYS=1` to match the retained hardware-RT profile. Use the same game settings and ray mode when comparing runs. Separate run directories are created automatically and the launcher prints the full log path. The supplied experiment folder already has private copies of the installed shader and Metal caches, Wine prefix and title settings. Translation cache misses can still cause a black screen for about a minute and 1–15 fps for ten minutes or more. Water, effects and objects can be missing until translation finishes. If the shader counter shows pending work, quit and restart after it reaches zero before measuring gameplay.
+The launcher defaults to `RAYS=1` to match the retained hardware-RT profile. Use the same game settings and ray mode when comparing runs. The launcher prints the path to each run's log. By default it reads `~/WinMac/config.toml`, uses `~/WinMac/prefixes/play`, and uses `~/WinMac/data` for title settings and saves. Normal gameplay can update your existing saves. Translation cache misses can still cause a black screen for about a minute and 1–15 fps for ten minutes or more. Water, effects and objects can be missing until translation finishes. If the shader counter shows pending work, quit and restart after it reaches zero before measuring gameplay.
 
 For the capture, play for about five minutes after reaching the scene of interest and quit normally. Start time is relative to the first completed native submission. Use the printed run directory to turn the log into a manifest. Give `--skip` the number of seconds spent loading and in menus when you want a gameplay-only slice.
 
@@ -38,6 +38,28 @@ For the capture, play for about five minutes after reaching the scene of interes
 python3 tools/metal/direct-air/workload.py "$work/capture.RUN_ID" --skip 60 --seconds 300
 rg 'direct-air (selected|fallback|completed)' "$work/validated.RUN_ID/game.log"
 python3 tools/metal/direct-air/workload.py "$work/validated.RUN_ID"
+```
+
+### Refreshed Gather build
+
+The updated bridge and seed use separate paths so they can be prepared during an existing capture. Once hardware testing is authorized, use the refreshed bridge for both sides of the comparison and keep the same compiler options, ray mode, and scene.
+
+```sh
+work=/private/tmp/winmac-direct-air.ilAAv8
+refresh=/private/tmp/winmac-air-refresh.qv0kK8
+BRIDGE_DIR=metal-direct-air-refresh \
+  tools/metal/direct-air/play.sh baseline "$work" "$WINMAC_GAME_EXE"
+BRIDGE_DIR=metal-direct-air-refresh WINMAC_DIRECT_AIR_DIR="$refresh/seed" \
+  tools/metal/direct-air/play.sh validated "$work" "$WINMAC_GAME_EXE"
+```
+
+After a capture finishes, generate its workload manifest with the command above, then join the captured pipelines to the refreshed seed. Add `--screen-top 10` to compile up to ten unlisted variants on the CPU using the capture's effective options. An offline build stays outside the seed until its binding contract and pipeline have been verified.
+
+```sh
+export PYTHONPATH="$PWD/target/direct-air-offline/py"
+exporter="$PWD/target/direct-air-offline/compiler/target/release/examples/direct_air_export"
+/usr/bin/python3 -B tools/metal/direct-air/prepare_workload.py \
+  "$work/capture.RUN_ID/workload.json" "$refresh/seed" "$exporter" "$refresh/eligibility"
 ```
 
 Original containers go in `containers/`. Stage sidecars contain rooted DXIL and host binding metadata. Compute handle lines identify the exact variant and threadgroup size. Translation options are logged before the cache lookup, including per-program overrides. Render counts are joined to the graphics pipeline's stages. Graphics stage sidecars include the root and binding layout; a generated geometry stage and the separate opt-in glass variant lack dedicated sidecars. Source containers include every title shader seen, and the manifest uses completed submissions to identify active pipelines.
@@ -57,9 +79,9 @@ The denominator is the retained hardware-RT gameplay profile in `bench-logs/rt-p
 | Metallib created | 164 / 635 | 240,111 (19.8%) | 9,771.0 (51.6%) |
 | Metal compute pipeline created | 164 / 635 | 240,111 (19.8%) | 9,771.0 (51.6%) |
 | Admitted by the retained binding contract and historical pipeline fingerprint | 133 / 635 | 218,984 (18.0%) | 8,910.3 (47.1%) |
-| Admitted with prior full-kernel synthetic GPU differential evidence | 26 / 635 | 40,759 (3.4%) | 3,223.3 (17.0%) |
+| Admitted with prior full-kernel synthetic GPU differential evidence | 31 / 635 | 43,414 (3.6%) | 4,441.8 (23.5%) |
 
-The seed contains seven Gather, 124 Resolve and two Lighting shaders. The validated tier has two Gather, 22 Resolve and two Lighting shaders. For Resolve, the seed uses the stock Direct AIR libraries and checks their hashes against the stock libraries from Astra's completed device panel. Those fixtures cover selected paths and synthetic bindings. The two Lighting variants use Astra's matched stock programs. The 133 historical matches use the live profile's DXIL length and FNV fingerprints as retrospective evidence. Runtime matching uses the full source BLAKE3 and exact rooted DXIL SHA-256.
+The seed contains seven Gather, 124 Resolve and two Lighting shaders. The refreshed validated tier has all seven Gather, 22 Resolve and two Lighting shaders. The seed checks the stock Gather and Resolve libraries against Astra's completed device panels. Those fixtures cover selected paths and synthetic bindings. The two Lighting variants use Astra's matched stock programs. The 133 historical matches use the live profile's DXIL length and FNV fingerprints as retrospective evidence. Runtime matching uses the full source BLAKE3 and exact rooted DXIL SHA-256.
 
 The second screen took the 502 remaining historically active shaders with retained containers and exported 438 graphs using Astra's mode-0 options on the WinMac base. Thirty-one more built and created Metal pipelines in a standalone Rosetta probe. Those use 24 RT, four Lighting and three Matrix selector emissions. They lack a verified binding or specialization match to the historical live programs and remain outside the runtime manifest.
 
@@ -70,6 +92,16 @@ Of the 502 inputs, 64 failed before usable graph export. Those include 62 live a
 The normal WinMac translation supplies the root layout, descriptor bindings, resource usage and residency decisions. The bridge opens the stock MSC function and uses its reflected threadgroup dimensions. It then looks up the full title-container identity plus rooted DXIL digest in `manifest-v1.json`. A manifest entry pins the library hash, threadgroup dimensions, SIMD width and static threadgroup memory. The bridge checks the artifact digest, opens `main` and verifies pipeline metadata before selecting it. A missing entry, filter match, library error or pipeline error falls through to MSC. The Direct AIR PSOs are kept out of the MSC binary archive. Existing title marks, dispatch encoding and synchronization stay on the original paths.
 
 ABI 33 identifies the experimental bridge pair. Use the experimental executable and bridge together. The experiment remains opt-in through `WINMAC_DIRECT_AIR=validated` or `experimental`. The game launch script passes baseline mode explicitly when collecting a new capture.
+
+For refreshed Gather entries the bridge requests Metal binding reflection and requires exactly buffers 0, 1 and 2. A missing or different layout falls back to MSC. This applies to both Direct AIR modes for those entries. The root, heap and sampler table stay on WinMac's existing binding path. Using the same rooted DXIL for the fallback and for candidate lookup keeps shader-lowering choices fixed across backend comparisons.
+
+## Gather milestone review
+
+Reviewed the `878f0632d656996e4d432a016ab340e01a2c3754` snapshot through `INDEX.md`, `FAMILY.md`, `SPARSE.md`, `FINDINGS.md`, and the implementation and validation scripts. The stock emitter sources have no changes between the earlier snapshot and this one. The complete-family milestone `5f8150398631a8327cef93f6ecfb38359244625b` expands evidence for the existing single-dispatch lowering. It exercises static comparison samplers at indices 6 and 7, dynamic typed reads under a one-bit mask, indirect buffer reads, wave OR, and entry-only first-lane behavior. The refresh retains those stock implementations. It adds no operation or launch geometry beyond the copied selectors.
+
+`gather_evidence.py` verifies the pinned ledgers, exact stock Direct AIR and MSC library identities, archive main hashes, three-buffer reflection, and the recorded surface bytes from both stock routes. All 100 stock surface pairs agreed across ten synthetic fixtures. The stock emitter reproduced the seven validated metallibs byte for byte, and the current exporter reproduced all seven rooted MSC inputs byte for byte. The locally rebuilt CPU model matched 32-group prefixes across all ten cases and rejected the high-mask control with the recorded texture and buffer bounds errors. CPU numeric agreement is approximate. The byte equality result comes from Astra's saved MSC and Direct AIR outputs.
+
+The fourth buffer, deferred volume stores, split Gather, sparse ordering, adaptive traversal, and the typed-read instrumentation were reviewed and remain outside the runtime experiment. The diagnostic builds support coverage claims only for the exercised fixture paths. The stack still needs local Metal pipeline and fallback checks for the new reflection gate, full live execution with the captured bindings, and a visual correctness check. No GPU validation of the refreshed build ran during the capture.
 
 ## Provenance and reproduction
 
@@ -85,6 +117,7 @@ converter="$HOME/WinMac/runtime/wine-cx/lib/external/D3DMetal.framework/Versions
 
 sh tools/metal/direct-air/build-exporter.sh
 python3 tools/metal/direct-air/seed.py "$research" "$profile" "$work/seed" "$exporter" "$containers"
+python3 -B tools/metal/direct-air/gather_evidence.py "$research" --cpu-out "$work/cpu"
 
 # Python 3 with llvmlite 0.43.0 and its LLVM 14 typed-pointer bindings
 export PYTHONPATH="$PWD/target/direct-air-offline/py"
@@ -96,10 +129,11 @@ export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
 export WINMAC_HELPER_DXC="$HOME/WinMac/runtime/dxc-d3dmetal"
 export DXC_LIB="$(dirname "$converter")/libdxcompiler.dylib"
 cargo build --offline --release -p winmac --target x86_64-pc-windows-gnullvm
-sh tools/macos/metal-bridge.sh target/metal /opt/homebrew/bin/x86_64-w64-mingw32-gcc
+sh tools/macos/metal-bridge.sh target/metal-direct-air-refresh /opt/homebrew/bin/x86_64-w64-mingw32-gcc
 sh tools/metal/direct-air/smoke.sh "$work"
+# Metal execution and pipeline checks. Run after hardware testing is authorized.
 /usr/bin/python3 -B tools/metal/direct-air/check.py "$work" "$research" \
-  "$PWD/target/metal/x86_64-unix/winmac_metal.so" "$converter" --psos
+  "$PWD/target/metal-direct-air-refresh/x86_64-unix/winmac_metal.so" "$converter" --psos --all-gather
 ```
 
 The offline census is `$work/seed/census.json`, with source graph, original DXIL and library identifiers and historical joins. The screen writes `screen.json` and `screen.csv`; the device probe adds `pso-screen.json`. Refer to `build-exporter.sh` and `census.py --help` for rescanning a captured shader. Supply its captured `Options { … }` text as `--options` and its hash as `--shader`. The generated artifacts remain outside Git.
