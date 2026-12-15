@@ -6059,3 +6059,33 @@ Next — Continue strict native capture then compare both conditions. The narrow
 bash air/scripts/word_audit.sh audit pilot. Prior combination audit complete. See air/raw/word/audit-pilot.log, WORD-READS.md and VIEW-FORMAT.md.
 
 Next — Allow the existing native capture of the other 114 pipelines to finish. Then test the two input conditions and compare with the original assignment of hot slots.
+
+### 2026-12-15 21:19:29 · air · 120 strict word pipelines show nonrepresentative pilot sizes
+python3 air/scripts/word_build.py run native rest. 114 additional archives in air/artifacts/word and HASH/native-repeated-other-both.csv. Combine with six pilot PSOs.
+
+Next — Finish the running two-condition transfer, then audit all results. Prepare a generic pre-DXIL sign-decision prototype in the isolated compiler based on the prior format gains.
+
+### 2026-12-15 21:19:29 · air · Before preparing the isolated SSA prototype
+Retain air/raw/word/rest.log and existing four-arm hosts for the active timing transfer. Prefix and format results are in b443ae6. Keep compilation of other studies away from active device trials.
+
+Next — Inspect live branch records and guard requirements without building during timing. Finish scalar analysis before any further device runs.
+
+### 2026-12-15 21:21:15 · air · Negative transfer on bounded word loading
+python3 air/scripts/word_device.py run device rest lit-uneven late-uneven then run summary panel with the same labels. python3 air/scripts/word_analysis.py run. air/raw/word/{summary.log,effects.csv,analysis.log}. Includes retained pilot for those labels.
+
+Next — Audit all scalar outcomes. Prioritize the pre-DXIL format guard. Revisit bounded reads only with a new direct range proof or independent cost hypothesis.
+
+### 2026-12-15 21:21:16 · replay · Upstream recheck at 21:20 UTC
+Read the 60 recently updated pulls via gh api repos/sahib453/WinMac/pulls with state all, sort updated descending. Inspected full descriptions and file lists for #194, #221, #226 and #227. replay/raw/pr-refresh-2120.tsv and pr-*-2120.{json,tsv}. Literal file targets used after the dynamic redirect guard.
+
+Next — Keep the latest compatible replay on the existing local revision. Continue the private compiler experiment.
+
+### 2026-12-15 21:21:46 · msc · Move the verified format decision before both serializers
+Inspected isolated msc/artifacts/coeff/compiler shader.rs, bitcode.rs Module::term and plan, and the first and last typed choices in the retained SSA. Testing against the committed AIR proof b443ae6. No working runtime edits.
+
+Next — Implement a private opt-in hook with no hash list or per-program slot constants. Require known immutable view snapshots, check both typed handle origins and fall back to the ordinary route for missing or changed evidence. Compare unchanged outputs and retained AIR variants.
+
+### 2026-12-15 21:22:34 · air · Scalar transfer audit complete before the compiler study
+bash air/scripts/word_audit.sh audit. air/raw/word/audit-panel.log and WORD-READS.md include the full join with native bytes and CPU read ranges. Completed without additional GPU measurement.
+
+Next — Implement and test only the guarded sign predicate at WinMac SSA. Use the assigned disposable compiler and keep pointer-load interventions separate.

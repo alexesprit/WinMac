@@ -22,3 +22,4 @@ if [[ $subset == panel ]]; then
     python3 "$j/word_device.py" "$mode" device rest "${labels[@]}"
     python3 "$j/word_device.py" "$mode" summary panel "${labels[@]}"
 fi
+if [[ $subset == panel ]]; then python3 "$j/word_analysis.py" "$mode"; fi

@@ -2423,3 +2423,15 @@
 - **air · All 120 word and split AIR variants verified** Verified seven integer texture reads remain per fully edited program. Both backends add 101 loads in 19 programs and 89 in one. The first 32 bytes of slots 67/95 account for 221184 host reads on 19 lit inputs and 278528 on 19 late inputs, fewer on 0d0e.
 
 - **air · Scalar pilot and combination sources ready for reuse** Verified all pilot checks regenerate including 16 rejections, all five synthetic mains, 72 replay arms and paired trial statistics.
+
+- **air · 120 strict word pipelines show nonrepresentative pilot sizes** Verified all 120 strict reloads. For both edits the median main grows 3648 B MSC and 434 B direct. Only 5 and 6 mains shrink, respectively. Pilot shrank in both routes and cannot stand in for this panel.
+
+- **air · Before preparing the isolated SSA prototype** Source inspection shows heap_handle preserves view_index and annotateHandle, the predicate reads bit 31, and a constant branch can be folded by the existing Module::plan before both serializations.
+
+- **air · Negative transfer on bounded word loading** Verified 2880 planes across 960 arm checks. Preliminary full edit +1.33% MSC and −0.53% direct. Repeated pair alone +1.37 and +0.21%. Direct wins both orders in 23/40 cases, including 13 with larger mains. MSC loses both orders 30/40, including four smaller mains. Do not propagate the raw rewrite as a generic optimization.
+
+- **replay · Upstream recheck at 21:20 UTC** Source review. #194 is the ambient estimate SIMD helper, #221 host BVH allocation reuse, #226 a packed position-copy kernel, #227 a vectorized clear helper. No newer replacement for the selected replay harness or overlap with guarded view branches identified.
+
+- **msc · Move the verified format decision before both serializers** Source. A constant CondBr or direct Br is folded before export and DXIL. The view word is component 0 of rawBufferLoad from t255 space 1, byte position four times the clamped descriptor index. Its root is a user-data CBV extract plus byte bias. Both arms independently identify typed handles.
+
+- **air · Scalar transfer audit complete before the compiler study** Verified all retained results regenerate. The unprofitable full word transform remains an experimental reference.

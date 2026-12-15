@@ -31,3 +31,22 @@ python3 air/scripts/word_probe.py audit device
 **Preliminary.** On 8c99 alone the two frequently read views in isolation cost +1.31% MSC, while the other scalar views alone cost +0.53%. Combined they saved 0.50%. Direct AIR gave −0.67%, −1.15% and −3.22% respectively. All 66 direct paired trials favored the combined edit. The two routes did not run in the same command, so the within-route deltas are more informative than cross-route time ratios.
 
 [Audit](air/scripts/word_audit.sh) with `bash air/scripts/word_audit.sh audit pilot` after the format audit. This also covers the synthetic probe and matched host checks. No fixture edits or device launches occur in audit mode.
+
+## Transfer to all twenty programs
+
+**Verified.** In a four-arm run per compiler with `lit-uneven` and `late-uneven`, all 960 arm checks passed. All 2,880 saved planes matched the CPU. This total includes the first two conditions from the pilot, counted once. [The 120 new libraries](air/raw/word/native-rest.log) including the [pilot](air/raw/word/native-pilot.log) passed strict reload. One program has 33 eligible instead of 37. The CPU traces for all 40 cases bound both frequently read views to the first 32 bytes. For 19 programs, their combined read count rose from 221,184 to 278,528 on the late input. The remaining program used 155,648 and 147,456.
+
+**Preliminary.** Median of 80 ordered effects per row. Both-order counts are out of 40 program/input pairs. Native size deltas refer to 20 programs, relative to the matched integer-format control.
+
+| Path | Pointer reads | Median | Ordered wins | Both faster | Both slower | Median main bytes change |
+|---|---|---:|---:|---:|---:|---:|
+| MSC | Repeated | +1.37% | 11 | 5 | 34 | +3693 |
+| MSC | Other | +0.34% | 33 | 15 | 22 | +1758 |
+| MSC | All eligible | +1.33% | 18 | 8 | 30 | +3648 |
+| Direct | Repeated | +0.21% | 34 | 16 | 22 | +361 |
+| Direct | Other | −0.45% | 53 | 26 | 13 | −87 |
+| Direct | All eligible | −0.53% | 54 | 23 | 9 | +434 |
+
+[Aggregates](air/raw/word/summary-panel-lit-uneven-late-uneven.csv) · [Native and device join](air/raw/word/effects.csv) · [Breakdown](air/raw/word/analysis.log) · [Script](air/scripts/word_analysis.py). The pilot overestimated both gains. With the full change 13 of the 23 both-order direct wins have a larger main. Four of 30 both-order MSC losses have a smaller main. Neither a tiny observed footprint nor the reduced number of texture operations justified this intervention. Retain the original typed accesses. No general buffer rewrite was added.
+
+From `research/` run `bash air/scripts/word_audit.sh audit` to include the full transfer. Replace `audit` with `run` to generate missing controls on a compatible machine with the same local dependencies.

@@ -18,12 +18,12 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 21:17:42 · air — Scalar pilot and combination sources ready for reuse
+- 2026-12-15 21:22:34 · air — Scalar transfer audit complete before the compiler study
+- 2026-12-15 21:21:46 · msc — Move the verified format decision before both serializers
+- 2026-12-15 21:21:16 · replay — Upstream recheck at 21:20 UTC
 - 2026-12-15 21:05:57 · rt — All 16650 synthetic Gather planes reverified after APFS sharing
 - 2026-12-15 20:45:14 · direct — Direct sender and binding controls audited
 - 2026-12-15 20:39:41 · agx — Selector study audited before returning to direct AIR
-- 2026-12-15 14:51:48 · msc — Exit checks complete before returning to AGX
-- 2026-12-15 11:17:57 · replay — Guarded matrix milestone to native image stores
 - 2026-12-14 23:14:08 · report — Performance and ABI comparison recorded
 - 2026-12-14 23:11:18 · inventory — Local decoder and input backups checked
 - 2026-12-14 23:09:14 · architecture — Frontend reuse boundary and upstream comparison
