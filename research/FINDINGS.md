@@ -2583,3 +2583,15 @@
 - **air · Combined specialization audit passed** Verified all recorded specialization results. Audit rechecks local files and raw reports and triggers no new GPU or game work. See SPECIALIZATION.md.
 
 - **air · Specialization report and handoff before upstream check** Verified and documented the different CPU-side lookup histories. No GPU throughput conclusion from these tests.
+
+- **replay · Upstream refresh at 22:40 UTC** Source — main now has frame-generation changes. The affected replay option is unrelated. Matrix, ballot and exchange files match our existing PR 71 descendant. Keep its mask-lighting support. No newly published equivalent of the AIR layout tests found.
+
+- **air · Ten-arm paired timing host built** Verified both private and shared builds. Reused previous guard and timestamp instrumentation. Hypothesis — late keys may avoid the earlier 87df direct regression. Same controls establish order noise.
+
+- **air · Eight-copy timing pilot passed after correcting one expected setting** Verified all ten sampled commands per arm, every resource-key stamp, and 800 final surface comparisons. 87df float/float late was +8.25% MSC, −5.00% direct. Direct duplicate drift −5.46%. Single order inconclusive.
+
+- **air · Full optional-state timing panel does not show a generic gain** Preliminary MSC early −2.45% versus two stocks, late +2.20%, direct early +0.93%, late +2.09%. Median absolute stock-to-stock spread 4.39%/4.70%. No early or late win over the stocks beat duplicate differences in both orders. Direct late versus same-library dynamic improved in all eight 87df orders, regressed in all eight 8a7b orders.
+
+- **air · Balancing all ordered pairs leaves different outcomes on adjacent programs** Verified all 6,400 further surface comparisons. Preliminary direct late vs empty −5.19% on 87df and +9.67% on 8a7b, four of four each sign. Against stock duplicate spread remains material. No justification for broad specialization.
+
+- **air · Timing evidence audited before returning to the FP16 path** Verified 24 timing schedules and gates. Correctness supports a specialization mechanism. CPU and GPU evidence does not support a general rollout.

@@ -18,10 +18,10 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 22:40:25 · air — Specialization report and handoff before upstream check
+- 2026-12-15 22:46:28 · air — Timing evidence audited before returning to the FP16 path
+- 2026-12-15 22:42:03 · replay — Upstream refresh at 22:40 UTC
 - 2026-12-15 22:23:41 · audit — Worktree cleanup complete with verified recovery
 - 2026-12-15 22:01:02 · msc — Mixed-format study audited before AIR specialization work
-- 2026-12-15 21:21:16 · replay — Upstream recheck at 21:20 UTC
 - 2026-12-15 21:05:57 · rt — All 16650 synthetic Gather planes reverified after APFS sharing
 - 2026-12-15 20:45:14 · direct — Direct sender and binding controls audited
 - 2026-12-15 20:39:41 · agx — Selector study audited before returning to direct AIR

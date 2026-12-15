@@ -2,7 +2,7 @@
 
 **Verified on M5 Pro.** One modified library per program and compiler can serve all four view layouts plus a general fallback. A standalone Metal 4 host executed prebuilt packages, including a sparse package with two missing specializations. All **3,200** output hashes and **10,485,760** diagnostic records matched. The fixture uses synthetic, nonuniform inputs with full translated control flow. See [mixed formats](MIXED.md) for eligibility checks and the separate diagnostic binding.
 
-**Preliminary limitation.** A matching archive still cost a median **103 ms** at first exposure to an unseen function key. Previous sub-millisecond results followed other requests for the same keys. Retain ready pipeline states. A missing specialization should lead to the known general path without synchronously generating every alternative. These measurements concern CPU-side creation. GPU throughput requires a separate paired run.
+**Preliminary limitation.** A matching archive still cost a median **103 ms** at first exposure to an unseen function key. Previous sub-millisecond results followed other requests for the same keys. Retain ready pipeline states. A missing specialization should lead to the known general path without synchronously generating every alternative. These measurements concern CPU-side creation. [Paired GPU runs](#does-specialization-pay-for-itself-on-the-gpu) found no general gain.
 
 ## Mechanism and controls
 
@@ -83,3 +83,28 @@ python3 "$a/fc_stats.py" run 87df 8a7b
 ```
 
 The early pilot is separate. [The host](air/src/fc_four.m) takes a mode, library, archive prefix, output directory, shape and a series of `requested:stored` pairs. For a compact synthetic rerun after the binary-init command above, use `python3 air/scripts/fc_metal4.py run PHASE init` for `load`, `script`, `offline` and `deploy` in order. Preserve original logs when retesting. The combined audit and summary are for the recorded trial with its original negative controls and seed.
+
+## Does specialization pay for itself on the GPU?
+
+**Verified.** [The timing host](air/scripts/fc_time.py) loads all states before measuring. Each backend supplies two copies of stock, a compiler-keyed library, and the empty and keyed forms of the optional library. The guard checks the live input words, texture formats and every bound heap. Each command submits eight independent output sets. Readback checks every set against the stock image digests after the final timed trial. All 19,200 texture comparisons passed across the panels.
+
+**Preliminary.** For each trial, divide the measured encoder interval by the geometric mean of the two same-backend stocks. Negative percentages are faster. Report the median change per order, then across the 16 orders per backend. The final column compares keyed and empty variants within the same library.
+
+| Backend | Absolute stock-to-stock change | Early key | Empty | Late key | Late vs empty |
+|---|---:|---:|---:|---:|---:|
+| MSC | 4.39% | −2.45% | +0.34% | +2.20% | −0.14% |
+| Direct | 4.70% | +0.93% | +1.09% | +2.09% | −0.59% |
+
+[Paired summary](air/raw/constant/metal4/timing/summary.csv) · [Order checks](air/raw/constant/metal4/timing/directions.csv). No early or late arm beat stock by more than duplicate drift in both orders for any layout. That is a descriptive control only.
+
+The first design rotated all arms but kept many predecessor relationships fixed. A [second design](air/scripts/fc_balance.py) puts each of the ten arms in each position once and each ordered pair of distinct arms next to one another exactly once per layout. [Results](air/raw/constant/metal4/balanced/summary.csv). Direct late vs empty favored the late key on every 87df layout (median −5.19%) and the opposite on every 8a7b layout (+9.67%). Duplicate drift on 87df reached a median absolute 6.65%. These two programs offer no evidence for enabling this transformation generally.
+
+Recheck the timing files after the main audit. Substitute `run` for `audit` in a new experiment, including the two build steps.
+
+```bash
+python3 air/scripts/fc_time.py audit build
+python3 air/scripts/fc_time.py audit panel 87df 8a7b
+python3 air/scripts/fc_score.py audit
+python3 air/scripts/fc_balance.py audit build
+python3 air/scripts/fc_balance.py audit panel 87df 8a7b
+```

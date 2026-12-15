@@ -6459,3 +6459,33 @@ Next — Finalize the reproduction commands and perform a local source-only comm
 SPECIALIZATION.md links the donor, controls, guarded Metal 4 replay, first-exposure panel and version experiment. air/raw/constant/audit.log is the latest complete audit. git diff --check passed.
 
 Next — Refresh published work. Compare existing dynamic, early and late variants on matched timed Gather fixtures, with production-sized output checks and bounded disk use.
+
+### 2026-12-15 22:42:03 · replay · Upstream refresh at 22:40 UTC
+gh api pulls by update, PRs 193, 71, 45 and 228, frame-replay history and Git blob lists. Compare replay/raw/2240-{head,local}.tsv and 2240-pr193.patch. Current PR 45 is eaf228a. Captured commit list, source diff and review context.
+
+Next — Move back to AIR and measure fixed and late Gather selections, in both orders, after successful pipeline admission.
+
+### 2026-12-15 22:43:26 · air · Ten-arm paired timing host built
+python3 air/scripts/fc_time.py run build. See air/raw/constant/metal4/timing/build.csv and air/src/fc_time*.inc. Use two stock controls, early fixed library, dynamic optional state and late keyed state per compiler. Ten rotations and eight independent output sets with checks for every bound heap.
+
+Next — Run 87df float/float first, including SHA comparisons against the saved reference, then expand if clean.
+
+### 2026-12-15 22:44:07 · air · Eight-copy timing pilot passed after correcting one expected setting
+python3 air/scripts/fc_time.py run probe 87df. GPU execution completed. First read expected the original STUDY_SETS=1 rather than 8. Checked env delta against original and required exactly eight sets. Re-read the same 110 rows without a new dispatch. See time-{probe,fixed}.log.
+
+Next — Run the full 16 schedules, reusing the pilot. Check for sign consistency on order reversal and changes exceeding duplicate differences.
+
+### 2026-12-15 22:44:55 · air · Full optional-state timing panel does not show a generic gain
+python3 air/scripts/fc_time.py run panel 87df 8a7b then fc_score.py run. See air/raw/constant/metal4/timing/{summary,directions,pairs}.csv. Sixteen schedules, ten rotated arms, ten timed trials each, eight dispatched output sets. All 12,800 end-of-run texture comparisons matched.
+
+Next — One bounded order control. Break fixed predecessor relationships with all 90 ordered arm pairs once per layout, retaining identical bindings, timestamp checks and digest verification. Then stop Gather timing and pursue other mechanisms.
+
+### 2026-12-15 22:46:03 · air · Balancing all ordered pairs leaves different outcomes on adjacent programs
+python3 air/scripts/fc_balance.py run build and run panel 87df 8a7b. See air/raw/constant/metal4/balanced/{summary,pairs}.csv. Checked ten Latin-square positions per arm and all 90 non-self ordered pairs exactly once in each timed layout.
+
+Next — Audit timing assets, report the negative result and leave Gather key timings. Reassess generic conversion work using the freshly rebased PR 45 reference.
+
+### 2026-12-15 22:46:28 · air · Timing evidence audited before returning to the FP16 path
+fc_time.py audit panel 87df 8a7b, fc_score.py audit, fc_balance.py audit panel 87df 8a7b. See SPECIALIZATION.md and air/raw/constant/metal4/timing-audit.log. No active experiments.
+
+Next — Check the rebased native FP16 PR and target unresolved observable values or contracts. Continue isolating all new artifacts and avoid expanding old outputs.
