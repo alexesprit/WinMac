@@ -3134,3 +3134,18 @@ Next — Verify a guarded parallel reordering stage and test one clear and one f
 python3 rt/scripts/many_rank.py build (Metal PATH) then run. Compare guarded input and output, full payload, counters and decisions with seed 840912 across width 32, 31, 19. See classification/many/rank/result.csv and rank-data in artifacts.
 
 Next — Share one texture heap for seven stages after checking layout inclusion. Preserve the two different comparison sampler indices and a distinct root table per index.
+
+### 2026-12-15 11:04:31 · rt · One classification feeds seven complete Gather programs
+python3 rt/scripts/many_device.py build then run. One typed list and GPU counter array, 7 indirect active-or-zero dispatches, 2 sampler contracts, 6 treatments per compiler route, one optional shared range clear and writer. Check every command against CPU partitions and compare first and last surfaces to the preassembled references. See rt/raw/classification/many/results.csv.
+
+Next — Control GPU clocks and host readback effects using back-to-back rotated passes with checked bookends. Test column ordering and one deferred writer without host gaps.
+
+### 2026-12-15 11:07:01 · rt · Queued rotations confirm the spatial cost and reject a count-only model
+python3 rt/scripts/many_queue.py build then run. Queue each rotation of 12 without waiting. Snapshot buffers and first/last images in separate GPU commands. See rt/raw/classification/many/burst/results.csv with per-scenario device data.
+
+Next — Record the shared-writer contract, probe disjointness and alias guards, and follow up on generic pass eligibility.
+
+### 2026-12-15 11:10:09 · rt · Classifier milestone and upstream review handoff
+Checked saved CPU partitions, GPU rank guards, isolated and queued encoder results with python3 rt/scripts/many_{model,rank,device,queue}.py audit individually. See CLASSIFICATION.md and REPRODUCE.md.
+
+Next — Refresh upstream research and PRs before selecting the next compiler experiment. Check opportunities for static ownership proofs, physical stores and guarded compiler lowering.

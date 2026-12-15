@@ -1478,3 +1478,20 @@ python3 rt/scripts/class_indirect.py run
 [Graph inventory and hashes](rt/raw/classification/graphs-all.csv), [proof files](rt/raw/classification/relation-full/), [producer timing](rt/raw/classification/producer/device.csv), [paired list](rt/raw/classification/link/results.csv) and [fresh indirect timing](rt/raw/classification/indirect/results.csv) are local. The generated headers, Metal libraries and binary outputs are in `rt/artifacts/classification/`. The paired and indirect drivers reuse `rt/{artifacts,raw}/family/{link,indirect}-*`. Each meta.json records the exact executable, environment additions, shape and comparison order. `stream.bin` stores one full active prefix per row of times.csv in dispatch order.
 
 The matched dispatch controls use `python3 rt/scripts/class_dispatch.py build` followed by `python3 rt/scripts/class_dispatch.py run`. They use the same eight cases for each of six dispatch configurations.
+
+### Multiple active classes
+
+```sh
+# Complete the single-class prerequisites above, including link job 0.
+python3 rt/scripts/many_model.py build run
+python3 rt/scripts/many_rank.py build
+python3 rt/scripts/many_rank.py run
+python3 rt/scripts/many_device.py build
+python3 rt/scripts/many_device.py run
+python3 rt/scripts/many_queue.py build
+python3 rt/scripts/many_queue.py run
+# Offline review only
+for s in model rank device queue; do python3 rt/scripts/many_$s.py audit || break; done
+```
+
+`many_device.py run mixed` and `many_queue.py run mixed` select one near-equal interleaved case. The [multi-class summary](CLASSIFICATION.md#one-classifier-and-seven-consumers) links both tables. Results live in `rt/{raw,artifacts}/classification/many/` with the queued variant in `burst/`. Score each run against the existing checks on the large consumer layout, payload, counter padding, unused list capacity, classifier key sets, original sampler contracts, prior full-grid references, protected memory and original main hashes. All shader records and generated code remain local.

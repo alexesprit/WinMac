@@ -54,3 +54,24 @@ All 48 full-grid pairs favored each optimization. The copy control and variation
 ### Fixed versus indirect control
 
 **Verified negative.** [Class dispatch controls](rt/scripts/class_dispatch.py) use one shared consumer PSO per job. Set the known count on the CPU, supply it in a preset indirect buffer or use the classifier counter. Repeat all three using one encoder with a memory barrier. All 624 commands and 480 final surface checks passed. On the two-entry fixture, split encoders measured 243.04, 244.44 and 242.92 µs for the consumer. On the 18-entry fixture they measured 61.71, 61.79 and 61.75. The initially surprising 240 µs interval occurs with a known count too. [The comparisons](rt/raw/classification/dispatch/results.csv) give no consistent advantage to changing the dispatch interface. Absolute GPU times vary, and the source of that variation is unresolved.
+
+## One classifier and seven consumers
+
+**Verified.** [The seven-consumer harness](rt/scripts/many_device.py) dispatches the intact classifier once and reads seven indirect counts at the assumed argument offsets. The resource *shapes* of ordinal 19 contain those of the other six. The synthetic resources agree on common slots, with distinct static sampler layouts at indices 6 and 7. Class ordinals 0, 1, 2, 16, 17, 18 and 19 write the same ten physical textures. All 32 counters and both complete classifier outputs are compared to the host. Empty classes issue a zero-X indirect dispatch. The [six inputs](rt/src/class_many.hpp) change sampled texture values to control geometry without changing the classifier.
+
+For the shared pass, clear 772,096 bytes once, emit ranges from the seven consumers into one buffer and write both volumes with a single adjacent-X encoder at the end. This requires no output to be consumed in between. In a competing approach, the [rank kernel](rt/src/many_rank.metal) processes seven lists in parallel and feeds the original consumers. A separate test covers 480 class inputs across three extents. Duplicates and bad coordinates copy through unchanged. Oversized counts are reported without writing and require caller rejection before any consumer. In the linked trials each list is bounded by construction. The sorter alone cannot authorize arbitrary indirect draws.
+
+[Reference model](rt/scripts/many_model.py) assigns exactly 1,024 unique tiles and 3,570 distinct column owners to each configuration. The host combines matched source regions from independent full-grid GPU runs. Compare all ten complete surfaces on both warmup and last rotation, including initial poison in unwritten positions. Reconstruct all 12,528 interval records for each split path. [Ordinary runs](rt/raw/classification/many/results.csv) and [queued rotations](rt/raw/classification/many/burst/results.csv) together verified 1,872 complete commands with 13,104 indirect calls, 1,916,928 active input records and 2,880 surface checks. The queued test submits a full rotation before CPU verification, with independent GPU snapshots outside each timed command.
+
+**Preliminary paired medians from the queued test.** Negative is faster. Both input preparation and snapshot copies are outside timing. The reset of both counter headers, classification, all seven indirect dispatches, optional range clear and all optional compute stages are inside timing. Each method was compared with its route's stock shaders. Ordering only large classes uses the experimental threshold of 512 entries and copies all other active lists.
+
+| Spatial distribution | Counts | MSC stock µs | MSC column | MSC ≥512 | MSC split | Direct stock µs | Direct split |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Contiguous rows | 148 + 6 × 146 | 488 | +21% | +12% | −5% | 530 | −11% |
+| Interleaved | 148 + 6 × 146 | 817 | +1% | +2% | −45% | 821 | −37% |
+| Scattered majority | 640 + 6 × 64 | 733 | −16% | −17% | −37% | 718 | −37% |
+| Banded majority | 640 + 6 × 64 | 620 | −28% | −27% | −29% | 618 | −28% |
+| Single | 1,024 | 553 | −49% | −52% | −59% | 621 | −63% |
+| Four classes | 448 + 384 + 128 + 64 | 401 | −5% | 0% | −20% | 395 | −20% |
+
+**Decision.** The strongest option in these inputs is to share a deferred pass across independent classes. Sorting is a smaller intervention if modifying shader code is undesirable, but it did little for the interleaved near-equal lists. The contiguous split result is weak with seven of twelve wins on each route. Interleaved and row cases have matching counts but different tile sets per class. They test distribution, not a pure change in issue order. The [fixed-membership tests](SPARSE.md) isolate issue order. These measurements supply no estimate of the improvement in a captured scene.
