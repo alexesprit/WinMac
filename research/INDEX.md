@@ -1,5 +1,5 @@
 # M5 Pro compiler study
-[Report](REPORT.md) · [Commands](REPRODUCE.md) · [Stock AIR and MatMul](AIR-MATMUL.md) · [Architecture](ARCHITECTURE.md) · [Wave32](WAVE32.md) · [Texture loops](TEXTURES.md)
+[Report](REPORT.md) · [Commands](REPRODUCE.md) · [Wave64 controls](WAVE64.md) · [Stock AIR and MatMul](AIR-MATMUL.md) · [Architecture](ARCHITECTURE.md) · [Wave32](WAVE32.md) · [Texture loops](TEXTURES.md)
 
 [Chronology](PROGRESS.md) · [Evidence](FINDINGS.md) · [Handoff](RESUME.md)
 
@@ -223,3 +223,35 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-15 01:03:04 · air — Typed read and bounded load alternatives in real MSC AIR
 
 - 2026-12-15 01:04:59 · air — Stock AIR and resource milestone audited
+
+- 2026-12-15 01:07:28 · msc — 63 upstream halves cases exported
+
+- 2026-12-15 01:08:33 · msc — Wave64 Metal port locates an unwritten oracle word
+
+- 2026-12-15 01:08:51 · msc — Initial state control clears all upstream halves cases
+
+- 2026-12-15 01:09:46 · msc — Lockstep activation depends on observed cross-wave effects
+
+- 2026-12-15 01:11:38 · msc — Whole-wave VCC divergence isolated before MSC
+
+- 2026-12-15 01:13:53 · msc — AMD branch definition and candidate masks
+
+- 2026-12-15 01:15:08 · msc — Identical GFX with lockstep as a positive control
+
+- 2026-12-15 01:15:47 · msc — Captured VCC candidates narrow to shared-address reads
+
+- 2026-12-15 01:17:45 · msc — Scaled GFX10 branch controls compile
+
+- 2026-12-15 01:18:12 · msc — Lockstep replay under independent group load
+
+- 2026-12-15 01:18:56 · msc — Reverse order weakens the three-slot outlier
+
+- 2026-12-15 01:19:54 · msc — Barrier position and paired trials explain the apparently large slot change
+
+- 2026-12-15 01:21:10 · msc — Wave64 scratch traffic controls
+
+- 2026-12-15 01:21:40 · msc — Synthetic partner-load gain does not transfer to HairOnly
+
+- 2026-12-15 01:22:11 · msc — Single-writer HairOnly and reverse replay
+
+- 2026-12-15 01:24:17 · msc — Wave64 case matrix independently audited

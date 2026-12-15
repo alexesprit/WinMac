@@ -207,3 +207,35 @@
 - **air · Typed read and bounded load alternatives in real MSC AIR** Verified. Half read compiled to identical archived bytes with and without input fences. Bounds-checked pointer preserved all six shapes and five edge comparisons. K1536 179.81→175.10 µs with 12 fences, 168.88→164.50 µs with 4. Longer native code was slightly faster. Texture fence does not prove pointer synchronization. Only for disjoint, resident, aligned nonempty allocations.
 
 - **air · Stock AIR and resource milestone audited** Verified. 309 retained replay reports and 1064 mode records audited including expected exceptions. Stock-library transformation, differential raw outputs, two 65536×4 view tests and eleven panel builds checked. Replays show useful post-processing is possible without emitter modification.
+
+- **msc · 63 upstream halves cases exported** Verified construction only. 23 upstream Rust tests ran with the GPU callback replaced by a fixture writer in a private tree. 63 original GFX10 programs and CPU vectors converted through MSC. Unrooted table CBV at buffer 2 must point to a zero DWORD base. The UAV at DWORD 16 maps to heap slot 2.
+
+- **msc · Wave64 Metal port locates an unwritten oracle word** Verified. 62/63 exact. All 63 archive reloads agree and all checked padding is intact. Exactly 64 differences in halves_062 are lane word 7. Its upstream oracle expects zero but halves_tests.rs::in_halves only stores slots 0..6. DXIL contains seven stores. Distinguish untouched output from computation.
+
+- **msc · Initial state control clears all upstream halves cases** Verified. All 8758 oracle words agree with the correct initial state. The earlier sentinel mismatch is retained. Group sizes 32, 64, 96, 105, 128 include one native Wave32 control and 62 Wave64 runs. These are general cross-lane controls. They do not directly validate the separate lockstep vote pass.
+
+- **msc · Lockstep activation depends on observed cross-wave effects** Source and compilation. Plain single, pair, odd and chain take form, no scratch transform. Adding a conditionally executed cross-half read activates lockstep with 7, 6 and 13 sites on full, partial and acyclic controls. A two-slot cap retained one barrier on the odd cycle.
+
+- **msc · Whole-wave VCC divergence isolated before MSC** Verified GPU. All 80 distinct lockstep executions across 3 shapes match the scalar model and guards. Four ordinary forms fail 8/10 patterns each, 511/640 wrong words per shape. All their words match the independent-per-lane negative control. DXIL branches directly on a lane-local icmp before MSC. No game impact established.
+
+- **msc · AMD branch definition and candidate masks** Source and preliminary. Official XML SOPP 6/7 use VCCZ, intrinsically a scalar test for an all-zero register. 14245 VCC branches in 510/770 recorded shaders. All original EXEC queries returned unknown because branch operands contain only VCC. Four ordinary direct-compare simple skips in three programs need producer and effect classification. No timing or correctness conclusion for captures.
+
+- **msc · Identical GFX with lockstep as a positive control** Verified. All 160 distinct library/input cases correct (28 configurations reference 16 binaries). All GFX byte-identical to corresponding original tests. Odd loop 10→6 or 5 barriers at cap 2 or 3, exact single loop retained both barriers at all budgets. 12-site even chain 24→12. No inference from the counts about speed.
+
+- **msc · Captured VCC candidates narrow to shared-address reads** Source. Three compare operands come from LDS reads at constant byte offsets 0 or 4. The fourth tests a bit of an LDS read at offset 0 in predecessor block 25. The four sites do not establish a varying predicate. Execution reach, aliasing and prior writes would need validation. No claim of a captured defect or basis for forcing a global mode.
+
+- **msc · Scaled GFX10 branch controls compile** Verified compilation. All 8 case families × 3 scratch configurations used form=lockstep. DXIL imports group and thread IDs and computes distinct input and output addresses. Tests cover scalar conditions, narrowed EXEC, nested VCC, loop self-edges and a cross-lane exchange.
+
+- **msc · Lockstep replay under independent group load** Verified GPU. All 432 dispatches passed over 131072 words each plus guards. Preliminary µs at stock exact, two, three slots. Self 129/130/129, pair 169/132/132, chain 430/353/353, forced lane 338/267/153, nested 219/206/193, EXEC 624/552/532. Synthetic, no captured timings.
+
+- **msc · Reverse order weakens the three-slot outlier** Verified. All reversed outputs and guards match the CPU model. Preliminary. Chain 365→299 µs and nested 218→205→193 repeat. Forced exchange 488→402→387 is inconsistent with the prior size of the 2→3 speedup. Do not use the original 153 µs as the expected cost.
+
+- **msc · Barrier position and paired trials explain the apparently large slot change** Verified. All 16 paths match the CPU and guards. Preliminary. Restoring a barrier at any position costs 2.9–4.6% versus three slots without the extra barrier. Raw times change together within a run. Pairing each trial gives force two/stock 0.824 and 0.823, three/stock 0.798 and 0.797, unlike separate medians. Pair and chain improve 22% and 18%, self remains unchanged.
+
+- **msc · Wave64 scratch traffic controls** Verified. All 576 dispatches matched the CPU and guards. Preliminary. Peer loads save 6.4% on chain and 6.9% on the cross-half case. Single lane writers cost 9.7% and 10.5%, respectively. Peer-only loses 2.2% under tested EXEC manipulation. This does not rule out a single-writer requirement for robustness.
+
+- **msc · Synthetic partner-load gain does not transfer to HairOnly** Verified GPU. All 18 image pairs exact. Preliminary. Partner-only full 580.17→598.96 µs and multi 127.52→130.94 µs. Single-writer full 579.17→594.35 and multi 128.00→130.71. Both 581.19→594.63, 127.79→128.38. Synthetic improvements alone give a misleading recommendation here.
+
+- **msc · Single-writer HairOnly and reverse replay** Verified. All images agree across 12 further comparisons. Preliminary. One writer on both sides 633.88→594.50 µs full, 138.60→129.94 multi. Single-writer two-slot vs unmodified DXIL reversed 594.96 vs 629.15, 130.00 vs 137.29. Reverse partner load 598.23 vs 579.77. Prefer the barrier study, reject partner-only as a default.
+
+- **msc · Wave64 case matrix independently audited** Verified. All 339 replay reports and 1124 mode records checked. 63 upstream tests plus the initialization control, 280 unique small-case dispatches across ordinary/forced suites counting each suite separately, 1728 scaled dispatches including ablations, hashes, guards and expected negative controls passed.

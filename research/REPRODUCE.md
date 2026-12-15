@@ -366,3 +366,42 @@ python3 scripts/verify.py
 ```
 
 The [stock audit](scripts/stock_audit.py) checks retained original runs and artifacts. The replay audit also checks fresh manifest directories. Use the [resource table](AIR-MATMUL.md#isolating-resource-costs) to select pairs, e.g. `fmt-combined-read` and `view-bounded-relaxed`. Only run these resource variants with the designated aligned, non-aliasing MatMul fixtures.
+
+## Wave64 control flow and scratch lifetime
+
+Work from the research directory with the earlier AGX probe, replay build, msc/raw/joined.csv and original and two-slot HairOnly libraries present. Use Metal access for conversion as well as execution. The build exports pinned sources to a private tree. The new scripts reuse the upstream Rust test inputs and callbacks and the earlier archive harness. Set PATH for the component tools as above. Use a fresh copy of the raw directories or new labels when repeating timings. The saved verification operates on the named runs.
+
+```bash
+curl -fLsS https://gpuopen.com/download/machine-readable-isa/latest/ -o msc/artifacts/amd-spec.zip
+unzip -p msc/artifacts/amd-spec.zip amdgpu_isa_rdna2.xml >msc/artifacts/amd-rdna2.xml
+shasum -a 256 msc/artifacts/amd-rdna2.xml
+python3 msc/scripts/halves.py build
+python3 msc/scripts/halves.py convert
+python3 msc/scripts/halves_run.py
+python3 msc/scripts/lock.py build
+python3 msc/scripts/lock.py convert
+python3 msc/scripts/lock_run.py
+python3 msc/scripts/vcc_reach.py --build
+python3 msc/scripts/vcc_context.py
+for op in build convert run; do python3 msc/scripts/lock_exact.py "$op"; done
+python3 msc/scripts/lock_scale.py build
+python3 msc/scripts/lock_scale.py convert
+python3 msc/scripts/lock_bench.py lock-scale
+PYTHONPATH=msc/scripts python3 -c 'from lock_bench import *; execute("lock-back",names[::-1],["v3","v2","v0"])'
+for test in lock_positions lock_traffic; do
+  python3 msc/scripts/$test.py build
+  python3 msc/scripts/$test.py run
+done
+python3 msc/scripts/lock_ratios.py
+cases=(full multi center scattered corner edge)
+python3 replay/scripts/run.py hairWriter hair-v2 hair_writer 144 "${cases[@]}"
+python3 replay/scripts/run.py hairPeer hair-v2 hair_peer 144 "${cases[@]}"
+python3 replay/scripts/run.py hairBoth hair-v2 hair_both 144 "${cases[@]}"
+python3 replay/scripts/run.py hairPeerBack hair_peer hair-v2 200 multi full center
+python3 replay/scripts/run.py hairWriterBase A-hair-writer hair_writer 180 multi full center scattered corner edge
+python3 replay/scripts/run.py hairWriterBack hair_writer A-hair 180 center multi full
+agx/scripts/extract replay/artifacts/{A-hair-writer,hair_writer,hair_peer,hair_both}.metallib.archive
+python3 scripts/verify.py
+```
+
+The [Wave64 report](WAVE64.md) identifies the expected negative controls. The exact reference XML from AMD is stored locally. Its SHA-256 is `d671ecbc36543674ab59e9b2feffd56718fd2137e7ad913c314f2e2508b9f4f7`. The public latest URL can change. To add a case, provide a bounded GFX10 program in `msc/src/lock_scale.rs`, an expected result in `msc/src/lock_oracle.h`, and an independent check in `scripts/lock_audit.py`. Keep normal and forced selection separate.

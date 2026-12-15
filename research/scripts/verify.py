@@ -267,3 +267,5 @@ if __name__=='__main__':
 
     from stock_audit import audit as stock_audit
     stock_audit()
+    from lock_audit import check as lock_checks
+    lock_checks()

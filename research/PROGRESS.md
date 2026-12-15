@@ -519,3 +519,83 @@ Next — Integrate the raw output verifier, save reproduction recipes and commit
 python3 scripts/verify.py >air/raw/stock-audit.log. See AIR-MATMUL.md and the new commands in REPRODUCE.md.
 
 Next — Resume Wave64 vote testing, prioritizing scratch lifetime across loops and divergent branches. Keep the aligned resource experiments isolated and defer general binding specialization.
+
+### 2026-12-15 01:07:28 · msc · 63 upstream halves cases exported
+Establish a stock Wave64 control before changing vote lifetime. python3 msc/scripts/halves.py build >msc/raw/halves-build.log 2>&1. python3 msc/scripts/halves.py convert >msc/raw/halves-device.log 2>&1 with GPU access. Initial sandbox device lookup failed before conversion.
+
+Next — Bind the unrooted convention, execute each group with the upstream thread count and compare all words and padding with the saved models.
+
+### 2026-12-15 01:08:33 · msc · Wave64 Metal port locates an unwritten oracle word
+python3 msc/scripts/halves_run.py >msc/raw/halves-run.log 2>&1. Adapt the prior strict archive harness. Compare with the original console outputs at the original group sizes and 0xCC memory initialization.
+
+Next — Check the one discrepant input again with zeroed output and a separate sentinel guard. Then construct explicit lockstep branches.
+
+### 2026-12-15 01:08:51 · msc · Initial state control clears all upstream halves cases
+python3 msc/scripts/halves_run.py zero >msc/raw/halves-zero.log. Only the one discrepant fixture gets a zero-filled output range. The trailing canary remains 0xCC.
+
+Next — Generate looped GFX10 VCC/EXEC/SCC tests that force the actual lockstep plan. Count confirmed vote transformations and validate candidate, stock and model separately.
+
+### 2026-12-15 01:09:46 · msc · Lockstep activation depends on observed cross-wave effects
+python3 msc/scripts/lock.py build 2 >msc/raw/lock-first.log. Emit bounded 64-step GFX10 branch loops with a dynamic SRV, plus an optional lane-32 read on another branch. Inspect last_halves_report and scratch graph.
+
+Next — Check model, including ordinary form. Preserve the inactive forms as controls. Then add a loop self edge and nested diamonds to force collisions.
+
+### 2026-12-15 01:11:38 · msc · Whole-wave VCC divergence isolated before MSC
+python3 msc/scripts/lock.py build then convert, python3 msc/scripts/lock_run.py. msc/raw/lock.csv identifies 12 distinct libraries (reused by hash) × 10 data patterns. Inputs are synthetic nonuniform VCC tests with full EXEC.
+
+Next — Check the AMD reference and classify captured control flow. Force exact selection in the isolated tree as a positive control. Extend collision, self-edge and timing cases.
+
+### 2026-12-15 01:13:53 · msc · AMD branch definition and candidate masks
+curl -fLsS https://gpuopen.com/download/machine-readable-isa/latest/ -o msc/artifacts/amd-spec.zip. Extract amdgpu_isa_rdna2.xml as amd-rdna2.xml (SHA-256 d671ecbc36543674ab59e9b2feffd56718fd2137e7ad913c314f2e2508b9f4f7). python3 msc/scripts/vcc_reach.py --build. msc/raw/vcc-{diag.log,reach.csv,reach.log}.
+
+Next — Resolve producer context for those sites and run the direct one-wave lockstep control on the exact same synthetic code.
+
+### 2026-12-15 01:15:08 · msc · Identical GFX with lockstep as a positive control
+python3 msc/scripts/lock_exact.py build, convert, run. Compare cases after enabling the existing one_wave_exact entry in the disposable copy, retaining the same native words. Inspect msc/raw/lock-exact.csv and msc/raw/lock-exact-build.log.
+
+Next — Characterize four captured sites and collect per-group timings on scaled synthetic patterns.
+
+### 2026-12-15 01:15:47 · msc · Captured VCC candidates narrow to shared-address reads
+python3 msc/scripts/vcc_reach.py >msc/raw/vcc-classified.log and python3 msc/scripts/vcc_context.py. Follow originating SSA values and successor blocks in msc/artifacts/vcc-context.
+
+Next — Use scaled synthetic inputs, exact GFX10 group indexing and a lane-sensitive oracle. Time conditional control and repeat the interference tests under load.
+
+### 2026-12-15 01:17:45 · msc · Scaled GFX10 branch controls compile
+python3 msc/scripts/lock_scale.py build and convert. Preserve 24 source listings in msc/artifacts/halves/fixtures and DXIL/AIR in msc/artifacts/waves.
+
+Next — Compare complete per-lane hash buffers against independent CPU results on the M5 Pro and measure short rotating GPU trials.
+
+### 2026-12-15 01:18:12 · msc · Lockstep replay under independent group load
+python3 msc/scripts/lock_bench.py lock-scale >msc/raw/lock-scale.log 2>&1. 2048×64 threads, 64 loop iterations, eight input families, rolling hash and lane ID, separate UAV, CBV and guard slots. 18 rotating single-dispatch trials, exclude first two per mode for timing.
+
+Next — Reverse trial order and isolate the surprisingly large third-slot effect. Then verify further resource changes against these saved references.
+
+### 2026-12-15 01:18:56 · msc · Reverse order weakens the three-slot outlier
+PYTHONPATH=msc/scripts python3 -c "from lock_bench import *; execute('lock-back',names[::-1],['v3','v2','v0'])". Results msc/raw/lock-back.log and msc/raw/lock-back/.
+
+Next — Test legal barrier placements on the seven-cycle while holding storage size fixed.
+
+### 2026-12-15 01:19:54 · msc · Barrier position and paired trials explain the apparently large slot change
+python3 msc/scripts/lock_positions.py build then run, python3 msc/scripts/lock_ratios.py. For the force cycle remap two-slot collisions to each of seven positions. Keep the same trailing barrier in otherwise collision-free three-slot controls. Compare medians of candidate/reference ratios per round, excluding two initial samples each.
+
+Next — Check conditional single-writer stores and partner-only loads with identical rendezvous counts on both synthetic tests and HairOnly.
+
+### 2026-12-15 01:21:10 · msc · Wave64 scratch traffic controls
+python3 msc/scripts/lock_traffic.py build and run. At fixed two-slot assignments and retained barriers compare the ordinary input, one writer per SIMD32, load peer and reuse local ballot, and both. python3 msc/scripts/lock_ratios.py regenerates ratios.
+
+Next — Check the same substitutions on HairOnly, including cases with only lane-zero decisions. Audit the stored raw outputs and compare reverse timings.
+
+### 2026-12-15 01:21:40 · msc · Synthetic partner-load gain does not transfer to HairOnly
+python3 replay/scripts/run.py hairPeer hair-v2 hair_peer 144 full multi center scattered corner edge, repeat as hairWriter with hair_writer and hairBoth with hair_both. Use the three replay manifests. 145 private store sites, 115 eligible partner loads, leave 30 lane-zero tests alone.
+
+Next — Reverse order for the partner load. Compare both barrier strategies using the same single writer, isolating avoidance of redundant concurrent stores.
+
+### 2026-12-15 01:22:11 · msc · Single-writer HairOnly and reverse replay
+See manifests hairWriterBase, hairWriterBack, hairPeerBack. Rebuild A-hair-writer through lock_traffic.py. agx/scripts/extract replay/artifacts/{A-hair-writer,hair_writer,hair_peer,hair_both}.metallib.archive >msc/raw/lock-hair-native.log.
+
+Next — Audit the exact and ordinary cases, CPU outputs, native sizes and paired raw samples. Save the Wave64 milestone before further native work.
+
+### 2026-12-15 01:24:17 · msc · Wave64 case matrix independently audited
+python3 scripts/verify.py >msc/raw/lock-audit.log. See WAVE64.md and REPRODUCE.md for the pinned inputs, commands and counterexamples.
+
+Next — Switch to native evidence for synchronization and threadgroup reads. Review prior signatures before attempting new substitutions. Preserve the VCC positive control as a diagnostic only.
