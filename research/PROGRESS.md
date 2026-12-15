@@ -3084,3 +3084,23 @@ Next — Validate 102 strict archives and reflection records. Build structural a
 python3 rt/scripts/class_holdout.py reflect. Use the prior family reflection helper, archive reload with fail-on-miss and the feasibility extractor. Retain every binary in rt/artifacts/classification/native, table rt/raw/classification/slots/native.csv.
 
 Next — Check exact list and consumer indices and safely run the classifier with deterministic inputs.
+
+### 2026-12-15 10:42:13 · rt · 34 candidate list address and coordinate relations checked by solver
+python3 rt/scripts/class_relation.py run. Lift the selected integer SSA slice, two typed list reads, dynamic masks and counter expressions to 32-bit bit vectors with Z3. Keep reduced SMT-LIB and hashes in rt/raw/classification/relation and relation.csv.
+
+Next — Preserve unsimplified SMT, test counterexamples to malformed shifts, counters and offsets. Exercise independently generated nonzero list bases and high-half payloads.
+
+### 2026-12-15 10:42:54 · rt · Unreduced solver cases and 100 negative controls
+python3 rt/scripts/class_witness.py run. Preserve 102 independent SMT-LIB jobs, z3 -T:5 results including models, and a negative extra-use trial per class. See rt/raw/classification/relation-full.csv and its sibling folder.
+
+Next — Bound raw, texture and list access under explicit synthetic bindings. Execute original classifiers and compare unordered list membership.
+
+### 2026-12-15 10:45:14 · rt · Checked host classifier with complete synthetic bindings
+python3 rt/scripts/class_model.py build run then audit. Extend the retained whole-program interpreter in an isolated generated copy for lane OR/max, atomic append, 2D dispatch and typed stores. Inputs in rt/src/class_inputs.hpp. Raw host outputs under rt/artifacts/classification/producer.
+
+Next — Dispatch both archived classifiers, preserve per-repeat list order and compare all keys as sets per class, including guards and counter padding.
+
+### 2026-12-15 10:47:25 · rt · 184630 classifier records match the CPU on M5 Pro
+python3 rt/scripts/class_device.py build then run. Reopen the strict archives for both compiler routes. Four measured trials plus warmup for all 15 fixtures. Guard both sides of five buffers. Compare full 32-bit keys unordered in each class, all padding and unused capacity. Preserve rt/raw/classification/producer/{device,order}.csv and 600 output blobs.
+
+Next — Link classifier and consumers with nonzero bases. Compare GPU-generated order against GPU sorting, copy controls and split output. Check the high half of both streams.
