@@ -1113,3 +1113,42 @@ sh "$s/water_audit.sh"
 ```
 
 The private Rust copy includes the stronger retry check. To reproduce the earlier **compile-only** failure on a disposable copy, drop the `self.inner_retry` line from `rt/src/water_proof.inc` before the patch build and run `water_synth.py prepare test`. Expect the retry mutation assertion to fail. Stop that variant there. The original failing log and test are `rt/raw/water/retry-open.log` and `rt/artifacts/water/open-retry.rs`. The model command needs no GPU. Never run the malformed synthetic retry on device.
+
+## Resolve panel
+
+[Report](RESOLVE-PANEL.md) · [All program differences](rt/raw/siblings/complete-effects.csv)
+
+Recheck the local results from `research/` with `sh rt/scripts/sibling_audit.sh`. This reads the retained CPU walks, shaders, responses and archives, and rewrites summaries. A fresh run requires the typed fixture, SSA mask pass and width experiment above. The output roots are `rt/{artifacts,raw}/siblings`. In addition, the combined program generator keeps its 21 new pairs beside the first one in the ignored width folders. Use the same private Rust build and the Metal tools on PATH. Retain the first large panel, which supplies archives for later panels.
+
+```bash
+s=rt/scripts
+for part in first all more
+do
+    python3 "$s/sibling_scan.py" "$part"
+done
+python3 "$s/sibling_cpu.py" build pilot all next
+python3 "$s/sibling_case.py" review build8 dual host
+python3 "$s/sibling_series.py" emit
+air/scripts/py "$s/sibling_series.py" direct
+python3 "$s/sibling_series.py" msc check
+python3 "$s/sibling_early.py" run
+python3 "$s/sibling_sense.py" run
+for kind in u32 early-u32 shared32
+do
+    python3 "$s/sibling_admit.py" run all "$kind" 1
+    python3 "$s/sibling_admit.py" run all "$kind" 256
+done
+python3 "$s/sibling_device.py" run 8c99,6a20,2302,896c u32 1 probe
+python3 "$s/sibling_timer.py"
+python3 "$s/sibling_cache.py"
+for kind in u32 early-u32 shared32
+do
+    for order in a b
+    do
+        python3 "$s/sibling_device.py" run all "$kind" 256 "$order"
+    done
+done
+sh "$s/sibling_audit.sh"
+```
+
+The host-only `all` and `next` tests intentionally keep failed binding attempts. Only the combinations accepted in `sibling_admit.py` go to the Metal runner. The `run-9a6e-u32-256-a` folder records an earlier failed host assertion. Successful timing trials use the `clock-` prefix. The harness checks hashes of the saved build products. Keep the scan, host, archive and measurement sets together.

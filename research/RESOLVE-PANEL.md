@@ -1,0 +1,35 @@
+# Do two Resolve optimizations transfer to other complete programs?
+
+[Reproduction](REPRODUCE.md#resolve-panel) · [Measured effects](rt/raw/siblings/complete-effects.csv) · [Summary](rt/raw/siblings/complete-summary.csv) · [Audit](rt/scripts/sibling_audit.sh) · [Width](WIDTH.md) · [Local masks](SSA-MASK.md)
+
+**Verified.** The same guarded compiler changes run correctly on 22 intact Resolve programs under three CPU-checked synthetic input layouts. This includes the earlier 9a6e workload. Holding the useful work at three light records per lane separates two independent effects. [Width selection](WIDTH.md) helps when texture indices differ. [Local mask traversal](SSA-MASK.md) helps when lanes own different light records and the selected loop executes. Keeping the original lowering available remains important.
+
+**Preliminary.** The table shows medians across programs of paired per-program differences, in GPU µs per 8,192 invocations. A positive value means the variant was faster. Each pair gives forward and reverse-start panels. Combined is the median of each program's percentage reduction relative to its own stock path. These are synthetic tests of input sensitivity.
+
+| Active path | Programs | Compiler | Stock µs | Width saving | Mask saving | Combined reduction |
+|---|---:|---|---:|---:|---:|---:|
+| Later, disjoint triples | 22 | MSC | 127.73 / 127.72 | 7.83 / 7.84 | 14.08 / 13.47 | 16.90 / 17.04% |
+| Later, disjoint triples | 22 | Direct | 128.36 / 128.27 | 7.34 / 7.96 | 13.19 / 13.10 | 16.09 / 16.27% |
+| Earlier, disjoint triples | 15 | MSC | 106.25 / 106.05 | 7.12 / 7.71 | 12.95 / 12.48 | 18.77 / 19.00% |
+| Earlier, disjoint triples | 15 | Direct | 107.39 / 107.08 | 6.91 / 7.36 | 11.84 / 11.37 | 18.20 / 18.24% |
+| Bypasses selected mask loop | 7 | MSC | 113.76 / 113.62 | 7.16 / 7.94 | 0.11 / −0.53 | 6.46 / 6.94% |
+| Bypasses selected mask loop | 7 | Direct | 115.51 / 115.52 | 7.62 / 7.23 | 0.64 / −0.38 | 6.78 / 6.64% |
+| Later, same triple | 22 | MSC | 114.01 / 114.04 | 7.64 / 7.86 | 0.25 / −0.15 | 7.12 / 7.14% |
+| Later, same triple | 22 | Direct | 115.83 / 115.16 | 7.50 / 7.90 | 0.16 / 0.04 | 6.76 / 6.82% |
+
+The width-only and mask-only changes both improved every active disjoint case on both routes in both orders. The mask-only effect was small and changed sign across many shared and bypass tests. On all these inputs the late width selector visits 32 different textures per SIMD group. The [one-texture test](WIDTH.md) found little opportunity there.
+
+## What the test covers
+
+**Verified artifacts.** The 22 hashes account for 3.2921 ms of 11.7076 ms when summing the individually rounded entries in the [retained profile table](rt/raw/series.csv), about 28% of that Resolve subset. The original aggregate is 11.7073 ms. The historical profile used isolated encoders. It gives no probability for any synthetic layout. No performance estimate for a scene follows.
+
+- [The scan](rt/scripts/sibling_scan.py) reused the full typed CPU interpreter. Eleven programs had its original sampler extent and compiled. Thirteen more compiled after separating the static sampler count from the root parameter list. Two of the resulting 24 lacked an important input binding. The others passed. Rejections include zero static samplers, unsupported thread-ID and sampler forms, high register counts and different output layouts. This is a limit of the host harness.
+- [The binding check](rt/scripts/sibling_case.py) found three recipes. Six use buffer 97 byte offset 4 for the early width selector. Sixteen require offset 8. Four of those use the original comparison sampler and depth texture. Twelve use two depth textures at 109 and 172, comparison sampler indices 3 and 0, and an ordinary sampler for the dynamic table. Both profiles use the same 48-byte root structure. A wrong selector first tried a height-one view on the 2D placeholder. The checker rejected that layout before any GPU command.
+- [The host checks](rt/scripts/sibling_admit.py) compare four policies on the original graph at 32 and 8,192 lanes. They predict active masks, record order, both descriptor retry sequences and write locations. They require all live handle ranges to agree, active resource types and accesses to fit the fixture, the selected header counts to match, and the two typed output buffers and guard image to match exactly. The width-only CPU policy changes only the width selector. In CPU filenames `direct` refers to per-lane width. In GPU filenames `direct` denotes the direct AIR backend.
+- [A single control word](rt/scripts/sibling_early.py) at byte 84 of record zero in slot 52 sets 2.0 for the earlier path. In 2302, this satisfies the comparison to a saturated value at b251. All 37 structurally selected loops across the 22 programs are exercised in the two paths together. Measured profiles visit 272–391 blocks per program. Many branches remain untested.
+- [The compiler](rt/scripts/sibling_series.py) reused three existing settings. The fourth applies both guards. [66 stage checks](rt/raw/siblings/intrinsics.csv) show one further first-lane call and two reductions removed per selected mask site beyond width alone, in DXIL, MSC AIR and direct AIR. Both backends still consume WinMac's translation of the original program. There is no independent whole-program MSL oracle.
+- [The GPU runner](rt/scripts/sibling_device.py) keeps the same 32 × 1 × 1 shape, typed buffer heap, sampler table and input file for all eight variants in a panel. It uses strict archive reloads, first from a freshly serialized copy and then from [the same verified archives](rt/src/sibling_reload.inc) for other runs. A first attempt exceeded the previous host's six-library and 48-interval limits before dispatch. The new host uses six rotating rounds of eight libraries, with three warm-ups per library. Each of 6,336 ordered timestamp intervals covers eight dispatches to different outputs, divided by eight. Separate final dispatches snapshot all eight copies plus the guard image per variant. The timing data does not include fixture upload or pipeline creation.
+
+**Verified sensitivity.** In all 176 first-order comparisons, changing disjoint triples to one shared triple changed 7,168 words in view 292 and none in 290. All agreed with the CPU. The stock mask lane visits fell from 196,608 to 24,576. Local traversal performs 24,576 on both. Three distinct reference hashes occur on the later path. [CPU intensity and empty-cell controls](rt/raw/siblings/sensitivity.csv) changed 32 of 32 words in all tested one-group cases. Even the seven bypass controls respond to lighting. In 9a6e another unselected loop contains three nested first-lane operations. Blindly changing which lanes execute them could change results.
+
+**Open.** These inputs establish path-specific correctness against a simulator of WinMac's lowered semantics. They do not establish console equivalence or the downstream convergence of arbitrary programs. The same records, constants and mask layouts recur across many closely related variants. The programs should not be treated as independent samples of real frame behavior.

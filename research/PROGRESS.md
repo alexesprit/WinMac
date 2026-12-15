@@ -2314,3 +2314,108 @@ Next — Finalize the width milestone and investigate coverage on distinct compl
 sh rt/scripts/water_audit.sh and WIDTH.md, REPRODUCE.md#texture-width. Recomputed all CPU admissions, stage, output, clock and edge checks.
 
 Next — Port the admission runner to another intact Resolve graph, starting from the other 70-read candidates. Keep all executable tests behind CPU checks.
+
+### 2026-12-15 07:53:08 · rt · Other intact graphs need distinct layouts
+python3 rt/scripts/sibling_scan.py first. Reuse typed CPU bytecode builder for all five 70-read Resolve candidates. No GPU submission.
+
+Next — Survey all other retained Resolve programs. Diagnose incompatible static and dynamic layouts. Try validated CPU input transfer first.
+
+### 2026-12-15 07:53:55 · rt · Static sampler counts split otherwise compatible root layouts
+python3 rt/scripts/sibling_scan.py all tests the remaining 119. Compare layout lines to direct/scripts/rt_air.py.
+
+Next — Separate root signature from sampler extent. Require the bound table and every active access to fit before GPU use. First reuse the two near neighbors.
+
+### 2026-12-15 07:54:52 · rt · Typed scanner finds a 24-program set
+python3 rt/scripts/sibling_scan.py more. Match the actual root signature separately from the static sampler extent.
+
+Next — Construct a CPU-only runner with per-graph IDs from the scans and dynamic checks on all view and sampler selections. Use the same typed Metal host only if these pass.
+
+### 2026-12-15 07:55:48 · rt · One-group CPU pilot reaches both other 70-read programs
+python3 rt/scripts/sibling_cpu.py build pilot. Reuse typed host bytecode and walk.cpp, pass selected sites from the two scans and validate all executed descriptor types.
+
+Next — Extend to 22 compatible slot sets. Check predicted visits, typed writes, guarded alternatives and entry layouts.
+
+### 2026-12-15 07:56:22 · rt · Unchanged input fails early type checks on sixteen programs
+python3 rt/scripts/sibling_cpu.py all. Follow the failing 1D handle back to its selector in 2302 and 6a20, then compare read sites in CPU logs.
+
+Next — Test moving the synthetic first width index from word 1 to 2. Keep all failed logs, no device execution yet.
+
+### 2026-12-15 07:56:46 · rt · Changed selector offset recovered four more programs
+python3 rt/scripts/sibling_cpu.py next. Change buffer 97 word 2 on the 16 refused programs. Inspect sampleCmpLevelZero via Resolve.slots.
+
+Next — Adapt the private eight-sampler host profile, bind comparisons only where the compiler declares them and use an ordinary dynamic sampler. Require checks again.
+
+### 2026-12-15 07:57:45 · rt · All 22 candidate paths now complete one host group
+python3 rt/scripts/sibling_case.py review build8 dual host. Validate annotated sampler uses and depth classes, use static 0 and 3 for comparisons, dynamic entries copy the ordinary sampler in 1.
+
+Next — Independently predict projected masks and retry histories. Compare all four simulated policies per program, then dispatch small native checks.
+
+### 2026-12-15 07:58:28 · rt · Twenty-two one-group host admissions
+python3 rt/scripts/sibling_admit.py run all u32 1. Compare original, width-only, local-only, both. Leave the distinct scalar query untouched. Check live handles, repeated visits, output ownership, typed buffer pairs and guard image.
+
+Next — Start larger CPU checks. Build combined products from the guarded compiler and run the three representative profiles first.
+
+### 2026-12-15 07:59:49 · msc · Combined compiler products for twenty-two programs
+python3 rt/scripts/sibling_series.py emit, air/scripts/py rt/scripts/sibling_series.py direct, python3 rt/scripts/sibling_series.py msc check. Reuse width-only and local-only controls.
+
+Next — Run eight compiler libraries per admitted program. The larger CPU admissions are in progress.
+
+### 2026-12-15 08:00:37 · rt · Eight-thousand-lane admission across 22 programs
+python3 rt/scripts/sibling_admit.py run all u32 256. Cross-check only the first width selector as in compiler code. All paths record ordered cell visits and every late read.
+
+Next — Follow small device profiles, then compare full dispatches in rotating order.
+
+### 2026-12-15 08:01:14 · rt · Three resource profiles pass initial GPU controls
+python3 rt/scripts/sibling_device.py run 8c99,6a20,2302,896c u32 1 probe. Compare MSC and direct at all four settings. Strict reload, saved outputs and independent CPU.
+
+Next — Run larger rotating comparisons across all 22. First earlier mask is 39 control edges from the current path. Inspect its input predicate without modifying device code.
+
+### 2026-12-15 08:02:25 · rt · Original timing host declines eight simultaneous libraries
+python3 rt/scripts/sibling_device.py run all u32 256 a initially used 9 rounds. See rt/raw/siblings/clock-a.log and run-9a6e-u32-256-a/device.log.
+
+Next — Use six rotating rounds in a private eight-library copy, add per-path image snapshots and keep the 48 interval cap.
+
+### 2026-12-15 08:03:16 · rt · Found an input that executes the earlier traversal
+Follow the predecessor CFG to b251 in 2302 and inspect v9152. Three necessary conditions include an ordered greater-than compare to a saturated float. Test 2.0 at record-zero byte 84 in buffer 52 via sibling_cpu.scenario early-u32.
+
+Next — Quantify coverage on all profiles, check any missing late queries, then independently validate both sites on device.
+
+### 2026-12-15 08:04:05 · rt · Earlier path provides both positive and placebo controls
+python3 rt/scripts/sibling_early.py run. Use identical late width queries along both control paths. Inspect mask header counts.
+
+Next — Admit all early profiles with the exact width and computed mask visit model. Reuse the archive from panel a for subsequent runs.
+
+### 2026-12-15 08:05:51 · rt · Earlier branch confirmed across the larger dispatches
+python3 rt/scripts/sibling_admit.py run all early-u32 1 and 256. For two-site candidates permit only the first eligible site to run. For the others expect no visits to a selected loop.
+
+Next — Check sensitivity to light selection as a separate test.
+
+### 2026-12-15 08:05:51 · rt · Inactive selected masks do not imply inactive lighting
+python3 rt/scripts/sibling_sense.py run. Test shared triples, empty cells and eight-unit intensity in 132 CPU controls. Inspect both outputs.
+
+Next — Confirm device sensitivity at fixed load and locate unselected traversals with the same behavior. Warm archive reader built for later measurements. First GPU panel active.
+
+### 2026-12-15 08:07:22 · rt · All 176 strict program configurations pass the first large panel
+python3 rt/scripts/sibling_timer.py then python3 rt/scripts/sibling_device.py run all u32 256 a. Six rotating rounds of eight dispatches per point, one snapshot for each of eight copies and guard per library.
+
+Next — Strictly reopen identical archives for reverse order, earlier path with seven inactive controls and shared triples. Shared-triple CPU passes underway.
+
+### 2026-12-15 08:08:09 · rt · Shared triples retain all useful visits
+python3 rt/scripts/sibling_admit.py run all shared32 1 and 256. All eight cells now store 7, so there are still three useful bits per lane.
+
+Next — Cross-check the measured comparisons including the bypass and shared controls. Probe nested first-lane dependencies in the bypassed loop on 9a6e.
+
+### 2026-12-15 08:08:48 · rt · Reverse and early panels separate active and inactive loops
+python3 rt/scripts/sibling_cache.py then sibling_device.py run all u32 256 b and run all early-u32 256 a then b. python3 rt/scripts/sibling_summary.py review u32 early-u32. Reopen archives from the first panel, fail on miss and compare each body.
+
+Next — Compare shared triples and audit every program and snapshot. Begin host-only tests of the three nested selections in an earlier non-selected loop.
+
+### 2026-12-15 08:09:55 · rt · Shared bits eliminate almost all local-mask benefit
+python3 rt/scripts/sibling_device.py run all shared32 256 a then b. python3 rt/scripts/sibling_summary.py review. Check cached archive identities and compare view 292.
+
+Next — Finish the stored-data audit and commit the multi-program milestone. Keep the three inner first-lane calls in b516 as the next candidate.
+
+### 2026-12-15 08:11:28 · rt · Multi-program Resolve experiment audited
+sh rt/scripts/sibling_audit.sh. See RESOLVE-PANEL.md and REPRODUCE.md#resolve-panel. Host bytecode, 48-interval panels, cached PSOs, snapshots and rejections under rt/{artifacts,raw}/siblings.
+
+Next — Next investigate the three nested first-lane values in b516 reached through b488 on early 9a6e. Inputs depend on the traversal bit, fixed root 73 and outer counter. Never assume first-lane is pure without proving its argument is uniform at the original use.

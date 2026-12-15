@@ -925,3 +925,45 @@
 - **agx · One fewer backward distance in all 248 Resolve pairs** Verified candidates. Stock synthetic mains contain one backward distance, 336–342 bytes, all other routes none. For 124 Resolve programs on both backends, exactly one fewer each. Previous spans identical in 112 MSC and 107 direct pairs. A fitted last-site screen has 338–350 byte spans, no transfer guarantee. See rt/raw/water/*edges*.csv.
 
 - **rt · Width investigation audited and documented** Verified saved artifacts and all tests passed. Strong synthetic index dependence. Unknown real input distribution. Runs are archived locally under rt/raw/water and rt/artifacts/water.
+
+- **rt · Other intact graphs need distinct layouts** Verified original bytecode reproducible. 8c99 and 6c86 compile with a few different static bindings. 4799 and 77af fail the existing host compiler. See rt/raw/siblings/initial.csv.
+
+- **rt · Static sampler counts split otherwise compatible root layouts** Verified 11 total host compiles including the focus. 96 exact-layout refusals differ in the static sampler count. Eight did not bind slot 294, two used a different kind there, six had a nonconstant sampler, one used an unsupported host op.
+
+- **rt · Typed scanner finds a 24-program set** Verified 13 additional compilable host programs with eight static samplers. 22 use zero static samplers. 24 total compiled including the original. Two differ at required inputs 97 or 275. Other failures include thread IDs, high operand counts, output layout and sampler forms.
+
+- **rt · One-group CPU pilot reaches both other 70-read programs** Verified 8c99, 6c86 and the original complete one-group execution. 369, 391 and 367 blocks visited. No out-of-range, nonuniformity or nonfinite comparison errors. No GPU yet.
+
+- **rt · Unchanged input fails early type checks on sixteen programs** Verified six matching host executions including 9a6e. Sixteen stop at a 1D handle to the existing 2D placeholder in slot 0. The two traced selectors use byte offset 8 in buffer 97. The original uses offset 4.
+
+- **rt · Changed selector offset recovered four more programs** Verified four additional CPU passes. The other twelve all use eight static samplers. Additional comparison at depth slot 172 uses fixed sampler 0. Slot 109 now needs sampler 3. Original six-sampler paths need only depth 109 and sampler 1.
+
+- **rt · All 22 candidate paths now complete one host group** Verified twelve additional runs. Last traversal site active on all 22, earlier site skipped in all fifteen two-site programs. View 292 has three different CPU reference hashes across the set. No GPU results yet.
+
+- **rt · Twenty-two one-group host admissions** Verified 88 CPU runs match predicted lane masks and all three expected buffers. Data in rt/raw/siblings/admit-all-u32-1.csv. Three output groups. No GPU dispatch yet.
+
+- **msc · Combined compiler products for twenty-two programs** Verified 66 matched DXIL and AIR deltas. Beyond width, an extra first and two OR reductions per matched guard disappear. All other named counts agree. rt/raw/siblings/{products,intrinsics}.csv.
+
+- **rt · Eight-thousand-lane admission across 22 programs** Verified all 88 runs. 196608 stock mask lane probes and 135168 width lane visits per program. Four policies agree on addresses, exact values, descriptor ranges and guards. rt/raw/siblings/admit-all-u32-256.csv.
+
+- **rt · Three resource profiles pass initial GPU controls** Verified 32 complete kernel executions and repeat checks covering all three CPU output groups on M5 Pro. All bit-exact. rt/raw/siblings/probe.log.
+
+- **rt · Original timing host declines eight simultaneous libraries** Verified negative. The typed timing harness limits samples to 48 and libraries to six. The first host stopped before execution after loading 8 PSOs. No timing data from this attempt.
+
+- **rt · Found an input that executes the earlier traversal** Verified host transition on 2302, 896c and 6a20. The earlier of the two mask sites becomes active. No SSA edits or binding changes. CPU visits 272, 274 and 288 blocks respectively. Timing panel a is in progress.
+
+- **rt · Earlier path provides both positive and placebo controls** Verified earlier site reached for all fifteen two-site graphs. No selected site runs on the seven single-site graphs on this branch. The same view 292 hash occurs in every program. Useful for cost controls, needs a separate output-sensitivity check.
+
+- **rt · Earlier branch confirmed across the larger dispatches** Verified 176 CPU admissions including controls. All 22 programs still reach the late width query on every lane. All expected hashes agree.
+
+- **rt · Inactive selected masks do not imply inactive lighting** Verified in all 44 base cases including the seven inactive controls, sharing the first triple changes 28 of 32 words on 292. Empty and intensity controls each change all 32. Output 290 unchanged. Suggests another active traversal even in the controls.
+
+- **rt · All 176 strict program configurations pass the first large panel** Verified 22 programs by 8 compiler products at 8192 lanes. Both buffers and guard exact, all 1056 intervals ordered. Preliminary median stock-to-combined reduction across programs 16.90% MSC and 16.09% direct. rt/raw/siblings/device-all-u32-256-a.csv.
+
+- **rt · Shared triples retain all useful visits** Verified all four policies on 22 programs and both sizes. 24576 mask probes in each large dispatch, unchanged width count. Clock panel b reused the original PSOs via strict archive lookup.
+
+- **rt · Reverse and early panels separate active and inactive loops** Verified all snapshots exact across both runs on both paths. Preliminary late combined median reductions 16.90/17.04% MSC and 16.09/16.27% direct. Early 15 programs 18.77/19.00% MSC, 18.20/18.24% direct. Seven controls show inconsistent sub-microsecond median local savings, preserved 7–8 µs width effect.
+
+- **rt · Shared bits eliminate almost all local-mask benefit** Verified 176 matched snapshot pairs change 7168 output words each. No CPU or guard errors. Same three useful bits per lane. Preliminary shared median mask saving −0.15 to +0.25 µs across both backends and orders. Width 7.49 to 7.90 µs. Review log in progress.
+
+- **rt · Multi-program Resolve experiment audited** Verified 6336 ordered intervals across 132 panels and 176 distinct path keys. All outputs and guards correct. The 22 hashes account for 28.1% of the rounded historical Resolve family weights, without a scene-level prediction.
