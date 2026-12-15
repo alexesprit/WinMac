@@ -1,0 +1,61 @@
+#!/bin/bash
+# Manual launcher for the experiment. All runtime writes stay in the supplied folder.
+set -euo pipefail
+umask 077
+repo=$(cd "$(dirname "$0")/../../.." && pwd)
+mode=${1:?capture, baseline, validated or experimental}
+work=${2:?supply the private experiment folder used by seed.py}
+exe=${3:?supply the absolute path to your game executable}
+case "$work" in /*) ;; *) echo "Use an absolute path for the experiment folder" >&2; exit 2;; esac
+case "$exe" in /*) ;; *) echo "Use the executable's absolute macOS path" >&2; exit 2;; esac
+[ -f "$exe" ] || { echo "Game executable not found" >&2; exit 2; }
+mkdir -p "$work"
+work=$(cd "$work" && pwd)
+if [[ "$work/" == "$repo/"* ]]; then
+    echo "The experiment folder holds game-derived data and belongs outside this checkout" >&2
+    exit 2
+fi
+
+case "$mode" in
+    baseline|capture) export WINMAC_DIRECT_AIR=0 ;;
+    validated|experimental)
+        test -s "$work/seed/manifest-v1.json"
+        export WINMAC_DIRECT_AIR="$mode" WINMAC_DIRECT_AIR_DIR="$work/seed"
+        ;;
+    *) echo "Expected capture, baseline, validated or experimental" >&2; exit 2 ;;
+esac
+test -x "$repo/target/metal/x86_64-unix/winmac_metal.so"
+test -s "$repo/target/metal/x86_64-windows/winmac_metal.dll"
+runtime="${WINMAC_EXPERIMENT_INSTALL:-$HOME/WinMac}"
+export WINE="$runtime/runtime/wine-cx/bin/wine"
+export WINEPREFIX="$work/prefix"
+test -x "$WINE"
+mkdir -p "$work/cache" "$work/metal-cache" "$work/data" "$work/tmp"
+if [ ! -f "$WINEPREFIX/system.reg" ]; then
+    cp -cR "$runtime/prefixes/play" "$WINEPREFIX"
+fi
+
+winpath() { printf 'Z:'; printf '%s' "$1" | tr / '\\'; }
+run=$(mktemp -d "$work/$mode.XXXXXX")
+export TMPDIR="$work/tmp"
+export CARGO_TARGET_DIR="$repo/target" CARGO_NET_OFFLINE=true
+export WINMAC_CONFIG="$(winpath "$runtime/config.toml")"
+export WINMAC_GAME_DIR="$(winpath "$(dirname "$exe")")"
+export WINMAC_CACHE_DIR="$(winpath "$work/cache")"
+export WINMAC_METAL_CACHE="$work/metal-cache"
+export WINMAC_DATA_DIR="$(winpath "$work/data")"
+export WINMAC_MSC_LIB="$runtime/runtime/wine-cx/lib/external/D3DMetal.framework/Versions/A/Resources/libmetalirconverter.dylib"
+export WINMAC_PREWARM=0 WINMAC_LOG=info WINMAC_GPU=metal WINMAC_METAL=0 BRIDGE_DIR=metal
+export WINMAC_METAL_DLL="$(winpath "$repo/target/metal/x86_64-windows/winmac_metal.dll")"
+export WINMAC_HELPER_DXC="$runtime/runtime/dxc-d3dmetal"
+export DXC_LIB="$(dirname "$WINMAC_MSC_LIB")/libdxcompiler.dylib"
+export WINMAC_WORKLOAD_STATS=1
+if [[ "$mode" == capture ]]; then
+    export WINMAC_SHADER_WORKLOAD="$(winpath "$run")"
+    export WINMAC_METAL_GPU_TIMES=2 WINMAC_METAL_GPU_TIMES_ROWS=2048
+    export WINMAC_PROGRAM_NAMES=1
+fi
+export RAYS=${RAYS:-1}
+printf 'Log %s/game.log\n' "$run"
+cd "$repo"
+exec tools/macos/repro-native.sh "$exe" > "$run/game.log" 2>&1

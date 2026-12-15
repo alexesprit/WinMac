@@ -6337,7 +6337,7 @@ static NTSTATUS submit(void *p)
                         shadowEncode(commands, compute, OBJ(o[0]), OBJ(o[1]), vertical)) break;
                 }
                 workload_add(workload, o[0], 0, 1);
-                if (air_enabled && objc_getAssociatedObject(OBJ(o[0]), &air_shader_key)) air_direct++;
+                if (air_enabled && o[5] && o[6] && o[7] && objc_getAssociatedObject(OBJ(o[0]), &air_shader_key)) air_direct++;
                 [compute dispatchThreadgroups:MTLSizeMake(o[5], o[6], o[7])
                         threadsPerThreadgroup:MTLSizeMake(o[8], o[9], o[10])];
                 break;
