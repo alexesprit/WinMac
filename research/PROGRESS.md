@@ -1159,3 +1159,63 @@ Next — Document typed reader qualification and guard results as a milestone. T
 Rechecked reader_test native, readers check, binding guard output and strict archive accounting. Report in READERS.md and reproducible commands in REPRODUCE.md.
 
 Next — Move to the smaller 8×8 split-wave LDS barriers. First identify which WinMac lowering inserted them. Prove domains of writes and reads before testing a controlled reduction on a copy.
+
+### 2026-12-15 03:23:54 · msc · Trace split-wave decisions in the source CFG
+python3 msc/scripts/phase_build.py build trace. The private lowerer records all DS sites, source offsets, block exits, alignment with split_wave_barriers and convergence. Re-emitted SRV DXIL matches byte for byte. See msc/raw/phase{0,1,2}.txt.
+
+Next — Switch to AIR. Check the actual read/write address functions across 64 lanes × four inner iterations, verify epochs and then ablate intermediate barriers and placement independently.
+
+### 2026-12-15 03:25:13 · air · Exhaustive address and path model for one 8×8 tile
+python3 air/scripts/phase_ir.py. Evaluate the actual typed AIR address and conditional store guards for each local ID, both induction phis and four trips. Explore every branch choice between the first barrier and the read-only loop. Retain air/raw/phase-{1,2}-addresses.csv.
+
+Next — Ablate seven between-write barriers and the inner repeated placement separately. Apply the existing selector only to the effect-free inner body. Compare full matrices, multiple K tiles and negatives.
+
+### 2026-12-15 03:25:55 · air · Barrier minimization did not transfer the unroll win
+python3 air/scripts/phase_lds.py build then phase phase-rev. One arm removes the seven between-store barriers. Another places the ninth in the preheader. Combine both and optionally hint factor two or four. 11 rotated trials × 48 dispatches.
+
+Next — Validate multi-K overwrite and second segment. Check candidate native loop spans and count hardware barrier windows. Determine whether work per group affects unrolling.
+
+### 2026-12-15 03:26:21 · air · Many-tile and native checks of phase experiments
+python3 air/scripts/phase_extra.py native phase-k phase-check. Compare arrays for 1,920 chained and stress probes plus 36 more K trials. K28 to K520, including second and third segments and a skipped slice. See replay/raw/shapes/phase-k/medians.csv, phase-check/checked.json and air/raw/phase-native.csv.
+
+Next — Use the exhaustive address check to test all 48 LDS guards, going beyond the previous ten. Separate cleanup alone and format-qualified narrowing. Do not pursue generalization if the hardware gain is absent.
+
+### 2026-12-15 03:27:51 · air · Removing all 48 proven LDS checks changes the result
+python3 air/scripts/phase_bounds.py build, then bounds bounds-rev. Verify 16 store guards at 64 coordinates and 32 read guards over 256 coordinate/iteration pairs per guard. Compare a cleanup-only control, all 48 guards, format tests, clamps and combinations. See replay/raw/shapes/bounds{,-rev}/.
+
+Next — Develop a conservative generic finite-domain proof using physical group dimensions and exact loop induction. Keep original barriers and format handling. Test original tagged MatMul across all three layouts, larger K and negative cases.
+
+### 2026-12-15 03:29:31 · air · Conservative partial evaluation at fixed group geometry
+python3 air/scripts/lds_bench.py build after direct setup. lds.py obtains the local-id parameter from AIR metadata and bounds constant-increment self-loop phis. Enumerate modular integer domains with independent operands, refuse unknowns, unsafe shift flags and large domains. Fold only universally true unsigned bounds.
+
+Next — Check actual GPU medians and use adversarial inputs to test rejection of out-of-range addresses, induction edge errors and unsupported arithmetic. Compare native spans.
+
+### 2026-12-15 03:32:00 · air · Full range proof on the original shaders
+python3 air/scripts/lds_bench.py lds lds-rev lds-wide lds-wide-rev native. Compare raw, tagged and SRV, holding all barriers fixed. Timings in replay/raw/shapes/lds*/medians.csv. Native spans in air/raw/lds-native.csv.
+
+Next — Test malformed induction, out of bounds and device negatives. Then implement pre-DXIL if feasible.
+
+### 2026-12-15 03:33:48 · air · Synthetic range and refusal tests
+air/scripts/py air/scripts/lds_test.py test. Enumerate 675 fixed-seed finite sequences of eq, uge and ugt loops. Exercise undefined and wraparound inputs, branch orientation, OR vs AND exits, flag misuse and invalid metadata. Preserve AIR and four synthetic libraries under air/artifacts/lds.
+
+Next — Run the original and specialized GPU probes and a wrong-shape control.
+
+### 2026-12-15 03:34:05 · air · Device counterexample to total-thread specialization
+Build air/src/lds.m and run air/artifacts/lds/probe. air/scripts/py air/scripts/lds_test.py check. Record address predicates for 8×8, 16×4 and a deliberately mismatched specialization with no indirect access. Each strict archive stored under air/artifacts/lds.
+
+Next — Measure the larger aligned PR58 dispatches. Compare strongest source and AIR stacks.
+
+### 2026-12-15 03:35:00 · air · Aligned K up to 1,536 with all 48 checks accounted for
+python3 air/scripts/lds_bench.py aligned. Reuse run_scoped.py and STUDY_DIRECT for lds-view, lds-scope, lds-tag and lds-srv, 64 samples on six CPU-reference and optionally five differential PR58 fixtures.
+
+Next — Control the pointer baseline drift and isolate range vs cleanup vs loop hint.
+
+### 2026-12-15 03:36:22 · air · Control baseline drift and isolate the loop hint
+Reverse six-fixture order and the pointer pair. Add comparisons of hint only, tagged + range only, and SRV + range only. 80 samples. python3 scripts/verify.py recomputed all library hashes, output comparisons and samples. See replay/raw/summary.csv labels lds-*.
+
+Next — Document the AIR phase and range results and switch to source-level transfer.
+
+### 2026-12-15 03:36:29 · air · Threadgroup proof milestone saved
+See LDS.md, linked commands and raw audits. All experimental sources are isolated.
+
+Next — Move to the copied Rust emitter. Verify disabled output identity, native equivalence, coverage and GPU timing before considering any recommendation.

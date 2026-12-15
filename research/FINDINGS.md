@@ -463,3 +463,27 @@
 - **replay · Reject unsafe texture and allocation combinations at binding time** Verified 189 GPU outputs and guards. The SRV option was selected 27 times, the tagged UAV fallback 36 times including 9 actual overlap cases. Rejected 297 synthetic record corruptions without dispatching them. Conservative fallback rejects even safe ranges within one allocation. Limited to this controlled runner.
 
 - **msc · Typed SRV milestone recorded** Verified the aggregate case with a narrow compile-time proof and a separate conservative binding test. Full shader measurements require valid synthetic replay bindings. No runtime change.
+
+- **msc · Trace split-wave decisions in the source CFG** Verified both smaller kernels use the normal split_wave_barriers plan, group 64 Wave64 and 1,024 shared words, no lockstep plan. One barrier precedes the first write pair, seven sit at block ends before divergent paths and the ninth precedes a read inside a self-loop. ID0 has zero implicit sites. Source: barriers.rs conservatively orders extra writes before divergent successors.
+
+- **air · Exhaustive address and path model for one 8×8 tile** Verified for each layout all modeled paths encounter the same 16 store sites in order and never enter midway. Every one of 1,024 shared words has exactly one writer and eight readers. The source CFG confirms no intervening LDS read. With contiguous halves 2,048 reads cross the half boundary, so retain the rendezvous before the first read and the one before writes.
+
+- **air · Barrier minimization did not transfer the unroll win** Verified 768 validation buffers and all guards, including three dispatches and special values. Preliminary K32 R16 M53 SRV 10.04→10.11 µs combined. Small RGBA 7.18→6.99 µs. The two-way hint slows both and four-way nearly doubles RGBA time. No generic barrier pass warranted from these results.
+
+- **air · Many-tile and native checks of phase experiments** Verified 1,956 more GPU buffers, no disagreement with stock. The seven deleted sites have matching reductions in the TG prefix count. Inner distances with two-way unroll are 6,178/6,278 versus 3,222/3,232. Preliminary M35 K256 combined 31.52/28.40 µs for R16/RGBA vs 32.76/30.05 SRV. Two-way 32.56/28.84 and four-way 60.17/61.52. Avoid transferring the 16×16 hint.
+
+- **air · Removing all 48 proven LDS checks changes the result** Verified 352 more numerical and guard checks. R16 inner native span 3,222→1,830 B, small RGBA 3,232→1,842. Preliminary M53 R16 10.08→7.84 µs and RGBA 7.02→6.27 without touching texture types. Aggregated M53/115 in both orders confirms the gain. This extends the earlier negative 10-of-48 experiment.
+
+- **air · Conservative partial evaluation at fixed group geometry** Verified the general recognizer found all 48 on each of three layouts × three compiler stages, idempotent with original barriers retained. Guard values and domain sizes in air/raw/lds-proof.csv. Requires the actual group geometry from the pinned PSO, since max threads alone cannot distinguish dimensions.
+
+- **air · Full range proof on the original shaders** Verified 592 output checks, including repeat and exceptional inputs. Preliminary M200 16×16 tagged 15.99→13.08/15.92→13.09 µs, SRV 14.90→12.07/14.94→12.03. R16 M53 SRV 10.07→8.21/10.11→8.19. A further unroll changes 12.05→11.78/12.07→11.82 for M200.
+
+- **air · Synthetic range and refusal tests** Verified 255 accepts and 420 rejections exactly match the independent unsigned trace. Corrected an initial test expectation for 16×4, where OR of x and 8y reaches 31 and the +1 predicate stays in range. All adversaries pass.
+
+- **air · Device counterexample to total-thread specialization** Verified 4,096/4,096 words on correct PSO shapes. Reusing the 8×8 result with 16×4 produces exactly 512/1,024 wrong words despite identical max group size. Canaries intact.
+
+- **air · Aligned K up to 1,536 with all 48 checks accounted for** Preliminary tagged 189.60→153.13 µs with the range pass plus two-way loop hint, 188.94→139.54 with SRV as well. Narrow barrier 165.10→145.21. Large absolute drift in the pointer run including MSL 168.98 vs 119.73. All finite and differential checks compared separately.
+
+- **air · Control baseline drift and isolate the loop hint** Verified 54 finite and 20 exceptional paired runs. Edge inputs are GPU differential only. Preliminary tagged 188.67→154.44 µs, SRV 175.38→142.58, hint 142.13→140.10. Pointer plus barrier with proof and hint 121.83 vs direct 119.63. The earlier large drift affects both references and candidates.
+
+- **air · Threadgroup proof milestone saved** Verified the geometry counterexample, separate barrier and range evidence, and full PR58 output equality for matched inputs. Preliminary improvement justifies a pre-DXIL pass.

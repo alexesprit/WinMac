@@ -660,3 +660,27 @@ python3 replay/scripts/shape_guard.py check
 ```
 
 The corpus scan resumes completed rows. Keep its output separate from other builds. See [qualification and limitations](READERS.md).
+
+## Threadgroup addresses
+
+After the typed readers, scoped runner, shape and view builds, set the Metal component on PATH. From this directory run the following. Use fresh labels for any new measurements. The benchmark programs refuse to overwrite prior run directories.
+
+```sh
+python3 msc/scripts/phase_build.py build trace
+python3 air/scripts/phase_ir.py
+python3 air/scripts/phase_lds.py build phase phase-rev
+python3 air/scripts/phase_extra.py native phase-k phase-check
+python3 air/scripts/phase_bounds.py build bounds bounds-rev
+air/scripts/py air/scripts/lds_test.py test
+clang -fobjc-arc -Wall -O2 air/src/lds.m -framework Foundation -framework Metal -o air/artifacts/lds/probe
+air/artifacts/lds/probe
+air/scripts/py air/scripts/lds_test.py check
+python3 air/scripts/lds_bench.py build lds lds-rev lds-wide lds-wide-rev native aligned
+export STUDY_DIRECT="$PWD/direct/artifacts/gemm.metallib"
+python3 replay/artifacts/run_scoped.py my-range stock-exact lds-stock1 80 wide-64-1536-128
+python3 replay/artifacts/run_scoped.py my-srv shapes/h0-srv shapes/h0-srvbound 80 wide-64-1536-128
+python3 replay/artifacts/run_scoped.py my-views lds-view1 lds-view2 80 wide-64-1536-128
+python3 scripts/verify.py
+```
+
+Exact pair names, samples, cases in order and library hashes for each aligned run are in `replay/raw/lds-*/manifest.json`. The last audit checks these against the local files. `python3 replay/scripts/shape_check.py phase phase-rev phase-k phase-check bounds bounds-rev lds lds-rev lds-wide lds-wide-rev` rechecks the other buffers in place.

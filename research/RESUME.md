@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 03:22:21 UTC
+# Resume from 2026-12-15 03:36:29 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — msc · Typed SRV milestone recorded
+Last checkpoint — air · Threadgroup proof milestone saved
 
-Next — Move to the smaller 8×8 split-wave LDS barriers. First identify which WinMac lowering inserted them. Prove domains of writes and reads before testing a controlled reduction on a copy.
+Next — Move to the copied Rust emitter. Verify disabled output identity, native equivalence, coverage and GPU timing before considering any recommendation.

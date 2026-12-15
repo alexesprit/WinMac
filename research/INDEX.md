@@ -7,7 +7,7 @@ All experiments are isolated here. No game launch or runtime edits. Scripts, aut
 | Direction | Current result | Evidence |
 |---|---|---|
 | Native AGX | Execution-checked fields in arithmetic, SIMD operations, divergence and threadgroup addressing. Exact post-link bytes of arbitrary pipelines remain unverified. | [Native report](agx/README.md) · [Cross-stage mapping](NATIVE-FMA.md) · [Branch fields](BRANCHES.md) · [Feasibility bundle](agx/artifacts/study/Report.md) · [Runs](agx/raw/) |
-| AIR | Typed MSC bitcode round trips to device execution. Targeted FP16, loop and barrier edits work. General cleanup gave mixed results. | [MatMul](AIR-MATMUL.md) · [Loop and barrier tests](SYNC.md) · [Scripts](air/scripts/) |
+| AIR | Typed MSC bitcode round trips to device execution. Targeted FP16, loop and barrier edits work. General cleanup gave mixed results. | [MatMul](AIR-MATMUL.md) · [LDS proof](LDS.md) · [Loop and barrier tests](SYNC.md) · [Scripts](air/scripts/) |
 | Direct backend | Limited GFX10 compute subset through WinMac semantics, independently constructed AIR and guarded fallbacks. | [Architecture and LLVM fork](ARCHITECTURE.md) · [Probes](direct/raw/) |
 | WinMac and MSC | Analyses for observable half bits, participation and guarded resource selection. Two-slot votes improved HairOnly by about 8% in offline replay. | [Wave64](WAVE64.md) · [Wave32](WAVE32.md) · [Textures](TEXTURES.md) · [Typed readers](READERS.md) · [Emitter coverage](msc/raw/demand-summary.txt) |
 | Offline replay | Four matched matrix paths and paired lighting trials. At 64 × 1536 × 128 the half-use prototype measured about 189 µs vs 3,783 µs baseline. | [68 recorded shapes](SHAPES.md) · [Per-run summary](replay/raw/summary.csv) · [Scripts](replay/scripts/) · [Audit](scripts/verify.py) |
@@ -17,9 +17,9 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 03:22:21 · msc — Typed SRV milestone recorded
+- 2026-12-15 03:36:29 · air — Threadgroup proof milestone saved
+- 2026-12-15 03:23:54 · msc — Trace split-wave decisions in the source CFG
 - 2026-12-15 03:21:28 · replay — Reject unsafe texture and allocation combinations at binding time
-- 2026-12-15 03:16:27 · air — Separate input fences and output fences in translated AIR
 - 2026-12-15 03:13:22 · direct — Matched direct heap results on every retained shape
 - 2026-12-15 03:03:53 · agx — Cross-stage and distance analysis saved
 - 2026-12-15 02:30:45 · rt — Retained Resolve loop milestone
