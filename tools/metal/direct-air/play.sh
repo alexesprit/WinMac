@@ -29,6 +29,9 @@ bridge="$repo/target/$BRIDGE_DIR"
 test -x "$bridge/x86_64-unix/winmac_metal.so"
 test -s "$bridge/x86_64-windows/winmac_metal.dll"
 runtime="${WINMAC_EXPERIMENT_INSTALL:-$HOME/WinMac}"
+if [[ "${WINMAC_USE_DEFAULTS:-1}" != 0 && -f "$runtime/defaults.sh" ]]; then
+    source "$runtime/defaults.sh"
+fi
 export WINE="$runtime/runtime/wine-cx/bin/wine"
 export WINEPREFIX="$runtime/prefixes/play"
 test -x "$WINE"
@@ -47,12 +50,13 @@ export WINMAC_CACHE_DIR="$(winpath "$work/cache")"
 export WINMAC_METAL_CACHE="$work/metal-cache"
 export WINMAC_DATA_DIR="$(winpath "$runtime/data")"
 export WINMAC_MSC_LIB="$runtime/runtime/wine-cx/lib/external/D3DMetal.framework/Versions/A/Resources/libmetalirconverter.dylib"
-export WINMAC_PREWARM=0 WINMAC_LOG=info WINMAC_GPU=metal WINMAC_METAL=0
+export WINMAC_PREWARM=0 WINMAC_LOG="${WINMAC_LOG:-info}" WINMAC_GPU=metal WINMAC_METAL=0
 export WINMAC_METAL_DLL="$(winpath "$bridge/x86_64-windows/winmac_metal.dll")"
 export WINMAC_HELPER_DXC="$runtime/runtime/dxc-d3dmetal"
 export DXC_LIB="$(dirname "$WINMAC_MSC_LIB")/libdxcompiler.dylib"
 export WINMAC_WORKLOAD_STATS=1
 if [[ "$mode" == capture ]]; then
+    export WINMAC_LOG=info
     export WINMAC_SHADER_WORKLOAD="$(winpath "$run")"
     export WINMAC_METAL_GPU_TIMES=2 WINMAC_METAL_GPU_TIMES_ROWS=2048
     export WINMAC_PROGRAM_NAMES=1

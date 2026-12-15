@@ -115,9 +115,12 @@ shader paths applicable.
 ## Run manually
 
 Use the same installed WinMac configuration, Wine prefix and title as the
-existing launcher. The new seed and cache are outside the checkout. The
-following command uses stock compiler options and the full expanded seed
-with hardware ray tracing.
+existing launcher. The launcher also loads `~/WinMac/defaults.sh` when
+present. The installed defaults file lets settings supplied in the launch
+environment take precedence. Set `WINMAC_USE_DEFAULTS=0` to bypass that file.
+The benchmark runner uses its own settings. The new seed and cache are
+outside the checkout. The following command uses stock compiler options
+and the full expanded seed with hardware ray tracing.
 
 ```sh
 cd /Users/alexey/orca/workspaces/WinMac/direct-air-poc
