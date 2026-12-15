@@ -5674,3 +5674,168 @@ Next — Run the complete local audit. Preserve the no-gain result and metadata-
 bash air/scripts/slot_audit.sh. Validate the AIR adaptation, private replay source hashes, independent controls, time arrays, all 64 paired reports and full saved planes. See SLOTS.md and air/raw/slots/audit.log.
 
 Next — Switch to AGX with the 241 marked sample windows. Validate the field and any compacted-slot behavior under real M5 execution. Next revisit the direct graph and Resolve heap indices, then typed resource choices.
+
+### 2026-12-15 20:13:19 · agx · Initial direct sampler calibration exposed two fixture limits
+python3 agx/scripts/select_sample.py run build pilot. Host binds all 16 positions to two independent address-pattern inputs. Keep sample originals and the negative gather-last-write result in agx/raw/selector. Stop on first mismatch and test whether every output uniquely identifies all positions.
+
+Next — Preserve original color cases, use a separate gather key and y=0.25, force above-threshold depths at both ends and ensure all 16 pairs differ. Sweep indirect textures as well.
+
+### 2026-12-15 20:14:38 · agx · Distinct sixteen-way sampler pilots pass
+python3 agx/scripts/select_correct.py run build cases after select_sample.py run build. Use y=0.25 on gather and both depth endpoints at 1.0. Bind all 16 states twice with address mode selected by low and high two slot bits. Compare direct and table textures, both strict processes and the full CPU image.
+
+Next — Force lane-dependent texture selection. Predict complete held-out code via low nibble at +5 after sorting the live sampler bindings. Validate source order, sparse slots, unused parameters and controlled remapping.
+
+### 2026-12-15 20:17:09 · agx · Index variation preserves selector family
+python3 agx/scripts/select_index.py run. For 21 otherwise matched kernels vary 24-byte texture record by lane, bind same image to four records and execute strict archive write/load controls. See agx/raw/selector/indexed.csv, index.log.
+
+Next — Test same selector rule out of sample including declaration reversals, XOR permutations and controls. Investigate whether the 0x08 difference encodes register extension.
+
+### 2026-12-15 20:17:52 · agx · Sampler predictions frozen
+python3 agx/scripts/select_predict.py run plan before running new PSOs. SHA256 of agx/raw/selector/forecast.csv is 83ea77e4354a58b7e814b82e6a66fca870be8bc5740e5888c5ca7763016dcc50. Ninety new kernels plus exact output, prefix and main hashes.
+
+Next — Finish select_predict.py run test and evaluate score.csv. Use only exact donor positions for execution tests.
+
+### 2026-12-15 20:18:19 · agx · Ninety full main and prefix forecasts match
+python3 agx/scripts/select_predict.py run test, agx/raw/selector/{blind,score}.csv. Compare every byte of the two native regions, CPU vs device for every output twice. No post hoc rescheduling.
+
+Next — Exercise each bit at each site by controlled substitutions. Check the 16-bit mask in the loader against every binding set and donor-only swaps.
+
+### 2026-12-15 20:18:55 · agx · Mask model on 153 archives
+python3 agx/scripts/select_apply.py run mask, agx/raw/selector/loader-mask.csv. Predict a little-endian 16-bit mask at +152 of __GPU_LD_MD in this family of compute objects.
+
+Next — Finish loader bits GPU tests and audit. Investigate G17S 0x0c/0x0d variants.
+
+### 2026-12-15 20:19:21 · agx · Each of four selector bits and loader mask changes actual sampling
+python3 agx/scripts/select_apply.py run loader bits. Single-site XOR with compiler-emitted donors at 16 calls × 4 bits × 9 layouts, plus dense ↔ sparse and slot 0 ↔ 15 loader mask and stats swaps. Strict process per case. agx/raw/selector/{bits,loader-checked}.csv.
+
+Next — Vary control flow, result use and compilation options to resolve 0x08 delta. Score known sites against saved decoder. Do not patch lighting shaders.
+
+### 2026-12-15 20:20:10 · agx · Early exits and a rejected thread attribute
+python3 agx/scripts/select_modes.py run. Inspect sample-mode-limit-write.log from the failed trailing MSL attribute.
+
+Next — Use a new attribute key and resume cached controls. Score all selector contexts before extending to lighting.
+
+### 2026-12-15 20:20:49 · agx · 57 execution context controls and PR215
+python3 agx/scripts/select_modes.py run, agx/raw/selector/modes.csv. Vary bounds, per-lane early exits, max 64 threads and half inputs. gh api repos/sahib453/WinMac/pulls/215 and files to replay/raw/pr215*.json plus pr-refresh-2020.tsv.
+
+Next — Locate FP16 sites by donor differences. Test context under different texture counts, arithmetic modes and allocation pressure.
+
+### 2026-12-15 20:21:22 · agx · Loader structure candidate
+Read root and child table directories in 232, 240, 408, 416 and 720-byte sections. Child table 0, field 13 jumps to +152 in the synthetic layouts, +168 in the lighting slot layout.
+
+Next — Check measured field offsets and derive a separate texture mask with sparse coordinates. Identify instruction behavior for texture2d<half> by differential donors.
+
+### 2026-12-15 20:21:46 · agx · Check structural mask path in 225 compute objects
+python3 agx/scripts/select_layout.py run, agx/raw/selector/directory.csv. Require a bounded root, child and fields. Check relative selector 13 against live direct sampler sets and field 9 against presence of direct slot 0.
+
+Next — Check wider direct texture layouts and half forms. Continue looking for an independent 0x08 source.
+
+### 2026-12-15 20:22:42 · agx · Half leaders and contextual controls
+python3 agx/scripts/select_context.py run, agx/raw/selector/contexts{,-diff}.csv. Reverse all 16 sampler selections under barrier, 16 results pending across a barrier, threadgroup exchange, fast math and half-result contexts.
+
+Next — Exercise half positions and the 168 mask offset. Vary texture slots independently.
+
+### 2026-12-15 20:23:18 · agx · Execution at narrow sites and a second loader offset
+python3 agx/scripts/select_follow.py run, agx/raw/selector/narrow.csv and moved.csv. Use 16-site sparse remaps in contexts with low nibble 7 and compute max threadgroup 64.
+
+Next — Probe direct texture slots 0…127 at fixed sampler choices. Keep native and loader remaps separate.
+
+### 2026-12-15 20:24:22 · agx · Two texture fields and a split rank candidate
+python3 agx/scripts/select_texture.py run, agx/raw/selector/textures.csv. Bind all 128 RGBA16Float images with exact slot-dependent content and constant sampler 0. Sweep single, dense, reversed, upper, spread and mixed slots.
+
+Next — Predict full permutations, both texture and sampler changes at once. Exercise the four texture bits and table masks. Probe above 16 live textures before extrapolating.
+
+### 2026-12-15 20:24:53 · agx · Combined texture and sampler forecasts saved
+python3 agx/scripts/select_joint.py run plan, agx/raw/selector/joint-plan.csv SHA256 0d4810006c4a5f41f71ac029a73047f8a03326eecf3c0a93646b7d8d55a92c90 before test. Derive two four-bit ranks from the dense-16 program.
+
+Next — Collect joint.csv, then execute controlled substitutions and probe larger counts.
+
+### 2026-12-15 20:25:14 · agx · Combined ranks predict 16 of 20 whole programs
+python3 agx/scripts/select_joint.py run test. Compare 20 joint forecasts with strict executions, inspect diffs and count unordered pairs on the four misses.
+
+Next — Audit the pair multiset programmatically, intervene on ranks and two masks using matched donors. Extend to more live textures.
+
+### 2026-12-15 20:26:03 · agx · Split texture rank and two masks route actual samples
+python3 agx/scripts/select_texrun.py run score loader rank. Two 64-bit fields in 34 directory layouts. Rank pair multiset in rank-pairs.csv, directory-only tests in texmask.csv, four-bit interventions in texbits.csv.
+
+Next — Test live 17…128 texture layouts. Report validated G17S recognition in controlled windows and limitations on lighting sites.
+
+### 2026-12-15 20:26:57 · agx · All 128 direct images in one compute function
+python3 agx/scripts/select_wide.py run. Extend output to 130 rows per input. Use 16 coordinate expressions repeatedly, fill 16,17,32,33,64,65,96 and 128 rows, reverse 32,64,128 cases. agx/raw/selector/wide.csv.
+
+Next — Test one bit at a time with held-out 128/64/32 permutations and control repeated coordinates. Avoid relying on third byte for length.
+
+### 2026-12-15 20:27:50 · agx · Out-of-order sensitivity and 128-way forecasts
+python3 agx/scripts/select_high.py run plan. 675 calls, 90 not at source position. agx/raw/selector/wide-rank.csv. high-plan.csv SHA256 d67bf4166a40ef9adb5134e3f76f47245e73f00a69059e1bb3c043c7279f8bb4 before test.
+
+Next — Run test and check high-128 XOR donors before executing single bits.
+
+### 2026-12-15 20:28:03 · agx · All nine large-texture predictions pass
+python3 agx/scripts/select_high.py run test. Each permutation adjusts only selected bits within the three proposed bytes. agx/raw/selector/high.csv.
+
+Next — Finish 384 isolated tests, then test binding-mode explanations for the lighting variants.
+
+### 2026-12-15 20:28:28 · agx · All seven direct texture rank bits have execution evidence
+python3 agx/scripts/select_high.py run bits, agx/raw/selector/high-bits.csv. Require a single differing byte per site per 128-way XOR donor. Test every high bit at each native location with a two-input independent image.
+
+Next — Use compiler options and loading paths to isolate lighting bit 3. Compare public decode and scoped extraction, then commit.
+
+### 2026-12-15 20:29:46 · agx · Square-group host correction
+python3 agx/scripts/select_psos.py run reached the fixed-square depth check and disagreed on first sample. The private host substitution also changed the upload footprint for a 64×1 image. See agx/raw/selector/pso-compare-metal32-fixed-square-write.out and generated host source.
+
+Next — Constrain the change to requiredThreadsPerThreadgroup and dispatchThreadgroups. Require the 64×1 depth upload. Use a new depth key.
+
+### 2026-12-15 20:30:06 · agx · Corrected square cases pass, indirect command buffer option rejected
+python3 agx/scripts/select_psos.py run. Prior 15 valid pairs saved in psos2.log. Requesting supportIndirectCommandBuffers=YES reaches an archive creation rejection for the first direct sampler case, pso-sample-icb-write.log.
+
+Next — Record each ICB refusal explicitly and compare compiler constant and argument-buffer states. Inspect WinMac use. Evaluate the decoder at controlled sites.
+
+### 2026-12-15 20:30:52 · agx · Fifteen PSO comparisons retained
+python3 agx/scripts/select_psos.py run, agx/raw/selector/psos.csv. Compare fixed shape, Metal 3.2, multiple-of-SIMD and square groups via valid inputs. Source search in tools and crates.
+
+Next — Complete isolated ICB descriptor study with private hosts and matched baseline; skip actual ICB encoding.
+
+### 2026-12-15 20:31:09 · agx · ICB option isolates direct sampler limitation
+python3 agx/scripts/select_icb.py run. Matched sampler arguments, constant states and host-written sampler table under supportIndirectCommandBuffers NO and YES. Logs agx/raw/selector/icb.csv and per-case diagnostics. Use regular direct execution on accepted PSOs.
+
+Next — Compare public decoder fields on certified sites. Cross-compile selected identical AIR archives on G17g and G17S.
+
+### 2026-12-15 20:32:08 · agx · 86 target pairs retain full texture text
+python3 agx/scripts/select_cross.py run. Reuse cross.py through elementary_cross.driver for the exact 86 archive AIRs. The first audit correctly refused subtype 339 in a 355-only helper. The local selector reader now validates both expected CPU subtypes separately and reuses the completed builds.
+
+Next — Compare direct selector extraction with public field reports. Score byte 1 bit 3 on retained MSC programs by access class and program properties.
+
+### 2026-12-15 20:34:04 · agx · The lighting byte difference follows a metadata position
+Reuse agx/scripts/base_parse.py on sample-dense, via, indexed, icb table, prior view-texture-*-slot-{read,write}, integer-slot and hair-slots. Compare field 4 vector with byte 1. Preliminary census filter sees mixed texture reads alone fail to force bit 3.
+
+Next — Audit all synthetic pairs and 770-program candidate scan with position extraction. Expose 04/08/0c using controlled extra texture buffer access, then run substitutions at 0x0c and 0x0d.
+
+### 2026-12-15 20:35:27 · agx · Synthetic lighting pattern reached in 45 position controls
+python3 agx/scripts/select_position.py run, agx/raw/selector/position.csv. Add read or write through independent R32Uint texture buffer views. Preserve and verify host side data in second sentinel row and two input images. Sample, compare and gather with direct or table images and samplers.
+
+Next — Check each shifted +5 execution in isolation. Include a reader for named known bound sampler sites and score public matches.
+
+### 2026-12-15 20:36:18 · agx · Isolated G17S selector effects at lighting positions
+python3 agx/scripts/select_posrun.py run. Verify the shifted 08,09,0a,0c,0d,0e cases independently, flipping only the selector from the reversed binding order in a compiler sibling. agx/raw/selector/position-edits.csv.
+
+Next — Build an explicit, scoped selector reader and an independent site audit. Score transfer by metadata vs AIR, count unmatched static sites and retain public comparisons.
+
+### 2026-12-15 20:37:00 · agx · Reader checks 528 isolated locations and 241 lighting sites
+python3 agx/scripts/select_check.py run. agx/scripts/selector_fields.py takes externally established operation location and binding record. agx/raw/selector/known.csv compares public isadb.decode_one at each site.
+
+Next — Add positive single-argument controls and broad transfer counts, then audit and commit.
+
+### 2026-12-15 20:37:58 · agx · Full synthetic field audit and mixed transfer
+python3 agx/scripts/select_screen.py run synthetic msc. Read agx/raw/selector/{synthetic,synthetic-sites,corpus}.csv. Removed an overstrong assumption about resource 48 after 227 non-sampling cases used it.
+
+Next — Classify the 227 with internal 48. Document control limitations. Run end-to-end audit and checkpoint before switching to direct AIR.
+
+### 2026-12-15 20:38:40 · agx · Distinguish internal sampler resources from explicit sampler slots
+python3 agx/scripts/select_roles.py run, agx/raw/selector/roles.csv. Compare 47/48 in the metadata vector against actual main AIR calls and loader field 13 across 770 entries.
+
+Next — Audit everything with bash agx/scripts/selector_audit.sh. Save concise report and cross links, then direct AIR.
+
+### 2026-12-15 20:39:41 · agx · Selector study audited before returning to direct AIR
+bash agx/scripts/selector_audit.sh passed. See SELECTOR.md and agx/raw/selector/audit.log. Reuse scripts and artifacts. All edits for execution were to local synthetic sibling copies.
+
+Next — Check isolated direct AIR samplers in lighting replay and inspect dynamic texture-format branches for practical specialization. Preserve the existing runtime and reference inputs.

@@ -97,3 +97,5 @@
 ## Narrow forms
 
 [Private byte and ushort fields](../SUBWORD.md) covers exact predictions, execution-tested short and long forms, a width counterexample and the negative search for matched narrow slots in retained shaders.
+
+**Verified follow-up.** [Filtered 2D operands and sampler positions](../SELECTOR.md) extends the earlier resource-vector analysis through controlled GPU sampling.

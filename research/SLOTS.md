@@ -38,3 +38,5 @@ All three unmodified inputs, text round trips with DCE and edited AIR variants p
 ## Reproduce
 
 Run `bash air/scripts/slot_audit.sh` from `research/` to check [retained evidence](air/raw/slots/audit.log) without new dispatches. Append `run` for a clean rebuild after the [direct lighting](REPRODUCE.md#direct-lighting-replay) and [full MSC census](CORPUS.md#reproduce) prerequisites. The build requires the existing PR71 tool tree, original GPU fixtures and saved reference folders `ssalightA` and `ssalightN`. The [driver](air/scripts/slot_run.py) verifies each final canonical file against them. All code under test, including the host copy and metallibs, stays inside the ignored [experiment tree](air/artifacts/slots/).
+
+**Follow-up.** The [selector experiment](SELECTOR.md) reproduces the lighting resource positions and checks all four direct sampler bits by execution. Explicit sampler arguments also limit the tested indirect command buffer option.

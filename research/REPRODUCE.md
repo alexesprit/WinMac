@@ -1892,3 +1892,7 @@ bash agx/scripts/library_audit.sh audit identifiers traces
 ## Lighting sampler bindings
 
 From `research/` use `bash air/scripts/slot_audit.sh`. See [inputs and methods](SLOTS.md#reproduce) before using `run` on a clean device tree. This reuses the original PR71 runner and previous lighting auditor in a private copy.
+
+## Direct texture and sampler selectors
+
+From `research/` use `bash agx/scripts/selector_audit.sh`. [Methods and prerequisites](SELECTOR.md#reproduce) · [Driver](agx/scripts/selector_audit.sh) · [Last audit](agx/raw/selector/audit.log). Append `run` only for a fresh build or to resume after a checkpoint.

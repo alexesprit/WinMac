@@ -2269,3 +2269,69 @@
 - **air · Replay archives retain code but differ in non-code sections** Verified 12/12 final mains, prefixes, relocation lists and GPU_METADATA are identical to the separately compiled controls. Six loader and 12 stats sections differ. This is a final-sidecar check, not per-dispatch executable inspection. See air/raw/slots/lighting-last.csv.
 
 - **air · Private lighting binding study audited and linked** Verified 64/64 comparisons. Direct and fixture-constant samplers provide native attribution but no useful speed signal. All original code and baseline artifacts preserved.
+
+- **agx · Initial direct sampler calibration exposed two fixture limits** Verified seven sample controls including identical dense and sparse main bodies, four changed bytes on reversed uses. Direct texture variants have 0x04 in byte one where lighting had 0x0c. The initial gather of a one-row image with clamp to zero gave all zeros at y=0.5. Depth CPU tuples distinguish only 9–12 of 16 slots due to corner depths. No decoder claim from these.
+
+- **agx · Distinct sixteen-way sampler pilots pass** Verified 42 unique corrected cases, 168 full comparisons. Each output position has 16 distinct paired patterns. One live sampler at slot 15 encodes like slot 0, four sparse like four dense. Both texture forms have 04 sample, 05 compare, 06 gather candidates. The fixed table alone does not explain the 0c and 0d seen in lighting.
+
+- **agx · Index variation preserves selector family** Verified 42/42 GPU images and sentinels. Lane-varying indexing alone does not reproduce the lighting byte 0x0c/0x0d, all sample/gather/compare forms stay 04/06/05. All 16 tested live slots still appear in candidate low nibbles.
+
+- **agx · Sampler predictions frozen** Hypothesis byte +5 low four bits are the rank of the live binding. Predict full texts using four XOR permutations, a shuffled permutation, reversed and unused declarations, sparse and repeated slots.
+
+- **agx · Ninety full main and prefix forecasts match** Verified 90/90 exact predictions, all 180 GPU images. Reuse, holes, declarations in reverse order, unused slots and shuffling all work. The candidate +5 nibble matches sorted live rank, even when one slot is repeated. Distinct 04/05/06 layouts only.
+
+- **agx · Mask model on 153 archives** Verified all 153 masks equal OR of one-hot live sampler slots in these 232/240-byte sections. This association alone does not prove the loader consumes it.
+
+- **agx · Each of four selector bits and loader mask changes actual sampling** Verified 576/576 complete expected outputs including all untouched positions and guards. All 36 mask swaps choose donor resources, all 36 stats-only swaps keep source. Synthetic direct sampler selection and loader remapping independently established.
+
+- **agx · Early exits and a rejected thread attribute** Verified three sample controls with partial masks still use byte 04. The MSL function attribute belongs before kernel, placing it after the arguments fails compilation.
+
+- **agx · 57 execution context controls and PR215** Verified all 114 output checks. 51 float programs retain 04/05/06. Six half-returning programs require another recognizer. The larger 416-byte lighting loader has a possible mask at +168, not +152. Source review of PR215 found a separate opt-in single-record command budget clamp, no replay-tool change.
+
+- **agx · Loader structure candidate** Preliminary. The table field is absent in Lighting MSC heap and static variants and is 0xf in all three direct slot examples. Field 9 appears specific to direct textures. The table path could avoid brittle fixed offsets.
+
+- **agx · Check structural mask path in 225 compute objects** Verified 225/225. The mask moves from +152 to +168 on 12 cases including all three slot lighting variants. Twelve lighting controls omit the field entirely. The loader path works without searching for mask values.
+
+- **agx · Half leaders and contextual controls** Verified 28 × 2 GPU outputs. All 224 single-byte differences are XOR 15, in order. Half results begin with low nibble 7 here vs f for float. Fast math, barriers and these register-lifetime controls leave byte 1 unchanged.
+
+- **agx · Execution at narrow sites and a second loader offset** Verified 32/32 isolated half-result substitutions and 18/18 dense/sparse loader mask swaps via field 13 at +168. Nine new donor PSOs passed original write and load checks.
+
+- **agx · Two texture fields and a split rank candidate** Verified 34 PSOs and 68 GPU checks. The first and second groups of 64 direct images appear as masks at fields 9 and 10. Slots 0, 63, 64 and 127 alone share main. Reversing 16 slots suggests +6 bit 3 and +5 bits 4…6 encode their rank independently of sampler bits.
+
+- **agx · Combined texture and sampler forecasts saved** Hypothesis this predicts the entire main and prefix under 20 new cases with independent, joint, reused and sparse choices for sample and gather. Texture rank here limited to 16 live images.
+
+- **agx · Combined ranks predict 16 of 20 whole programs** Verified all 40 output checks, 16/20 complete mains and 18/20 prefixes. Repeated textures break complete code prediction in both operations. In two reuse cases, call order also changes. The predicted multiset of 16 rank pairs still matches all cases.
+
+- **agx · Split texture rank and two masks route actual samples** Verified 128 isolated one-bit texture interventions across 16 positions, 20 donor-mask or directory-only switches between equal-text siblings. Reading the field 9 mask as field 10 moves active slots up 64 with same numeric mask. All 20 joint pair multisets matched, including 18 ordered.
+
+- **agx · All 128 direct images in one compute function** Verified all 22 strict GPU images, including 128 active Metal textures. Prior class filter only retains 16 in each. Differential evidence identifies candidate upper rank at +8 bits 3…5. The final 16 calls have +2 bit4, earlier repeated-coordinate cases do not.
+
+- **agx · Out-of-order sensitivity and 128-way forecasts** Verified all rank sets recoverable despite interleaving. Byte 2 bit 4 correlates with final coordinate uses when sorted by source output in this fixture. It is not a safe general length discriminator.
+
+- **agx · All nine large-texture predictions pass** Verified 9/9 complete predicted mains and prefixes for held-out XOR and affine permutations up to 128 inputs. All 18 writes/loads have exact outputs and guards.
+
+- **agx · All seven direct texture rank bits have execution evidence** Verified 384/384 trials. The 7-bit formula for the long sample form is ((b[6] >> 3) & 1) | ((b[5] >> 3) & 14) | ((b[8] << 1) & 112). It cannot be used with the observed 8-byte comparisons.
+
+- **agx · Square-group host correction** Invalid depth upload control discarded. Metal 3.2 with fixed limits already produces unchanged mains on the three valid linear cases. Do not rerun the failed upload.
+
+- **agx · Corrected square cases pass, indirect command buffer option rejected** Verified fixed limits and Metal 3.2 variants. The corrected 8×8 depth result agrees. AGXMetalG17X Code 3 rejects one direct sampler ICB function. This is separate from ordinary indirect dispatch.
+
+- **agx · Fifteen PSO comparisons retained** Verified 30/30 outputs. All 60 known windows retain 04/05/06. Only the square grid flattening changes mains. Source analysis finds dispatchThreadgroupsWithIndirectBuffer in tools/macos/metal-bridge.sh but no supportIndirectCommandBuffers request there.
+
+- **agx · ICB option isolates direct sampler limitation** Verified all nine baseline pipelines, six constant/table ICB-enabled pipelines and their full images. All three explicit sampler argument cases fail ICB-enabled archive creation with AGXMetalG17X Code 3. These tests do not issue an ICB or implicate ordinary indirect dispatch.
+
+- **agx · 86 target pairs retain full texture text** Verified 86/86 complete __TEXT including prefixes match local runtime, offline G17g and offline G17S. Platform-level difference unsupported for this set. No G17g hardware execution claim.
+
+- **agx · The lighting byte difference follows a metadata position** Source and preliminary matched archive evidence. For direct samplers slot 48 occupies positions 2,4,6. For table samplers inspect 47. Twice position plus low opcode predicts 04/08/0c sample. Hair slots are at 6. Contrary to initial hypothesis bit 3 need not reflect a different operation.
+
+- **agx · Synthetic lighting pattern reached in 45 position controls** Verified 90/90 checks. All 720 candidate windows use twice the metadata position plus 0,1,2. Setting texture-buffer write produces exactly the 42,43,46,48 resource layout of the lighting slot shaders, samples at 0c and compares at 0d. Two binding reversals per direct layout differ at precisely the 16 candidate +5 fields.
+
+- **agx · Isolated G17S selector effects at lighting positions** Verified 192/192 complete GPU checks including side read, write and guards. Same field at every tested position. A preliminary metadata scan finds resource 47 for all 505 sampling entries of the 770 MSC compute programs.
+
+- **agx · Reader checks 528 isolated locations and 241 lighting sites** Verified all 528 unique synthetic intervention sites. All 241 prior static-vs-direct lighting sites fit the narrow field model. The pinned public gate marks none m5_tex in these mostly multi-input groups. No claim that it never works, or that successful placement decodes a frame.
+
+- **agx · Full synthetic field audit and mixed transfer** Verified 372/372 synthetic programs match all operation and rank multisets across 4,588 sites. The pinned public decoder reports m5_tex at 49 of those sites (45 singletons). Binding 47 exactly partitions 505 sampling entries / 500 distinct libs vs 265. Only 205/505 broad table scans match static AIR call totals and 103 match the strict three-class split. Never use these inferred counts as instruction totals.
+
+- **agx · Distinguish internal sampler resources from explicit sampler slots** Verified all 770 masks zero. 505 sample-related entries use 47, 227 remaining texture users use 48 (182 with reads and 45 write-only), 38 use neither. An internal resource 48 is not evidence of a user argument or sampled operation by itself.
+
+- **agx · Selector study audited before returning to direct AIR** Verified field evidence and failed transfers documented. G17g/G17S offline outputs match on the 86 paired tests. This is a diagnostic aid and has no timing result.
