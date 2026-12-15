@@ -3824,3 +3824,113 @@ Next — Audit the accumulated probes, schedules and first-byte-preserving repac
 bash rt/scripts/coeff_audit.sh. See COEFFICIENTS.md, rt/raw/coeff/audit.log and REPRODUCE.md. All controls and transformed outputs retained locally.
 
 Next — Switch to WinMac and MSC. Build a disposable copy based on the existing private compiler with live symbolic export. Implement a reversible graph transform for the proven loops. Preserve source order, phis and byte controls. Compare dual-frontend PSOs against AIR edits on the same inputs.
+
+### 2026-12-15 13:47:44 · msc · Disposable compiler inspection and no-change controls
+python3 msc/scripts/prefix_build.py build first then python3 msc/scripts/prefix_build.py run inspect. Offline copy of the nested compiler with no runtime changes. Inspect the raw CFG after cleaning using msc/src/prefix_inspect.inc, preserve individual logs in msc/raw/coeff.
+
+Next — Implement a live Rust guard using raw blocks and operands, inspect coverage, then specialize by shape. Preserve an independent refusal path for unsupported flags, loads and edges.
+
+### 2026-12-15 13:48:37 · msc · Live-graph edit placement
+Review Plan, live, edge_fast and term in the private compiler bitcode.rs, along with opt::map_operands and study_export. Use the opt submodule in a separate worktree copy to avoid widening any helper visibility.
+
+Next — Add Rust detector in msc/src/study_prefix.rs and study hooks in prefix_build.py only. Preserve prefix_inspect.inc and raw inspection logs. Check controls on both serializers and no-match coverage before broadening.
+
+### 2026-12-15 13:50:00 · msc · Live Rust selector guard
+python3 msc/scripts/prefix_build.py build scan then python3 msc/scripts/prefix_build.py run scan. Use actual live phi, type, term, effect, SRV annotation, invariant count, user and merge checks in msc/src/study_prefix.rs. Retain both original and nested ownership modes.
+
+Next — Create a finite prefix retaining conditional state and a single count read on the entry path. Preserve critical edges and the existing safety counter. Exercise both original serializers.
+
+### 2026-12-15 13:50:53 · msc · Prefix emitted at live WinMac SSA
+python3 msc/scripts/prefix_build.py build edit then python3 msc/scripts/prefix_build.py run off eq uge all. Rust emits seven specialized updates, one invariant read, sticky completion for equality, critical-edge blocks and a phi feeding the old merge. See msc/artifacts/coeff and msc/raw/coeff.
+
+Next — Try both paths through Apple compilation. Independently compare graph semantics including every retained phi and masked update against the original. Then run existing CPU-approved inputs, and cross-check archived bodies against AIR-only controls.
+
+### 2026-12-15 13:51:54 · msc · Both serializers accept the live-graph change
+air/scripts/py msc/scripts/prefix_routes.py direct and python3 msc/scripts/prefix_routes.py msc with the Apple PATH. Reuse rt_air.generate with LLVM verification and the PR58 MSC driver. See msc/raw/coeff/{msc,direct}.log.
+
+Next — Compile the transformed graph to CPU interpreter ops independently. Verify new phis, count domains and exact outputs against both previous CPU references before the full counter panel.
+
+### 2026-12-15 13:52:52 · msc · Original host interpreter executes edited WinMac graphs
+python3 msc/scripts/prefix_host.py build then python3 msc/scripts/prefix_host.py run 1. Reuse sibling_scan bytecode generator and nested/walk with all ownership overrides removed. Compare edited programs directly to saved references. See msc/raw/coeff/host.
+
+Next — Run full-size interpreter checks. Cross-check control-flow and operand structure, then use strict archives for the pilot. Avoid performance measurements during the CPU batch.
+
+### 2026-12-15 13:54:57 · msc · Live WinMac prefix reaches M5 Pro
+python3 msc/scripts/prefix_gpu.py gpu 1 uneven. Reuse the two-site harness for 16 PSOs. Its check7 looked up reference basenames locally. Mirror three checked references and reuse completed MSC observations. msc/raw/coeff/gpu.
+
+Next — Complete all one-group inputs. Compare archived main digests to earlier AIR experiments. Verify structural expression equality and exercise the full panel after CPU work.
+
+### 2026-12-15 13:56:04 · msc · Whole emitted graph differential and reachability-independent checks
+python3 msc/scripts/prefix_host.py run 256 and python3 msc/scripts/prefix_gpu.py gpu 1. python3 msc/scripts/prefix_proof.py checks symbolic operands, preheader masks, original backedges, both carried values and cap, new joins, all outside edges and definitions and the effect counts. msc/raw/coeff/{host-256,one,proof}.log.
+
+Next — Run stage counters through the existing strict archived routes for both ownership variants. Compare device results and bodies with the post-processed experiments. Exercise generic guard transfer over the cohort.
+
+### 2026-12-15 13:58:48 · msc · WinMac prefix timing against unmodified and owner parents
+python3 msc/scripts/prefix_gpu.py gpu 256 then python3 msc/scripts/prefix_results.py run. Paired strict stage timestamps for 13 intact synthetic cases. See msc/raw/coeff/{large.log,combined.csv,air_native.csv,overlay.csv,gpu/}.
+
+Next — Screen all 131 decoded programs, independently verify each transformed CFG. Check whether three unreached transformations affect active work. Add rejection tests.
+
+### 2026-12-15 13:59:46 · msc · Rust guard transfer and byte-identical fallback
+python3 msc/scripts/prefix_panel.py run. Compare the private recognition logs with the independent four-column chain scanner and every original root, layout, SSA and DXIL hash. See msc/raw/coeff/panel/{screen,guard}.csv.
+
+Next — Finish reconstructed prefix and tail checks on all changed programs, then generate both libraries and archive every changed pipeline.
+
+### 2026-12-15 14:00:17 · msc · Independent whole-graph proof over 58 changed variants
+python3 msc/scripts/prefix_panel.py prove. Rebuild every original expression DAG under constant row predicates, compare each seed, tail and carried edge with the actual emitted SSA and map other blocks through the edge splits. See msc/raw/coeff/panel/proof.csv.
+
+Next — Compile both paths and check actual archived bodies. Measure collateral effects on the intact dispatch.
+
+### 2026-12-15 14:00:50 · msc · WinMac coefficient panel compiles both ways
+With Metal toolchain on PATH, air/scripts/py msc/scripts/prefix_panel.py direct and python3 msc/scripts/prefix_panel.py msc, using the existing PR58 adapter. msc/raw/coeff/panel/{direct,msc}.log. Reused focus builds.
+
+Next — Capture strict archives via the existing panel host. Measure changes to calls, selector footprints, native size and private frame.
+
+### 2026-12-15 14:01:57 · msc · Lowered IR footprint after verified peeling
+python3 msc/scripts/prefix_delta.py run ir. Recount the previously screened chains and compare intrinsics and static selects across SSA, DXIL and both AIRs. See msc/raw/coeff/panel/{ir.log,ir.csv}.
+
+Next — Finish private-frame comparisons. Check whether extra copies reflect direct CSE, and isolate editing dormant loops from visited sites.
+
+### 2026-12-15 14:03:46 · msc · Guard sensitivity on live Rust Module objects
+python3 msc/scripts/prefix_build.py build checks and python3 msc/scripts/prefix_build.py run checks. msc/src/prefix_checks.inc temporarily changes one operation at a time in the disposable compiler, leaving Plan fixed. Harder guard requires a loop-local bitcast carry.
+
+Next — Check all eligible hashes after the guard refinement. Select active and inactive sites from a frozen independent host trace.
+
+### 2026-12-15 14:03:59 · msc · Strict native transfer of the conditional specialization
+python3 msc/scripts/prefix_panel.py archive then python3 msc/scripts/prefix_delta.py run native. Reuse archive-panel with required 32×1×1, strict reload, extract and meta. msc/raw/coeff/panel/{msc-arch,direct-arch,native}.csv.
+
+Next — Keep the unedited baseline as fallback. Repeat negative guard controls across the 58, then isolate site choice and pair timings.
+
+### 2026-12-15 14:04:50 · msc · Trace-derived controls with the same graph proof
+python3 msc/scripts/prefix_controls.py run profile. Freeze sites by the earlier independent one-group uneven CPU trace. Check membership against the original SSA and validate both owners with prefix_proof. msc/raw/coeff/panel/profile.csv.
+
+Next — Compile and interpret these four modified programs, then time them with fresh unmodified and all-site controls.
+
+### 2026-12-15 14:05:13 · msc · Cohort rejection sensitivity and deterministic regeneration
+python3 msc/scripts/prefix_controls.py run checks. Re-evaluate the private matcher for each modified graph, compare every restored and transformed output to the prior files. msc/raw/coeff/guards and panel/checks.csv.
+
+Next — Complete the host and strict counter controls for site placement, then measure other compatible inputs.
+
+### 2026-12-15 14:06:27 · msc · Visited-only and dormant-only CPU controls
+python3 msc/scripts/prefix_controls.py run host 1 then host 256. Generate matching libraries via run direct under air/scripts/py and run msc with the converter. See msc/raw/coeff/panel/{host1,host256,partition-*}.log.
+
+Next — Finish the strict placement test and paired comparisons. Attempt transfer starting with six sibling hashes using the established early view profiles.
+
+### 2026-12-15 14:06:58 · msc · Placement controls, strict pilot
+python3 msc/scripts/prefix_placement.py gpu 1. Reuse the existing eight-library typed host for each route and verify three output surfaces and exact archive hashes. See msc/raw/coeff/placement.
+
+Next — Run the strict 256-group timing matrix with opposite orders. Compare the four pair estimates per full edit and quantify the cost of dormant site selection.
+
+### 2026-12-15 14:08:23 · msc · Position control exposed a noisy timing interval
+python3 msc/scripts/prefix_placement.py gpu 256 then python3 msc/scripts/prefix_placement.py run results. msc/raw/coeff/{placement,panel/placement-*}.
+
+Next — Run short adjacent controls with existing four-way archive replay on the two questioned inputs. Keep both intervals. Exercise independent sibling programs.
+
+### 2026-12-15 14:09:30 · msc · Adjacent ABAB controls distinguish noise from repeated trend
+python3 msc/scripts/prefix_adjacent.py gpu. Reuse stock and joint twice with the four-way typed host, then stock/joint/visited/dormant. 11 timed trials per slot. msc/raw/coeff/{adjacent,panel/adjacent.csv}.
+
+Next — Audit the checkpoint, commit the private specialization, then run a sibling transfer test with complete CPU checks.
+
+### 2026-12-15 14:10:56 · msc · Prefix milestone and audit before sibling work
+bash msc/scripts/prefix_audit.sh. See msc/raw/coeff/audit.log, PREFIX.md, REPRODUCE.md. Audit reads saved raw products and updates derived check7 tables only.
+
+Next — Test 20 additional eligible Resolve programs using sibling_cpu and nested fixture adapters. Check actual selector visits, outputs, mask partitions and ABI on CPU before any GPU execution. Keep originals as fallback.

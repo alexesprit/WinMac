@@ -1529,3 +1529,47 @@
 - **rt · Extended selector screen** Verified both frontends can produce conditional edits in memory for all 187 sites each. This does not establish legality on arbitrary buffers, real reachability, pipeline creation or performance beyond the measured programs.
 
 - **rt · Checkpoint before independent WinMac SSA specialization** Verified full reanalysis passes for both input families, including structural guard refusal, sticky exits, CPU and GPU outputs and counter checks. Conditional candidate counts are independent of real activation. No production change advised.
+
+- **msc · Disposable compiler inspection and no-change controls** Verified byte identity of both SSA exports, wrapped DXIL, layouts and roots with the original and nested-owner compilers. Five live self-edges use separate empty exits on this module. Exported blocks 498 and 1134 are raw blocks 304 and 693. All incoming phi edges here are live.
+
+- **msc · Live-graph edit placement** Source. Empty loop entries and exits on the pilot are real blocks. It is possible to emit the finite prefix into the entry with a new continued edge to the original loop and an exit merge. Keep the original bounded tail, split critical edges and check all uses of the old exit result.
+
+- **msc · Live Rust selector guard** Verified scan-only output bytes match. The live detector finds the same five sites, one equality and four UGE with an invariant SRV count. The pilot checks the empty exit assumption rather than reconstructing source IDs.
+
+- **msc · Prefix emitted at live WinMac SSA** Verified two exact unchanged controls, six altered DXIL and graph pairs with unchanged layout and serialized root. The full five-site transform changes the pilot from 1373 to 1388 live blocks and 75476 to 76976 live instructions. No performance inference from these counts.
+
+- **msc · Both serializers accept the live-graph change** Verified 16 libraries. Four off controls are byte-identical to the two previously retained libraries per frontend, including nested ownership. Each changed graph survives DXIL disassembly and MSC, and independent direct AIR verification. GPU behavior remains to be checked.
+
+- **msc · Original host interpreter executes edited WinMac graphs** Verified 104 CPU graph and layout combinations at one group. Full outputs, 154 handle checks and sentinels match. Original host op stream matches byte for byte. Each changed site adds three live blocks.
+
+- **msc · Live WinMac prefix reaches M5 Pro** Verified all 16 pilot combinations reached strict archive hits and matched the original and transformed interpreter outputs. Larger references continue separately.
+
+- **msc · Whole emitted graph differential and reachability-independent checks** Verified 104 further full-size interpreter comparisons and 208 one-group device comparisons. All eight graph proofs pass, including the unexercised loop sites. The all-form preserves 1,358 unrelated blocks and changes the entry, tail and exit of each selected site plus three new blocks. Scope excludes proof of resource contracts.
+
+- **msc · WinMac prefix timing against unmodified and owner parents** Verified 416 full GPU comparisons pass, four parent bodies identical to the AIR study and all 12 transformed ones differ. Preliminary uneven 9a6e joint MSC 221.89→202.93 µs stock and 179.42→171.10 µs with ownership, direct 212.22→198.40 and 175.12→167.69. Count five stock MSC +5.77% needs checking. No general speed claim.
+
+- **msc · Rust guard transfer and byte-identical fallback** Verified all 187 expected sites in 58 programs were transformed. No extras. 73 programs retain identical SSA and DXIL. 11 unrelated large self-loops rejected by entry or phi shape. This measures recognition on the retained inputs only.
+
+- **msc · Independent whole-graph proof over 58 changed variants** Verified structural comparisons passed for all 187 sites including unreachable cases in the current synthetic inputs. This checks the graph relative to the original operations. The immutable-resource contract and Apple code generation require separate checks.
+
+- **msc · WinMac coefficient panel compiles both ways** Verified all 58 modified graphs compile on both paths, including the 57 further Resolve hashes. No execution inference.
+
+- **msc · Lowered IR footprint after verified peeling** Verified no original chain signature remains at any of the four boundaries. Aggregate MSC AIR grows by 2,618 FMAs and 1,309 saturates, direct by 2,244 and 1,122. All 58 SSA programs lose integer selections while 20 DXILs gain total selects. These are static counts, not timing predictions.
+
+- **msc · Guard sensitivity on live Rust Module objects** Verified 85/85 predicted refusals per parent. Restored outputs match both controls byte for byte. Synthetic matcher negatives include cap, stride, equality row shape, incoming values, effect, variant count, live-out, second read, mask and alignment. These tests do not serialize invalid IR.
+
+- **msc · Strict native transfer of the conditional specialization** Verified 116/116 strict PSOs and changed mains. Median main growth +1,043 B MSC and +1,084 B direct. Register proxy unchanged everywhere. Private frame falls/rises on 10/13 MSC and 20/11 direct, median zero. No execution or frame-cost inference for unmeasured programs.
+
+- **msc · Trace-derived controls with the same graph proof** Verified only 498 and 1134 are reached in the training case. Sites 772, 794 and 811 also have zero visits in all 13 large test cases. Both partition builds pass symbolic checks. The site list is a diagnostic for this fixture only.
+
+- **msc · Cohort rejection sensitivity and deterministic regeneration** Verified 2,601 predicted rejections on 187 real sites with one mutation at a time. With the additional carried-bitcast check, all 58 original control pairs and all 58 edited pairs retain the saved SSA and DXIL hashes.
+
+- **msc · Visited-only and dormant-only CPU controls** Verified all 104 host comparisons across the four new graphs match the full three output buffers and all observed handles. Both backends compile. 21/22 Resolve programs with existing bindings intersect the 58 eligible programs.
+
+- **msc · Placement controls, strict pilot** Verified all 208 new one-group comparisons. Pilot uses only reached or dormant edits alongside new measurements of the original and full edits. All pass the CPU comparison.
+
+- **msc · Position control exposed a noisy timing interval** Verified 416 additional exact comparisons and identical repeated parent and joint bodies. Preliminary paired uneven stock MSC −8.80/−8.74% in the original run but +1.55/+2.33% in the placement run. Five-count +5.81/−12.41% here. Even dormant-only medians range −3.41 to +11.25% across stock MSC. Timing reproducibility matters. No established benefit from pruning.
+
+- **msc · Adjacent ABAB controls distinguish noise from repeated trend** Verified 64 full comparisons. Preliminary uneven stock MSC −9.00% duplicate and −9.15% split, direct −7.07/−7.10%. With masks MSC −4.94/−4.81%, direct −3.56/−4.38%. Five stock MSC −2.30/−2.80%. Some five-count ratios are skewed by individual 300+ µs observations. Keep all raw trials. No consistent site pruning advantage.
+
+- **msc · Prefix milestone and audit before sibling work** Verified all 131 recognition results, 58 graph checks, 116 paired archive identities, mutation outcomes and both complete CPU and GPU panels including split and duplicate-library controls. Timings remain preliminary and include a conflicting interval.

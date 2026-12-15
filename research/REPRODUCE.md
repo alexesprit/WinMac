@@ -1710,3 +1710,35 @@ bash "$s/coeff_audit.sh"
 ```
 
 The archive-reload checks require the pilots first. For additional experiments use fresh labels. `paired.csv` is ordered by measurement group and direction. `vs_parent` for a local schedule is its marginal percentage against local ownership alone. For the simultaneous study `early/combined.csv` has a `vs_owner` column with the corresponding comparison. All original snapshots, manifests, raw ticks and hashes remain in the run directories.
+
+## WinMac coefficient specialization
+
+[Report](PREFIX.md). Run from `research/` after the nested compiler and the complete coefficient study above, including its dual-site host snapshots. Use the Metal toolchain on PATH. The `msc` commands, archive capture and `gpu` operations need normal Metal access. Audit requires only the saved files and refreshes derived results tables. Generated compiler copy, IR, archives and raw data are private in `msc/{artifacts,raw}/coeff`. Keep prior timing directories together. The device scripts intentionally reuse completed results. To repeat timing with a new label, use a separate private run directory for the whole corresponding panel starting at the one-group pilot.
+
+```sh
+j=msc/scripts
+python3 "$j/prefix_build.py" build checks
+python3 "$j/prefix_build.py" run off scan checks eq uge all
+python3 "$j/prefix_proof.py"
+air/scripts/py "$j/prefix_routes.py" direct
+python3 "$j/prefix_routes.py" msc
+python3 "$j/prefix_host.py" build
+for n in 1 256; do python3 "$j/prefix_host.py" run "$n"; done
+for n in 1 256; do python3 "$j/prefix_gpu.py" gpu "$n"; done
+python3 "$j/prefix_results.py" run
+python3 "$j/prefix_panel.py" run prove
+air/scripts/py "$j/prefix_panel.py" direct
+python3 "$j/prefix_panel.py" msc archive
+python3 "$j/prefix_delta.py" run
+python3 "$j/prefix_controls.py" run checks
+python3 "$j/prefix_controls.py" run profile
+air/scripts/py "$j/prefix_controls.py" run direct
+python3 "$j/prefix_controls.py" run msc
+for n in 1 256; do python3 "$j/prefix_controls.py" run host "$n"; done
+for n in 1 256; do python3 "$j/prefix_placement.py" gpu "$n"; done
+python3 "$j/prefix_placement.py" run results
+python3 "$j/prefix_adjacent.py" gpu
+bash "$j/prefix_audit.sh"
+```
+
+The optional `build first` installs an earlier read-only diagnostic in place of the real pass. Rebuild with `build checks` before following the sequence. The Python drivers enable the stable and disjoint resource mode only for the study. Treat any new resource layout as unverified. Evaluate host-side accesses, results and resource compatibility before device work.
