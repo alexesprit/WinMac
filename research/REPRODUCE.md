@@ -248,3 +248,34 @@ python3 agx/scripts/explicit.py --swaps --run
 ```
 
 [AGX details](agx/README.md#follow-up-on-operands-and-arithmetic-framing). The mask diagnostic saves both predictions even where they disagree. Test inputs, per-lane outputs, source, emitted main and containers are in agx/artifacts/operands.
+
+## Wave32 and participation semantics
+
+Run after the additional native probes, full GFX10 controls and compiler panel preparation. The converter, pipeline and execution steps require Metal access. Keep this order since the scripts successively extend a disposable test crate. A fresh dynamic label is required on reruns.
+
+```bash
+python3 msc/scripts/waves.py make
+python3 msc/scripts/waves.py convert
+python3 msc/scripts/waves_run.py
+python3 air/scripts/ballot.py
+python3 air/scripts/ballot.py --run
+python3 msc/scripts/crosslane.py build
+python3 msc/scripts/crosslane.py convert
+python3 msc/scripts/crosslane_run.py
+for x in first first_fix; do
+  for step in build convert run; do python3 msc/scripts/$x.py "$step"; done
+done
+python3 msc/scripts/first_dynamic.py build
+python3 msc/scripts/first_dynamic.py convert
+python3 msc/scripts/first_dynamic_run.py dynamic-repeat
+python3 msc/scripts/first_reach.py --build
+python3 msc/scripts/first_survival.py --build
+python3 msc/scripts/first_survival.py --strict --build
+python3 msc/scripts/first_summary.py
+python3 msc/scripts/first_panel.py build
+python3 msc/scripts/first_panel.py convert
+python3 msc/scripts/first_panel.py archive
+python3 msc/scripts/first_context.py
+```
+
+[Controls and intentional mismatches](WAVE32.md). The two survival sweeps skip completed hashes in their CSV, appending failures to separate logs. Archive and context steps are independent. The archive host creates pipelines without dispatching the game shaders.

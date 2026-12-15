@@ -359,3 +359,68 @@ Next — Test explicit membership, conditional stores, equivalent reductions, va
 python3 agx/scripts/explicit.py --swaps --run. See agx/raw/mask-{swaps,context}.csv. Test explicit membership, conditional store only, additional live reduce in branch or a dynamic loop. Also swap sum to AND/OR/XOR/min/max/exclusive on three predicates and two fixtures.
 
 Next — Switch to MSC. Reproduce with DXC, the same converter, explicit predicates, and inspect WinMac masks. Check where online vs offline AIR compilation diverges.
+
+### 2026-12-15 00:08:17 · msc · DXC branch controls built via the same converter
+python3 msc/scripts/waves.py make then convert using tools/macos/dxc-d3dmetal.sh, cs_6_6 -O3, indexed resource heap. See msc/artifacts/waves and msc/raw/wave-{dx,convert}.log. The private converter now compares a regenerated library in a fresh path on rerun.
+
+Next — Run branch and guard libraries with equivalent heap inputs. Add an eager bit-test guard to exclude short circuit.
+
+### 2026-12-15 00:09:11 · msc · D3DMetal reproduces the conditional ballot result
+python3 msc/scripts/waves.py make, python3 msc/scripts/convert.py --waves eager_vote, python3 msc/scripts/waves_run.py. See msc/raw/waves.csv and msc/artifacts/waves. Recorded descriptor heap ABI and strict archive reload. Three identical fixtures on each of 13 shaders.
+
+Next — Edit the MSC AIR before and within the branch, verify the actual GPU result and distinguish whether the optimizer can fold an in-branch membership test.
+
+### 2026-12-15 00:09:45 · air · Prepared matched AIR membership experiments
+python3 air/scripts/ballot.py. Use the last MSC branch controls and the original MSL archive AIR. Compare identity, explicit in-branch bool and parent-block membership across 32- and 64-bit ballot intrinsics. Correct literal argument includes i1. Logs air/raw/ballot-build*.
+
+Next — Run strict heap and flat fixtures with three inputs each. Verify source placement and resulting archive bodies.
+
+### 2026-12-15 00:10:40 · air · Membership placement controls correctness on both ABIs
+python3 air/scripts/ballot.py and python3 air/scripts/ballot.py --run. See air/raw/ballot-build{,2,3}.log and ballot-gpu.log, msc/raw/wave-air.csv. The runtime MSL archive has HSRP, HDYN, RLST, SLST offsets. Relocate each while keeping all trailing table contents identical.
+
+Next — Test actual WinMac-masked compute programs and audit whether real hot AIR calls are in the minimal one-sided shape. Do not infer title failures.
+
+### 2026-12-15 00:11:10 · msc · Selected WinMac cross-lane hardware controls
+Inspect crates/winmac-shader/src/emit/crosslane_tests.rs and lower.rs around exec_ballot after the matched AIR probes. The existing suite has Windows-only host dependencies but portable synthetic code and CPU oracles.
+
+Next — Create a disposable test crate with the Windows host replaced by serialized input and expected words. Dispatch through the M5 archive harness.
+
+### 2026-12-15 00:12:07 · msc · Portable export of the existing Windows cross-lane fixtures
+python3 msc/scripts/crosslane.py build then convert. Copy 781f76d into ignored storage, reuse the upstream compute constructors and CPU checks, replace Direct3D dispatch with serialization. See msc/raw/crosslane-{build,msc}.log and msc/artifacts/crosslane/fixtures.
+
+Next — Bind one descriptor at heap slot 0 and a CBV with zero dword. Compare 32 values and 480 guards. Add first-live-nonzero coverage because all upstream first active lanes are zero.
+
+### 2026-12-15 00:12:56 · msc · All 29 upstream cross-lane cases passed Metal
+python3 msc/scripts/crosslane_run.py. Record CPU expected values, original labels and source, strict load repeat, guard count, AIR calls and main size in msc/raw/crosslane.csv, msc/artifacts/crosslane/fixtures and msc/artifacts/waves.
+
+Next — Add focused GFX10 read-first and EXEC probes whose first active lane is not zero, with guarded and structurized control flow.
+
+### 2026-12-15 00:14:06 · msc · Reproduced nonzero first-lane error with actual WinMac GFX10 lowering
+python3 msc/scripts/first.py build, convert, run. Add EXEC patterns (lane & k)==k for 1/3/7/15/31 in guarded and branch-structured Wave32. Store either EXEC or SGPR result of v_readfirstlane_b32 on v1. See msc/src/first.rs, msc/raw/first-gpu.log and crosslane-first.csv, msc/artifacts/crosslane/first.
+
+Next — Test an isolated Wave32-only correction using the existing EXEC ballot and first-low-bit operation with an explicit lane read. Keep original path intact. Inspect reach among existing captures.
+
+### 2026-12-15 00:16:01 · msc · Explicit EXEC read fixes all 62 active-lane errors
+python3 msc/scripts/first_fix.py build, convert, run. Initial --skip-gate produced no changes (msc/raw/first-fix-gate.log). Also request console lane semantics for Wave32 readfirstlane, reuse exec_ballot, unary_bits opcode 32 and read_lane with zero-mask fallback. See msc/src/first.inc, msc/raw/crosslane-fixed.csv and first-fix*.
+
+Next — Determine applicability to local shaders by width and source mask. Test additional shapes, nonconstant masks and guard limits before suggesting broader changes.
+
+### 2026-12-15 00:18:13 · msc · Static reach for nontrivial first-lane masks
+python3 msc/scripts/first_reach.py --build over work.csv and containers. Classify register reads from patched-code SSA, structured EXEC and resource::track, then remove reads marked as resource waterfalls. Logs msc/raw/first-reach*.
+
+Next — Determine survived and shader-specific reach. First dynamic test build ran zero tests because the original host module is Windows gated. Reuse its portable fixture constructor with a test-only export and assert that outputs exist.
+
+### 2026-12-15 00:19:34 · msc · Dynamic masks reveal a narrower first-lane hazard
+python3 msc/scripts/first_dynamic.py build then convert. python3 msc/scripts/first_dynamic_run.py dynamic. Retain msc/raw/{first-dynamic-*,live.log,dynamic/}. All 32 singleton masks plus empty, full, alternating and seeded buffers, 8,192 SIMD groups per case. Verify exact GFX10 equality between compilers.
+
+Next — Instrument the private compiler at serialization to measure which nonuniform narrowed Wave32 first reads actually remain. Keep the correctness patch as a reference pending an overhead and safety study.
+
+### 2026-12-15 00:24:50 · msc · Wave32 narrowed-read exposure after DXIL liveness
+From research run python3 msc/scripts/first_survival.py --build then repeat with --strict --build. python3 msc/scripts/first_summary.py >msc/raw/first-summary.txt. Match the returned DXIL module exactly, use the final write plan live set, strict lane_uniform, and test reach AND !EXEC. Both modes kept the same sizes and all 141 overlapping retained binaries matched. Logs first-{live,strict}*.
+
+Next — Inspect translated uses of the repeated guarded cluster, including an exact AIR trace for Resolve. Determine whether a narrower repair can work. Keep production untouched.
+
+### 2026-12-15 00:29:10 · msc · Nested descriptor selection at every guarded site
+python3 msc/scripts/first_panel.py build then convert then archive with a Metal device. python3 msc/scripts/first_context.py. Inspect msc/artifacts/first-panel/{context,programs}, msc/raw/first-panel.csv and WAVE32.md. Archive-only, no dispatch of game shaders. Preserve original no-device log and successful Metal log.
+
+Next — Test a bounded synthetic two-level sampler/image loop with real textures and compare indexed loop to per-lane image access on the GPU before extending an isolated compiler proof.

@@ -192,6 +192,10 @@
 
 **Limitations.** No title-wide speedup, cross-device widening contract or exact console behavior follows. Keep the feature gated and run the [same probes](REPRODUCE.md#tagged-winmac-pass-and-cross-program-checks) on each compiler/device combination. The proof is relative to the translated reference and a measured widening boundary. Native conversions can move or combine. Preserve the original lowering as the fallback.
 
+## Wave32 participation
+
+**Verified.** [Wave32 study](WAVE32.md). All 29 upstream DPP and swizzle probes passed. Ten added first-lane programs failed on all 62 active values despite ten passing EXEC controls. Three of five dynamic programs failed. Explicit definition-site participation and indexed reads repaired the synthetic cases, with no demonstrated speedup. The 126 guarded reads remaining across 14 active shaders after static screening all occur in nested image/sampler selection loops rejected by the existing single-block proof. The panel includes four Resolve variants. The [operand experiments](agx/README.md#follow-up-on-operands-and-arithmetic-framing) also show the limits of inferring active lanes from source-level control flow.
+
 ## Next decisions
 
 1. Exercise the known-RNE DXIL path on additional raw stores and producers, with signed zero, exceptional data and mode changes. Keep it opt-in while the full arithmetic and device contract is unresolved.

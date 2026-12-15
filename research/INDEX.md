@@ -1,5 +1,5 @@
 # M5 Pro compiler study
-[Report](REPORT.md) · [Commands](REPRODUCE.md) · [Architecture](ARCHITECTURE.md)
+[Report](REPORT.md) · [Commands](REPRODUCE.md) · [Architecture](ARCHITECTURE.md) · [Wave32](WAVE32.md)
 
 [Chronology](PROGRESS.md) · [Evidence](FINDINGS.md) · [Handoff](RESUME.md)
 
@@ -159,3 +159,29 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-15 00:05:07 · agx — Divergence distinguishes ballot from reduction under one-sided control flow
 
 - 2026-12-15 00:06:35 · agx — Branch shape and explicit masks isolate the divergence effect
+
+- 2026-12-15 00:08:17 · msc — DXC branch controls built via the same converter
+
+- 2026-12-15 00:09:11 · msc — D3DMetal reproduces the conditional ballot result
+
+- 2026-12-15 00:09:45 · air — Prepared matched AIR membership experiments
+
+- 2026-12-15 00:10:40 · air — Membership placement controls correctness on both ABIs
+
+- 2026-12-15 00:11:10 · msc — Selected WinMac cross-lane hardware controls
+
+- 2026-12-15 00:12:07 · msc — Portable export of the existing Windows cross-lane fixtures
+
+- 2026-12-15 00:12:56 · msc — All 29 upstream cross-lane cases passed Metal
+
+- 2026-12-15 00:14:06 · msc — Reproduced nonzero first-lane error with actual WinMac GFX10 lowering
+
+- 2026-12-15 00:16:01 · msc — Explicit EXEC read fixes all 62 active-lane errors
+
+- 2026-12-15 00:18:13 · msc — Static reach for nontrivial first-lane masks
+
+- 2026-12-15 00:19:34 · msc — Dynamic masks reveal a narrower first-lane hazard
+
+- 2026-12-15 00:24:50 · msc — Wave32 narrowed-read exposure after DXIL liveness
+
+- 2026-12-15 00:29:10 · msc — Nested descriptor selection at every guarded site

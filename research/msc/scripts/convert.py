@@ -1,6 +1,6 @@
 """Build PR58's local converter with an explicit size list for these experiments."""
 from pathlib import Path
-import subprocess as sp,os,sys
+import subprocess as sp,os,sys,tempfile
 base=Path(__file__).resolve().parents[2]
 work=base/'msc/artifacts'
 folder=base/'replay/artifacts'
@@ -9,6 +9,12 @@ if sys.argv[1:2]==['--synthetic']:
     del sys.argv[1]
 elif sys.argv[1:2]==['--demand-panel']:
     folder=work/'demand-panel'
+    del sys.argv[1]
+elif sys.argv[1:2]==['--first-panel']:
+    folder=work/'first-panel/programs'
+    del sys.argv[1]
+elif sys.argv[1:2]==['--waves']:
+    folder=work/'waves'
     del sys.argv[1]
 elif sys.argv[1:2]==['--panel']:
     folder=work/'panel'
@@ -27,5 +33,12 @@ if not (work/'dump').exists():run('xcrun','clang++','-arch','x86_64','-std=c++17
 run(work/'dump',*inputs)
 for f in inputs:
     dest=f.with_suffix('.metallib')
-    with f.open('rb') as data:run(work/'convert',dest,stdin=data)
+    # The upstream converter refuses to overwrite. Reproduce into a
+    # fresh path and refuse to replace a saved non-identical result.
+    with tempfile.TemporaryDirectory(dir=folder) as temp:
+        output=Path(temp)/dest.name
+        with f.open('rb') as data:run(work/'convert',output,stdin=data)
+        if dest.exists():
+            if output.read_bytes()!=dest.read_bytes():raise RuntimeError(f'archived conversion differs: {dest}')
+        else:output.rename(dest)
     run(base/'air/scripts/py',base/'air/scripts/transform.py',dest,f.with_name(f.stem+'-typed'),'typed')

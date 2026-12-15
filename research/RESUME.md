@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 00:06:35 UTC
+# Resume from 2026-12-15 00:29:10 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Commands run from repository root unless noted. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — agx · Branch shape and explicit masks isolate the divergence effect
+Last checkpoint — msc · Nested descriptor selection at every guarded site
 
-Next — Switch to MSC. Reproduce with DXC, the same converter, explicit predicates, and inspect WinMac masks. Check where online vs offline AIR compilation diverges.
+Next — Test a bounded synthetic two-level sampler/image loop with real textures and compare indexed loop to per-lane image access on the GPU before extending an isolated compiler proof.

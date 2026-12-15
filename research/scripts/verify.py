@@ -182,6 +182,74 @@ def sweep():
     for j in (255,511):
         assert all(r['lastout']=='7fc00000' for r in data[3*j:3*j+3])
     print('All 2^32 f32 inputs checked on 3 paths')
+def wave32():
+    a=R/'msc/artifacts/waves'
+    for name,n in [('waves',39),('wave-air',36)]:
+        data=rows('msc/raw/'+name+'.csv')
+        assert len(data)==n
+        total=collections.Counter()
+        for r in data:
+            k=r['name']
+            assert r['guards']=='0' and r['hash']==sha(a/(k+'.'+r['data']+'.out'))
+            assert (a/(k+'.bin')).stat().st_size==int(r['main_B'])
+            if '_inside_' in k:assert sha(a/(k+'.bin'))==sha(a/(k.replace('_inside_','_identity_')+'.bin'))
+            total[k]+=int(r['participant_miss'])
+        for k in total:
+            if name=='wave-air':expected=0 if '_parent_' in k else 51
+            else:expected=dict(branch_active=51,branch_vote=51,guard_vote=51,branch_leader=2,branch_first=2).get(k,0)
+            assert total[k]==expected,(k,total[k])
+    for name,dirname,n in [('crosslane','fixtures',29),('crosslane-first','first',20),('crosslane-fixed','explicit',20)]:
+        data=rows('msc/raw/'+name+'.csv')
+        assert len(data)==n
+        misses=0
+        for r in data:
+            k=r['id']
+            path=a/(k+'.out')
+            assert r['guards']=='0' and r['repeat']=='True' and r['hash']==sha(path)
+            assert path.read_bytes()[128:]==b'\xcc'*1920
+            want=R/'msc/artifacts/crosslane'/dirname/(k+'.expected')
+            observed=memoryview(path.read_bytes()[:128]).cast('I')
+            errors=sum(u!=v for u,v in zip(observed,memoryview(want.read_bytes()).cast('I')))
+            assert errors==int(r['errors'])
+            if name=='crosslane-first' and 'first' in k:assert errors>0
+            else:assert not errors
+            misses+=errors
+            if name=='crosslane-fixed':
+                assert sha(want.with_suffix('.gfx'))==sha(want.parent.parent/'first'/want.with_suffix('.gfx').name.replace('corrected_',''))
+        assert misses==(62 if name=='crosslane-first' else 0)
+    for name,errors in [('guard',63182),('guardExec',63182),('branch',0),('branchExec',0),('nested',29747)]:
+        d=R/'msc/raw/dynamic'/name
+        ref=d/'expected'
+        assert sha(ref)==sha(d/'2.out') and ref.stat().st_size==4194304
+        fixes=memoryview(ref.read_bytes()).cast('I')
+        got=memoryview((d/'1.out').read_bytes()).cast('I')
+        assert len(got)==len(fixes)
+        bad=collections.Counter(i%4 for i,(u,v) in enumerate(zip(got,fixes)) if u!=v)
+        assert bad[0]==sum(bad.values())==errors
+        assert sha(a/('live_'+name+'_base.gfx'))==sha(a/('live_'+name+'_fixed.gfx'))
+        records=rows(d/'samples.csv')
+        assert len(records)==28 and all(int(x['errors'])==(errors if '_base.' in x['path'] else 0) for x in records)
+    all32=rows('msc/raw/first-live.csv')
+    strict=rows('msc/raw/first-strict.csv')
+    assert len(all32)==1560 and len(strict)==429
+    by_hash={x['hash']:x for x in all32}
+    assert all(x==by_hash[x['hash']] for x in strict)
+    active=[x for x in strict if float(x['touch'])]
+    assert len(active)==404
+    assert [sum(int(x[k]) for x in active) for k in ('live','raw_narrow','uniform','unproved','guard','outside')]==[7143,4084,3519,565,126,126]
+    panel=rows('msc/raw/first-panel.csv')
+    assert len(panel)==28 and len({r['hash'] for r in panel})==14
+    d=R/'msc/artifacts/first-panel'
+    for u,v in zip(panel[::2],panel[1::2]):
+        assert u['hash']==v['hash'] and u['xyz']==v['xyz']=='32x1x1'
+        assert (d/'context'/(u['hash']+'.trace')).read_text().count('a waterfall loop nested in another or split over blocks')==9
+        for p in (u,v):
+            lib=d/'programs'/(p['hash']+'-'+p['variant']+'.metallib')
+            assert lib.stat().st_size==int(p['mtlb_B'])
+            assert Path(str(lib)+'.archive.bin').stat().st_size==int(p['main_B'])
+        for stage in ('dx_','air_'):
+            assert [int(v[stage+k])-int(u[stage+k]) for k in ('first','lane','ballot','ctz')]==[-9,9,9,9]
+    print('Wave32 divergent masks, geometry, cross-lane operations and expected failures verified')
 if __name__=='__main__':
     replay()
     native()
@@ -191,3 +259,4 @@ if __name__=='__main__':
     sweep()
     composition()
     fields()
+    wave32()
