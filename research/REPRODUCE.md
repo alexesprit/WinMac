@@ -991,3 +991,42 @@ python3 rt/scripts/deep_panel.py run
 python3 rt/scripts/deep_panel.py audit
 python3 rt/scripts/deep_route.py finite-1-1
 ```
+
+### Typed Resolve and heterogeneous masks
+
+Read [the typed study](WHOLE-MASK.md). Requires the 9a6e texture builds, direct SSA and the two mask-panel libraries. Use explicit Metal toolchain PATH for the AIR assembler. The typed CPU build consumes the private, generated deep CPU sources. The steps through typed_cases are host-only. Grid run, typed_direct run and timing run require Metal. A completed run directory is never silently replaced by those commands.
+
+```sh
+python3 rt/scripts/typed_cpu.py build
+python3 rt/scripts/typed_cases.py cpu 1
+python3 rt/scripts/typed_cases.py cpu 256
+python3 rt/scripts/typed_device.py build
+python3 rt/scripts/typed_grid.py run
+python3 rt/scripts/typed_lane.py build search
+python3 rt/scripts/typed_mix.py cpu 1
+python3 rt/scripts/typed_mix.py cpu 256
+python3 rt/scripts/typed_direct.py prepare
+python3 rt/scripts/typed_direct.py run
+python3 rt/scripts/typed_direct.py audit
+python3 rt/scripts/typed_time.py build
+python3 rt/scripts/typed_time.py run
+python3 rt/scripts/typed_balance.py cpu
+python3 rt/scripts/typed_balance.py run
+```
+
+The original divergent probe used run7 from typed_device with the typed_mix.verify_both admission function, name fan8-probe, key fan8 and n=1. Recheck retained results without the GPU as follows.
+
+```sh
+for n in 1 256; do
+  python3 rt/scripts/typed_cases.py audit "$n"
+  python3 rt/scripts/typed_mix.py audit "$n"
+done
+python3 rt/scripts/typed_grid.py audit
+python3 rt/scripts/typed_direct.py audit
+python3 rt/scripts/typed_time.py audit
+python3 rt/scripts/typed_results.py
+python3 rt/scripts/typed_balance.py control
+python3 rt/scripts/typed_balance.py audit
+```
+
+All typed admission files, first-lane traces, measured samples, strict pipeline archives and bitwise outputs remain local in rt/raw/resolve/typed. Paths in run.json and digests assume the captured workspace and executable builds. Start a separate output directory for a new toolchain.

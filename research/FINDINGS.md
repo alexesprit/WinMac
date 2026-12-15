@@ -809,3 +809,35 @@
 - **rt · Cost of descriptor scheduling on active shading** Verified all exact with zero overlaps. Preliminary MSC case 1 83.91–84.52 µs, case 5 72.00–72.23. Direct is similar or slightly slower. Leaf delays cost about 11–14 µs per dispatch, address chain delays add 0.9–2.1 µs MSC and save 0.4–1.7 µs direct. Reject global load delay.
 
 - **rt · Branch steering toward actual OR reductions** Verified on CPU. First test fails nonfinite sample at v83240. Other cases reach 256 and 261 blocks. Last traversal still skipped by v63712 comparing root word 7 plus a constant to 2. See WHOLE-RESOLVE.md for the previous cost tables.
+
+- **rt · Typed Resolve reaches the last OR mask loop** Verified CPU at 32 lanes. Both 290 and 292 written at (x<<7)+y. Bits in slot 286 no longer select this path. Slot 93 reaches b1110. View 89 reaches the v78399 and v78401 pair eight times, 299 blocks, zero address errors, 1376 nonfinite comparisons. No GPU dispatch yet.
+
+- **rt · Finite mask traversal and intermediate contributions** Verified CPU. angle10 clears all 1376 comparison exceptions. Slot 73 record enables b1144. Colored inputs with W=4 generate (0.03979,0.07958,0.15915) at v81344/38/32, yet both final buffers stay constant. Changing slot 301 as position data caused a bounds failure and was rejected.
+
+- **rt · Mask-dependent final packed output on host** Verified 32 lanes, zero recorded errors. The missing factor is 1−exp(−0.5)=0.393469 at v83780. Toggling slot 89 bit 8 changes first packed output 292 from 1683024437 to 1699867446. Output 290 remains float bits for one. This supplies a meaningful traversal oracle.
+
+- **rt · Typed CPU coverage from zero to 31 lights** Verified all 18 CPU walks. Both outputs have exactly the expected 32 or 8192 changed addresses, with untouched 294, no nonfinite comparisons, descriptor drift, partial masks or address errors. Active body visits exactly match popcount × lanes. Striped case yields four distinct packed responses. Uniform masks remain a limitation.
+
+- **rt · Mask-dependent whole-shader execution on the M5 Pro** Verified first typed execution with mask 0x100. Both typed outputs including packed 6551eb36, guard regions and RGBA sentinel agree byte for byte across CPU, MSC, EarlyCSE, direct, broadcast removal and lane traversal. All archive mains equal previous extractions.
+
+- **rt · Checked five-path traversal on the complete 9a6e shader** Verified byte-identical results for 50 comparisons covering 737600 written 32-bit words across four unique archived mains. This includes eight-word mask addressing and nonuniform output, but masks are still coherent in each wave. Table-index trial tile-d0 confirmed one selection despite four colors.
+
+- **rt · Steering per-lane mask ownership** Verified 32 CPU lanes. Depth alone leaves v78294 fixed. Positions near 1 can cause a negative float-to-unsigned index and were rejected. ok-band uses seven masks, one bit per lane. The union loop enters 224 times for 32 actual records, 192 visits skip the body. All address checks pass. Eight distinct packed outputs.
+
+- **rt · Eight typed table cells at fixed view geometry** Verified CPU. The first sample of 32 x values at extent 32 hits eight cells, including IDs 36,100,420,484,932,996,1444,1508. Extent 20 fails float-to-unsigned checks. Raw map.csv in the cells-* directories.
+
+- **rt · Independent single-cell and per-lane controls** Verified one group at 17 input settings. All typed bytes and guards agree. With eight distinct one-bit masks the full union makes 256 visits per group, 224 falling through the per-lane guard. Composing eight coherent controls by actual selected IDs also reproduces every one-bit result.
+
+- **rt · M5 Pro divergent mask probe** Verified every compiler path produces packed first word 67669999, matches host union, separate local traversal and per-cell controls. No changed guard. The single-group GPU pass is a correctness test only.
+
+- **rt · Full-grid control composition passes** Verified 17 paired CPU cases at 8192 lanes each. fan8 visited 65536 union iterations and 8192 useful. triple visited 196608 union, 24576 useful. Every lane has the expected ordered subset, all outputs and guards exact. No GPU claim for full-grid divergent runs yet.
+
+- **rt · Whole Resolve per-lane execution on both compiler paths** Verified 63 differential GPU checks and 1032192 written words plus guards, with exact agreement on all inputs. Repacked direct bytes differ but reproduce its 277928-byte main. Own-mask direct drops 40 bytes, MSC drops 18. No speed conclusion from sizes.
+
+- **rt · First whole-shader mask timings** Preliminary. With positions fixed and one useful record per lane, per-lane MSC times stay around 104 µs as union count rises 1→8, while original MSC rises from 103–104 to 108–109 µs. First triple case 120.04→105.43 µs. No captured mask frequencies.
+
+- **rt · Whole-shader traversal saves about 12 percent on disjoint triples** Verified all snapshot comparisons and native identities with no overlaps. Preliminary across both orders. MSC saves 11.68–12.25 percent and direct 11.98–12.33 percent for two layouts of disjoint triples. Shared and variable length cases nearly tie. Broadcast removal alone gives little. Hypothesis, union minus maximum lane count predicts better than total skips.
+
+- **rt · Four controlled distributions reach identical aggregate work** Verified all four have 196608 original checks, 32768 owned visits and 163840 skips at 8192 lanes. Exact even with unbalanced record counts.
+
+- **rt · Peak lane work is an effective cost signal** Verified 384 ordered intervals and exact final output comparisons. Preliminary equal total work at fixed union gives about 13–15 µs saved for a lane peak of 4 versus 1.8–2.9 µs at 24, from about 120 µs. Suggest tracking union versus peak in future profiling. Scene distribution unknown.

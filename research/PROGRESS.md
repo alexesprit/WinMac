@@ -2024,3 +2024,83 @@ Next — Test the alternate root mode on CPU only. The last OR loop needs a diff
 deep_route.py finite-1-1, route1 and route2. Trials change slot 296 byte 200 to float 1, slot 286 channel R to bits c4000000, or slot 52 byte 84 to float 1. Configs saved as route0 through route2.
 
 Next — Fork the CPU inputs and stream to handle typed output 292 and enable the alternate root on the CPU. Verify conditions before any more GPU work.
+
+### 2026-12-15 06:40:40 · rt · Typed Resolve reaches the last OR mask loop
+python3 rt/scripts/typed_cpu.py build sweep. Set root word 7 to 7, bit 27 at slot 93 stride 12, and one of bits 8,9,16,31 in typed view 89. Retained rt/raw/resolve/typed/{route-7,flag,flag2,mask-*}. Host only.
+
+Next — Remove zero vector normalization in b556 and use per-pixel typed data. Test all 8192 written addresses, OR and guards before any device execution.
+
+### 2026-12-15 06:42:31 · rt · Finite mask traversal and intermediate contributions
+typed_cpu.simulate with saved angle0..10, lamp0..7 and glow0..3 configurations. Rotate matrix from identity by 90 degrees. Place a synthetic record in slot 73 and a float4 color in slot 77.
+
+Next — Follow the last visible difference to its next modulation or branch. Require mask-dependent final results.
+
+### 2026-12-15 06:43:58 · rt · Mask-dependent final packed output on host
+Compare gain4, gain5, gain6, gain7 in rt/raw/resolve/typed. Set first half of typed 278 per pixel to one and four-float records around 199 byte 1840 to 0.5. Initial attempt to supply 128 columns overran the CPU vector. Restrict to 32 in this test.
+
+Next — Enlarge 278 to cover the transposed index. Test additional masks and nonuniform inputs. Add typed Metal outputs and GPU guard checks once admitted.
+
+### 2026-12-15 06:45:10 · rt · Typed CPU coverage from zero to 31 lights
+python3 rt/scripts/typed_cpu.py build then typed_cases.py cpu 1 and cpu 256. Nine recipes with nonconstant depth, multiple mask words and 65536 words allocated for the transposed 278 input. Source recipes and rt/raw/resolve/typed/grid-*.csv.
+
+Next — Use these exact configurations for a checked GPU grid and save both typed outputs. Test the existing sparse-mask candidate.
+
+### 2026-12-15 06:46:16 · rt · Mask-dependent whole-shader execution on the M5 Pro
+python3 rt/scripts/typed_device.py build and run test-one one 1. Reuse both one-site AIR variants from mask-panel. Use the previously checked 290/292 bindings and untouched 294. Save full buffers and archive bodies.
+
+Next — Run all masks on 256 groups and check both buffers before timing. Seek spatially varying mask selection.
+
+### 2026-12-15 06:47:43 · rt · Checked five-path traversal on the complete 9a6e shader
+python3 rt/scripts/typed_grid.py run and audit. All nine CPU cases over 256 groups plus one-group probe. Audited full buffers, unused texture, guard bytes, archive hashes and repeated outputs for five variants.
+
+Next — Derive v74335, v74338 and v74455 from varying positions. Test lane-distributed masks against separate single-mask references, then measure both distributions.
+
+### 2026-12-15 06:48:42 · rt · Steering per-lane mask ownership
+CPU typed sweep tile0..3, tile-d*, read0..3, ramp-*, ok-* includes offending and passing inputs. Vary s65[1772,1784] grid sizing, change the second word per structure at slot 93 to alter x, use an 8-way mask table and per-record intensity.
+
+Next — Check exact equality with independent lane traversal on the CPU, then run the five GPU paths. Measure union density at constant total active records.
+
+### 2026-12-15 06:49:40 · rt · Eight typed table cells at fixed view geometry
+python3 rt/scripts/typed_lane.py build search. Preserve a separate SSA walker with an own-mask option and per-lane records of actual cell, selected bits and visits. Test eight position ranges.
+
+Next — Choose positions centered within the eight valid cells. Cross-check per-lane and coherent cases, with a separate single-cell panel for full outputs.
+
+### 2026-12-15 06:50:32 · rt · Independent single-cell and per-lane controls
+python3 rt/scripts/typed_mix.py cpu 1. Two CPU modes and coherent references. Select position-dependent table records with individual intensities and log selected bit order, hit counts and skips per lane.
+
+Next — Scale to 256 groups. Verify both CPU bypass and coherent controls at each address. Submit a divergent GPU case.
+
+### 2026-12-15 06:50:58 · rt · M5 Pro divergent mask probe
+PYTHONPATH=rt/scripts python3 with typed_device.run7("fan8-probe","fan8",1,admission=typed_mix.verify_both), after typed_mix.assemble("fan8",1). Strict pipeline and every output byte.
+
+Next — Time 256 groups using serial stages, calibrated intervals and guarded output copies.
+
+### 2026-12-15 06:51:15 · rt · Full-grid control composition passes
+python3 rt/scripts/typed_mix.py cpu 256 then audit 256. In each case compare original union traversal with own-mask CPU walk. For five single-record distributions compose the observed result from eight coherent full-grid references.
+
+Next — Run the independent post-cleanup direct variant, original MSC and mask corpus variants on admitted cases.
+
+### 2026-12-15 06:53:24 · rt · Whole Resolve per-lane execution on both compiler paths
+python3 rt/scripts/typed_direct.py prepare with the Metal PATH. Then run and audit. Manual direct AIR removal at v78399, v78401 and v78440 after final cleanup. The preexisting MSC variant qualifies one loop. Test seven libraries on each of nine 8192-lane inputs.
+
+Next — Measure five paths on each input in both orders using 8 independent typed buffer pairs per interval, warmed samples and final per-path verification.
+
+### 2026-12-15 06:54:48 · rt · First whole-shader mask timings
+python3 rt/scripts/typed_time.py build and run. First four paired panels in rt/raw/resolve/typed/time.log. Each interval covers eight dispatches. C++ verifies clocks and all final output copies.
+
+Next — Finish remaining panels and audit native identities. Check disjoint versus overlapping distributions and actual branch effects.
+
+### 2026-12-15 06:56:01 · rt · Whole-shader traversal saves about 12 percent on disjoint triples
+python3 rt/scripts/typed_time.py run, audit and typed_results.py. 810 stage intervals, 9 samples × 5 paths × 2 orders × 9 cases, 8 distinct outputs each. See rt/raw/resolve/typed/ratio.csv.
+
+Next — Hold 24 union bits and 32 records across eight cells fixed while raising the maximum popcount from 4 to 24. Compare both paths and validate all bytes before proposing a generic rule.
+
+### 2026-12-15 06:56:44 · rt · Four controlled distributions reach identical aggregate work
+python3 rt/scripts/typed_balance.py cpu. Same positions, records, union of 24, 32 records per eight cells. Maximum lane populations 4/8/16/24. Verify two independent host walks.
+
+Next — Measure the original and per-lane mask in both compilers. Check calibrated timestamps and final snapshots.
+
+### 2026-12-15 06:58:00 · rt · Peak lane work is an effective cost signal
+python3 rt/scripts/typed_balance.py run then audit. Reverse both panel sequence and library order. See WHOLE-MASK.md for the updated eligibility and timing evidence.
+
+Next — Checkpoint before pre-DXIL work. Assess whether the proven shape is recognizable directly on live WinMac SSA. Keep the production compiler untouched.
