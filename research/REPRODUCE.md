@@ -1580,3 +1580,34 @@ sh msc/scripts/loop_audit.sh
 ```
 
 The matrix build needs the earlier Metal toolchain PATH. The negative validator control is isolated under `msc/artifacts/loop/negative`. Never pass that control to Metal. [Gather data](msc/raw/loop/) · [Matrix data](msc/raw/loop-matrix/) · [Per-fixture reports](replay/raw/loop-matrix/).
+
+## Offline native cohort and strict hits
+
+Run from `research/`. The retained outputs need only `sh agx/scripts/nt_audit.sh` for checks. See [scope and results](OFFLINE-ARCHIVES.md). A clean rebuild requires the native corpus and cross-target tests, the 131 RT libraries and archive extractions, direct RT set, RTCV controls, deep 9a6e fixtures and timer, plus the original study extractor. These scripts keep existing results. Use a fresh local output tree for new trials.
+
+```bash
+for bin in /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-*/Metal.xctoolchain/usr/bin; do
+    if test -x "$bin/metal-nt"; then export PATH="$bin:$PATH"; break; fi
+done
+j=agx/scripts
+python3 "$j/cohort.py"
+for p in nt_align nt_direct nt_exceptions nt_flags nt_platform; do
+    python3 "$j/$p.py" run
+done
+# Only if missing, prepare the earlier device control without the shape requirement.
+if ! test -f agx/artifacts/9a6e-unfixed.metallib.archive; then
+    cp rt/artifacts/9a6e????????????.metallib agx/artifacts/9a6e-unfixed.metallib
+    NO_SHAPE=1 rt/artifacts/archive agx/artifacts/9a6e-unfixed.metallib
+    agx/scripts/extract agx/artifacts/9a6e-unfixed.metallib.archive
+fi
+for p in tt_prepare tt_device tt_identity tt_cache tt_lifetime tt_shapes tt_size; do
+    python3 "$j/$p.py" build
+    python3 "$j/$p.py" run
+done
+python3 "$j/tt_isolate.py" run
+python3 "$j/tt_size.py" build xy
+python3 "$j/tt_size.py" run xy
+sh "$j/nt_audit.sh"
+```
+
+`tt_prepare.py` uses `metal-tt` for packaging, `metal-source` for exporting, `metal-nt` for thin files, and `agx/src/tt_hit.mm` to test strict lookup. Only the `run` steps in the TT group need Metal execution. The native body substitutions are exclusively synthetic. Keep the paired Resolve measurements separate from the fresh-process checks. Local files include absolute paths to the original libraries.

@@ -3404,3 +3404,123 @@ Next — Write the loop metadata report and record precise reruns. Review remain
 Documented DXIL-LOOPS.md and full commands. sh msc/scripts/loop_audit.sh completed on retained inputs including both replay routes, inactive selection and the validator control. Runtime remains untouched.
 
 Next — Switch to agx. Investigate 9a6e runtime vs metal-nt 66-byte difference using preserved cross-target controls, reprints, descriptors and cohort comparisons. Prior exact post-link limitation still stands.
+
+### 2026-12-15 12:12:45 · agx · Cross-target cohort started and 9a6e reprints checked
+python3 agx/scripts/cohort.py with the Metal PATH. Keep process running for 127 missing pairs after three reprints. Read incremental agx/raw/cohort/extra.csv. metal-nt -i and --help in that directory. --help-hidden unsupported.
+
+Next — Run independent compiler option and platform probes while cohort.py appends. Audit every object and localize reordered bytes conservatively.
+
+### 2026-12-15 12:14:02 · agx · Official translator pass traces without native disassembly
+python3 agx/scripts/nt_flags.py run on the saved rsum reduction. Read metal-nt -mllvm -help-hidden with the prior script from cross.py. Save native hashes and diagnostics in agx/raw/cohort. -mtranslator -help was unsupported.
+
+Next — Test targeted pass dumps and platform versions on 9a6e and one target size change. Follow concurrent cohort through completion.
+
+### 2026-12-15 12:15:47 · agx · Displacement pilot finds remote changes with matching targets
+Compare distance.offsets on runtime 9a6e, ccb2 and a5dc vs metal-nt G17S in the growing cohort. Match ordered branches and inspect source, target and local offsets before interpreting zip-based differences.
+
+Next — Use paired branch boundaries for alignment, check all displaced targets and preserve original bytes. Continue platform panel and full cohort.
+
+### 2026-12-15 12:16:41 · agx · Operating system and descriptor controls
+Run python3 agx/scripts/nt_platform.py run or audit. Five libraries including 9a6e, a length-changing case, a smaller disagreement and two controls. Raw platform and platform.csv in agx/raw/cohort. First argv check corrected to exclude -N and resumed the saved compile.
+
+Next — Finish cohort alignment and compare retained AIR for equivalent programs across the two paths.
+
+### 2026-12-15 12:18:40 · agx · Apple-built offline archive runs on the M5 Pro
+metal-tt -target air64-apple-macosx26.6 -arch applegpu_g17s -pack-metallibs -pack-scripts -disable-disk-cache -verbose agx/artifacts/cross/rsum.mtlp-json agx/artifacts/cross/rsum.metallib -o agx/artifacts/tt/rsum.archive. Reuse corpus.run in load mode. Logs agx/raw/tt.
+
+Next — Test opposite-key failure, standalone entry loading and 9a6e strict lookup. All 130 offline pairs finished. Run alignment with explicit subtype 339 reader alongside 355.
+
+### 2026-12-15 12:19:19 · agx · Full 131 MSC target panel and three reprints
+Finished cohort.py. python3 agx/scripts/nt_align.py run. Reuse the object reader with the expected subtype 339 on G17g and 355 on G17S. Compare main, prefix, __TEXT, relocation tuples and GPU sections. Separate three copies of 9a6e for reporting. Raw extra-*.csv in agx/raw/cohort.
+
+Next — Isolate both count exceptions and 5 target windows. Direct AIR cohort in progress. Verify Metal replay with the official 9a6e archive.
+
+### 2026-12-15 12:19:19 · agx · Offline packaging preserves disputed 9a6e region
+Use the metal-tt command from the reduction test with agx/artifacts/cross/9a6e*.mtlp-json and the original rt/artifacts/9a6e*.metallib (exact 16-character stem) into agx/artifacts/tt/resolve.archive. Extract via corpus.extract.
+
+Next — Compare these two archived inputs via strict offline PSO load, same library and resource ABI. Include a strict miss control.
+
+### 2026-12-15 12:20:50 · agx · Standalone native slice and descriptor matrix
+Build agx/src/tt_hit.mm. Pass the original 9a6e library, 32 and first rsum, resolve, original device, G17S, then unfixed device, G17g and unbound G17S. Logs hit and extra in agx/raw/tt. All 21 tests require NewComputePipelineState with fail-on-miss and perform no dispatch.
+
+Next — Use saved unfixed runtime, packaged and thin with the same max-only descriptor to dispatch the previously checked deep Resolve fixtures. Recover the fixed descriptor script if supported.
+
+### 2026-12-15 12:21:48 · agx · Required shape is a hidden difference in exported scripts
+Run metal-source --extract=metal-scripts --flatbuffers=json on rt and unfixed 9a6e archives. Compare agx/artifacts/tt/{rt,uf} scripts after label normalization. Add required_threads_per_threadgroup=[32,1,1] to the minimal -N script and compile G17S via metal-nt. Repeat tt_hit.
+
+Next — Rebuild the unedited exported script and a repaired export. Use exact shape and max-only controls for deep device tests.
+
+### 2026-12-15 12:22:55 · agx · Original script now reproduces the archive key after one field
+Run metal-nt with -N on the metal-source export and on a copy with required_threads_per_threadgroup added. Test agx/src/tt_hit.mm against both compiled files using all three descriptors. Raw agx/raw/tt/recover.csv.
+
+Next — Keep explicit shape in recovered scripts. Compare untouched archive outputs on admitted 9a6e inputs.
+
+### 2026-12-15 12:24:09 · agx · Direct AIR 131-program offline comparison
+python3 agx/scripts/nt_direct.py run or audit. The initial running interpreter retained the older strict subtype reader. After it finished writing all 131 pairs the updated audit read them without recompiling. See agx/raw/cohort/direct*.csv.
+
+Next — Investigate the large 57 vs 1 contrast without assuming its cause. Preserve the direct route and MSC tags for every comparison.
+
+### 2026-12-15 12:24:09 · agx · Prebuilt G17S archives dispatch the complete Resolve program
+python3 agx/scripts/tt_device.py build and run or audit. Adapt only the load section of the existing deep input host. Both max-only and fixed groups 32×1×1 at dispatch, eight copies of 256 groups. Five prior CPU-admitted fixtures, reversed orders on 1 and 5. Raw agx/raw/tt/device.csv.
+
+Next — Resolve 9dc1, d013 and branch evidence, and look for stable causes of offline mismatches. Record reusable strict-hit commands and output controls.
+
+### 2026-12-15 12:26:37 · agx · Correction — same-key PSOs followed the first body
+python3 agx/scripts/tt_identity.py build then run. Synthetic controls only. Hold one MTLFunction and descriptor, vary only byte 46 with compiler donors for sum/min/max in device, packaged and thin archives. Load nine strict PSOs before dispatch, issue both orders, three processes with different initial bodies.
+
+Next — Run fresh-process synthetic controls with separate descriptors, functions and libraries to localize caching. Dispatch each 9a6e variant separately and inspect archive keys in prior studies. Use new process per key collision.
+
+### 2026-12-15 12:29:00 · agx · Isolated Resolve archive dispatches
+Test the 7 pristine 9a6e archives per fixture with one strict PSO per fresh process. python3 agx/scripts/tt_isolate.py run and audit reuse the deep replay checks. See agx/raw/tt/isolated.csv and isolated/.
+
+Next — Run first-loaded-archive controls with new descriptors, functions, source and file libraries. Test independently keyed controls.
+
+### 2026-12-15 12:30:07 · agx · New function requests vs actual function identity
+python3 agx/scripts/tt_cache.py build, run, audit. 24 processes, 252 GPU outputs. Vary descriptor, function request, source compile, equal files with distinct URLs, distinct original libraries. Compare actual object identity. Raw agx/raw/tt/cache.csv.
+
+Next — Check a repeated URL vs equal copies, in-memory loads and the actual deep host. Verify the function identity condition and earlier measurements before interpreting performance.
+
+### 2026-12-15 12:31:14 · agx · Object lifetime predicts the first-body effect
+python3 agx/scripts/tt_lifetime.py build, run, audit. 378 additional synthetic dispatches plus 14 strict PSOs reusing the real deep host through PSO creation. See agx/raw/tt/{lifetime,observe}.csv.
+
+Next — Separate function lifetime from key fields with the same MTLFunction and three descriptor shapes. Check behavior with explicit miss options and report scope.
+
+### 2026-12-15 12:32:16 · agx · Descriptor lookup vs dispatch identity
+Synthetic reductions only. python3 agx/scripts/tt_shapes.py build, run, audit. Keep a single function. Alternate three descriptor requests times three known bodies. 27 strict open controls plus 54 outputs. See agx/raw/tt/shapes.csv and shape-hits.*.
+
+Next — Test unmodified dynamic and fixed-size code with actual threadgroup size input. Check if a normal Metal workflow can observe a correctness difference.
+
+### 2026-12-15 12:33:19 · agx · Fixed width must match the declared maximum in this offline path
+python3 agx/scripts/tt_size.py build, initial script requesting required 16×1×1 with a max of 64. Save failed descriptor and diagnostics as ts16-reject.*.
+
+Next — Retry matching maximum and required widths. Add fixed 2D layouts with different X and equal 64 total to compare specialization on one maximum.
+
+### 2026-12-15 12:33:39 · agx · Unmodified thread count queries
+python3 agx/scripts/tt_size.py build and run. Four unpatched offline archives. Hold one function, issue 24 creation orders and two execution orders including dynamic PSOs with 16/32/64 threads. Raw agx/raw/tt/ts{,-archives}.csv.
+
+Next — Run the equal-count 2D control and finish the descriptor matrix audit.
+
+### 2026-12-15 12:34:36 · agx · Constant thread count with three distinct 2D layouts
+python3 agx/scripts/tt_size.py build xy then run xy. Corrected the output path before the first dispatch. 64×1, 32×2, 16×4 and a dynamic descriptor. Compare 64×8 words, including four sentinel words per lane. See agx/raw/tt/xy.csv.
+
+Next — Consolidate lookup keys, packaging and entry controls. Analyze two remaining branch-count exceptions.
+
+### 2026-12-15 12:35:34 · agx · Strict key recovery and diagnostic field audit
+python3 agx/scripts/tt_prepare.py build, run, audit reuses packaged binaries, exports and 30 hit tests. python3 agx/scripts/tt_shapes.py audit checks the 27 synthetic controls and groups outputs by maximum. See agx/raw/tt/{prepare,controls}.csv.
+
+Next — Return to two extra runtime branch candidates. Compare relocation sites and candidate alignment without imposing a decode.
+
+### 2026-12-15 12:36:34 · agx · Two ambiguous alignments and all sampler relocations
+python3 agx/scripts/nt_exceptions.py run or audit. Allow one extra runtime candidate, preserve layout classes and compare target neighborhoods. Compare all ordered relocation records, metadata and first eight bytes at each site. See agx/raw/cohort/{candidates,relocs,metadata}.csv.
+
+Next — Probe GPU metadata and runtime statistics against controlled kernels before assigning meaning. Record reproducible cohort and archive tests.
+
+### 2026-12-15 12:38:14 · agx · Metadata table hypotheses
+Inspect the little-endian root and vtable offsets in __GPU_METADATA on rsum, steps1/4/8, MatMul, HairOnly and Resolve. Check installed metal-source, metal-objdump, metal-readobj help. See subsequent agx/scripts/meta.py for the parser.
+
+Next — Document and commit the completed archive-control work. Then test independent variable, private-array, shared-array and register-pressure controls and classify any stable fields.
+
+### 2026-12-15 12:39:53 · agx · Native cohort and archive control audit
+sh agx/scripts/nt_audit.sh checks the retained command records, tables and outputs across both studies. See OFFLINE-ARCHIVES.md, REPRODUCE.md and agx/raw/cohort/nt-audit.log.
+
+Next — Build controlled GPU_METADATA field tests and test for private memory accesses and live-range pressure.

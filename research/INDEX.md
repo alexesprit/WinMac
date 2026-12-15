@@ -6,7 +6,7 @@ All experiments are isolated here. No game launch or runtime edits. Scripts, aut
 
 | Direction | Current result | Evidence |
 |---|---|---|
-| Native AGX | Execution-checked fields in arithmetic, SIMD operations, divergence and threadgroup addressing. Exact post-link bytes of arbitrary pipelines remain unverified. | [Native report](agx/README.md) · [Image stores](IMAGE.md) · [Signed fields](MODIFIERS.md) · [Unary fields](UNARY.md) · [Cross-stage mapping](NATIVE-FMA.md) · [Branch fields](BRANCHES.md) · [Feasibility bundle](agx/artifacts/study/Report.md) · [Runs](agx/raw/) |
+| Native AGX | Execution-checked fields in arithmetic, SIMD operations, divergence and threadgroup addressing. Exact post-link bytes of arbitrary pipelines remain unverified. | [Native report](agx/README.md) · [Offline controls](OFFLINE-ARCHIVES.md) · [Image stores](IMAGE.md) · [Signed fields](MODIFIERS.md) · [Unary fields](UNARY.md) · [Cross-stage mapping](NATIVE-FMA.md) · [Branch fields](BRANCHES.md) · [Feasibility bundle](agx/artifacts/study/Report.md) · [Runs](agx/raw/) |
 | AIR | Typed MSC bitcode round trips to device execution. Targeted FP16, loop and barrier edits work. General cleanup gave mixed results. | [Gather loops](VOLUME-LOOP.md) · [Widening control](WIDEN.md) · [MatMul](AIR-MATMUL.md) · [LDS proof](LDS.md) · [Loop and barrier tests](SYNC.md) · [Scripts](air/scripts/) |
 | Direct backend | Three full matrix and two lighting programs through WinMac SSA. Matched lowering gave similar MatMul times and a small HairOnly gain. | [Lighting](LIGHT-AIR.md) · [Direct SSA](SSA-AIR.md) · [Architecture and LLVM fork](ARCHITECTURE.md) · [Probes](direct/raw/) |
 | WinMac and MSC | Analyses for observable half bits, participation and guarded resource selection. The LDS range proof changes 41 archived mains in 770 inputs. Two-slot votes improved HairOnly by about 8% in offline replay. | [DXIL loop hints](DXIL-LOOPS.md) · [Source modifier transfer](MODIFIERS.md#end-to-end-attribution-from-wave64-source) · [Ballot reuse](VOTES.md) · [Wave64](WAVE64.md) · [Wave32](WAVE32.md) · [Textures](TEXTURES.md) · [Typed readers](READERS.md) · [Bounds](LDS.md) · [Emitter coverage](msc/raw/demand-summary.txt) |
@@ -18,9 +18,9 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
+- 2026-12-15 12:39:53 · agx — Native cohort and archive control audit
 - 2026-12-15 12:11:00 · msc — Loop controls complete to offline native discrepancies
 - 2026-12-15 11:55:28 · air — Loop probe checkpoint to DXIL
-- 2026-12-15 11:44:50 · agx — Native destination milestone to AIR
 - 2026-12-15 11:17:57 · replay — Guarded matrix milestone to native image stores
 - 2026-12-15 11:10:09 · rt — Classifier milestone and upstream review handoff
 - 2026-12-15 05:08:09 · direct — Full RT backend and quad probe milestone

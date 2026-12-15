@@ -1361,3 +1361,51 @@
 - **msc · K128 frequency-weighted loop comparison** Verified 528 GPU buffers stock-exact, 5,280,000 half positions, guards intact. 1,375,000 CPU mismatches are all NaN-to-NaN. Preliminary sum over 480 recorded dispatches 7.640→6.960 and 7.639→6.967 ms tagged. After LDS and SRV 5.757→5.663 and 5.754→5.651. Small incremental value.
 
 - **msc · Loop controls complete to offline native discrepancies** Verified direct DXIL propagation gives the same native results as AIR treatment on all tested cases. Size is a poor proxy. The remaining marginal effect has narrow reach.
+
+- **agx · Cross-target cohort started and 9a6e reprints checked** Verified G17g and G17S agree for each copy/same/early. All three offline mains match the original offline hash. Every runtime main matches the original runtime hash. Prefix, sampler relocation and GPU_METADATA match between original offline and runtime, while GPU_STATS_MD and GPU_LD_MD differ. macOS 26.6.2 uses the 26.x platform family.
+
+- **agx · Official translator pass traces without native disassembly** Verified all five diagnostic settings preserve the synthetic archived main. -print-after-all emitted 56 AIR pass dumps and no machine code. -print-after-isel and -stats returned no text. Plugin pass manager trace works. This opens a direct stage attribution test beyond raw MSC output.
+
+- **agx · Displacement pilot finds remote changes with matching targets** Verified ccb2 537 vs 537 identified records. 430 shift +4, three earlier distances change by +4 to matching end regions. a5dc 484 records, 330 shift −2 and three earlier distances change. 9a6e 546 match unshifted. Very high positional mismatch counts would misrepresent local changes.
+
+- **agx · Operating system and descriptor controls** Verified 25 offline successes. All five preserve earlier 26.6 bytes with 26.6.2 and SDK 27.3, omitting max threads or printing the last AIR pass. A conflicting maximum of 64 is rejected for each kernel. 27.0 and 27.3 targets give equal bodies within the newer family, different from 26 and runtime in every case. These are compile-only targets.
+
+- **agx · Apple-built offline archive runs on the M5 Pro** Verified strict hit and 512 words exact, including untouched lanes. Archive body equals prior metal-nt G17S. This establishes an unmodified official route for the synthetic control. The logging shows applegpu-nt then air-pack. Runtime post-link bytes are unknown.
+
+- **agx · Full 131 MSC target panel and three reprints** Verified 131/131 original G17g-G17S text matches. Runtime agrees in 7/7 Gather, 67/124 Resolve. Of 57 differences, 38 equal sized, 19 unequal. Ordered branch anchors agree on 55, with a single cropped region in 49 cases. 73 changed displacements target the same branch ordinal neighborhood, 68 have literal 16-byte landing agreement. 9dc1 and d013 fail count equality. Prefixes all match.
+
+- **agx · Offline packaging preserves disputed 9a6e region** Verified the Apple wrapper produced exactly the earlier offline 288,446-byte main. The local runtime archived the other version. No byte patch and no inference about final linking.
+
+- **agx · Standalone native slice and descriptor matrix** Verified all archives opened. Original device only hit with 32 plus 32×1×1. Unfixed runtime, packaged metal-tt and thin metal-nt G17S hit only with max 32 and no required dimensions. Unbound G17S only hits default. Wrong function and G17g miss all three, even when G17g has the same main bytes. Use these controls to reject implicit fallback.
+
+- **agx · Required shape is a hidden difference in exported scripts** Verified exported JSON for both contains the same maximum with no required shape. The extra field documented by the installed metal4-pipelines-script(5) is accepted in the minimal script. The resulting fixed.gpu now hits only the exact descriptor and has the original offline main, still 66 bytes different.
+
+- **agx · Original script now reproduces the archive key after one field** Verified native mains identical to fixed.gpu including the 66-byte discrepancy. The original export matches only max 32. Restored script matches only the max 32 plus required 32×1×1 descriptor. This is a concrete lookup failure independent of instruction content.
+
+- **agx · Direct AIR 131-program offline comparison** Verified 131/131 full offline G17g vs G17S text and relocation matches. Runtime agrees on 130/131 bodies. One equal-length ad87 difference in nine cropped regions. Original MSC version of ad87 also differs. Counts cannot rank backend performance.
+
+- **agx · Prebuilt G17S archives dispatch the complete Resolve program** Verified 49 final arrays of 8,192 RGBA values exactly equal to the CPU fixture, guards untouched, all archived hashes checked, ten measurements each excluding warmup. Preliminary paired medians across panels thin +2.61%, restored −1.30% vs runtime with wide scatter between identical native bodies. No speed attribution or proof of post-link bytes or disputed region coverage.
+
+- **agx · Correction — same-key PSOs followed the first body** Verified 54/54 outputs equal the FIRST body loaded in each process. Only 18/54 follow the individual archive selection. Earlier tt/device.csv still verifies matched output but is inconclusive as a same-key native A/B. Withdraw variant-specific timings. Check exact replay object lifetimes and all single-process tests.
+
+- **agx · Isolated Resolve archive dispatches** Verified on GPU. 35/35 isolated trials across five synthetic inputs, four max-only and three fixed archives, matched the full CPU RGBA32F buffer plus previous guard checks. Two distinct archive body hashes. Unpaired timestamps only. Reachability of the altered region and exact linked bytes remain unknown.
+
+- **agx · New function requests vs actual function identity** Verified. All 18 fresh-process patched results correct. In-process new descriptors, function requests and repeat source compilation returned identical function objects (even with different library objects) and 162/162 results matched the first body. Separate file copies of identical AIR returned different functions and 54/54 ran the donor. Distinct originals 18/18. Equal GPU resource IDs even across controls are uninformative. The prior Resolve host used separate files, so the first-body inference needs refinement.
+
+- **agx · Object lifetime predicts the first-body effect** Verified here. Retaining the first function with the same URL, separate in-memory data or repeated access to one library gives 216/216 first outputs. Letting URL libraries and functions leave scope, keeping PSOs only, gives all 108 intended results even with one URL. Source compilation still shares the function. In the actual Resolve host all 10 subsequent creations had both first weak references nil. Preliminary support for its loading pattern. Isolated runs remain the correctness evidence.
+
+- **agx · Descriptor lookup vs dispatch identity** Verified strict lookup distinguishes default, max64 and required 64×1×1 plus max64. 54/54 synthetic outputs fit the first body for each maximum, combining fixed and unspecified shapes. Only 36 fit grouping by all three descriptors. The air-nt plugin key also groups by maximum. A connection to a particular cache layer is preliminary.
+
+- **agx · Fixed width must match the declared maximum in this offline path** Verified negative. A fresh kernel reading threads_per_threadgroup compiles with max64. Adding a required 16×1×1 caused metal-nt to reject the 16 vs 64 count mismatch. No GPU dispatch with that descriptor.
+
+- **agx · Unmodified thread count queries** Verified all four native mains identical at 144 bytes. All 288 dispatches returned exact sizes, dependent arithmetic, global and local indices with all guards intact. No evidence so far of a user-visible issue on normally emitted archives.
+
+- **agx · Constant thread count with three distinct 2D layouts** Verified 288/288 exact GPU results with four byte-identical 152-byte mains. Combined with the 1D control these 576 unmodified dispatches show no size-related correctness problem. No general statement about specialized kernels.
+
+- **agx · Strict key recovery and diagnostic field audit** Verified all 40 recorded strict misses carry the HASH from the MTLB function. The required shape changes the air-nt field and a maximum changes the plugin field. All 54 same-function synthetic outputs fit first-by-maximum. This is an observation of this device and API, not a cache specification.
+
+- **agx · Two ambiguous alignments and all sampler relocations** Verified 1,556 paired constant sampler references agree on type, symbol and following eight bytes. 246 offsets move in eight programs. Only d013 differs in GPU_METADATA at offsets 208 and 220, 144→160. 9dc1 and d013 allow five and two drop points preserving target ordinal. Candidate indices 273 and 218 win a distance tie-breaker. Neither resolves instruction semantics.
+
+- **agx · Metadata table hypotheses** Preliminary. Root inner table field 28 tracks 256, 1024 and 2048 known shared bytes. Fields 14 and 41 agree on 1616 for 9a6e and 1680 for runtime d013, zero on small kernels. Field 0 reaches 126 on large shaders. No assignments of spill or register meaning yet. Public profiler estimates liveness via its own decode.
+
+- **agx · Native cohort and archive control audit** Verified all saved audit commands exited successfully without launching new compiler or GPU work. The report now distinguishes the initial small comparison from the full cohort and isolated device checks.
