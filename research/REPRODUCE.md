@@ -1448,6 +1448,8 @@ The audit uses saved clocks, lists, expected order and surface digests. In the t
 
 ## Classification and indirect Gather
 
+After replaying these jobs and the [placement experiment](PLACEMENT.md), use `bash rt/scripts/indirect_audit.sh` to check the [placement transfer](INDIRECT-PLACEMENT.md). For a fresh directory append `run`. Keep each compiler's manifest with the queue results because the existing bank labels are logical positions.
+
 See [CLASSIFICATION.md](CLASSIFICATION.md). Use the same local compiler-next container directory and 531-frame profile as the [RT graphs](#full-rt-graphs-and-binding-tests). Complete the [family](#full-seven-program-runs-and-typed-checks), [sparse and layout](#ordering-prepass-and-fixed-membership-controls) runs first. Keep `direct/artifacts/rt/compiler`, `direct/artifacts/cargo/debug/hot`, `rt/artifacts/family/reflect` and the Metal toolchain PATH. Python 3 with Z3 bindings and the `z3` executable are installed here. Use `air/scripts/py` for the separate typed-LLVM environment. Commands use `research/` as the working directory.
 
 ```sh

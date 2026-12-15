@@ -8,7 +8,7 @@
 
 **Loop optimization.** A [20-program Apple loop reduction test](LOOP-PANEL.md) found under 0.5% median gain across the tested paths, with mixed signs. The guarded WinMac prefix alone saved 5.75% on the active-row input and won both orders on all 20. A separate internal-value observer checks 2,640 row events. Single-pass timings can change even when the altered loop never runs in the CPU reference.
 
-**Gather replay.** In [a controlled test of descriptor address spaces](PLACEMENT.md), binding the existing immutable heap as device saved 8.7% across eight-dispatch commands using WinMac’s pooled root helper. One-grid results varied. Applying the same change after separating volume writes increased end-to-end time by 21.8% through MSC. Keep this as an experimental variant.
+**Gather replay.** In [a controlled test of descriptor address spaces](PLACEMENT.md), binding the existing immutable heap as device saved 8.7% across eight-dispatch commands using WinMac’s pooled root helper. One-grid results varied. Applying the same change after separating volume writes increased end-to-end time by 21.8% through MSC. Keep this as an experimental variant. On [fresh indirect lists](INDIRECT-PLACEMENT.md), MSC times changed by +0.80% for full and +3.23% for sparse grids. Four active classes in one command cost 10–21% more. The apparent one-class gain also occurred in an identical-program control. Keep the constant binding by default.
 
 **Uniform placement.** In [controlled tests](BANK.md), changing one flat read-only input from constant to device saved 7% at 250 words. On the same indirect argument table the scalar layout improved by 6% and the packed layout regressed. Test the actual bindings before drawing conclusions.
 

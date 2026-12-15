@@ -2019,3 +2019,31 @@
 - **air · The pooled binding helper reproduces the repeated-dispatch gain** Verified outputs. Preliminary MSC heap saves 8.70% across the 20 pooled comparisons, winning both orders on ten recipes. Same-code controls vary by 3.65/3.44% median absolute. Root contents are equivalent across copies and the command pattern is synthetic.
 
 - **air · Placement matrix audited before indirect execution study** Verified all reassembly, CPU and archive controls. The conditional repeated-dispatch effect has no demonstrated frame-level meaning. No runtime changes.
+
+- **rt · Indirect placement reuses ordinal and payload proofs** Verified the seven ordinal mappings cover ten mask/storage recipes, all returning exactly 1,024 tile IDs. Ten more distributions select 2–560 entries. No game binding identities are inferred.
+
+- **rt · Atomic order interaction pilot** Verified 72 GPU streams and all 80 8a7b surfaces. Preliminary +0.31% fresh order and +2.69% column order, smaller than differences between controls. Earlier sorted row result is insufficient.
+
+- **rt · Dynamic tile order changes the family conclusion** Verified 1,440 fresh classified lists with all 1,024 payloads plus 1,600 exact image checks. Preliminary MSC heap median +0.80% on atomic and −0.09% on column with 9 and 10 wins. On 776d both atomic orders improve but both column orders regress. For bc6c mask 0 the sign is reversed.
+
+- **rt · Hold the generated tile order constant within each panel** Verified 800 surfaces. Preliminary baseline row/column sorting including helper saves a median 49.1/51.4% over the frozen permutation. Heap retag on the same list at 776d saves 17.95% in append order but costs 16.89% row and 19.25% column. bc6c behaves differently.
+
+- **rt · Partial indirect grids show a cost to changing the heap** Verified 720 fresh sparse streams plus 800 saved images. Preliminary all ten atomic comparisons regress with median +4.09%. Column order regresses on 8/10.
+
+- **rt · Reversed order confirms the sparse loss and the value of locality** Verified a further 1,600 surfaces. Preliminary MSC sparse atomic +3.23% with losses on 18/20, and column +1.45%. In the fixed full panels sorting row or column reduces baseline time by a median 48.56/51.41%, while copying costs 1.92%. 776d reversed the atomic result in the second fixed panel, which used a different GPU list.
+
+- **rt · First direct AIR indirect control** Verified a further 720 class streams and 800 surface comparisons. Preliminary atomic +0.82% median, column −8.23% and 8/10 wins. Native duplicate controls show shifts up to several percent.
+
+- **rt · Seven active indirect consumers on fixed program banks** Verified full mixed-class oracle, 156 commands and 240 snapshots for MSC. Preliminary stock vs heap +0.24% for intact and +1.34% for split. This is much smaller than on the isolated full-grid split. The mixed job has seven nonzero counts and one shared writer.
+
+- **rt · The one-class queue gain reverses in a four-class sequence** Verified 1,872 queued commands with 1,024 class words per command and 2,880 image checks. Preliminary MSC/direct stock method retag saves 10.00/6.97% on the lone 1,024-tile class and costs 20.92/15.89% on four nonempty classes. On the mixed recipe changes stay under 0.33% for both. The split path loses 19.97/21.41% for the one-class case.
+
+- **rt · Full direct AIR confirms the scheduling dependence** Verified full-grid results on 1,440 direct commands across the two orders, the same geometry and producer as MSC. Preliminary atomic +0.58% median, column −11.33% with 16/20 wins. Six different classes including empty dispatches can be isolated using the existing queued driver.
+
+- **rt · Direct AIR sparse comparisons** Verified 1,440 more sparse command lists and 1,600 images. Preliminary retag +1.71% atomic and +1.59% column with only 3/20 wins each. The typical identical-program noise is comparable.
+
+- **rt · Direct frozen controls and fresh payload coverage close the single-consumer sweep** Verified 5,760 fresh classifications totaling 3,408,768 selected entries, 6,400 fresh image checks and a further 3,200 frozen image checks. Preliminary frozen direct heap medians −3.61% atomic and −6.48% column, compared with −47.24% for column-rank ordering itself with no retag.
+
+- **rt · Crossover rejects the apparent win in the combined one-class job** Verified 1,440 additional command streams and 3,200 bookend surfaces. Preliminary one-class MSC stock −11.90% with identical −16.40%, direct −0.56% with identical −0.57%. Do not claim a gain here. Four-class all changes cost 9.86/20.93% MSC/direct. Isolated classes 2 and 18 both add cost on both routes. Split regressions survive controls.
+
+- **rt · Indirect placement audit passed and recent PRs reviewed** Verified all indirect placement checks. Preliminary losses on four active classes and sparse lists outweigh the grid-only improvements. [Tables and controls](INDIRECT-PLACEMENT.md). Source review found no overlap with the new upstream optimizations. The replay inputs are explicitly initialized.

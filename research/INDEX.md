@@ -11,18 +11,18 @@ All experiments are isolated here. No game launch or runtime edits. Scripts, aut
 | Direct backend | LLVM 23 passes 262 strict RT archive checks and five fresh graph tests. Matched lowering gave similar MatMul times and a small HairOnly gain. | [Pass isolation](ATTRIBUTES.md) · [LLVM writer](LLVM-WRITER.md) · [Lighting](LIGHT-AIR.md) · [Direct SSA](SSA-AIR.md) · [Architecture and LLVM fork](ARCHITECTURE.md) · [Probes](direct/raw/) |
 | WinMac and MSC | Analyses for observable half bits, participation and guarded resource selection. The LDS range proof changes 41 archived mains in 770 inputs. Two-slot votes improved HairOnly by about 8% in offline replay. | [Internal values](EXIT-VALUES.md) · [20-program lookup panel](PREFIX-PANEL.md) · [WinMac prefix](PREFIX.md) · [Intact coefficient loops](COEFFICIENTS.md) · [Selector controls](SELECTORS.md) · [DXIL loop hints](DXIL-LOOPS.md) · [Source modifier transfer](MODIFIERS.md#end-to-end-attribution-from-wave64-source) · [Ballot reuse](VOTES.md) · [Wave64](WAVE64.md) · [Wave32](WAVE32.md) · [Textures](TEXTURES.md) · [Typed readers](READERS.md) · [Bounds](LDS.md) · [Emitter coverage](msc/raw/demand-summary.txt) |
 | Offline replay | Four matched matrix paths and paired lighting trials. At 64 × 1536 × 128 the half-use prototype measured about 189 µs vs 3,783 µs baseline. | [Guarded MatMul](GUARDED.md) · [68 recorded shapes](SHAPES.md) · [Per-run summary](replay/raw/summary.csv) · [Scripts](replay/scripts/) · [Audit](scripts/verify.py) |
-| Classification | All 32 Gather pipelines and one compatible atomic writer. Full indirect classification and consumer tests on synthetic resources. Strong order sensitivity at large counts. | [Producer, proofs and paired runs](CLASSIFICATION.md) · [Fresh command timings](rt/raw/classification/indirect/results.csv) |
+| Classification | All 32 Gather pipelines and one compatible atomic writer. Full indirect classification and consumer tests on synthetic resources. Strong order sensitivity at large counts. | [Producer, proofs and paired runs](CLASSIFICATION.md) · [Descriptor transfer](INDIRECT-PLACEMENT.md) · [Fresh command timings](rt/raw/classification/indirect/results.csv) |
 | Resolve and Gather | 131 retained graphs now compile via both MSC and direct AIR. 85 ordinary and 19 conditional nested loop candidates. The width proof changes all 124 Resolve programs. 22 intact Resolve programs and all seven Gather programs run on synthetic bindings. The combined changes save about 17% on the later, high-diversity Resolve path. | [Sparse prefixes](SPARSE.md) · [Complete Gather family](FAMILY.md) · [Two-pass Gather](INTERVALS.md) · [Gather volume stores](VOLUME.md) · [Word cost model](WORDS.md) · [Nested reads](NESTED.md) · [22-program test](RESOLVE-PANEL.md) · [Texture width](WIDTH.md) · [Pre-DXIL pass](SSA-MASK.md) · [Whole mask traversal](WHOLE-MASK.md) · [Full Resolve](WHOLE-RESOLVE.md) · [Full Gather](WHOLE-GATHER.md) · [Exponential sensitivity](EXP.md) · [Direct compilation and probes](RT-SSA.md) · [Loop screen](TRAVERSAL.md) · [Resolve slice](SLICE.md) · [Gather samples](GATHER.md) · [Stage hashes](rt/raw/series.csv) |
 
 Timings are exploratory. The reports distinguish device evidence, source analysis, preliminary timings and hypotheses. The full log preserves earlier approaches and corrections.
 
 ## Latest checkpoints by direction
 
+- 2026-12-15 18:11:55 · rt — Indirect placement audit passed and recent PRs reviewed
 - 2026-12-15 17:57:15 · air — Placement matrix audited before indirect execution study
 - 2026-12-15 17:36:36 · agx — Placement study closed before intact transfer
 - 2026-12-15 16:32:24 · direct — AIR writer isolation milestone before the wider transfer test
 - 2026-12-15 14:51:48 · msc — Exit checks complete before returning to AGX
-- 2026-12-15 13:44:28 · rt — Checkpoint before independent WinMac SSA specialization
 - 2026-12-15 11:17:57 · replay — Guarded matrix milestone to native image stores
 - 2026-12-14 23:14:08 · report — Performance and ABI comparison recorded
 - 2026-12-14 23:11:18 · inventory — Local decoder and input backups checked

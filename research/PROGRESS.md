@@ -5049,3 +5049,73 @@ Next — Complete bash air/scripts/place_audit.sh. Snapshot the decision with th
 bash air/scripts/place_audit.sh passed. See PLACEMENT.md, air/raw/placement/audit.log and per-program files in air/artifacts/placement. Forty combinations for the split test account for the two frontends separately, with three edits each.
 
 Next — Use the retained actual atomic classification producer and one indirect consumer on its returned list. Compare fixed programs under production-style list ordering instead of the original sorted short grids.
+
+### 2026-12-15 18:00:26 · rt · Indirect placement reuses ordinal and payload proofs
+Run python3 rt/scripts/indirect_place.py run full prepare and run part prepare. Validate classification references, classifier and consumer layout hashes and retained indirect host source. Check every selected coordinate and the original slot 117 use constraints. See rt/raw/placement/{full,part}-check.csv.
+
+Next — Pilot full mask-zero 8a7b and verify every classification permutation before completing both orders.
+
+### 2026-12-15 18:00:26 · rt · Atomic order interaction pilot
+Run python3 rt/scripts/indirect_place.py run full msc 0 5. Original classifier plus original and heap-edited consumer, two copies each with and without X-major ordering. An initial digest path referenced raw instead of artifacts, corrected and resumed from the existing trial.
+
+Next — Finish both complete MSC orders. Freeze the atomic list and compare row, column and unsorted traversals under the same input.
+
+### 2026-12-15 18:01:35 · rt · Dynamic tile order changes the family conclusion
+Run python3 rt/scripts/indirect_place.py run full msc 0 then run full msc 1. Reuse both retained host binaries and the original classifier. Each of 20 panels verifies 72 GPU append streams plus ten final images for each of eight paths. See rt/raw/placement/full-msc-{0,1}.csv.
+
+Next — Freeze the actual atomic permutation within each panel to compare both layouts with one argument stream. Add sparse jobs using prior bounds.
+
+### 2026-12-15 18:02:37 · rt · Hold the generated tile order constant within each panel
+Run python3 rt/scripts/indirect_fixed.py run full msc 0. Reuse the linked host. Compare stock reassembly and heap retag on the same producer buffer, copy, sorted row and sorted column. Validate all payloads and guarded sorted lists. See frozen-full-msc-0.csv.
+
+Next — Reverse the build order using a fresh frozen list per panel and test complementary sparse cases.
+
+### 2026-12-15 18:02:37 · rt · Partial indirect grids show a cost to changing the heap
+Run python3 rt/scripts/indirect_place.py run part msc 0. Use ten prior jobs from two active groups through 560 active groups, both producer routes and both slots. Require complete payload sets, class counters, coverage and sentinel predictions.
+
+Next — Reverse the sparse comparisons. Check seven indirect consumers together before any recommendation.
+
+### 2026-12-15 18:03:52 · rt · Reversed order confirms the sparse loss and the value of locality
+Run python3 rt/scripts/indirect_place.py run part msc 1 and python3 rt/scripts/indirect_fixed.py run full msc 1. Preserve each fresh payload permutation, helper checks and paired timings. Recheck the original order before aggregating.
+
+Next — Measure the full direct queue. Try the old seven-consumer queue executable with the two banks selecting baseline vs heap within one true backend, explicitly mapping legacy labels.
+
+### 2026-12-15 18:04:31 · rt · First direct AIR indirect control
+Run python3 rt/scripts/indirect_place.py run full direct 0 with the same processor, inputs, controls and original MSC classifier. See full-direct-0.csv. Compare like-for-like heaps of the direct backend.
+
+Next — Complete the reverse direct order after the queued classifier pilot. Keep legacy queue bank labels distinct from actual compiler provenance.
+
+### 2026-12-15 18:04:54 · rt · Seven active indirect consumers on fixed program banks
+Run python3 rt/scripts/indirect_many.py run msc prepare and run msc mixed. Use the retained queued executable unchanged. Its two directory names msc and direct now select reference and heap banks of the same frontend, documented in meta.json. Validate SHA for 28 linked PSOs and all seven-resource maps.
+
+Next — Run the six distributions on both true frontends. Compare times within each queue and check the one-active case against prior full dispatch.
+
+### 2026-12-15 18:05:50 · rt · The one-class queue gain reverses in a four-class sequence
+Run python3 rt/scripts/indirect_many.py run msc and run direct. Six validated recipes per true compiler, 12 legacy bank and method combinations, 13 rotations. The classifier version varies across distributions but stays fixed per panel. See rt/raw/placement/queue-{msc,direct}/paired.csv.
+
+Next — Interchange bank names, insert identity controls and isolate one active class at a time on the four-class recipe. Confirm the user-facing conclusion is independent of label and queue order.
+
+### 2026-12-15 18:06:49 · rt · Full direct AIR confirms the scheduling dependence
+Run python3 rt/scripts/indirect_place.py run full direct 1. Compare with order 0. Confirm distinct mains for each of the 28 paired programs (two routes, seven ordinals, intact and split).
+
+Next — Check partial and frozen direct cases. Test class-selective bank substitutions with the two CLI slots exchanged.
+
+### 2026-12-15 18:07:29 · rt · Direct AIR sparse comparisons
+Run python3 rt/scripts/indirect_place.py run part direct 0 then run part direct 1. Validate each classified stream and compare to its individual job oracle. See part-direct-{0,1}.csv.
+
+Next — Complete the frozen direct ordering and isolate single PSO effects in queued replay.
+
+### 2026-12-15 18:07:58 · rt · Direct frozen controls and fresh payload coverage close the single-consumer sweep
+Run python3 rt/scripts/indirect_fixed.py run full direct 0 and run full direct 1. Run python3 rt/scripts/indirect_summary.py run panels. Review rt/raw/placement/{coverage,summary,frozen}.csv.
+
+Next — Verify crossover and per-class effects in the multiple-consumer queue before deciding whether any class rule is justified.
+
+### 2026-12-15 18:08:38 · rt · Crossover rejects the apparent win in the combined one-class job
+Run python3 rt/scripts/indirect_banks.py run msc and run direct then python3 rt/scripts/indirect_summary.py run queues. Reverse the PSO mapping and test identical banks, idle-only edits, all edits, and each active class in the four-class job. See rt/raw/placement/queues.csv.
+
+Next — Run bash rt/scripts/indirect_audit.sh. Verify bank labels and new upstream revisions before recording conclusions.
+
+### 2026-12-15 18:11:55 · rt · Indirect placement audit passed and recent PRs reviewed
+Run bash rt/scripts/indirect_audit.sh. Retain rt/raw/placement/audit.log. Checked gh api repos/sahib453/WinMac/pulls by update time in replay/raw/pr-refresh-1808*.tsv and pr-review-1808.json. [189](https://github.com/sahib453/WinMac/pull/189) reuses encoders, [195](https://github.com/sahib453/WinMac/pull/195) specializes taps, [202](https://github.com/sahib453/WinMac/pull/202) initializes skipped ray activation and [207](https://github.com/sahib453/WinMac/pull/207) handles fully cached pipelines. All four replay heads remain unchanged.
+
+Next — Return to AGX. Isolate lane-varying offsets and width in device loads using existing mem_case pairs, then test transfer against grouped Resolve reads.

@@ -1,6 +1,6 @@
 # Descriptor and root address spaces in intact AIR
 
-[Reproduce](#reproduce) · [Synthetic controls](BANK.md) · [Native descriptors](UNIFORM.md) · [Seven Gather programs](FAMILY.md) · [Paired data](air/raw/placement/) · [Local artifacts](air/artifacts/placement/)
+[Reproduce](#reproduce) · [Synthetic controls](BANK.md) · [Native descriptors](UNIFORM.md) · [Seven Gather programs](FAMILY.md) · [Paired data](air/raw/placement/) · [Local artifacts](air/artifacts/placement/) · [Indirect follow-up](INDIRECT-PLACEMENT.md)
 
 **Decision.** Preserve the default bindings. Moving the descriptor heap from `constant` to read-only `device` was useful on repeated synthetic Gather commands. The same edit has mixed results on single dispatches. On the existing two-pass Gather producer, every placement change made execution slower. An alternative program can be selected experimentally at pipeline creation, subject to input lifetime and binding checks. Shader size and the number of AIR loads do not establish a safe selection rule.
 
