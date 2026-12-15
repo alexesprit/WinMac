@@ -6674,3 +6674,23 @@ Next — Validate ALU, register mapping, buffer access and fence controls. Retai
 bash replay/scripts/matrix_hardware.sh audit. First attempt unexpectedly included rates.csv and weights.csv written after the fixture ledger. The corrected audit independently recomputes both derived files and checks the original manifest. See replay/raw/matrix-hardware/audit2.log and MATRIX.md.
 
 Next — Next test same-lane ALU controls with the same heap, matched hardware sources and exact rounding. Deepen recognition and coverage for the three vector shaders. Keep original measurement code immutable.
+
+### 2026-12-15 23:31:37 · replay · Matched controls pass pilot
+Test matrix attribution by replacing cooperative arithmetic with direct two-column lanes, matched shuffled lanes and four-column lanes. Also fill the unused half of the 8x8 tile with a guarded second pair for N=3. Run python3 replay/scripts/matrix_controls.py run c1 build and then c1 pilotControl. See replay/src/matrix_controls.metal, replay/raw/matrix-hardware/{c1,pilotControl}.
+
+Next — Check all sizes, shifted allocations and stress data before timing controls.
+
+### 2026-12-15 23:32:33 · replay · Lane and pair controls preserve captured arithmetic
+Test new mappings on the full cases. python3 replay/scripts/matrix_controls.py run c1 LABEL for allControl, splitControl, stressControl. Per-word audit in replay/raw/matrix-hardware/LABEL/{outputs.bin,differences.csv}.
+
+Next — Compare same views, sequence and barriers, then all 68 sizes. Check both load and arithmetic attribution.
+
+### 2026-12-15 23:33:12 · replay · Direct arithmetic beats matrix instructions on narrow dispatches
+Test whether cooperation explains the N=3 win. python3 replay/scripts/matrix_controls.py run c1 followed by dockControl 0 2 30 0, revControl 0 2 30 1, floatControl 1 2 30 1 or timingControl. See corresponding replay/raw/matrix-hardware directories.
+
+Next — Measure barrier sensitivity on independent inputs. Then improve the exact hardware control by reusing a loaded 8×8 tile per eight steps and explicitly probe half accumulation.
+
+### 2026-12-15 23:33:29 · replay · Barrier controls leave the ranking intact
+Bound extra synchronization cost at matched dispatch counts. Run python3 replay/scripts/matrix_controls.py run c1 freeControl 0 0 30 0 and strictControl 0 1 30 1 from research/. Compare dockControl policy 2.
+
+Next — Save these controls, then measure exact hardware alternatives with cooperative operand reuse.

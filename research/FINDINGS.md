@@ -2669,3 +2669,11 @@
 - **replay · Weighted serial estimates across 68 recorded sizes** Verified ordinary raw differences for each shape. Preliminary serial sums over 2,592 counts in ms, 32.83 FP16, 29.01 six, 17.97 exact reference MSL, 63.72 exact SIMD, 141.50 exact MPP. Approximate MPP 7.42–7.46. Exact SIMD wins 32/32 narrow shapes and none of the 36 others. At 200×128×128 ordinary MPP measured 4.56 vs 16.26 µs FP16 but changed 17,295/25,600 words.
 
 - **replay · Eight-capture and six-kernel comparison verified** Verified all capture joins, matched graphs, calibration, compiled files, device arrays, native body hashes, balanced sequence orders and weights. Correctness is relative to the existing translated shader on synthetic resources.
+
+- **replay · Matched controls pass pilot** Verified on M5 Pro. Ten paths agreed on 14,270 words each over three sizes and two value families. Requires valid aligned device pointers. Pair packing only changes N=3.
+
+- **replay · Lane and pair controls preserve captured arithmetic** Verified. Each control matched 750,015 stock GPU words across 276 arrays including shifted A, chains and exceptional values. Synthetic values at recorded dimensions. Guarded pair packing costs one SIMD vote per quartet.
+
+- **replay · Direct arithmetic beats matrix instructions on narrow dispatches** Verified equal outputs. Preliminary µs for 33 narrow calls, FP16 557.3, shuffled 232.9, SIMD step 218.2, guarded dual-pair SIMD 204.8, same tile direct ALU 146.8 and direct four-column ALU 115.1. Reversed and float cohorts agree. Over 68 dimensions the four-column serial sum was 17.64 ms vs 33.14 FP16 and 63.75 SIMD. This rules out attributing the full N=3 gain to matrix arithmetic.
+
+- **replay · Barrier controls leave the ranking intact** Verified all 81 modeled results stable. Preliminary N=3 medians with no added barriers vs a barrier between every dispatch were FP16 556.6 vs 557.2, SIMD step 217.8 vs 219.0, MPP step 761.4 vs 762.4 and direct vector 115.0 vs 115.3 µs. Independent resources on a serial encoder cannot bound true dependencies or authorize barrier removal in game.

@@ -1,6 +1,6 @@
 # Cooperative matrix operations in the recorded WinMac workloads
 
-**Decision so far.** Keep the FP16 path. The best mathematical fit is f842, yet its intermediate roundings matter. On the M5 Pro a full MPP dot product was fast and numerically wrong. Forcing the rounding sequence erased the advantage. The one encouraging result is an exact SIMD-group implementation on e457, the narrowest shape. That experiment also changes how the data is loaded.
+**Decision so far.** Keep the FP16 path. The best mathematical fit is f842, yet its intermediate roundings matter. On the M5 Pro a full MPP dot product was fast and numerically wrong. Forcing the rounding sequence erased the advantage. An exact SIMD variant beat FP16 on e457, the narrowest shape. [A direct arithmetic control](#what-accounts-for-the-three-column-result) was faster still.
 
 [Capture join](replay/raw/matrix-hardware/profiles.csv) · [Per-shader evidence](replay/raw/matrix-hardware/coverage.csv) · [Code](replay/src/matrix_hardware.metal) · [Per-size comparisons](replay/raw/matrix-hardware/timing/rates.csv) · [Reproduce](#reproduce)
 
@@ -65,6 +65,26 @@ These fractions model rounding M and N up to tile boundaries, weighted by actual
 | MPP step | 2,547.8 | 762.6 | 1,406.1 | Yes |
 
 Across [all recorded dimensions](replay/raw/matrix-hardware/timing/weights.csv) the frequency-weighted serial sums over 2,592 calls were 32.83 ms FP16, 29.01 six-switch, 17.97 exact MSL, 63.72 exact SIMD, 141.50 exact MPP. Exact SIMD wins all 32 narrow sizes and no others. Ordinary MPP took 7.42–7.46 ms but fails correctness. These measurements use ten rotated trials per shape and 16 dependent dispatches per command. At 200×128×128 alone, FP16 was 16.26 µs, ordinary MPP float 4.56 µs with 17,295 bit differences, exact MPP 168.64 µs. No frame-time inference.
+
+## What accounts for the three-column result
+
+**Verified.** The [control study](replay/src/matrix_controls.metal) uses the same descriptor slots, direct addresses, dispatch dimensions and C write as the cooperative kernels. All variants matched stock on 750,015 raw results each over 276 arrays in [all sizes](replay/raw/matrix-hardware/allControl/results.csv), [split A](replay/raw/matrix-hardware/splitControl/results.csv) and [stress](replay/raw/matrix-hardware/stressControl/results.csv). The [timing script](replay/scripts/matrix_controls.sh) also checks the timed sequence against a repeatable output per variant. Run `bash replay/scripts/matrix_controls.sh audit` after the first study.
+
+**Preliminary.** [GPU µs](replay/raw/matrix-hardware/dockControl/medians.csv) per 33 e457 calls with integer views and a barrier per triple. [Complemented order](replay/raw/matrix-hardware/revControl/medians.csv) and [floating-point views](replay/raw/matrix-hardware/floatControl/medians.csv) reproduce the ranking.
+
+| Same inputs, original dispatches | µs |
+|---|---:|
+| FP16 and duplicate | 557.3 / 559.1 |
+| MPP step | 760.4 |
+| Shuffle broadcasts from the same source lanes as SIMD step | 232.9 |
+| SIMD step | 218.2 |
+| SIMD with two independent product pairs in columns 0–2 and 4–6 | 204.8 |
+| Same output lanes with direct arithmetic and loads | 146.8 |
+| One row of three values per lane with direct arithmetic | 115.1 |
+
+SIMD step beats matching shuffles by 6%. Packing two pairs in registers saves another 6%. A vote selects separate products if an A value is nonfinite, since multiplying infinity by an off-diagonal zero can contaminate an independent result. Direct vector arithmetic keeps all three columns in a single lane, reuses the row load and needs no padded cooperative tile. Most of the opportunity here is accessible without matrix operations. Over [all 68 sizes](replay/raw/matrix-hardware/timingControl/weights.csv), the serial sum for the four-column control was 17.64 ms vs FP16 33.14 and exact SIMD 63.75. It is weaker than the earlier tiled MSL on the two aligned families.
+
+**Preliminary.** On independent allocations, [no extra barriers](replay/raw/matrix-hardware/freeControl/medians.csv) and [a barrier after each previous call](replay/raw/matrix-hardware/strictControl/medians.csv) gave 115.0 and 115.3 µs for the direct N=3 vector control, 217.8 and 219.0 for SIMD step. Real interleaved dependencies may cost more. These trials give no license to remove runtime barriers.
 
 ## Reproduce
 
