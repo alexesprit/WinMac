@@ -23,6 +23,10 @@
 
 **Verified bounds on recognition.** The recognizer scans even offsets and reports only known templates. On the 115 controls its labels matched expected instances. The previous four collectives provide an extra check. `27 51 00 06 00 00` tracks 1, 2, 4 and 8 cross-SIMD rendezvous in the chain tests. The mem_none and mem_threadgroup controls by themselves compute the same arithmetic and cannot establish ordering. In a large program this signature is a candidate, subject to collisions, folding, alternative encodings and dead paths. No whole-function instruction totals or arbitrary operands are inferred.
 
+## Uniform inputs
+
+[Constant program and input mappings](../UNIFORM.md) isolate constant-word displacement, binding metadata and uniform selector stride. Changing just a metadata byte redirects a valid synthetic buffer read without any difference in archived text.
+
 ## Image stores
 
 [New image controls](../IMAGE.md) include 194 initial donor-checked edits, 41 heap-selector substitutions including a repeat and 560 complete cross-target comparisons. The constant program alone changes where a store lands in 90 cases.

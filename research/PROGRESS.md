@@ -4794,3 +4794,68 @@ Next — Run all new forms under the independent row oracle. Audit and archive t
 python3 air/scripts/row_verify.py run and bash air/scripts/row_study.sh audit. See air/raw/loop/row/audit.log and LOOP-PANEL.md for scope, controls and commands. Main study unchanged at 904, count follow-up adds 164 exact strict output comparisons.
 
 Next — Switch to AGX. Leverage the validated offset, image, address and physical operand probes to distinguish scalar and grouped device accesses and the constant program. Revisit the five-site observations only with a new validated field.
+
+### 2026-12-15 17:08:47 · agx · Separate per-thread accesses from the constant program
+The pinned agx-re revision c677ff97 is still HEAD, recorded in agx/raw/revision-1707.json. Adapt the feasibility host only under agx/artifacts/memory. Run python3 agx/scripts/mem_case.py run build panel. Give each source two 64 KiB patterns and verify all output bytes on both fresh and strict reopened pipelines.
+
+Next — Fit the prefix displacement bits with one-hot controls. Test new offsets and donor-identical prefix substitutions first. Separate address arithmetic, count, stride and register effects independently.
+
+### 2026-12-15 17:09:25 · agx · Find 13 varying word bits in the uniform program
+Run python3 agx/scripts/mem_constant.py run on the 14 powers of two from 1 through 8192. nm -nm agx/artifacts/memory/ds1-0-397.obj labels the prefix _agc.main.constant_program from 0 to 64. See agx/raw/memory/prefix-bits.csv.
+
+Next — Test independent random offsets, four-lane and three-lane widths, high offsets and constant pointers. Use compiler donors with identical mains and field-predicted prefixes before executing any substitution.
+
+### 2026-12-15 17:10:29 · agx · Device and constant qualification put the same offset in different places
+Run python3 agx/scripts/mem_hold.py run. Keep all 81 strict trials, readbacks and predictions in agx/{artifacts,raw}/memory, especially boundary.csv. Compare equal-width aligned and unaligned constant inputs.
+
+Next — Test prefix and metadata offsets as independent donor-verified substitutions. Trace the metadata through the existing FlatBuffer utilities before using any absolute offsets.
+
+### 2026-12-15 17:11:40 · agx · Recover a constant input descriptor in the object metadata
+Run python3 agx/scripts/mem_fields.py run. Reuse the bounds-checked reader in meta.py, follow root field 0 field 2 to its table vector, and compare entry type 5 against the constant-pointer cases. Record per-kernel predictions in fields.csv.
+
+Next — Use mem_swap.py for strict reopen tests with two independent CPU input references and compiler-donor matching.
+
+### 2026-12-15 17:12:09 · agx · Metadata-only selection and constant-program substitution execute on G17S
+Run python3 agx/scripts/mem_swap.py run metadata prefix. Check independent predictions against the exact compiler donor section. Reopen the source pipeline with strict misses enabled. Verify all 65,536 output bytes and donor output on two fixture patterns. Results in patched-{metadata,prefix}.csv.
+
+Next — Test the high-offset encoding and uniform register choice, then measure prevalence of the verified descriptor in real archived pipelines.
+
+### 2026-12-15 17:13:08 · agx · High displacement form predicts and executes through word 16379
+Run python3 agx/scripts/mem_far.py run compile predict test. Fit an alignment-selected alternative at 8192 and above using 28 previous calibration points. Predict 24 new cases before compilation. Verify complete donor prefix then change only the prefix in the original archive.
+
+Next — Test main uniform slots independently, measure occurrence in actual generated libraries and test the two G17 targets.
+
+### 2026-12-15 17:14:30 · agx · Uniform move spacing equals the input packing
+Run python3 agx/scripts/mem_uniform.py run. Vary all 24 orderings at fixed positions, then spacing through 127, even and odd starts, on device and constant arguments. See uniform-moves.csv. Inspect the matching uniform_mov layout in the saved agx-re/isadb.py.
+
+Next — Validate destination and source fields separately with matched donor swaps and bind independently checked indexed resources. Check the descriptor path on all retained RT pairs.
+
+### 2026-12-15 17:15:14 · agx · Reconstruct three distinct permutation routes
+Run python3 agx/scripts/mem_move_test.py run predict. Compare destination ordering, metadata-driven source selection, and compact versus extended prefix read records, each from a straight-order donor. See move-check.csv.
+
+Next — Complete strict substitutions and isolate the meaning of type-5 field 1 with independently bound buffers.
+
+### 2026-12-15 17:15:29 · agx · Uniform selection confirmed across three permutation routes
+Run python3 agx/scripts/mem_move_test.py run test. Each predicted substitution must match the compiler donor, all other native fields except statistics must agree. Strictly reopen the original MSL and compare all bytes to the independent oracle and to the donor readback.
+
+Next — Bind the same address formula to several Metal slots with different input data. Combine these controls with retained Resolve and Gather pairs.
+
+### 2026-12-15 17:16:24 · agx · Controlled Metal binding indices align with 84 RT records
+Run python3 agx/scripts/mem_bind.py run build then run compile analyze. Bind disjoint input ranges of one synthetic resource at indices 0, 2, 3, 5, 12, 21 and 29. Include the root shape of two words at byte 32, using ordinary data only. See bindings.csv.
+
+Next — Substitute only the binding field in controlled synthetic data. Verify the ABI against the source and AIR and record the full census and limitations.
+
+### 2026-12-15 17:17:04 · agx · A single metadata byte selects independently bound Metal input
+Run python3 agx/scripts/mem_slot.py run after the bind preparations. Change only type 5 field 1 inside the original program for input 2. Require a matching compiler donor for 3, 5, 12, 21 or 29 and keep every tested slot bound. Save patched-bindings.csv immediately.
+
+Next — Join the 262 retained device archives, their two offline targets, exact AIR argument locations and root-buffer source. Check whether these records are stable across MSC and direct generation.
+
+### 2026-12-15 17:19:02 · agx · All 262 inputs read the root pointer, only 84 carry the descriptor
+python3 agx/scripts/mem_rt.py run. Join the 131 retained pairs with typed AIR and saved offline architectures. Check the argument metadata, AS2 byte-32 GEP and aligned AS1 pointer load. See rt-abi.csv, rt-pairs.csv and rt-stages.csv. Read the fixture binding in rt/src/whole_device.mm and rt/src/class_gpu.hpp.
+
+Next — Check whether identical constant access can cross the descriptor boundary under controlled pressure and compare the archive text, ABI and replay evidence.
+
+### 2026-12-15 17:20:25 · agx · Uniform program and metadata milestone audited
+Run bash agx/scripts/mem_audit.sh audit. See agx/raw/memory/audit.log and UNIFORM.md. Review preserved sources and automatic exclusions. Working runtime unmodified.
+
+Next — Test the field-1 plateau with static constant reads and actual uniform pressure. Check whether the same AIR access can switch representation and whether it matters to execution.

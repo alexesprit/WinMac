@@ -1917,3 +1917,29 @@
 - **air · Eliminating dominated reads reproduces exactly three four-byte differences** Verified. Removing three or six reads yields identical mains in both intact and diagnostic cases. For intact, the 12 changed bytes are the disjoint union of the three four-byte changes with no other changes to native text or relocations. Hoisting the two remaining undominated reads with full sharing matches moving all five. Consistent with Apple handling dominated reads, without proving the opcode.
 
 - **air · Row movement milestone verified before native memory study** Verified 52 more GPU comparisons for the reuse cases and prior oracle. The assembly checks, interval differences and measurement manifests all pass. Defer the count rewrite. There is no demonstrated need for a generic change.
+
+- **agx · Separate per-thread accesses from the constant program** Verified 38 sources and 76 complete outputs. Word 0, 397 and 460 constant reads have the same 32-byte archived main for scalar loads. Three bytes of the separate 64-byte prefix vary. Dependence on lane ID produces different templates. Four adjacent scalar reads at stride four differ at biases 0 and 397. Field hypotheses require controlled changes.
+
+- **agx · Find 13 varying word bits in the uniform program** Verified 28 complete GPU buffers, identical 32-byte mains across all 14. Preliminary mapping for these forms is bit 7 at prefix +18, five low bits at +19 and seven low bits at +25. Word 8192 changes two other bits and needs a separate hypothesis.
+
+- **agx · Device and constant qualification put the same offset in different places** Verified 162 complete outputs. All 30 new device reads below 8192 fit the 13-bit word prediction, including widths 1 to 4. All 27 larger offsets keep the main but use a different prefix shape. The 24 constant reads retain a trivial prefix. Reads at words 4, 64, 460 and 16380 have identical full text per width and differ in GPU metadata at a word-valued field plus statistics.
+
+- **agx · Recover a constant input descriptor in the object metadata** Verified on 108 constant-index probes. Descriptor type 5 field 4 equals the even word base on all 28 constant-pointer forms. Field 2 covers the leading word when the request starts odd. The narrow device pattern covers 52 and refuses 28 others. Device controls do not use that type here.
+
+- **agx · Metadata-only selection and constant-program substitution execute on G17S** Verified 15 metadata-only and 30 prefix-only changes. All 90 outputs changed and exactly matched the target. No relocation, main or statistics edits. For the constant-pointer controls source archive text is byte-identical before and after, establishing a binding dependency outside the archived shader code. No claim about final linked byte identity.
+
+- **agx · High displacement form predicts and executes through word 16379** Verified 28 original encodings and 24/24 held-out offsets across four widths and three scale choices. All 48 original and 48 replaced outputs match exactly on M5 Pro. The largest new base was 16379, with four words, inside 64 KiB. No extrapolation beyond these bounds.
+
+- **agx · Uniform move spacing equals the input packing** Verified 116 archives on two buffers. The consecutive 32-bit source bytes step by two. Spaced constant accesses often step by four or alternating quantities. The 24 close permutations produce 24 mains with one prefix and one metadata blob per path. This contradicts applying a fixed four-unit selector step to every word.
+
+- **agx · Reconstruct three distinct permutation routes** Verified offline. All 116 prefixes and mains reproduced, and metadata stays fixed within each ordering family. For these constant records, the selector is twice the sum of field 3 and the within-record word displacement. Spaced device permutations instead move the displacements into the constant program.
+
+- **agx · Uniform selection confirmed across three permutation routes** Verified 80 strict substitutions and 160 changed, exact outputs. 54 destination changes, 13 source selector changes and 13 constant program reorderings. Register names and unit extrapolation to other formats remain unverified.
+
+- **agx · Controlled Metal binding indices align with 84 RT records** Verified 35 cases on two inputs. Field 1 tracks the Metal binding. Nonzero slots compiled to the same main in the initial probe. Preliminary comparison finds 84 type 5 entries at slot 2 length 2 start word 8 in 262 original RT archives.
+
+- **agx · A single metadata byte selects independently bound Metal input** Verified 25 metadata edits and 50 changed, exact outputs. This checks an actual buffer selection field without assuming the meaning of neighboring records. Slot zero has a compact representation, tested by direct execution only.
+
+- **agx · All 262 inputs read the root pointer, only 84 carry the descriptor** Verified IR and objects. Exactly one matching pointer read in every input. Type 5 with binding 2, count 2 and offset 8 occurs in both routes for 22 Resolve, direct only for 33 Resolve and seven Gather, neither for 69 Resolve. All 262 selected metadata record lists match both offline targets. Source analysis maps this read to the slot-999 buffer address. Absence does not identify the alternative hardware mechanism or any cost.
+
+- **agx · Uniform program and metadata milestone audited** Verified 307 unique synthetic kernels and 174 substitutions, with two complete buffer oracles each. Entry ds1-0-8192 is shared by two source panels. The audit rechecks this evidence and 786 archive records. Observations do not establish arbitrary post-link identity.
