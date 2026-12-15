@@ -14,6 +14,7 @@ OPTION = re.compile(r"shader workload: effective translation options hash=([0-9a
 VARIANT = re.compile(r"exact compute variant handle=(0x[0-9a-f]+) variant=(\S+)")
 AIR = re.compile(r"direct-air selected shader=([0-9a-f]{16}) handle=(0x[0-9a-f]+)")
 COMPLETE = re.compile(r"direct-air completed direct=(\d+) indirect_slots=(\d+)")
+ANSI_SGR = re.compile(r"\x1b\[[0-9;]*m")
 FIELDS = ("dispatch", "indirect_dispatch_slots", "draw", "indirect_draw_slots")
 
 
@@ -30,6 +31,8 @@ def collect(run, start, duration):
     interval = (0, 0)
     with (run / "game.log").open(errors="replace") as stream:
         for line in stream:
+            if "\x1b" in line:
+                line = ANSI_SGR.sub("", line)
             if m := MADE.search(line):
                 _, handle, shaders, threads = m.groups()
                 mapping[handle].add((tuple(STAGES.findall(shaders)), tuple(map(int, threads.split(", "))) if threads else ()))

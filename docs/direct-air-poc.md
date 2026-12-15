@@ -1,6 +1,6 @@
 # Direct AIR in-game proof of concept
 
-The experimental build is in the `direct-air-poc` worktree. Its runnable Windows executable and Wine Metal bridge are under `target/`. Experiment artifacts, caches, and logs are under `/private/tmp/winmac-direct-air.ilAAv8`. The launcher uses the installed WinMac configuration, play prefix, and data directory in place. The offline census used retained workloads. In-game execution is awaiting a manual test.
+The experimental build is in the `direct-air-poc` worktree. Its runnable Windows executable and Wine Metal bridge are under `target/`. Experiment artifacts, caches, and logs are under `/private/tmp/winmac-direct-air.ilAAv8` and `/private/tmp/winmac-air-refresh.qv0kK8`. The launcher uses the installed WinMac configuration, play prefix, and data directory in place. The refreshed build is ready for a manual Direct AIR gameplay test.
 
 ## Manual runs
 
@@ -101,7 +101,26 @@ Reviewed the `878f0632d656996e4d432a016ab340e01a2c3754` snapshot through `INDEX.
 
 `gather_evidence.py` verifies the pinned ledgers, exact stock Direct AIR and MSC library identities, archive main hashes, three-buffer reflection, and the recorded surface bytes from both stock routes. All 100 stock surface pairs agreed across ten synthetic fixtures. The stock emitter reproduced the seven validated metallibs byte for byte, and the current exporter reproduced all seven rooted MSC inputs byte for byte. The locally rebuilt CPU model matched 32-group prefixes across all ten cases and rejected the high-mask control with the recorded texture and buffer bounds errors. CPU numeric agreement is approximate. The byte equality result comes from Astra's saved MSC and Direct AIR outputs.
 
-The fourth buffer, deferred volume stores, split Gather, sparse ordering, adaptive traversal, and the typed-read instrumentation were reviewed and remain outside the runtime experiment. The diagnostic builds support coverage claims only for the exercised fixture paths. The stack still needs local Metal pipeline and fallback checks for the new reflection gate, full live execution with the captured bindings, and a visual correctness check. No GPU validation of the refreshed build ran during the capture.
+The fourth buffer, deferred volume stores, split Gather, sparse ordering, adaptive traversal, and the typed-read instrumentation were reviewed and remain outside the runtime experiment. The diagnostic builds support coverage claims only for the exercised fixture paths. The refreshed bridge passed the offline Metal checks after the capture ended. Live execution with the captured bindings and visual correctness remain open.
+
+## Fresh workload
+
+Analyzed the final 59 complete reporting intervals of `capture.JgNTWB`, covering 295.438 seconds. The parser strips terminal color codes before matching the pipeline identities and compilation options. It attributed 5,532,336 direct dispatch calls and 5,640,700 indirect dispatch slots to 1,114 unique compute shaders. The capture also identified 1,691 active graphics pipelines. GPU time below is the sum of attributed pure compute encoder samples. These are capture-time weights, with instrumentation overhead.
+
+| Fresh workload coverage | Compute shaders | Dispatch slots and calls | Attributed compute GPU time |
+|---|---:|---:|---:|
+| Validated tier | 31 / 1,114 | 275,233 (2.46%) | 20,131.4 ms (12.39%) |
+| Experimental mode, including validated | 133 / 1,114 | 1,688,303 (15.11%) | 53,184.4 ms (32.73%) |
+
+All seven Gather variants matched exactly and accounted for 13,911.2 ms, about 8.6% of attributed compute GPU time. The validated set also includes 22 Resolve and two Lighting shaders. The other 102 exact matches are Resolve shaders in the experimental tier.
+
+Screened the 12 unlisted shaders with the most attributed time under their captured options. Four hit live atomic read-modify-write operations the symbolic graph exporter cannot serialize. The other eight reproduced the rooted DXIL exactly, then failed selector checks for layout, geometry, group-shared memory, or typed stores. The highest-time gaps were IrradianceCache Shade at 5,429.2 ms, Primary Shade at 2,848.4 ms, and Primary GatherVBuffer at 2,123.9 ms. ComputeImposterTransform led the unlisted dispatch count at 654,447 calls and slots with 105.7 ms attributed. These priorities answer different coverage questions.
+
+The source workload manifest is `capture.JgNTWB/workload.json`. Exact joins, per-variant screen results, and offline bridge logs are under `/private/tmp/winmac-air-refresh.qv0kK8/fresh-eligibility`.
+
+### Offline Metal validation after capture
+
+Using the captured rooted DXIL and full original-container hashes, the refreshed bridge selected and created all 133 Direct AIR compute PSOs offline, including all seven Gather shaders through the new binding reflection check. The game-derived libraries were loaded for pipeline creation only. The standalone synthetic fixture matched all 256 CPU reference words through both MSC and Direct AIR, recorded a completed Direct AIR dispatch, and passed 14 selection and fallback cases. The negative cases include an invalid manifest buffer mask and a reflected binding mismatch.
 
 ## Provenance and reproduction
 

@@ -62,6 +62,8 @@ def run_smoke(args):
     check("missing-file", "artifact", artifact=False)
     check("geometry-mismatch", "threadgroup", patch={"threads": [32, 1, 1]})
     check("pipeline-mismatch", "pipeline", patch={"width": 64})
+    check("invalid-buffer-mask", "manifest entry", patch={"buffer_mask": 15})
+    check("binding-mismatch", "binding reflection", patch={"buffer_mask": 7})
     check("validation-gate", "fixture validation", patch={"validated": False})
     check("experimental", "selected", mode="experimental", patch={"validated": False})
 
