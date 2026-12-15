@@ -929,3 +929,98 @@ Next — Collect the existing density archive command. Finish SLICE.md and rerun
 python3 rt/scripts/density_panel.py archive and python3 rt/scripts/slice_audit.py density. See SLICE.md and REPRODUCE.md for runnable steps, validation, scope and counterexamples.
 
 Next — Checkpoint before switching to native analysis. Assess conversion instruction decoding, specialization and post-link limitations against prior work. Keep the profile results local.
+
+### 2026-12-15 02:32:24 · agx · Controlled FP16 conversion regions
+python3 agx/scripts/conversions.py reuses the strict FMA harness. 96 safe-math Metal kernels vary narrow, low/high widening, round trip, three source positions, unary signs, absolute value and source liveness. See agx/raw/cv-corpus.csv.
+
+Next — Validate fields on displaced-output controls and execute exact compiler-donor substitutions, including exceptional inputs. Cross-check candidate windows on MatMul.
+
+### 2026-12-15 02:33:09 · agx · Fit conversion windows before displaced tests
+agx/scripts/cv_view.py predicts the first 96 conversion operations and modifiers in three-source kernels. Checked first-pass predictions and looked for the 06 42 00 suffix in replay archive bodies.
+
+Next — Validate on 96 controls with independent displaced outputs, then exercise source and unary fields with strict archive hits.
+
+### 2026-12-15 02:33:59 · agx · Displaced-output tests match all predicted fields
+python3 agx/scripts/conversions.py held then python3 agx/scripts/cv_test.py. Shift output by 1..3 dwords. See agx/raw/cv-predictions.csv and cv-scan.csv.
+
+Next — Test single field changes under the original descriptor. Examine exceptional input payload dependence and mixed FMA use.
+
+### 2026-12-15 02:34:32 · agx · Strict conversion field substitutions and load-order caveat
+python3 agx/scripts/cv_swap.py constrains each change to one field and requires the result to equal another whole compiler-emitted main. Inspect agx/raw/cv-edits.csv.
+
+Next — Try full vector loads and observable raw stores to fix register allocation, then verify exceptional inputs.
+
+### 2026-12-15 02:35:27 · agx · Vector loads isolate an operand
+python3 agx/scripts/cv_vector.py uses a vector read and an observable four-word echo in two store orders. agx/raw/cv-vec.csv. Compare the same logical operations and inputs against the first set.
+
+Next — Test each component change while preserving the whole compiler-emitted vector prefix. Check scalar and vector NaN behavior.
+
+### 2026-12-15 02:36:09 · agx · Exact vector-component substitutions
+python3 agx/scripts/cv_vec_swap.py, then repeat with run. Use slot 0 as the base for each store order and unary modifier. Reposition two source bits, compare the full emitted body, run the edited source archive against the CPU and the compiler donor.
+
+Next — Probe exact exceptional input bits under these same archives. Compare direct and saved-source forms before pursuing computation chains.
+
+### 2026-12-15 02:36:34 · agx · Exceptional conversion inputs
+python3 agx/scripts/cv_edge.py run then inspect agx/raw/cv-edge.csv. Test signed zeros, subnormals, rounding boundaries, overflow, infinities, NaNs and sign modifiers with 64 of the scalar and vector archive variants.
+
+Next — Investigate how repeated and producer-consumer conversions change native patterns, starting from MatMul AIR. Keep cross-target claims tied to the actual program.
+
+### 2026-12-15 02:38:36 · agx · A rounding selector in compact half FMA
+python3 agx/scripts/mixed_fma.py run. Use 64 normal signed triplets guaranteed to differ between FP32 FMA then narrowing and one half rounding. Compare low-half, high-half and converted inputs. Reuse earlier CPU and packing result as a discriminator. agx/raw/mixed-fma.csv.
+
+Next — Reproduce the bit effect in all distinct three-operand permutations using the FMA corpus. Force contraction off in a fresh control.
+
+### 2026-12-15 02:39:17 · agx · Disabling contraction resolves ordinary half expression
+python3 agx/scripts/mixed_contract.py run with #pragma clang fp contract(off) in the Metal kernel and the same 9 cases as the plain expression. See agx/raw/mixed-contract.csv.
+
+Next — Finish the pending compiler-donor pairs and validate recognition of the packed form across source order and sign.
+
+### 2026-12-15 02:39:37 · agx · Boundary on the rounding selector
+python3 agx/scripts/mixed_pairs.py run reuses 48 sign and permutation anchors. Compare their half FMA vs packed f32 FMA, and toggle the low bit only where it exactly reproduces the compiler donor. See agx/raw/mixed-pairs.csv.
+
+Next — Test a constrained packed recognizer with held-out displacements. Inspect MatMul without claiming arbitrary matches are instructions.
+
+### 2026-12-15 02:40:50 · agx · Confirm contraction at the AIR stage
+python3 agx/scripts/archive_ir.py h0120 packed_h0120 mf_low_012_packed mf_low_012_native mf_low_012_separate mf_low_012_separate_off. Inspect the original archive-embedded modules.
+
+Next — Use the matched explicit operations as AIR-level perturbations on an isolated MatMul MTLB. Never patch game archive bytes or treat this counterfactual as an optimization.
+
+### 2026-12-15 02:41:09 · agx · Map 64 MatMul AIR FMAs with precision changes
+python3 agx/scripts/fma_map.py build then archive check. Replace chosen f32 FMAs plus truncation by f16 FMAs only to identify native regions. See agx/raw/fma-attribution.csv. The new declaration alone acts as a control.
+
+Next — Use a sign-only perturbation on the same pairs to reduce schedule changes. Validate isolated changes against synthetic archives. Validate the precision difference numerically on a proper MatMul replay.
+
+### 2026-12-15 02:41:50 · agx · A working localization method in optimized MatMul
+python3 agx/scripts/fma_sign.py build then archive check. Add fneg on one addend or multiplicand or all of each, retaining all casts and registers in the IR. See agx/raw/sign-pilot.csv.
+
+Next — Test all 64 sites independently. Check if those exact bytes reconstruct the whole all-addend body and compare its arithmetic on PR58 replay against a separate model.
+
+### 2026-12-15 02:43:00 · agx · All 64 MatMul addend positions found
+python3 agx/scripts/fma_sign.py build full then archive check full. Align the 128 single-site main sections with stock-exact. Check the union of changed offsets against the combined sign marker. See agx/raw/sign-all.csv.
+
+Next — Validate a logical map from K-pair and tile position to AIR site and archived sign field using replay with six binary-coded addend subsets. Keep original profile archives isolated.
+
+### 2026-12-15 02:43:56 · agx · PR58 sign marker sanity case
+python3 agx/scripts/fma_replay.py build then run pilot. Original, direct, MSL and sign-altered control in one aligned 64 × 8 × 64 dispatch with a single odd K component set to one. Repeat for all four components. Keep mismatching control trials separate under agx/raw/fma-trials.
+
+Next — Run the six code subsets, independent held-out group and individual sites, product controls and rounding-sensitive matrices.
+
+### 2026-12-15 02:44:44 · agx · Recover AIR index from tile and K coordinates
+python3 agx/scripts/fma_replay.py run. Use six subsets selected by site-number bits. Read candidate.bin ±1 on four synthetic odd-input fixtures and recover the changed site per matrix element.
+
+Next — Check held-out groups, product and rounding controls with that formula and independently compare archive bytes. Extend to multiple workgroups and K segments.
+
+### 2026-12-15 02:45:29 · agx · Held-out replay and native reconstruction
+python3 agx/scripts/fma_attribution.py validates the tile formula via all six code bits and independent product, sign and rounding markers. It reconstructs 8 complete archive main sections from the 64 isolated bits in memory. See agx/raw/fma-site-map.csv and fma-site-replay.csv.
+
+Next — Test unseen partial tiles and the next K segment. Try mapping the same transformations backward to actual upstream WinMac GFX10 and DXIL in a private compiler.
+
+### 2026-12-15 02:46:13 · agx · Generalization to unseen tiles and K segments
+python3 agx/scripts/fma_extend.py build then run check. Test 80×264×72, K pairs 4, 37, 126, 129, 131, and five held-out controls. See agx/raw/fma-held-replay.csv.
+
+Next — Consolidate the conversion and native milestones. Attribute the 64 sites to DXIL and native input through the existing private WinMac emitter.
+
+### 2026-12-15 02:47:41 · agx · Native attribution milestone
+python3 agx/scripts/cv_audit.py plus fma_attribution.py and fma_extend.py check. See NATIVE-FMA.md, agx/README.md and REPRODUCE.md for sources and all command groups.
+
+Next — Switch to cross-stage attribution. Use native decoding and tagged WinMac to identify RDNA operations and corresponding DXIL sites. Check measured-workload MatMul shape coverage separately.

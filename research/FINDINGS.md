@@ -371,3 +371,41 @@
 - **rt · Slice audit and profile integration** Verified 1,632 matching outputs, 1,320,070 changed words across negative controls, identical archive main for synthetic and rule-generated 2× selection. All 85 sites selected and typed AIR reprinted. Archive job in progress.
 
 - **rt · Retained Resolve loop milestone** Verified strict archive hits in all 53 eligible full programs. Native byte delta −808 to +1,736, median +22, 34 grew. Full RT dispatch remains unavailable. The 1,632 correct slice comparisons use synthetic data.
+
+- **agx · Controlled FP16 conversion regions** Verified all 12,288 lane results and guards across two data sets with normal finite half operands. Preliminary 12-byte windows show stable source, high/low and sign fields in widening. Some narrowing modifiers change region length.
+
+- **agx · Fit conversion windows before displaced tests** Preliminary all training cases fit. No such suffix in stock-exact or scope-dx MatMul, despite AIR narrowing. A lone 42 00 pair also occurs in the old baseline for unrelated reasons. Do not extrapolate a decoder to these bodies.
+
+- **agx · Displaced-output tests match all predicted fields** Verified all 96 displaced layouts as well as 96 unchanged. All 24,576 lane comparisons exact. Raw register-like identifiers depend on prefix and layout. No inference of disassembly from consumption.
+
+- **agx · Strict conversion field substitutions and load-order caveat** Verified 57 substitutions of sign, absolute value, low/high and negate-vs-abs reproduce the donor output. No source-only pair met the condition. Separate scalar loads moved when their use order changed. Standalone direct low-to-high also changes a buffer read.
+
+- **agx · Vector loads isolate an operand** Verified 128 more kernels × two inputs. None matched the scalar-only templates, but all four components stayed live. Preliminary source field p1 bit 1 / p3 bit 4 or p5 bit 6 with no extraneous changes in initial examples.
+
+- **agx · Exact vector-component substitutions** Verified 96 of 96 predicated component changes under strict archive hits, with 32 unmodified cases. The source is p1 bit 1 plus p3 bit 4 or p5 bit 6 in the modified form. Logical component identity requires this vector prefix. See agx/raw/cv-vec-edits.csv.
+
+- **agx · Exceptional conversion inputs** Verified all 4,800 numeric lane results and every extra guard or echo. 288 narrow NaNs canonicalized to 7e00, 1,056 extended or round-trip NaNs to 7fc00000. This is a bounded set of Metal source contexts on this device.
+
+- **agx · A rounding selector in compact half FMA** Verified 45 explicit controls. All 576 lanes of the plain half multiply-plus-add differed from separate rounding and matched fused. Every plain expression and explicit half FMA share the same native body. Converted inputs differ between native half and packed by byte +94, 10 vs 11. Raw low/high give different lengths.
+
+- **agx · Disabling contraction resolves ordinary half expression** Verified all 576 lanes now agree with the separate-rounding answer and differ from fused. Each archived main grew four bytes. The earlier MTLMathModeSafe alone did not preserve these intermediates.
+
+- **agx · Boundary on the rounding selector** Verified all 48 pairs had 64 distinct results each. Ten pairs reduced to a single-bit change at the start of a 4 or 8 byte FP16 region. Strict archive substitution gave the packed answer in every lane. The other 38 change lengths, source order or other fields.
+
+- **agx · Confirm contraction at the AIR stage** Verified native half FMA contains air.fma.f16 and packed uses air.fma.f32 then fptrunc. Plain arithmetic already contains llvm.fmuladd.f16. Pragma-off contains fmul followed by fadd. The opportunity for contraction predates the AGX backend.
+
+- **agx · Map 64 MatMul AIR FMAs with precision changes** Verified the control matches stock-exact byte for byte. Full replacement changed 11,962 to 11,942 bytes. Single sites 0/17/63 changed thousands of aligned byte positions, even at unchanged length for 63. Cannot attribute the arithmetic through a single local difference.
+
+- **agx · A working localization method in optimized MatMul** Verified five individual addend markers flip just bit 4 of one byte each. All addends flip 64 bytes, no length change. Single product markers at the same sites add two bytes, consistent with the longer compact form. This identifies anchors independent of a whole-function decoder.
+
+- **agx · All 64 MatMul addend positions found** Verified 64 distinct single-bit addend changes, matching the combined offsets. Sixty-three product markers grew two bytes, changing 81/C1 to 82/C2 at that offset and inserting 02 00 four bytes later. Site 2 already has 83, with one bit changed at +4. Candidate filter gives 64 unique hits in this main.
+
+- **agx · PR58 sign marker sanity case** Verified baseline and both independent paths agree. The combined AIR addend change inverts all 4,096 elements on the four cases with guards intact. The runner reports an expected mismatch. Archive main matches the separate pipeline study.
+
+- **agx · Recover AIR index from tile and K coordinates** Verified each K pair maps 4,096 elements to 16 sites with exactly 256 uses per site. Recovered index (pair mod 2) + 2*(column mod 4) + 8*(row mod 4) + 32*floor(pair/2). Other 19 controls complete, awaiting end-to-end audit.
+
+- **agx · Held-out replay and native reconstruction** Verified 100 whole replay checks, including all guards, unchanged translated/Metal/direct path answers and the deliberately different controls. 64 sites each have 256 mapped uses per 64×8×64 dispatch. The tie fixture changes exactly from 3076 to 3074 at the targeted coordinates.
+
+- **agx · Generalization to unseen tiles and K segments** Verified all 25 PR58 replays bit for bit under the earlier formula, including the two-segment tail and partial 64×64 tiles. Same native main as the smaller replay.
+
+- **agx · Native attribution milestone** Verified 153 conversion substitutions, ten new rounding substitutions, the contraction control and 125 numerical MatMul attribution replays. New local anchors are specific to the tested pipeline.

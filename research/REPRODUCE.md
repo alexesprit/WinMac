@@ -570,3 +570,36 @@ python3 rt/scripts/slice_audit.py density
 ```
 
 The audit reconciles the saved programs, CPU buffers, case manifests, all four tables, controls and archived body hashes. The one-record host function is compiled by Xcode clang for arm64. Its target triple override warning is expected. Metadata and resource indices for the isolated module follow the mask probe, independent of the full Resolve interface.
+
+### Native conversions and FMA attribution
+
+Run after the signed operand probes and the typed stock-exact MatMul, wide 80 × 264 × 72, direct AIR, archive-panel and PR58 runner builds. Keep the Metal component on PATH. These commands for the synthetic controls use strict hits with the original descriptor.
+
+```bash
+python3 agx/scripts/conversions.py
+python3 agx/scripts/conversions.py held
+python3 agx/scripts/cv_test.py
+python3 agx/scripts/cv_swap.py
+python3 agx/scripts/cv_vector.py
+python3 agx/scripts/cv_vec_swap.py
+python3 agx/scripts/cv_vec_swap.py run
+python3 agx/scripts/cv_edge.py run
+python3 agx/scripts/mixed_fma.py run
+python3 agx/scripts/mixed_contract.py run
+python3 agx/scripts/mixed_pairs.py run
+python3 agx/scripts/archive_ir.py h0120 packed_h0120 mf_low_012_packed mf_low_012_native mf_low_012_separate mf_low_012_separate_off
+python3 agx/scripts/cv_audit.py
+```
+
+Use the following for the full MatMul. Generated modules and basis fixtures stay in `agx/artifacts/fma-map/`. The runner is the same binary as the main study, with a separate results root in `agx/raw/fma-trials/` and `agx/raw/fma-holdout/`. Retain exit-2 reports for the intentional differences. Rerun the two final checks from saved outputs without GPU access. The build and dispatch scripts resume complete labels. Use a fresh folder for changed compiler settings.
+
+```bash
+python3 agx/scripts/fma_map.py build archive check
+python3 agx/scripts/fma_sign.py build archive check
+python3 agx/scripts/fma_sign.py build archive check full
+python3 agx/scripts/fma_replay.py build
+python3 agx/scripts/fma_replay.py run
+python3 agx/scripts/fma_extend.py build run
+python3 agx/scripts/fma_attribution.py
+python3 agx/scripts/fma_extend.py check
+```
