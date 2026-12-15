@@ -70,12 +70,17 @@ static id<MTLComputePipelineState> air_pipeline(id<MTLDevice> gpu, const void *b
     }
     NSString *shader = row[@"shader"], *family = row[@"family"], *hash = row[@"metallib"];
     id buffer_mask = row[@"buffer_mask"];
+    // Both compute layouts bind the resource heap at 0 and root arguments at 2.
+    // The three-buffer layout also declares the sampler heap at 1.
+    BOOL valid_buffer_mask = !buffer_mask ||
+        ([buffer_mask isKindOfClass:NSNumber.class] &&
+         ([buffer_mask isEqual:@5] || [buffer_mask isEqual:@7]));
     NSString *why = nil;
     if (![shader isKindOfClass:NSString.class] || ![family isKindOfClass:NSString.class] ||
         ![hash isKindOfClass:NSString.class] || hash.length != 64 ||
         [hash rangeOfCharacterFromSet:[[NSCharacterSet characterSetWithCharactersInString:@"0123456789abcdef"] invertedSet]].location != NSNotFound ||
         ![row[@"width"] isKindOfClass:NSNumber.class] || ![row[@"shared"] isKindOfClass:NSNumber.class] ||
-        (buffer_mask && (![buffer_mask isKindOfClass:NSNumber.class] || ![buffer_mask isEqual:@7])))
+        !valid_buffer_mask)
         why = @"manifest entry";
     else if (air_list_contains(deny, shader, family) || (allow && !air_list_contains(allow, shader, family)))
         why = @"filter";

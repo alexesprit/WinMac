@@ -1,5 +1,7 @@
 # Expanded Direct AIR coverage
 
+For the subsequent 471-pipeline opt-in, see [Full census runtime admission](direct-air-full-census.md).
+
 The separate stock expanded seed admits **159 compute pipelines**, up from 133.
 The additions are the 25 remaining Gather variants and `CS_ClassifyRayTiles`.
 Each addition reproduced the captured rooted DXIL byte for byte, emitted a
