@@ -1903,3 +1903,17 @@
 - **air · Reconcile counted slot 65 traffic and selector movement** Verified over 20 programs. Five have 10 static scalar count reads, five revisited. Fifteen have four, two revisited. Added CPU reads of the count word are 336 or 144. Five times row visits explains the rest of the net increase, including 0d0e. Another 1,024 existing reads per program (768 on 0d0e) move by 48 bytes. This invalidates a model where the input change only activates the loop. Static reads persist in AIR, native survival unknown.
 
 - **air · Loop panel and observer milestone audited** Verified 904 GPU output comparisons on retained synthetic resources, including diagnostic and selected cut controls. Preliminary whole-family LSR gains below 0.5% do not justify enabling the pass.
+
+- **air · Apple text round-trip control for conditional count and load grouping** Verified. The intact bitcode changes from 454,764 to 456,096 bytes with only predecessor order in printed comments changing on readback. Both control archives reproduce the previous corresponding main and prefix byte-for-byte on the M5 Pro.
+
+- **air · Only two native results among five controlled AIR forms** Verified on both intact and diagnostic 8c99. Grouping removes 15 static loads yet reproduces the original main. Motion changes the intact main by −276 bytes and diagnostic by −146. Simplifying the branch or additionally grouping produces the identical moved main. All ten uniform prefixes match. Native op interpretation, post-link equality and timing remain unproven.
+
+- **air · All four dominated-load diagnostics match independent row digests** Verified 40/40 strict device outputs on one group. The four interventions all pass internal-value checks, including 560 backedge visits in one control and a zero-visit case. The permission to read the count on all paths is fixture-specific.
+
+- **air · Timing pairs constrain the value of bound motion** Verified 72 exact intact output checks. Preliminary median change −0.277% across 12 panels with 11 faster, using the two time averages per trial. Within-group median absolute differences were 0.159% and 0.222% for equal native bodies. A small directionally consistent effect is insufficient to justify introducing speculative reads.
+
+- **air · Two byte-span changes line up with absent dominating reads** Verified. Hoisting only site 0 reduces main by 166 bytes and the first repeated span by 148. Site 2 reduces main by 110 bytes and span 11 by 134 with smaller changes elsewhere. Sites 1, 3 and 4 each change four bytes with no length or backward distance change. Only those three headers have an earlier read of the same word on every path. This suggests, without proving, backend reuse.
+
+- **air · Eliminating dominated reads reproduces exactly three four-byte differences** Verified. Removing three or six reads yields identical mains in both intact and diagnostic cases. For intact, the 12 changed bytes are the disjoint union of the three four-byte changes with no other changes to native text or relocations. Hoisting the two remaining undominated reads with full sharing matches moving all five. Consistent with Apple handling dominated reads, without proving the opcode.
+
+- **air · Row movement milestone verified before native memory study** Verified 52 more GPU comparisons for the reuse cases and prior oracle. The assembly checks, interval differences and measurement manifests all pass. Defer the count rewrite. There is no demonstrated need for a generic change.

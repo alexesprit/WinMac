@@ -31,3 +31,27 @@ Each entry is the median of 40 within-panel changes, followed by the number of p
 All 99 stock sites and guarded counterparts ran under the CPU model. The old final buffers still matched on all 20 programs. A separate [WinMac observer](air/scripts/loop_observer.py) consumes the five live words on each executed backedge in 8c99. It folds the original block number and the words one at a time with 32-bit multiply by 16,777,619 and XOR, starting at `0x468f153e`. It replaces one R32Uint payload. A [separate read log](air/scripts/loop_reads.py) uses the unedited graph, checks actual addresses, data and per-lane ordering, and reproduces both observer graphs. Ten cases, 2,640 rows and ten distinct expected buffers [match all four GPU variants](air/raw/loop/reach/observer/gpu.csv). Digest collisions remain possible. This checks diagnostic libraries and does not reveal the exact instruction stream of the unmodified pipeline.
 
 **Verified CPU traffic and static IR.** [Reconciliation](air/raw/loop/reach/observer/load-counts.csv) on mixed input shows 336 additional rows in 19 programs and 288 in one. The net extra raw reads per 32 lanes equal five times those rows plus 336 or 144 extra count reads. Five programs have five conditional count reads plus five further uses. Fifteen have two plus two. The same multiplicities appear in DXIL and typed AIR. Separately 1,024 existing reads per program (768 on 0d0e) move by 48 bytes, from 1428/1520 to 1476/1568. CPU counts describe the modeled accesses. Native load elimination remains an open question.
+
+## Does moving the count help?
+
+[Plan](air/scripts/row_plan.py) · [Dominance test](air/scripts/row_dom.py) · [Ablations](air/raw/loop/row/groups.csv) · [Replay](air/raw/loop/row/intact-compare/pairs.csv) · [Read-only audit](air/scripts/row_study.sh)
+
+**Verified.** On 8c99, passing unmodified typed AIR through Apple's textual assembler changes bitcode size and predecessor comments. Both resulting controls preserve their original archived mains and prefix bytes. The [test](air/scripts/row_case.py) keeps unnamed blocks unnamed. Every intervention uses the same strict ABI. These edits are specific to an isolated, stable, non-aliasing buffer with valid backing for the bound on every path. Do not speculate these reads in arbitrary shaders.
+
+| Intervention at five sites | Static effect on intact AIR | Archived main relative to control |
+|---|---|---|
+| One four-word vector for x/y/z/w, alignment four | −15 loads, −15 shifts, same bytes read | Identical |
+| Move bound and wrapping subtract into each preheader | Same load count | −276 bytes |
+| Move plus simplify conditional and merge | −10 branches, −5 phi nodes | Identical to motion |
+| Both simplification and grouping | All three reductions | Identical to motion |
+| Forward only three dominated loop reads | −3 loads | Same size, 12 changed bytes |
+| Forward all six dominated reads | −6 loads | Identical to forwarding three |
+| Two preheader reads shared across all ten uses | −8 loads | Identical to motion |
+
+The trip cap and lockstep zero-based counters prevent unsigned wrap between adjacent vector elements. The existing block executes all four scalar loads, and the replacement keeps the separate fifth scalar. The branch edit uses the unsigned comparison of `count − 1` and the index, preserving the wrapping zero case. All paired equal mains also have equal prefixes, relocations and metadata apart from the statistics section. These comparisons concern archive contents.
+
+**Verified localization.** Among [five single-site edits](air/raw/loop/row/sites.csv), moving only site 0 reduces the main by 166 bytes. Moving only site 2 saves 110. The corresponding [backward displacement candidates](air/raw/loop/row/anchors.csv) at ordinals 0 and 11 shorten by 148 and 134 bytes. Other spans also change on site 2. Three remaining sites each change exactly four bytes, pairwise exchanges at alternating byte offsets. Their disjoint union reconstructs the exact 12-byte difference from explicit forwarding. Only these three sites have [an earlier dominating read](air/raw/loop/row/dom.csv). This supports a hypothesis that the backend already handles redundant reads. It does not establish which instructions read memory or count dynamic native loads.
+
+**Verified execution.** 40 probe checks and 72 intact checks cover the initial placement tests. A further [52 checks](air/raw/loop/row/forward-gpu.csv) cover the forwarding study. Each diagnostic input uses four libraries and the original CPU event oracle. The single-site and partial combinations serve as archive-only controls.
+
+**Preliminary performance.** Two pairs of libraries with matched native bodies form each intact panel. Average each pair per trial, then compare the two averages. Across six cases in two orders, the median of these paired median changes is −0.277%, faster in 11/12. Median absolute differences within each matched pair are 0.159% and 0.222%. The zero-visit control also moves in this range. Keep the original lowering. There is too little benefit here to expand the input validity assumptions.

@@ -18,7 +18,7 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 16:55:50 · air — Loop panel and observer milestone audited
+- 2026-12-15 17:05:51 · air — Row movement milestone verified before native memory study
 - 2026-12-15 16:32:24 · direct — AIR writer isolation milestone before the wider transfer test
 - 2026-12-15 15:07:31 · agx — Checkpoint before testing equivalent upper-half expressions in AIR
 - 2026-12-15 14:51:48 · msc — Exit checks complete before returning to AGX

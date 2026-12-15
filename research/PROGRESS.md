@@ -4759,3 +4759,38 @@ Next — Close the logged pass panel. Then test controlled invariant count place
 bash air/scripts/loop_study.sh audit succeeds. See air/raw/loop/audit.log and LOOP-PANEL.md. This audit rechecks source graphs, saved CPU traces, strict archive products, measurements and observer digests.
 
 Next — Probe isolated count placement, if-conversion and scalar access grouping under the new oracle. Return to native uniform setup or experimental writer safety after this IR boundary.
+
+### 2026-12-15 16:57:35 · air · Apple text round-trip control for conditional count and load grouping
+Run python3 air/scripts/row_case.py run build then run native for the original and diagnostic 8c99 control text from the previous loop study. Use metal-opt -passes=verify on stdin. Preserve unnamed blocks and exact metadata. See air/raw/loop/row/control-*.csv.
+
+Next — Test five-site preheader motion, removal of the conditional bound branch, and grouping four aligned words in a single vector with align 4. Keep guard semantics, variable numbering, stable resource constraints and the diagnostic.
+
+### 2026-12-15 16:59:13 · air · Only two native results among five controlled AIR forms
+Run python3 air/scripts/row_plan.py run build then run native. Test preheader motion of the count and subtract, optional explicit branch simplification, aligned four-word grouping at five sites, and the combination. Keep the 16,384-iteration guard and explicit four-byte alignment. See row/plans-*.csv.
+
+Next — Use the duplicate native results to measure noise alongside the group comparisons, with active row, skipped and forced paths. Verify edited probes against the ten event traces.
+
+### 2026-12-15 17:00:27 · air · All four dominated-load diagnostics match independent row digests
+Run python3 air/scripts/row_test.py run probe. Reuse exactly the ten previous CPU digests and archives in two duplicate pairs per fixture. Alternate the combined and branch-only post-hoist forms. Use loop_admit.py run first lit.fade.1 early.fade.4 late.fade.4 lit.tag.4 lit.fade.6 for the new intact timing references.
+
+Next — Test intact performance on six conditions and compare matched archive groups with the variation within each.
+
+### 2026-12-15 17:02:11 · air · Timing pairs constrain the value of bound motion
+Run python3 air/scripts/row_test.py run intact on six cases. The first auto-review incorrectly considered the prior probe live. After a successful probe audit and no active replay, an explicit idle check allowed serial execution. Fix a zsh variable and select the three admission hashes before the trailing details field. Initial mismatched assertion preserved in row/intact.log. Final output in row/intact2.log and row/intact-compare.
+
+Next — Use single-site archive comparisons and the validated displacement pattern to isolate the native changes. Advance only if a stronger effect emerges.
+
+### 2026-12-15 17:03:40 · air · Two byte-span changes line up with absent dominating reads
+Run python3 air/scripts/row_singles.py run build and run native compare, using only the intact program for seven additional archives. Compare 31 backward displacement anchors separately from forward ones. Initial reverse CFG reachability checks use traversal.Graph.pred.
+
+Next — Explicitly forward the dominating words and compare against all single-site donors. Resolve whether a gain remains without adding speculative reads.
+
+### 2026-12-15 17:04:45 · air · Eliminating dominated reads reproduces exactly three four-byte differences
+Run python3 air/scripts/row_dom.py run build then run native check. Remove only the three inner reads or all six dominated reads. Compare the actual differing offsets to the one-site movement outputs and reconstruct the exact union offline. See row/forward.csv, dom.csv and diffs.csv.
+
+Next — Run all new forms under the independent row oracle. Audit and archive this negative result before testing native memory forms.
+
+### 2026-12-15 17:05:51 · air · Row movement milestone verified before native memory study
+python3 air/scripts/row_verify.py run and bash air/scripts/row_study.sh audit. See air/raw/loop/row/audit.log and LOOP-PANEL.md for scope, controls and commands. Main study unchanged at 904, count follow-up adds 164 exact strict output comparisons.
+
+Next — Switch to AGX. Leverage the validated offset, image, address and physical operand probes to distinguish scalar and grouped device accesses and the constant program. Revisit the five-site observations only with a new validated field.
