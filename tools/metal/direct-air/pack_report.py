@@ -64,7 +64,7 @@ def refine_inventory(rows, inventory):
                 row["family"] = families[0] if len(families) == 1 else " / ".join(families)
 
 
-def root_argument_check(row):
+def root_argument_check(row, air_sampler_offset=40):
     """Check the serialized root offsets used by the current AIR selectors."""
     signature, sampler_count = row["layout"].splitlines()
     params = re.findall(r"Param \{ kind: (.*?), register: (\d+), space: (\d+), visibility: All \}", signature)
@@ -100,9 +100,9 @@ def root_argument_check(row):
         kind = int(defs[props[0]][1][0])
         register, _, space, resource_class = (int(defs[field][1][0]) for field in bind)
         if kind in (14, 32782):
-            checked.add("static sampler table at byte 40")
-            if sampler_offset != 40 or register >= int(sampler_count):
-                failures.add(f"static sampler {register} needs its table at byte 40; layout puts it at byte {sampler_offset} with {sampler_count} entries")
+            checked.add(f"static sampler table at byte {air_sampler_offset}")
+            if sampler_offset != air_sampler_offset or register >= int(sampler_count):
+                failures.add(f"static sampler {register} needs its table at byte {air_sampler_offset}; layout puts it at byte {sampler_offset} with {sampler_count} entries")
         elif kind == 13:
             checked.add("inline constants at byte 0")
             if offsets.get(("constants", register, space)) != 0:
@@ -308,7 +308,9 @@ def main():
             tested_in_census=False,
         )
         if row["abi"]["status"] == "passed":
-            row["root_arguments"] = root_argument_check(row)
+            selected = next((attempt for attempt in row["attempts"]
+                             if attempt.get("abi", {}).get("status") == "passed"), {})
+            row["root_arguments"] = root_argument_check(row, selected.get("sampler_offset", 40))
             if row["root_arguments"]["status"] == "failed":
                 row["bridge_abi"] = row["abi"]
                 row["abi"] = row["root_arguments"]

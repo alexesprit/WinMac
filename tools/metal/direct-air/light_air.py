@@ -23,11 +23,21 @@ CODES={'atomicBinOp.i32':78,'flattenedThreadIdInGroup.i32':96,'bufferLoad.i32':6
     'waveReadLaneFirst.i32':118,'waveActiveOp.f32':119,'unary.i32':30,**OPS}
 FCMP='false oeq ogt oge olt ole one ord uno ueq ugt uge ult ule une true'.split()
 FAST='reassoc nsz arcp contract afn'
+INLINE_CONSTANTS='Param { kind: Constants { dwords: 8 }, register: 0, space: 0, visibility: All }'
+INLINE_SRV='Param { kind: Srv, register: 255, space: 1, visibility: All }'
+
+def sampler_offset(layout):
+    if layout is None:
+        return 40  # Standalone retained fixtures have the constants/SRV layout.
+    params = layout.splitlines()[0]
+    return {f'[{INLINE_CONSTANTS}]': 32, f'[{INLINE_CONSTANTS}, {INLINE_SRV}]': 40}.get(params)
+
 class Light(Backend):
     fast=True
-    def __init__(self,text):
+    def __init__(self,text,layout=None):
         super().__init__(text,'inline')
         need(self.threads in [(8,8,1),(4,8,1)],'unhandled workgroup')
+        self.sampler_offset = sampler_offset(layout)
         self.pre.extend(map(texdef,[SAMPLER,image(2),image(4),image(7),image(2,True),image(7,True)]))
         self.entry=f'define void @main({H} %heap, {H} %root, {S} %group, i32 %tid, i32 %simd) {{'
         # The symbolic module can carry more than one allocation for split-wave scratch.
@@ -105,6 +115,16 @@ class Light(Backend):
         if name in ['waveGetLaneIndex','flattenedThreadIdInGroup.i32']:
             need(not args)
             put(k,'or i32 '+('%simd' if name=='waveGetLaneIndex' else '%tid')+', 0')
+        elif name=='threadIdInGroup.i32':
+            axis, = map(self.num, args)
+            need(axis in (0,1,2),'local thread coordinate',axis)
+            x = self.threads[0]
+            if axis == 0:
+                put(k,f'and i32 %tid, {x-1}')
+            elif axis == 1:
+                put(k,f'lshr i32 %tid, {x.bit_length()-1}')
+            else:
+                put(k,'add i32 0, 0')
         elif name=='waveActiveBallot':
             self.call(k,'i32','simd_ballot.i32',[('i1',val(args[0]))],'convergent')
         elif name=='waveActiveOp.f32':
@@ -133,7 +153,8 @@ class Light(Backend):
             if kind not in (14,32782):return super().annotate(k,obj,prop)
             index=self.num(args[1])
             need(index in range(4) and self.record(args[0],'ResBind')==(index,index,0,3) and bits==0,'sampler ABI')
-            handle=self.put(k+'.base',f'getelementptr i8, {H} %root, i32 40')
+            need(self.sampler_offset is not None,'static sampler root layout')
+            handle=self.put(k+'.base',f'getelementptr i8, {H} %root, i32 {self.sampler_offset}')
             self.descriptor(k+'.table',H,handle)
             sampler=self.put(k+'.slot',f'getelementptr i8, {H} %{k}.table, i32 {index*24}')
             self.descriptor(k,SAMPLER,sampler)

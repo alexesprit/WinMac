@@ -5,7 +5,7 @@ cd "$(dirname "$0")/../../.."
 repo=$PWD
 out=${1:-"$repo/target/direct-air-offline/compiler"}
 study=${2:-}
-case "$study" in ""|--prefix-study) ;; *) echo "expected --prefix-study or no second argument" >&2; exit 2 ;; esac
+case "$study" in ""|--prefix-study|--shared-study) ;; *) echo "expected --prefix-study, --shared-study, or no second argument" >&2; exit 2 ;; esac
 mkdir -p "$out/crates"
 out=$(cd "$out" && pwd)
 cp Cargo.toml Cargo.lock "$out/"
@@ -79,5 +79,8 @@ file.write_text(source.replace(anchor, """        let result = container::build(
         result
 """))
 PY
+if [ "$study" = --shared-study ]; then
+    python3 -B "$repo/tools/metal/direct-air/shared-study/install.py" "$out/crates/winmac-shader/src/emit"
+fi
 export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
 cargo build --offline --release --manifest-path "$out/Cargo.toml" -p winmac-shader --example direct_air_export

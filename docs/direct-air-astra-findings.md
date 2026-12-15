@@ -8,6 +8,9 @@ synthetic GPU results unless identified as attribution from the gameplay
 capture. Source-hash matches and exact rooted-DXIL matches are counted
 separately.
 
+The [follow-up implementation and checks](direct-air-astra-study.md) cover the
+six shortlisted items in the offline PoC.
+
 ## Direct AIR coverage and validation
 
 1. **Fix Lighting’s local thread coordinates first.** The Lighting selector

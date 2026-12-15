@@ -52,7 +52,7 @@ def screen(input_path, shader, profile, exporter, out):
     if row["threads"] in ([8, 4, 1], [32, 1, 1]) and row["shared_words"] == 0 and row["root_size"] == 32:
         selectors = [("rt", lambda: RT(graph, sig))]
     elif row["threads"] in ([8, 8, 1], [16, 16, 1]) and row["root_size"] == 32:
-        selectors = [("lighting", lambda: Light(graph)), ("matrix", lambda: Backend(graph, "inline"))]
+        selectors = [("lighting", lambda: Light(graph, sig)), ("matrix", lambda: Backend(graph, "inline"))]
     else:
         row.update(failure="threadgroup/wave/specialization", detail="geometry or root size outside copied selector contracts")
         return row

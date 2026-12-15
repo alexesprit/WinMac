@@ -16,7 +16,7 @@ from pathlib import Path
 from admit_all import family
 from emit import library, llvm
 from gather_evidence import digest, sha
-from light_air import CODES, MATH, Light
+from light_air import CODES, MATH, Light, sampler_offset
 from optimize_workload import export
 from rt_air import MORE, ROOT_SIG, RT
 from ssa import OPS, Backend
@@ -177,8 +177,10 @@ def scan_features(graph, layout):
 
 def lower(graph, layout, route, case):
     attempt = dict(selector=route)
+    if route == "lighting":
+        attempt["sampler_offset"] = sampler_offset(layout)
     try:
-        backend = {"rt": lambda: RT(graph, layout), "lighting": lambda: Light(graph),
+        backend = {"rt": lambda: RT(graph, layout), "lighting": lambda: Light(graph, layout),
                    "matrix": lambda: Backend(graph, "inline")}[route]()
         ir = backend.render()
         if "dx.op" in ir:

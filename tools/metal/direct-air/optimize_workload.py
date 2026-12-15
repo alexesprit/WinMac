@@ -43,7 +43,7 @@ def export(exporter, source, options, stem):
 
 
 def emit_air(graph, binding, family):
-    emitter = Light(graph) if family == "Lighting" else RT(graph, binding)
+    emitter = Light(graph, binding) if family == "Lighting" else RT(graph, binding)
     ir = emitter.render()
     if "dx.op" in ir:
         raise ValueError("unlowered DXIL operation")

@@ -53,6 +53,11 @@ class Backend:
         self.abi=abi
         need(head=='compute' and min(self.threads)>0 and math.prod(self.threads)<=1024 and 0<=self.words<=8192)
         need((abi,self.size) in [('indirect',16),('inline',32)],'root ABI',head)
+        self.unroll_block = None
+        if self.rows and self.rows[-1][:1] == ['loop-unroll']:
+            _, block, count = self.rows.pop()
+            need(count == '2' and block.startswith('b') and block[1:].isdigit(), 'loop hint', block, count)
+            self.unroll_block = block
         self.defs={key:row[1:] for row in self.rows for key in [row[0]] if key[0] in 'gcv' and key[1:].isdigit()}
         self.code=[]
         self.pre=[BASE]
@@ -146,11 +151,21 @@ class Backend:
             self.intrinsic(k,name,args)
         else:raise Unsupported('operation',op)
     def render(self):
+        block = None
+        hinted = False
         for row in self.rows:
             key,*a=row
-            if key=='block':self.code.append(a[0]+':')
+            if key=='block':
+                block = a[0]
+                self.code.append(block+':')
             elif key=='br':self.put(None,'br label %'+a[0])
-            elif key=='cond':self.put(None,f'br {self.arg(a[0])}, label %{a[1]}, label %{a[2]}')
+            elif key=='cond':
+                attach = ''
+                if self.unroll_block is not None and block == self.unroll_block:
+                    need(not hinted and a[1] != block and a[2] == block, 'loop hint requires a conditional backedge', block)
+                    attach = ', !llvm.loop !10000'
+                    hinted = True
+                self.put(None,f'br {self.arg(a[0])}, label %{a[1]}, label %{a[2]}{attach}')
             elif key=='ret':self.put(None,'ret void')
             elif key.startswith('c'):continue
             elif key.startswith('g'):
@@ -159,7 +174,11 @@ class Backend:
             else:
                 need(key.startswith('v'),'key',key)
                 self.op(key,*a)
-        return '\n'.join([*self.pre,self.entry,*self.code,'}',*self.decl.values(),META.replace('THREADS',str(math.prod(self.threads)))])
+        need(hinted == (self.unroll_block is not None), 'loop hint has no matching branch')
+        result = '\n'.join([*self.pre,self.entry,*self.code,'}',*self.decl.values(),META.replace('THREADS',str(math.prod(self.threads)))])
+        if hinted:
+            result += '\n!10000 = distinct !{!10000, !10001}\n!10001 = !{!"llvm.loop.unroll.count", i32 2}\n'
+        return result
     def kind(self,k):
         ty,op,fn,_,obj,prop=self.defs[k]
         need(fn=='dx.op.annotateHandle' and ty=='dx.types.Handle','untyped resource')
