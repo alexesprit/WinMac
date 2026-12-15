@@ -3019,3 +3019,28 @@ Next — Check transfer to 87df direct and 84ea MSC, then isolate ordering using
 Run sparse_dispatch.py run 87df-1-1-direct 84ea-0-1-msc. Include both unsplit controls on the direct path. Audit compact mapping, headers, all planes, poison, padding and every original surface.
 
 Next — Try a separate GPU reorder stage into a new typed list with unchanged stock PSO. Preserve the original resource list, compare every sorted key and output against CPU predictions and measure order costs independently.
+
+### 2026-12-15 10:22:15 · rt · GPU list ordering recovers most of the locality loss with unchanged MSC
+Run list_order.py build and run 776d-0-0-msc. A 256-thread occupancy bitset plus SIMD prefix sum, bitonic network, copy-only pass and presorted control all use a separate typed buffer. Verify every key, input byte and guard on each command, strict PSOs and all output surfaces. Include the dense split.
+
+Next — Test 87df direct and 84ea MSC. Seek a cheap locality predictor or safe bypass and validate sorting against less artificial permutations.
+
+### 2026-12-15 10:23:37 · rt · GPU ranking transfers to private 87df direct and private 84ea MSC
+Run list_order.py run 87df-1-1-direct 84ea-0-1-msc. Validate strict PSOs against unsorted baseline and include secondary stock MSC on the direct route. Compare the three raw tables in rt/raw/family/order.
+
+Next — Change destination layouts on identical random input and then change the source permutation using fixed seeds and intact chunks. Keep an unmodified control.
+
+### 2026-12-15 10:25:12 · rt · Holding tile membership fixed separates order from workload
+Use list_targets.py build and run 776d-0-0-msc. Shuffle only the first 256 or 1,024 selected tiles with fixed seed 20261215 in chunks of one, 16 or the full list. Compare four GPU rank destinations with independent sorted arrays and unchanged stock output across chunks.
+
+Next — Check layout results on direct 87df and 84ea MSC. Inspect how to detect an unordered producer in the original compiler and how many candidates have the required shape.
+
+### 2026-12-15 10:26:15 · rt · Order controls transfer at fixed membership
+Run list_targets.py run 87df-1-1-direct 84ea-0-1-msc. Validate the exact same set of 256 or 1,024 selected keys at three chunk sizes, including raw references and untouched regions. Keep aggregate tables in rt/raw/family/order/layouts.
+
+Next — Check the structural assumptions across the additional inactive Gather programs in the local cache. Inspect classification producer candidates and report whether list ordering is known.
+
+### 2026-12-15 10:27:14 · rt · Order controls audited, expand static scope beyond active Gather variants
+Run sh rt/scripts/list_audit.sh then read SPARSE.md. Inspect first-seen compute names in the retained stock log independently of measured profile costs.
+
+Next — Inventory and translate the unmeasured Gather inputs using the existing isolated graph exporter. Check group dependence, class offset and disjoint-writer conditions for a reusable proof.

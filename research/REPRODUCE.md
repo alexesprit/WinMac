@@ -1429,3 +1429,17 @@ sh rt/scripts/sparse_audit.sh
 ```
 
 The last command rechecks the stored runs. See [sparse results](SPARSE.md) and [aggregate tables](rt/raw/family/sparse/). Each row has an identically named folder in `rt/{raw,artifacts}/family`.
+
+### Ordering prepass and fixed-membership controls
+
+After [sparse checks](#sparse-gather-tests), use the Metal PATH for `build`. Arguments select hash prefix, mask (0 or 1), private volume flag and main route. [Details](SPARSE.md#reorder-the-input-while-keeping-the-original-shader).
+
+```sh
+python3 rt/scripts/list_order.py build
+python3 rt/scripts/list_order.py run 776d-0-0-msc 87df-1-1-direct 84ea-0-1-msc
+python3 rt/scripts/list_targets.py build
+python3 rt/scripts/list_targets.py run 776d-0-0-msc 87df-1-1-direct 84ea-0-1-msc
+sh rt/scripts/list_audit.sh
+```
+
+The audit uses saved clocks, lists, expected order and surface digests. In the target tables `ymajor` sorts by row, with x varying fastest. `xmajor` sorts by column. The `ready` control receives preordered keys before timing. For prepasses the first counter interval covers ordering and the second covers Gather. For split runs the two stages are producer and writer. All comparisons use enclosing GPU command durations.

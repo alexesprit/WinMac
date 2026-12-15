@@ -17,7 +17,7 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 10:19:18 · rt — Compaction penalty reproduces on direct 87df and MSC 84ea
+- 2026-12-15 10:27:14 · rt — Order controls audited, expand static scope beyond active Gather variants
 - 2026-12-15 09:05:14 · msc — Source attribution complete, move to intact Gather
 - 2026-12-15 08:58:48 · agx — Signed selector milestone and compiler handoff
 - 2026-12-15 05:19:37 · air — All 124 Resolve widening controls preserve archived native bodies

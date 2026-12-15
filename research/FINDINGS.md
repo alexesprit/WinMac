@@ -1207,3 +1207,13 @@
 - **rt · Compacting the writer restores the scattered-store cost** Verified 360 surfaces. Preliminary. At 64 groups the list writer is 7% faster than dense but 10–12% slower than stock. At 1,024 scattered groups it is 296% slower than dense. With the producer about 160–164 µs, the consumer grows from 32 to 621 µs, losing almost the whole gain. The same number of compact groups on packed rows takes 31 µs for the consumer.
 
 - **rt · Compaction penalty reproduces on direct 87df and MSC 84ea** Verified 560 more exact image comparisons. Preliminary on 1,024 scattered groups, writer time increases from 30 to 580 µs on 87df and 33 to 561 on 84ea while producer times differ by under 6 µs. Following the list keeps scattered stores. Compaction loses on 256 groups in both scattered cases too.
+
+- **rt · GPU list ordering recovers most of the locality loss with unchanged MSC** Verified 420 image checks and identical main hashes for the ordering controls. Preliminary full scattered median 787 µs stock, 778 copy, 226 preordered, 233 rank, 240 network and 190 dense split. Rank helper median 3.7 µs. Morton input regressed about 27% in a noisy panel. Reordering is restricted to the synthetic independent tiles.
+
+- **rt · GPU ranking transfers to private 87df direct and private 84ea MSC** Verified another 910 image checks. Preliminary full scattered medians 828→305 µs direct and 811→246 MSC. Copy controls 852 and 797. At 256 scattered groups rank saves 16% and 14% respectively. On orderly lists it can regress. Measured rank encoder time around 3.7–3.9 µs at full scattered grids.
+
+- **rt · Holding tile membership fixed separates order from workload** Verified all 360 surfaces. Preliminary on the full shuffled grid, stock 785 µs, row 258, column 252, Morton 283, block 285 and dense split 222. Sixteen-key chunks still cost 656 µs stock. Fresh targets improve 56–65% on those chunks. At 256 already ordered keys, every reranking regressed.
+
+- **rt · Order controls transfer at fixed membership** Verified another 780 exact image checks. Preliminary on all three full shuffled panels, column ranking drops GPU time by 66–70%. On 256 already ordered keys, row-ranking adds 3–6% and column-ranking adds 9–20%. No universal order established.
+
+- **rt · Order controls audited, expand static scope beyond active Gather variants** Verified 39 saved ordering panels, 2470 surface comparisons and unchanged archived shader bodies for the ordering controls. The retained log lists more Gather variants than the timing table. No measured benefit may be assigned to dormant programs.
