@@ -319,3 +319,25 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-15 01:50:58 · msc — Two further scope-eligible archive pairs
 
 - 2026-12-15 01:52:01 · msc — Checkpoint before broader loop and RT work
+
+- 2026-12-15 01:53:04 · air — Inner-loop eligibility before a general selector
+
+- 2026-12-15 01:54:33 · air — Fixed-trip LDS/FMA hint recognizer and full profile emission
+
+- 2026-12-15 01:55:24 · air — Adverse loop controls
+
+- 2026-12-15 01:55:55 · air — Unroll selection on tagged WinMac and 131 RT hashes
+
+- 2026-12-15 01:57:05 · rt — Checkpoint before classifying mask traversal
+
+- 2026-12-15 01:58:11 · rt — All 131 archived and HLSL controls converted
+
+- 2026-12-15 01:59:47 · rt — MSC mask controls executed including a counterexample
+
+- 2026-12-15 02:01:00 · rt — Reverse order, full CPU model and missing ownership test
+
+- 2026-12-15 02:02:52 · rt — Mask traversal screen finds 85 narrow candidates
+
+[Resolve and Gather traversal](TRAVERSAL.md) · [Loop hint selection](SYNC.md#selecting-the-loop-without-ids)
+
+- 2026-12-15 02:03:59 · rt — Profile and negative controls audited

@@ -301,3 +301,23 @@
 - **msc · Two further scope-eligible archive pairs** Verified both 4×64×1, SIMD32, 2,048 B threadgroup memory and all 6 sites each changed. Main 7,410→7,302 and 8,268→8,160 B. No performance or app correctness result for these two.
 
 - **msc · Checkpoint before broader loop and RT work** Verified saved outputs, forced fallback, all 14 barrier operands and three archived pairs. High-value next step is a shape-based AIR loop hint with no memory assumptions, then RT traversal origin tests.
+
+- **air · Inner-loop eligibility before a general selector** Source. Optimized MatMul has two induction variables in a single-block loop. A +2 recurrence hits 16 in eight iterations, well before the 16,384 watchdog. HairOnly has a barrier and ballot in a superficially similar loop. An unrestricted metadata policy would mix these.
+
+- **air · Fixed-trip LDS/FMA hint recognizer and full profile emission** Verified the accepted loop has eight trips, 32 LDS loads and 64 FMA calls. Two generated metallibs byte-identical to the hand-selected stock-exact and conditional inner2. Untouched software and HairOnly forms rejected. Emitted 127 additional rooted DXIL modules for 131 total hot hashes.
+
+- **air · Adverse loop controls** Verified 22 text-only rejections, three other trip counts, idempotence and SSA renaming, plus both exact MTLB matches. The loop hint never edits the controlling conditional or existing trip guard. No external production contracts assumed.
+
+- **air · Unroll selection on tagged WinMac and 131 RT hashes** Verified 127 extra typed conversions and 604 recognized self-loops on 124 of 131 hot hashes. Zero qualify. All 17 MatMul checks bit-identical. Tagged reduction K1536 189.46→173.13 µs. Combined 273.50→238.56 under an elevated reference clock regime. Narrow message means candidate permitted in this tool, not a scope rewrite in tileTagged.
+
+- **rt · Checkpoint before classifying mask traversal** Source. In the first 9a6e loop the original load result only feeds the two union reductions. A first-lane call and bit-index loop follow. Prior work found descriptor indices tied to the chosen bit in a different loop. These are separate reasons to check lane-local eligibility.
+
+- **rt · All 131 archived and HLSL controls converted** Verified 124 Resolve 32×1×1 and 7 Gather 8×4×1. No dispatch of game-derived shaders. All seven synthetic HLSL modes compiled. AIR unpacks heap offsets 0,24,48. Prior study compiled but did not execute the HLSL controls.
+
+- **rt · MSC mask controls executed including a counterexample** Verified repeat stability and guard words. Preliminary sparse case 2 HLSL union 169→39 µs lane traversal, byte-identical where ownership is tested. Without an ownership test, a differing lane answer is observable. MSL and translated results need cross-precision checking.
+
+- **rt · Reverse order, full CPU model and missing ownership test** Verified 13×9 outputs stable in both orders. Four AIR candidates match corresponding HLSL mains byte-for-byte. Worst double-reference scaled error 7.70e-7. Without the predicate replacing union changes 901120/1179648 words. Guarded sparse two-bit MSC 169.00→38.60 and 168.76→38.72 µs. Dense random regressed 239.13→252.04.
+
+- **rt · Mask traversal screen finds 85 narrow candidates** Verified 451 Resolve and 3 Gather live broadcast traversals plus 3 direct ctz uses, one dead OR per live. Of 454 DXIL loops, 279 lack the tested predicate, 69 reach uniform-flag handles and 21 more have collectives, leaving 85 candidates in 53 Resolve hashes. The ten handles at 9a6e %45751 agree with earlier work. Screening alone proves no rewrite.
+
+- **rt · Profile and negative controls audited** Verified 393 hashes plus matched per-stage counts for 454 mask loops and the same candidate multiplicity per hash. All seven Gather shaders excluded at this point.

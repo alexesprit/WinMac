@@ -754,3 +754,53 @@ Next — Complete narrow specialization documentation, audit fallback logs. Move
 python3 scripts/scope_audit.py. SYNC.md documents the guarded WinMac path, fallback control and low coverage. Hardware evidence justifies a local option only.
 
 Next — Generalize the positive inner-loop result to a conservative AIR selector. Examine actual RT traversal dependencies and build an equivalent translated synthetic control where feasible.
+
+### 2026-12-15 01:53:04 · air · Inner-loop eligibility before a general selector
+Inspected loop CFGs and typed call inventories across current, stock-exact, scope-dx, view-bounded-relaxed-local and A-hair. Current has a 10,008-line unlowered inner loop versus 2,114–3,140 after cleanup.
+
+Next — Build a broader control set from the local profile. Keep the four original anchors and reuse the earlier hot generator and PR58 conversion setup, then classify structure before selecting hints.
+
+### 2026-12-15 01:54:33 · air · Fixed-trip LDS/FMA hint recognizer and full profile emission
+python3 air/scripts/tile.py current stock-exact scope-off scope-dx A-hair hair-v2 view-bounded-relaxed-local. python3 rt/scripts/series.py emit used the existing local hot generator with its original option selection.
+
+Next — Start PR58 batch conversion, test adverse loop patterns and pair replay on pre-MSC specialization.
+
+### 2026-12-15 01:55:24 · air · Adverse loop controls
+python3 air/scripts/tile_test.py. Refuse unsafe or ambiguous forms at the selector, before assembly. air/raw/tile-test.log.
+
+Next — Verify the profile conversion and scan all 131. Compare the same hint post-MSC on the private WinMac conversion and guard variants.
+
+### 2026-12-15 01:55:55 · air · Unroll selection on tagged WinMac and 131 RT hashes
+python3 rt/scripts/series.py convert. python3 air/scripts/tile_test.py --scan. run_scoped.py labels tileTagged, tileNarrow and tileStress, original scope-off versus tagged loop and combined scope+loop candidates. agx/scripts/extract scope-*-tile2 archives.
+
+Next — Archive the full profile with no execution. Classify loop-carried data and collective dependencies for RT. Revisit combined timing after compilation.
+
+### 2026-12-15 01:57:05 · rt · Checkpoint before classifying mask traversal
+Read prior 174dd03 hot README, mask.hlsl and mask.metal. Existing work already demonstrated duplicate OR collapse to identical native and tested Metal-only traversal. Do not repeat. Inspect matched DXIL and AIR in 9a6e and 87df.
+
+Next — Finish archive creation session. Classify operand use and bit-dependent heap handles across all loops. Use the earlier compile-only HLSL kernels to validate MSC execution, including a missing-ownership counterexample.
+
+### 2026-12-15 01:58:11 · rt · All 131 archived and HLSL controls converted
+python3 rt/scripts/series.py archive. 127 new strict builds plus four reused anchors. rt/raw/series.csv with hashes. python3 rt/scripts/mask_source.py source then convert reuses 174dd03 mask.hlsl with modes 1,2,3,5 plus 1,2,3 without the ownership guard.
+
+Next — Map loop membership, local guard evidence and dependent handle flags. Run HLSL results against common inputs and a numerical CPU oracle.
+
+### 2026-12-15 01:59:47 · rt · MSC mask controls executed including a counterexample
+python3 rt/scripts/mask_run.py build and run mask-fwd. Reused the earlier masks, table, shader and bench.m. Two MSL, seven DXIL/MSC and four modified AIR cases, 9 distributions × 12 rotated trials, 3 dispatches, updated guard, strict archive and repeat equality.
+
+Next — Run reverse order, evaluate a separate CPU model and inspect native equality of edited vs source variants.
+
+### 2026-12-15 02:01:00 · rt · Reverse order, full CPU model and missing ownership test
+python3 rt/scripts/mask_run.py run mask-rev reverse. xcrun clang++ -std=c++17 -O3 -ffp-contract=off rt/src/mask_cpu.cpp -o rt/artifacts/mask-cpu && rt/artifacts/mask-cpu rt/raw/mask-fwd. python3 rt/scripts/mask_check.py. See rt/raw/mask-comparisons.csv.
+
+Next — Classify ownership and bit-dependent handle risks in the 131 profile hashes before considering any generic rewrite.
+
+### 2026-12-15 02:02:52 · rt · Mask traversal screen finds 85 narrow candidates
+python3 rt/scripts/traversal.py profile. For both disassemblies, follow live wave OR to its state phi, broadcast and low-bit scan, recover the loop by predecessors, propagate SSA dependence from selected index to heap handles. Positive and missing-predicate controls in rt/raw/traversal-test.csv.
+
+Next — Validate exact loop update, skipping semantics, state carry, resource invariance and outside users. Exercise an equivalent translated positive control and negative cases before archive-only trials.
+
+### 2026-12-15 02:03:59 · rt · Profile and negative controls audited
+python3 rt/scripts/traversal_audit.py, rt/raw/traversal-audit.log. TRAVERSAL.md summarizes the pair, SYNC.md records the AIR selector.
+
+Next — Document commands and save a local milestone before pursuing a narrower supported subgraph.

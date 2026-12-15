@@ -482,3 +482,27 @@ python3 scripts/scope_audit.py
 ```
 
 The census resumes completed rows. The audit reads the original labels and their tool hashes. Preserve those hashes and use a fresh directory if changing the replay tool.
+
+## Profile-wide traversal
+
+Use the previous RT build and adaptive test to prepare hot, hot.csv, mask.metal and bench.m. Also prepare the wave probe dxc, archive-panel and Metal component PATH. These paths are all local. The series script skips existing anchors and completed entries. Check the saved hashes before regenerating.
+
+```bash
+python3 rt/scripts/series.py emit
+python3 rt/scripts/series.py convert
+python3 rt/scripts/series.py archive
+python3 air/scripts/tile.py current stock-exact scope-off scope-dx A-hair hair-v2 view-bounded-relaxed-local
+python3 air/scripts/tile_test.py --scan
+python3 rt/scripts/mask_source.py source convert
+python3 rt/scripts/mask_run.py build
+# On a fresh output tree. Otherwise use the saved mask-fwd and mask-rev.
+python3 rt/scripts/mask_run.py run mask-fwd
+python3 rt/scripts/mask_run.py run mask-rev reverse
+xcrun clang++ -std=c++17 -O3 -ffp-contract=off rt/src/mask_cpu.cpp -o rt/artifacts/mask-cpu
+rt/artifacts/mask-cpu rt/raw/mask-fwd
+python3 rt/scripts/mask_check.py
+python3 rt/scripts/traversal.py profile
+python3 rt/scripts/traversal_audit.py
+```
+
+All game-derived series inputs and outputs remain ignored. The only executable kernels in this section are the earlier mask source and synthetic variants. The optional tagged matrix trials used the guarded runner with scope-off as original and scope-off-tile2 or scope-dx-tile2 as candidate. A binding check message of narrow means the candidate was allowed, independent of which library the experiment provided.
