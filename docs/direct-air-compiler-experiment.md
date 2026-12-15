@@ -2,7 +2,7 @@
 
 The experiment has two independent switches. `compiler-profile.sh` selects the WinMac compiler passes. `play.sh` selects MSC or Direct AIR. All four configurations can use the same integrated WinMac executable and native Metal bridge with the installed title, prefix, and saves in place.
 
-The [dockside ADDA benchmark](direct-air-dockside-adda.md) measures A and D on the same automated route.
+The [dockside ADDA benchmark](direct-air-dockside-adda.md) measures A and D on the same automated route. The [dockside ABBA benchmark](direct-air-dockside-abba.md) compares A and B with the stock compiler profile.
 
 | Run | WinMac compiler profile | Compute backend | Candidate manifest |
 |---|---|---|---|
