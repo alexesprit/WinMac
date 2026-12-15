@@ -3299,3 +3299,38 @@ Next — Document limits and hand off to AIR. The practical question is how unro
 See IMAGE.md and REPRODUCE.md. Rechecked synthetic predicted bytes and stored GPU results with python3 agx/scripts/image_bits.py audit and image_more.py audit.
 
 Next — Switch to AIR and test independent unroll hints for the two volume loops, the original output guard and short paired GPU performance on the complete shader.
+
+### 2026-12-15 11:46:56 · air · First unroll probe stopped at the ordering harness
+python3 air/scripts/volume.py build and run. Existing order1 host assumes every row-order library is named msc. All five PSOs strict loaded. See rt/raw/flow/order1-vol-776d-0-msc-test-0/run.log.
+
+Next — Generate a private copy recognizing the experimental names. Check the 1024 raw keys are byte-identical in every variant and rerun in air/artifacts/volume.
+
+### 2026-12-15 11:47:16 · air · Apple unroll intervention isolates 8+8 native writes
+python3 air/scripts/volume.py host run. Existing byte comparison now checks identical list contents. Use llvm.loop.unroll.disable on the early loop, late loop or both, changing only metadata on typed AIR. See air/raw/volume/{retry.log,order1-vol-776d-0-msc-test-0}.
+
+Next — Check independent hints, counts 2 and 8 and opposite orders with matched original and no-op. Reuse short, long and branch-active inputs. Compare both routes.
+
+### 2026-12-15 11:50:24 · air · Late unroll hint vs explicit factors
+Test the native fourfold duplication on two intact shaders. Run python3 air/scripts/volume_panels.py build then run or audit. Eight ordered and reversed factor panels, four off panels, 8 grids per command. See air/raw/volume/panels.csv.
+
+Next — Exercise the early loop with depth controls and compare both loops together against the split strategy across seven programs.
+
+### 2026-12-15 11:52:57 · air · Seven Gather programs with active early and late loops
+Do the two loop hints compete with a dedicated dense writer? python3 air/scripts/volume_family.py build then run or audit. Compare each route against its own input, the original MSC images and prior short-depth references with typed extra reads. See air/raw/volume/grid.csv and per-run counters.
+
+Next — Prepared four CPU-authorized distributions on 776d via volume_depth.py build. Compare early-dominated vs late-dominated intervals in repeated batches, forward and reverse, two orders at fixed total voxels and mode.
+
+### 2026-12-15 11:53:51 · air · Loop shape does not predict a general speedup
+python3 air/scripts/volume_depth.py run or audit. One shader, fixed lighting and 242,760 voxel pairs, four early/late distributions, two orderings including a deterministic permutation. Reversed 8-copy batches. See air/raw/volume/depth-{events,delta}.csv.
+
+Next — Save control code and summaries. Check whether a DXIL producer can communicate loop metadata to MSC using the private research emitter and original pipelines.
+
+### 2026-12-15 11:54:30 · air · Matched native evidence across backends and configurations
+Audit body hashes, nested branch spans and number of 3D writes in all non-split archived programs using python3 air/scripts/volume_native.py run or audit. Raw air/raw/volume/loops.csv.
+
+Next — Document this AIR milestone before switching to DXIL metadata propagation.
+
+### 2026-12-15 11:55:28 · air · Loop probe checkpoint to DXIL
+Completed VOLUME-LOOP.md and reran all five audit commands in REPRODUCE.md. The successful test path is isolated and every retained comparison reproduced.
+
+Next — Move to msc. Use a private copy or record writer on unabridged LLVM 3.7 bitcode, require DXC listing and metadata verification. Compare identical ASTs and downstream artifacts.

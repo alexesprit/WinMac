@@ -1538,3 +1538,16 @@ do
 done
 python3 agx/scripts/image_winmac.py
 ```
+
+## Gather loop metadata
+
+Use the retained [full programs](#gather-volume-stores) and [family runs](#family-wide-gather-screen). Run from `research/`, with the earlier Metal PATH setup for builds. Audit uses existing data and preserves the binaries.
+
+```sh
+for task in volume volume_panels volume_family volume_depth volume_native
+do
+    python3 "air/scripts/$task.py" audit
+done
+```
+
+For new results start from the prior fixtures in a separate output tree. Run `python3 air/scripts/volume.py host build run`. Use `build` then `run` on each of `volume_panels.py`, `volume_family.py` and `volume_depth.py`. Finally run `python3 air/scripts/volume_native.py run`. Runs reuse saved commands if present. New AIR files are under `rt/artifacts/flow/*-vol*` and study copies under `air/artifacts/volume`, with [per-command data and diagnostics](air/raw/volume/). [Interpretation](VOLUME-LOOP.md).

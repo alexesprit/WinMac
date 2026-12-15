@@ -1319,3 +1319,17 @@
 - **agx · Large-heap corpus cross-target validation** Verified 88/88 complete texts identical with runtime archives on both offline targets. 11384 synthetic write sites in this set including repeated controls. 4649 meet the original gate. The extended detector matches counts and coarse dimensions on all inputs. No claim of universal sensitivity.
 
 - **agx · Native destination milestone to AIR** Verified the restricted high bit and coarse dimensions in controlled experiments. Seven texture-buffer substitutions were skipped. Exact post-link bytes, allocator invariants and untested encodings remain unresolved.
+
+- **air · First unroll probe stopped at the ordering harness** Negative. The name check stopped after one warmup. No measurements used. Preserve the log for the next integration.
+
+- **air · Apple unroll intervention isolates 8+8 native writes** Verified 50/50 images. Original and reprint have 16 3D sites in two backward spans (682,812 bytes). Each independent hint reduces exactly its 8 to 2, both to 4 total (184,200 bytes). Preliminary single run late 98 vs 149 µs. Strong clock variability. Do not score before reversals.
+
+- **air · Late unroll hint vs explicit factors** Verified 500/500 summarized surface comparisons including controls. One late copy yields 10 native 3D stores total vs 12, 16 and 24 at factors 2, default and 8. Preliminary late-disable medians −20.0 to −44.7% in 8/8 private fixture-0 panels on two backends. Factor 2 mixed, 8 regresses. On shared fixture 3 late improves 3.7–12.1%, early-only within ±2.2%. Early loop inactive here.
+
+- **air · Seven Gather programs with active early and late loops** Verified 1,100 image checks across 110 builds, 20 panels, ten timed single-grid commands after warmup. Native store counts 16→10 or 4 in all. Preliminary median of paired changes across panels early +2.95%, late −7.56%, both −8.28%, split −32.34%. Only split improved all 20. Large scatter. Equal store counts do not imply the same work.
+
+- **air · Loop shape does not predict a general speedup** Verified 800/800 image checks. Preliminary row order both hints −6.4%/−10.6% late-only, +3.8%/+2.7% short prefixes and +10.1%/+2.6% mostly early, mixed mid2. In shuffled order ≤5.7% absolute across hints. Split improved all sixteen. Reject blanket disabling and retain this as an attribution probe.
+
+- **air · Matched native evidence across backends and configurations** Verified 215 saved bodies from 49 panels. Same program, route and hint always repeated its native main including no-op reprint. Inferred backward spans always 682→184 early and 812→200 late on disable, 404 or 1,628 at explicit late factors 2 or 8. These are byte distances between recognized records.
+
+- **air · Loop probe checkpoint to DXIL** Verified AIR proof. Speedup is input-sensitive. Keep the default for now. Unresolved whether the DXIL/MSC boundary retains a valid loop attachment.
