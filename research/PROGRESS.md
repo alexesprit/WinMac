@@ -1954,3 +1954,73 @@ Next — Diagnose large entry descriptor-load counts with a single-graph test. K
 WHOLE-RESOLVE.md, UNARY.md and REPRODUCE.md record the CPU and GPU results and all scripts. Unmodified runtime. All previous tasks have exited.
 
 Next — Use the existing ordered timer and mask oracle to test moving unused constant descriptor loads past b77 for this exact shader, stressing mask and dense grids.
+
+### 2026-12-15 06:19:29 · rt · Late placement of constant descriptor loads in 9a6e
+python3 rt/scripts/resolve_delay.py prepare renames numeric SSA, reconstructs CFG including switch cases and tests dominance. Move only constant space loads or their pure chain to b78 or MSC successor 1981. Used air/scripts/py llvmlite.binding.parse_assembly and verify on all six variants.
+
+Next — Check unmodified rename baselines, device outputs and ordered counters for dense and combined masks.
+
+### 2026-12-15 06:20:01 · rt · Control failure in named AIR
+python3 rt/scripts/resolve_delay.py run 0 4 stopped after the first MSC panel because simply naming formerly unnamed values changed its native hash. Inspect rt/raw/resolve/observe/delay.log.
+
+Next — Restore numeric labels and unnamed values to original style, require byte-for-byte identity of both no-op IR and library, then retest.
+
+### 2026-12-15 06:21:15 · rt · Corrected controls separate address chains and leaf loads
+python3 rt/scripts/resolve_renumber.py prepare and run 0 4 then python3 rt/scripts/resolve_delay_check.py. Normalize all unnamed values to original numeric style. metal-opt -passes=strip for a comparison only.
+
+Next — Extend the CPU path to enter b78 and try an actual shading result. Keep the existing fixture and timer as controls.
+
+### 2026-12-15 06:23:51 · rt · Deep Resolve host walker reaches dynamic typed data
+python3 rt/scripts/deep_code.py then deep_cpu.py build, base 0 and deep1 1. Expanded the gate interpreter for every block, dynamic descriptor lookup, lane OR, texture sampling and explicit refusal of unmodeled typed stores.
+
+Next — Bind R32Uint view for dynamic 302, trace subsequent accesses. Do not submit the deep graph without a full CPU pass.
+
+### 2026-12-15 06:25:35 · rt · Deeper Resolve dynamic-address negatives
+python3 rt/scripts/deep_cpu.py deep2 2 and deep2watch 2 1 99999. deep_report.py deep2watch 7760 7808 maps an indirect slot to buffer 97 word 1. Later CPU fixtures saved as deep3..5/input.cfg.
+
+Next — Trace the zero divisor, zero logarithm and dependent NaNs back to uniform inputs. Preserve admission failures.
+
+### 2026-12-15 06:26:26 · rt · First CPU pass through the full shade branch
+Inputs in rt/raw/resolve/deep/deep6/input.cfg. Use deep_cpu.run with mode 2, one group, watch=99999. Slot 282 word 6 makes the normalization vector finite. Slot 65 words 439 and 448 give log2(2)=1. Width 4096 gives 16 lookup blocks.
+
+Next — Produce nonzero colors with a controlled set of coefficients, check mapped resources and nonfinite control inputs before GPU.
+
+### 2026-12-15 06:27:33 · rt · Controlled nonzero Resolve shading input
+python3 rt/scripts/deep_search.py tests 59 bounded host input combinations. Generated configurations and complete traces reside under rt/raw/resolve/deep. The sweep uses only CPU.
+
+Next — Isolate the minimal light response and verify full-grid addresses, finite branch uses, masked resource requirements and independent host calculations before GPU.
+
+### 2026-12-15 06:28:38 · rt · Full-grid candidate and nonfinite flags
+python3 rt/scripts/deep_search.py simple and python3 rt/scripts/deep_gate.py 1 16 256. Supply constant colors at dynamic texture 0, vary four channels and coefficient uniforms. Added diagnostics for nonfinite operands to float comparisons.
+
+Next — Replace degenerate data with legitimate synthetic vectors and matrix rows. Track remaining exceptional operations before new GPU work.
+
+### 2026-12-15 06:31:58 · rt · Finite comparisons on the deep branch
+deep_uniform.trial with inputs(5) and inputs(1) plus matrix() then unsigned words 355..357 of slot 65 set to 2. See alpha1, ident, rot, dims1 and dims2. deep_report.py alpha1 39807 39826 traces b573 reciprocals to raw dimensions.
+
+Next — Check finite uses and resource classes across all lanes. Test alternative colors and the ordered displacement experiment on this deeper workload.
+
+### 2026-12-15 06:33:47 · rt · All-lane admission on 15 Resolve fixtures
+python3 rt/scripts/deep_code.py then deep_cpu.py build and deep_admit.py cpu 1 16 256. Added 209 handle checks, all-lane nonfinite comparison, reduction, active-mask and descriptor-range logs. Retain rt/raw/resolve/deep/admit-1-16-256.csv.
+
+Next — Build isolated Metal bindings for the typed and untyped reads. Verify strict archive and all 8192 output pixels at each size before comparing time.
+
+### 2026-12-15 06:35:29 · rt · First nonzero shading on intact Resolve across three paths
+python3 rt/scripts/deep_device.py build, run probe01 1 1 then audit probe01. Adjusted arrays, cubes, depth, static and dynamic sampler sets, typed guard, shared typed/raw view and full root tables. Initial Python digest reader took bytes instead of a path and was fixed without resubmission.
+
+Next — Scale to five cases on 16 and 256 groups. Obtain short ordered timestamps on uninstrumented libraries once those outputs pass.
+
+### 2026-12-15 06:36:41 · rt · Five nonzero cases and three group counts
+python3 rt/scripts/deep_panel.py grid run then grid audit. Independent 1,16,256 group repeats, five synthetic RGBA inputs, checked heap and typed UAV sentinel. deep_route.py finite-1-1 maps missing OR paths.
+
+Next — Measure two shader paths with ordered MTL timestamps, then vary CPU conditions to reach paired OR.
+
+### 2026-12-15 06:38:01 · rt · Cost of descriptor scheduling on active shading
+python3 rt/scripts/deep_panel.py run then audit. Two cases, both orderings, 12 panels × 48 recorded intervals, eight copies per interval. Strict PSO, previous native hash checks and all final snapshots. See rt/raw/resolve/deep/timing.csv.
+
+Next — Test the alternate root mode on CPU only. The last OR loop needs a different root flag and may use a different output ABI.
+
+### 2026-12-15 06:38:29 · rt · Branch steering toward actual OR reductions
+deep_route.py finite-1-1, route1 and route2. Trials change slot 296 byte 200 to float 1, slot 286 channel R to bits c4000000, or slot 52 byte 84 to float 1. Configs saved as route0 through route2.
+
+Next — Fork the CPU inputs and stream to handle typed output 292 and enable the alternate root on the CPU. Verify conditions before any more GPU work.

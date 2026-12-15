@@ -17,7 +17,7 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 06:18:14 · rt — Whole early Resolve milestone
+- 2026-12-15 06:38:29 · rt — Branch steering toward actual OR reductions
 - 2026-12-15 06:13:33 · agx — All 128 held-out unary pairs validated
 - 2026-12-15 05:19:37 · air — All 124 Resolve widening controls preserve archived native bodies
 - 2026-12-15 05:08:09 · direct — Full RT backend and quad probe milestone

@@ -23,3 +23,35 @@
 | 4 combined | 3260 | 20.76 / 20.81 | 20.50 / 20.29 | 20.33 / 20.79 | 20.37 / 20.37 |
 
 The small MSC reduction is worth recording. The mixed changes across compilers, one graph and limited coverage do not justify a generic transformation.
+
+## Delaying descriptor work across one shading branch
+
+**Source and experiment.** [Compute dominance](rt/scripts/resolve_delay.py) with switch edges, then move only entry computations used entirely behind the single-entry successor. The address-space-2 reads come from immutable root or descriptor data for this dispatch. No device reads move. The two tests sink only leaf loads (87 MSC, 76 direct) or dependent address calculations and loads (559 instructions including 95 loads MSC, 695 including 82 direct).
+
+**Verified control failure.** A renaming-only MSC control grows the extracted main from 288,446 to 288,528 bytes, even with byte-identical [stripped bitcode](rt/raw/resolve/observe/stripped.csv). Reject the first timing comparison. [Restoring numeric IDs](rt/scripts/resolve_renumber.py) reproduces both reference bodies exactly for no-ops. Eight fresh panels then passed all output and ordering checks.
+
+**Preliminary.** [Timestamp medians](rt/raw/resolve/observe/placement.csv) for early exits show a regression from moving loads alone in all eight panels. Moving address chains as well saves 0.56–0.99 µs on MSC at 13–21 µs per dispatch, while adding 806 bytes to its main. Direct results are mixed. These are hand-selected experiments on one branch. Timing the successor itself tests the corresponding cost.
+
+## Active shading with synthetic data
+
+**Verified.** The [deeper interpreter](rt/scripts/deep_code.py) now emits records for all 1,373 blocks and checks dynamic access at run time. An earlier branch whitelist remains available as a control. Address checks include descriptor indices, modeled resource kinds, actual subscript bounds, unsupported stores, conversion domains, sampled coordinates, active lanes and output ownership. This is a host simulation of lowered WinMac SSA with constant, single-level sampled surfaces. It shares the initial translation with the compiled shaders. It cannot establish correctness of the original RDNA2 lowering or predict actual game inputs.
+
+The [input generator](rt/scripts/deep_admit.py) uses a 4,096-element lookup, a constant dynamic surface, an identity matrix and small integer dimensions. [All 15 configurations](rt/raw/resolve/deep/admit-1-16-256.csv) pass the comparison and access checks at 32, 512 and 8,192 lanes. Removing the matrix or zeroing dimensions can feed nonfinite data to comparisons. Even with these checks internal operations such as log2(0) may produce infinities. The cases reach 192 or 226 blocks, with no partial masks and no wave OR calls on the simulated path.
+
+The [GPU host](rt/scripts/deep_device.py) retains the original root convention. It adds cube and array support, full-sized descriptor and format tables, typed R32Uint views sharing the same contents as raw reads, and a sentinel for the unused typed output. All [45 GPU runs](rt/raw/resolve/deep/shade.csv) agree byte for byte with the host across 131,040 written pixels and all untouched pixels. Changing just red in cases 2 and 3 changes just red in the result. Mode 1 produces (0.00650024, 0.01428223, 0.03369141, 1). These uniform colors exercise shading instructions, but offer almost no spatial diversity.
+
+**Preliminary.** [Per-dispatch medians in µs](rt/raw/resolve/deep/timing.csv). Two orderings per set, 8,192 writes, 48 measured intervals per panel, eight dispatches with distinct outputs per interval. All 576 intervals ordered. All eight final snapshots per path agreed. A second MSC pipeline from EarlyCSE has the same main and serves as a control.
+
+| Case | MSC | EarlyCSE | Direct |
+|---|---:|---:|---:|
+| 1 | 84.52 / 83.91 | 84.07 / 83.91 | 84.85 / 85.86 |
+| 5 | 72.00 / 72.23 | 72.34 / 72.00 | 72.60 / 73.32 |
+
+| Separate panel | Original | Broadcast | Delayed chain | Delayed leaf loads |
+|---|---:|---:|---:|---:|
+| MSC 1 | 83.77 / 83.47 | 83.62 / 83.23 | 85.90 / 85.36 | 97.32 / 96.89 |
+| MSC 5 | 73.40 / 72.66 | 72.82 / 73.05 | 74.30 / 74.17 | 85.72 / 85.25 |
+| Direct 1 | 85.93 / 86.14 | 86.08 / 85.20 | 85.41 / 85.77 | 99.16 / 99.10 |
+| Direct 5 | 75.17 / 74.35 | 74.59 / 73.41 | 73.43 / 73.61 | 86.48 / 85.07 |
+
+The 277,928-byte direct main has no timing advantage over the 288,446-byte MSC main here. Leaf delays regress across all panels. Chain delays cost time for MSC when shading and show modest gains for direct AIR. Leave scheduling unchanged pending data about actual branch frequencies and a much broader set of shaders.

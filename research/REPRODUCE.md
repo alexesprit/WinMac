@@ -962,3 +962,32 @@ python3 rt/scripts/resolve_observe.py audit mask-{0,1,2,3,4}
 python3 rt/scripts/resolve_first.py audit 0 1 2 3 4
 python3 rt/scripts/resolve_time.py audit time-{0,3,4}-{fwd,rev}
 ```
+
+### Resolve placement and deeper host cases
+
+Follow the preceding builds. The original named no-op fails native identity. Skip its timing run and restore numeric value order first. Keep each timing run in a fresh directory. The check command only consumes retained files and uses metal-opt from the active Metal toolchain.
+
+```sh
+python3 rt/scripts/resolve_delay.py prepare
+python3 rt/scripts/resolve_renumber.py prepare
+python3 rt/scripts/resolve_renumber.py run 0 4
+python3 rt/scripts/resolve_delay_check.py
+python3 rt/scripts/deep_code.py
+python3 rt/scripts/deep_cpu.py build
+python3 rt/scripts/deep_admit.py cpu 1 16 256
+python3 rt/scripts/deep_admit.py audit 1 16 256
+python3 rt/scripts/deep_report.py finite-1-1 39807 39826
+```
+
+CPU admission files include executable hashes. A local rebuild may require regenerating CPU runs. Earlier diagnostic traces in rt/raw/resolve/deep use earlier instrumentation. The accepted configurations are deterministic functions of the case ID in deep_admit.py.
+
+With the admitted cases and the previous Resolve baseline and placement captures on disk, run these from research/. The two panel commands with run skip existing directories. Use audit alone to check the local results.
+
+```sh
+python3 rt/scripts/deep_device.py build
+python3 rt/scripts/deep_panel.py grid run
+python3 rt/scripts/deep_panel.py grid audit
+python3 rt/scripts/deep_panel.py run
+python3 rt/scripts/deep_panel.py audit
+python3 rt/scripts/deep_route.py finite-1-1
+```

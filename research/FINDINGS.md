@@ -781,3 +781,31 @@
 - **rt · Initial Resolve timing on the early write** Preliminary six ordered comparisons without overlaps. Replacing the active ballot chain reduced MSC dense 13.19/13.18 to 12.91/12.77 µs and combined mask 20.76/20.81 to 20.50/20.29. Smaller and mixed changes on direct, including regressions on mask 3. Archive shortening overstates reliability of timing. No generic compiler decision.
 
 - **rt · Whole early Resolve milestone** Verified the retained full early-exit Resolve path and completed the held-out unary coverage audit. No timing result extends to typical scene shading.
+
+- **rt · Late placement of constant descriptor loads in 9a6e** Verified 87 MSC and 76 direct load-only moves. With dependencies, delayed 559 instructions including 95 loads and 695 including 82 loads respectively. No device-memory load moved. Initial branch-only CFG rejected due to missing switch cases. See rt/raw/resolve/observe/delay-build2.log.
+
+- **rt · Control failure in named AIR** Verified negative. MSC original 288446 bytes, named no-op 288528 bytes. All outputs passed. Reject attributing the original timing gap to placement. A complete LLVM IR definition renumbering is needed to control for this perturbation.
+
+- **rt · Corrected controls separate address chains and leaf loads** Verified stripped named and plain MSC bitcode identical, and the no-op now reproduces both original archives. All grid snapshots pass. Preliminary, 8 panels with zero overlaps. Delaying loads alone regressed all eight. Delaying chains cut MSC median by 0.56–0.99 µs on 13–21 µs, direct mixed. No timing for the executed post-cut work yet. See rt/raw/resolve/observe/placement.csv and stripped.csv.
+
+- **rt · Deep Resolve host walker reaches dynamic typed data** Verified the baseline early path with the expanded walker. Preliminary deeper path through b84 reads raw slot 300 then rejects missing typed slot 302 at v2199. CPU only. See rt/raw/resolve/deep/{base,deep1}/cpu.log.
+
+- **rt · Deeper Resolve dynamic-address negatives** Verified failures include missing texture zero, 128-wide lookup table yielding −256, then four nonfinite or conversion errors per lane. A 4096-wide table at slot 179 and constant 2D view at 0 reach block 1356 and all 32 writes after 205 blocks, but with errors. No deep GPU work yet.
+
+- **rt · First CPU pass through the full shade branch** Verified the 32-lane CPU walk, 205 blocks and 639616 lane steps, all final stores without recorded bounds, coordinate or conversion issues. Values are still black. This is not a GPU execution result.
+
+- **rt · Controlled nonzero Resolve shading input** Verified 53 pass the implemented CPU checks and 6 fail. Only sweep-s65-1928 produced positive RGB, approximately 0.00650,0.01428,0.03369 for all 32 pixels after 239 blocks, 8 visits maximum, no recorded issue. Initial surface and coefficient controls are in input.cfg.
+
+- **rt · Full-grid candidate and nonfinite flags** Verified all 30 input ablations complete on CPU, 11 nonzero. Six output cases pass bounds, guards and store ownership across three grid sizes. They still have 51–125 nonfinite operand comparisons in the first lane, rooted in part in inverse square root of zero in b168. Saved colorTrace and raw checks. No deep GPU dispatch yet.
+
+- **rt · Finite comparisons on the deep branch** Verified on CPU. Identity by itself left nonfinite comparisons in b573. Supplying integer dimensions eliminates all such comparisons in traced lane 0 for both colors with expected outputs. Some internal rsqrt, log2 and division operations still return nonfinite results.
+
+- **rt · All-lane admission on 15 Resolve fixtures** Verified CPU uses 129 single-valued handle sites and 192 or 226 blocks. All lanes pass, no partial mask, nonfinite floating comparison, unsupported read/write or address fault. No wave OR executed. Color varies with synthetic inputs. Mathematical exceptions in unused or masked computations remain possible.
+
+- **rt · First nonzero shading on intact Resolve across three paths** Verified MSC, EarlyCSE and direct outputs match all 8192 CPU pixels exactly, 32 nonzero. Strict archive bodies identical to prior runs. Typed guard unchanged. No timing conclusion from single dispatch.
+
+- **rt · Five nonzero cases and three group counts** Verified 45 GPU comparisons over 131040 written pixels. Every RGBA byte including untouched regions agrees with CPU, across two unique archived mains. The OR at the shortest detour is four CFG steps from b743. The previously extracted last mask loop is farther away.
+
+- **rt · Cost of descriptor scheduling on active shading** Verified all exact with zero overlaps. Preliminary MSC case 1 83.91–84.52 µs, case 5 72.00–72.23. Direct is similar or slightly slower. Leaf delays cost about 11–14 µs per dispatch, address chain delays add 0.9–2.1 µs MSC and save 0.4–1.7 µs direct. Reject global load delay.
+
+- **rt · Branch steering toward actual OR reductions** Verified on CPU. First test fails nonfinite sample at v83240. Other cases reach 256 and 261 blocks. Last traversal still skipped by v63712 comparing root word 7 plus a constant to 2. See WHOLE-RESOLVE.md for the previous cost tables.
