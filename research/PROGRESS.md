@@ -714,3 +714,43 @@ Next — Record reproduction instructions and commit the controlled milestone lo
 SYNC.md, agx/README.md, REPRODUCE.md and scripts/sync_audit.py now explain the new evidence. Prior offsets and pressure controls closed. 1000 suffix still inferred.
 
 Next — Inspect WinMac resource and CFG data, model conservative conditions in a private emitter clone, compare mode 9 to AIR results and add negative controls. No runtime changes.
+
+### 2026-12-15 01:46:32 · msc · Pre-barrier and post-barrier access traced in WinMac
+python3 msc/scripts/scope_build.py build check with logging only. Isolated release clone of demand-match. Initial inventory msc/raw/scope-initial.txt, all generated files ignored. Compare PR71 matmul-dxil.h bindings.
+
+Next — Compute forward reachability of unsafe effects including backedges. Require separately checked immutable metadata and disjoint ranges across descriptor slots. Keep existing waits, split barriers, and rejection paths.
+
+### 2026-12-15 01:47:48 · msc · Private WinMac barrier decision compiled
+python3 msc/scripts/scope_build.py build check, STUDY_SCOPE off vs disjoint, using tagged demand lowering and two vote slots. Logs in msc/raw/scope-{build,dx,off}.*.
+
+Next — Check disassembled DXIL and MSC AIR, add exhaustive graph and guarded replay tests, measure native equality.
+
+### 2026-12-15 01:48:06 · msc · DXIL mode and MSC lowering isolated
+python3 msc/scripts/convert.py scope-off scope-dx. Compare replay/artifacts/scope-{off,dx}.dxil.dis and -typed.original.ll.
+
+Next — Run the capture census and exercise a caller-side disjointness check with forced negative controls.
+
+### 2026-12-15 01:49:10 · msc · Conservative typed scope coverage on 770 captures
+python3 msc/scripts/scope_census.py. Compare selected outputs with the disjoint contract disabled. See msc/raw/scope-census.csv and msc/artifacts/scope-panel.
+
+Next — Inspect the two extra shaders by archive creation only. Guard the MatMul replay on actual bound lengths, views and addresses. Do not dispatch the archive-only cases.
+
+### 2026-12-15 01:49:42 · msc · Binding-guarded DXIL replay
+python3 replay/scripts/scope_tool.py. Fresh PR71 copy with descriptor, address and range checks. replay/artifacts/run_scoped.py scopeEmit scope-off scope-dx 72 on six numeric layouts, scopeEmitEdge on five stress and scopeRefuse* on wide-64-520-128. Five injected faults only change local comparisons.
+
+Next — Compare the identical tagged input via AIR and DXIL. Test adverse graph cases including loops, and archive the other eligible pair.
+
+### 2026-12-15 01:50:40 · msc · Same-input AIR and WinMac scope candidates converge
+python3 air/scripts/scope.py scope-off-typed and replay label scopeEmitterAir. Compare raw archive main to scope-dx. cargo test --offline --release -q -p winmac-shader --lib scope_graph_tests in msc/artifacts/scope-build.
+
+Next — Run archive-only paired comparisons for two qualifying shaders. Verify reproducibility and summarize the narrow applicability.
+
+### 2026-12-15 01:50:58 · msc · Two further scope-eligible archive pairs
+python3 msc/scripts/scope_archives.py. MSC conversion and pipeline archives only. See msc/raw/scope-archives.csv and replay/artifacts/scope-<id>-*. No data or dispatch.
+
+Next — Complete narrow specialization documentation, audit fallback logs. Move to the more broadly applicable loop or resource study.
+
+### 2026-12-15 01:52:01 · msc · Checkpoint before broader loop and RT work
+python3 scripts/scope_audit.py. SYNC.md documents the guarded WinMac path, fallback control and low coverage. Hardware evidence justifies a local option only.
+
+Next — Generalize the positive inner-loop result to a conservative AIR selector. Examine actual RT traversal dependencies and build an equivalent translated synthetic control where feasible.

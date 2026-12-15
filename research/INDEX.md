@@ -303,3 +303,19 @@ Each directory contains src and scripts plus local-only raw measurements and art
 [Barrier and loop evidence](SYNC.md) · [Constant address fields](agx/README.md#threadgroup-constant-addressing)
 
 - 2026-12-15 01:44:47 · air — Checkpoint before WinMac lowering
+
+- 2026-12-15 01:46:32 · msc — Pre-barrier and post-barrier access traced in WinMac
+
+- 2026-12-15 01:47:48 · msc — Private WinMac barrier decision compiled
+
+- 2026-12-15 01:48:06 · msc — DXIL mode and MSC lowering isolated
+
+- 2026-12-15 01:49:10 · msc — Conservative typed scope coverage on 770 captures
+
+- 2026-12-15 01:49:42 · msc — Binding-guarded DXIL replay
+
+- 2026-12-15 01:50:40 · msc — Same-input AIR and WinMac scope candidates converge
+
+- 2026-12-15 01:50:58 · msc — Two further scope-eligible archive pairs
+
+- 2026-12-15 01:52:01 · msc — Checkpoint before broader loop and RT work

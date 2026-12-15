@@ -457,3 +457,28 @@ See the [recorded comparisons](SYNC.md). All other invocations are recorded in `
 python3 agx/scripts/sync_view.py stock-exact{,_inner2}-bar-{device,texture,shared,s1,s2} stock-exact_{inner2,inner4} {stock-exact,view-bounded-relaxed}-local_{inner2,inner4,outer2,outer4}
 python3 agx/scripts/sync_cross.py
 ```
+
+### Isolated WinMac narrowing and replay guard
+
+Use the demand-match tree from the conversion census and the instrumented PR71 copy. The generated runner resides in replay/artifacts. Keep variant selection off for arbitrary workloads.
+
+```bash
+python3 msc/scripts/scope_build.py build check
+(cd msc/artifacts/scope-build && cargo test --offline --release -q -p winmac-shader --lib scope_graph_tests)
+python3 msc/scripts/convert.py scope-off scope-dx
+python3 air/scripts/scope.py scope-off-typed
+python3 replay/scripts/scope_tool.py
+export STUDY_DIRECT="$PWD/direct/artifacts/gemm.metallib"
+python3 replay/artifacts/run_scoped.py guardCheck scope-off scope-dx 72 "${six[@]}"
+python3 replay/artifacts/run_scoped.py guardEdge scope-off scope-dx 12 layout-edge-{initial,multiply,add,random,zero}
+python3 replay/artifacts/run_scoped.py guardAir scope-off scope-off-typed-local 56 wide-64-1536-128
+for why in duplicate overlap overflow zero descriptor; do
+    STUDY_REFUSE="$why" python3 replay/artifacts/run_scoped.py "guard-$why" scope-off scope-dx 8 wide-64-520-128
+done
+agx/scripts/extract replay/artifacts/scope-{off,dx,off-typed-local}.metallib.archive
+python3 msc/scripts/scope_census.py
+python3 msc/scripts/scope_archives.py
+python3 scripts/scope_audit.py
+```
+
+The census resumes completed rows. The audit reads the original labels and their tool hashes. Preserve those hashes and use a fresh directory if changing the replay tool.

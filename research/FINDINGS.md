@@ -285,3 +285,19 @@
 - **air · Audit of extended artifact sets** Verified 327 new MSL probes, 42 AIR variants, 146 donor substitutions, 2,016 loop dispatches and 330 cross-target sets. Overall 480 replay reports, 1,688 mode records, expected edge flags and half4 discrepancies preserved.
 
 - **air · Checkpoint before WinMac lowering** Verified archive and replay evidence summarized in SYNC.md. Scope benefit remains conditional. Inner unroll benefit also exists on unspecialized stock-exact.
+
+- **msc · Pre-barrier and post-barrier access traced in WinMac** Verified private emitter baseline equal to demand.dxil (45,876 B). Eight typed input loads before two barriers use table byte offsets 0 and 64. Four product loads and four stores use 32, all after the loops. Constants use 96. The product is both read and written, so whole-program read/write separation is insufficient.
+
+- **msc · Private WinMac barrier decision compiled** Verified unchanged fallback byte-identical to demand.dxil. Specialization selected original s_barrier sites (18,5) and (20,0) on each of three compiler attempts. Emits 45,876 B in either mode. No global flag or other barriers changed.
+
+- **msc · DXIL mode and MSC lowering isolated** Verified aside from shader hash only two mode operands change in DXIL. Each 11→9 yields exactly the tested local AIR barrier, removing the adjacent atomic fence, plus removal of the unused declaration. No dependence on postprocessing for this rewrite.
+
+- **msc · Conservative typed scope coverage on 770 captures** Verified 730 lack an eligible broad source sync, 36 rejected for resource or ordering constraints. Four static cases, three distinct variants with 14 sites total. All 124 Resolve and seven Gather unchanged. Counts are selected cases, no real dispatch estimate.
+
+- **msc · Binding-guarded DXIL replay** Verified valid disjoint segments 1,2,3,6 selected the narrower pipeline and all five injections selected the original state. All numerical outputs exact, nonfinite stress retains upstream exit 2. K1536 189.50→182.13 µs. Disabled variant equals original demand AGX. Enabled 11,926 B differs in hash from postprocessing stock-exact.
+
+- **msc · Same-input AIR and WinMac scope candidates converge** Verified 11,926 bytes identical for the same tagged starting point. Exactly 2,561 differing bytes against stock-exact-local, consistent with its distinct repair path. 128,000 three-block graph comparisons with independent transitive closure and explicit program-order and loop-carried tests passed. Graph tests concern reachability only.
+
+- **msc · Two further scope-eligible archive pairs** Verified both 4×64×1, SIMD32, 2,048 B threadgroup memory and all 6 sites each changed. Main 7,410→7,302 and 8,268→8,160 B. No performance or app correctness result for these two.
+
+- **msc · Checkpoint before broader loop and RT work** Verified saved outputs, forced fallback, all 14 barrier operands and three archived pairs. High-value next step is a shape-based AIR loop hint with no memory assumptions, then RT traversal origin tests.

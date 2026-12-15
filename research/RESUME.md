@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 01:44:47 UTC
+# Resume from 2026-12-15 01:52:01 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Commands run from repository root unless noted. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — air · Checkpoint before WinMac lowering
+Last checkpoint — msc · Checkpoint before broader loop and RT work
 
-Next — Inspect WinMac resource and CFG data, model conservative conditions in a private emitter clone, compare mode 9 to AIR results and add negative controls. No runtime changes.
+Next — Generalize the positive inner-loop result to a conservative AIR selector. Examine actual RT traversal dependencies and build an equivalent translated synthetic control where feasible.
