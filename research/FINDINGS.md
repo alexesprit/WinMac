@@ -2435,3 +2435,37 @@
 - **msc · Move the verified format decision before both serializers** Source. A constant CondBr or direct Br is folded before export and DXIL. The view word is component 0 of rawBufferLoad from t255 space 1, byte position four times the clamped descriptor index. Its root is a user-data CBV extract plus byte bias. Both arms independently identify typed handles.
 
 - **air · Scalar transfer audit complete before the compiler study** Verified all retained results regenerate. The unprofitable full word transform remains an experimental reference.
+
+- **msc · Isolated WinMac matcher builds, finds 42 of 43 first-program sites** Verified baseline and inspection both reproduce the original 526172-byte rooted DXIL, SSA, root and layout exactly. The first pass finds 41 reads and one store over 12 origins. The AIR proof also finds a second store. No GPU attempted yet.
+
+- **msc · Join proof recovers the second store** Verified all 43 decisions over 13 origins, unchanged DXIL/SSA. Both sides of the last descriptor phi calculate the same user data word 5 plus 576 before shifting right five. No recursion into further joins.
+
+- **msc · Opt-in format decisions emitted before both serializers** Verified all 43 decisions and 13 distinct origin keys on stock and prefix variants. Every opcode/root/bias matches the separate AIR proof. Both inspection DXIL and SSA match archived baselines, all eight root and layout files unchanged. Stock DXIL 526172→521984 bytes on both edits.
+
+- **msc · Format-key fallbacks and alternate polarity pass pilot checks** Verified 11 guard misses reproduce both original bytes and original SSA. Three valid changes preserve the exact specialized graph and DXIL, including rebasing while retaining sign bits. The inverse all-float key retains all float choices and prunes the 43 corresponding integer operations. Runtime guard acquisition and live table stability are unverified.
+
+- **msc · All 160 pilot and transfer graphs agree with independent AIR signatures** Verified across 20 programs × two prefix states. 856/856 decisions match AIR op/root/bias counts per prefix state, all 40 inspection controls reproduce the retained DXIL and SSA digests. Root and layout identities unchanged on all 160 emissions.
+
+- **msc · First four WinMac variants reached strict archives** Verified both routes and prefix states preserve 3 float reads, 44 integer reads and two integer writes after the source edit. Archived main lengths versus postprocessing are −36 B MSC and equal direct. All four metadata components match their paired counterpart but the code does not. Direct differs at 12 main byte positions. No speed implied.
+
+- **msc · Eighty specialized libraries emitted without runtime edits** Verified all 80 retained libraries preserve counts across SSA, disassembled DXIL and AIR. All four initial __GPU_METADATA sections matched the corresponding late-edit version, while their code and prefix did not. The direct prefix differs at 5389 byte positions in the pilot despite just 12 differing main bytes.
+
+- **msc · Compiler-only format pilot reproduces the gain** Verified all 48 arm checks and 144 planes. Preliminary view-only −2.27% MSC and −3.53% direct, marginal after lookup prefix −2.05% and −1.63%. Each of four order medians per backend favored combining both compiler-only edits.
+
+- **msc · All retained RT graphs contain at least one fixed format test** Verified every DXIL and SSA digest reproduces its prior program. All 124 Resolve graphs matched 3326 reads and 493 writes with 9 to 14 origins each. The seven Gather programs share 13 matched reads with 1 or 2 origins each. Input contracts only tested on the 20 Resolve graphs to date.
+
+- **msc · Rust view-key checks covered every sign vector per admitted graph** Verified 163840 per-program sign combinations, 8320 single-bit toggles, 260 missing descriptor checks and 40 missing root checks. Only bit 31 affects the key for a given expression. Lower 31 bits remain runtime values. Equivalent formal coverage per graph does not imply actual frame frequencies.
+
+- **msc · Native stride entries can be published after initial pipeline lookup** Source. Actual Metal path publishes view_stride | view_kind in normal and cached slot writes, binds the table with the view heap, and computes table handles relative to heap base. dispatch_with selects the original pipeline before arguments_into, applies pending twin uses and writes fixups. A shader hash or early host-only stride probe is insufficient.
+
+- **msc · Repeatable native differences by transformation stage** Verified 80/80 strict loads with group shape 32×1×1. All 40 early MSC mains are exactly 36 bytes shorter than the late counterpart. All 40 early direct mains have identical lengths to late ones. Zero exact main or preamble matches on either path. Metadata identical on 40 MSC and 32 direct pairs.
+
+- **msc · Compiler-only panel reproduces conditional improvements** Verified 960 arm and 2880 full plane checks. Preliminary sign-only −1.85% MSC and −2.39% direct with both-order wins on 23 and 26 of 40. Sign after prefix −1.61% and −2.04%. Two-active subset both edits −10.11% and −11.23%, winning 19/20 and 20/20 orders. Several unstable samples, no weighting by live frequency.
+
+- **msc · Second cleanup separates MSC main code from its preamble** Verified six cleaned early MSC programs exactly match the late intervention in archived main bytes while preserving the earlier native preamble. On six direct controls an extra cleanup preserves the entire early result on all four compared components. Main byte counts alone cannot establish job or link identity.
+
+- **msc · Twenty-one thousand negative SSA checks passed** Verified 21440 rejections across 856 observed sites and 20 joins. Every restored control preserves the rooted DXIL and SSA. Perturbations include a recursive phi, a different independently valid origin, swapped edges, tag mask, access mode, annotation and coordinate. Inputs never executed in mutated form.
+
+- **msc · Matched early and late format placements on device** Verified 1,440 more planes. Preliminary early vs late stock/prefix changes MSC −0.172/−0.090%, direct +0.207/−0.093% with frequent order reversals. No clear advantage. The pilot metadata comparison describes four local sections, not universal metadata identity.
+
+- **msc · Format selection study archived and audited** Verified complete local audit of the 131-graph screen, negative controls, 80 strict variants and all 4,320 recorded plane checks. No shipping change. Source review of the retained Gather grid host found matching R32Uint class views and optional RGBA32Uint views, at 8 × 4 × 1.

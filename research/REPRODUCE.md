@@ -1,5 +1,7 @@
 # Reproducing the M5 Pro experiments
 
+For [compiler-side format selection](SIGN-KEY.md#reproduce), run `bash msc/scripts/sign_audit.sh audit` after the two AIR format checks below.
+
 For [guarded buffer formats](VIEW-FORMAT.md#reproduce), run `bash air/scripts/view_audit.sh audit` from this directory. It rechecks fixtures, branch edits, saved Metal comparisons and the full set of 4,536 planes. Then run `bash air/scripts/view_combo_audit.sh audit` for 5,760 further planes and [the prefix comparison](VIEW-FORMAT.md#combining-with-the-winmac-prefix-change). See also the [synthetic scalar controls](WORD-READS.md).
 
 For the standalone 2D/3D resource test, combined compiler, synchronization experiment and local artifact audit, see [LLVM 23 commands](LLVM-WRITER.md#reproduce). The later private builds used SDK 27.3 after an SDK change. The [paired IR, attribute and loop controls](ATTRIBUTES.md#reproduce) use those writer objects and the same retained replays.

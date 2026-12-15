@@ -6089,3 +6089,88 @@ Next — Implement a private opt-in hook with no hash list or per-program slot c
 bash air/scripts/word_audit.sh audit. air/raw/word/audit-panel.log and WORD-READS.md include the full join with native bytes and CPU read ranges. Completed without additional GPU measurement.
 
 Next — Implement and test only the guarded sign predicate at WinMac SSA. Use the assigned disposable compiler and keep pointer-load interventions separate.
+
+### 2026-12-15 21:24:41 · msc · Isolated WinMac matcher builds, finds 42 of 43 first-program sites
+python3 msc/scripts/sign_build.py run install initial and python3 msc/scripts/sign_build.py run emit pilot off inspect. Built from the existing prefix compiler with an extra module in msc/artifacts/view/compiler. msc/raw/view/compiler-initial.log and 8c99…-off-{off,inspect}.log.
+
+Next — Trace the missing store without relaxing the binding proof, then test guard fallbacks and pass-off identities across programs.
+
+### 2026-12-15 21:25:13 · msc · Join proof recovers the second store
+python3 msc/scripts/sign_build.py run install join and sign_build.emit(run, first, inspect, tag=join). Earlier source and executable in msc/artifacts/view/history/initial*. Inspection log msc/raw/view/8c99…-off-join.log.
+
+Next — Generate validated snapshots, compare every root and bias to the independent AIR proof, and force guard failures before GPU.
+
+### 2026-12-15 21:26:13 · msc · Opt-in format decisions emitted before both serializers
+python3 msc/scripts/sign_matrix.py run variants pilot off all. See variants-pilot.log, HASH-{off,all}-variants.csv and actual.snapshot in msc/raw/view.
+
+Next — Test all-or-nothing admission against missing and changed words, unsupported table shapes, rebasing and float polarity. Then send the emitted graph through both routes.
+
+### 2026-12-15 21:26:34 · msc · Format-key fallbacks and alternate polarity pass pilot checks
+python3 msc/scripts/sign_matrix.py run negative pilot. msc/raw/view/guard-pilot.log and HASH-guards.csv. All controls compile only. No modified descriptor snapshots ever sent to the real replay host.
+
+Next — Build the remaining stock and prefixed cases and verify separate backend PSOs, plus a no-optimization baseline. Test mixed sign and missing evidence with the key function.
+
+### 2026-12-15 21:27:34 · msc · All 160 pilot and transfer graphs agree with independent AIR signatures
+python3 msc/scripts/sign_matrix.py run variants rest off all after pilot. msc/raw/view/variants-rest.log and 40 HASH-PREFIX-variants.csv files with 4 modes each. All six fixture snapshots per program are rechecked.
+
+Next — Compare the generated rooted DXIL, AIR and native components on each route. Preserve any mismatch before attributing device effects.
+
+### 2026-12-15 21:28:21 · msc · First four WinMac variants reached strict archives
+python3 msc/scripts/sign_routes.py run PHASE pilot both off all for msc direct verify native. Initial MSC invocation lacked a device in the sandbox. PR58 converter with Metal access succeeded. msc/raw/view/{msc-pilot2.log,direct-pilot.log,native-pilot.log}.
+
+Next — Generate the same arms for all 20 and run per-backend factorial comparisons with stock, sign only, prefix only and both. Isolate the second cleanup and compare native equality.
+
+### 2026-12-15 21:29:26 · msc · Eighty specialized libraries emitted without runtime edits
+python3 msc/scripts/sign_routes.py run PHASE rest both off all for phases msc, direct, verify. PR58 converter and retained direct RT backend operate on the same isolated compiler export. Logs msc/raw/view/{msc,direct,verify}-rest.log and HASH-*-ir.csv.
+
+Next — Complete strict reload and one-group admissions, then compare paired timings of original vs compiler and compiler vs post-processing.
+
+### 2026-12-15 21:29:48 · msc · Compiler-only format pilot reproduces the gain
+python3 msc/scripts/sign_device.py run device factor pilot lit-uneven late-uneven and matching summary. msc/raw/view/factor-pilot-summary.log and per-arm CSVs under 8c99…/factor-*.
+
+Next — Continue strict native capture. Screen the recognizer on the remaining RT programs without specializing them, then run the two-condition timings and direct comparisons with AIR.
+
+### 2026-12-15 21:30:52 · msc · All retained RT graphs contain at least one fixed format test
+python3 msc/scripts/sign_screen.py run. Reused the 20 current inspections, ran 111 additional ones. See msc/raw/view/{reach.csv,keys.csv,screen.log}. This is an unmodified graph screen only.
+
+Next — Exhaustively test sign-key behavior on the 13 distinct observed inputs. Inspect additional Gather binding evidence separately before specializing any further graph.
+
+### 2026-12-15 21:31:19 · msc · Rust view-key checks covered every sign vector per admitted graph
+python3 msc/scripts/sign_keys.py run. Compiles msc/src/view_key_test.rs with the exact private compiler guard. See msc/raw/view/key-{test,identity}.csv. All modified snapshots are CPU-only.
+
+Next — Trace when the existing runtime sets view words and how dispatch signatures could become stale. Do not connect the isolated pass to the runtime.
+
+### 2026-12-15 21:32:00 · msc · Native stride entries can be published after initial pipeline lookup
+Read crates/winmac-gpu/src/{descriptor/metal.rs:753,1270,1393,1542,descriptor/host.rs:1964,2078,list/metal.rs:929,1160,2275}. Compared native descriptor writes, user-data values and dispatch order.
+
+Next — Keep snapshot collection as an unverified runtime prerequisite. Any future collector must account for final heap publication, fixups, mutation and lifetime through GPU completion.
+
+### 2026-12-15 21:32:20 · msc · Repeatable native differences by transformation stage
+python3 msc/scripts/sign_routes.py run native rest both off all completed. See msc/raw/view/native-rest.log and per-program native.csv records. Compared each with the corresponding post-processed AIR archive.
+
+Next — Check whether a second identical cleanup explains the systematic size offset. Compare early and late GPU times with actual CPU controls.
+
+### 2026-12-15 21:35:24 · msc · Compiler-only panel reproduces conditional improvements
+python3 msc/scripts/sign_device.py run device factor rest lit-uneven late-uneven and run summary factor panel with the same conditions. See msc/raw/view/factor-{rest,summary}.log and summary-factor-panel-*.csv. Pilot included once.
+
+Next — Compare optimizer placement in the same command. Test one additional cleanup with exact native checks and run mutated-match tests in a separate compiler.
+
+### 2026-12-15 21:36:13 · msc · Second cleanup separates MSC main code from its preamble
+python3 msc/scripts/sign_cleanup.py run delta, run build, run native. Three programs crossing both prefix states including first independent metadata mismatch. msc/raw/view/{component-deltas,second-build,second-native}.csv.
+
+Next — Run the head-to-head placement test on matched inputs. Use a separate compiler for invalid-SSA pattern tests, never emit the mutations.
+
+### 2026-12-15 21:36:51 · msc · Twenty-one thousand negative SSA checks passed
+python3 msc/scripts/sign_tests.py run build initial and run test panel. msc/raw/view/{shape-tests.log,mutants-panel.csv}. A second isolated binary mutates one field at a time then restores it before emission. Fixed the test driver accounting from 24 to 25 checks per site after counting the swapped-edge case.
+
+Next — Run same-command placement controls for lit-uneven. Preserve unsuccessful and successful commands in the audit recipe.
+
+### 2026-12-15 21:39:23 · msc · Matched early and late format placements on device
+python3 msc/scripts/sign_device.py run {device,summary} location panel lit-uneven in order. msc/raw/view/location{,-summary}.log and summary-location-panel-lit-uneven.csv. Four arms at one and 256 groups, both timed orders.
+
+Next — Audit the saved compiler panel, then examine applicability on Gather.
+
+### 2026-12-15 21:42:01 · msc · Format selection study archived and audited
+bash msc/scripts/sign_audit.sh audit > msc/raw/view/audit.log. See SIGN-KEY.md for the compiler, snapshot contract and negative controls.
+
+Next — Transfer the guard to all seven Gather programs with the existing place_grid host. Verify slot words and output surfaces, then compare against identical-program timing controls.

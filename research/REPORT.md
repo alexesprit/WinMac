@@ -50,6 +50,8 @@
 
 **Runtime format choices.** On the [20-program Resolve panel](VIEW-FORMAT.md), guarded integer formats allowed 856 choices to be removed per backend. All 4,536 tested output planes matched under synthetic bindings. Preliminary median changes vs unedited libraries were −1.52% MSC and −1.78% direct. Just 34/60 and 41/60 program/case pairs improved in both orders. In a [controlled repeat together with the pre-DXIL prefix optimization](VIEW-FORMAT.md#combining-with-the-winmac-prefix-change), the format edit added −1.65% and −2.18% over prefix alone. The two-site cases saved 10.85% and 11.14% together against untouched libraries. There is no live evidence of tag stability or site frequency.
 
+**Early format choice.** A [private compiler prototype](SIGN-KEY.md) matches both arms and checks the view key before choosing the edge. With a fixed synthetic layout, format selection alone measured −1.85% MSC and −2.39% direct in 80 ordered comparisons per backend. The [early vs late comparison](SIGN-KEY.md#where-to-specialize) found no consistent performance advantage for placement. The main obstacle is proving the key against the final table, including late fixups.
+
 **Word reads.** Replacing bounded R32Uint reads via [the same backing buffer](WORD-READS.md) gave a misleadingly positive pilot. Across 20 programs and two inputs it cost 1.33% MSC and saved 0.53% direct against format-only controls. Retain the typed accesses.
 
 ## Experimental design
