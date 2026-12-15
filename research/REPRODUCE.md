@@ -1,6 +1,6 @@
 # Reproducing the M5 Pro experiments
 
-For the standalone 2D/3D resource test, combined compiler, synchronization experiment and local artifact audit, see [LLVM 23 commands](LLVM-WRITER.md#reproduce). The later private builds used SDK 27.3 after an SDK change.
+For the standalone 2D/3D resource test, combined compiler, synchronization experiment and local artifact audit, see [LLVM 23 commands](LLVM-WRITER.md#reproduce). The later private builds used SDK 27.3 after an SDK change. The [paired IR, attribute and loop controls](ATTRIBUTES.md#reproduce) use those writer objects and the same retained replays.
 
 Commands below use Bash from the repository's **research** subdirectory. Start with the audit. Archived reports are already present here. A source-only checkout cannot recreate the private fixtures without the owner's local inputs.
 

@@ -4584,3 +4584,98 @@ Next — Finish the reproduction guide, check links, and mark this phase with a 
 Read LLVM-WRITER.md and the direct links in REPORT.md, INDEX.md, ARCHITECTURE.md and REPRODUCE.md. Verified all local report links, Python source parsing, Bash syntax and git diff --check. Kept all generated code and measurements in ignored directories.
 
 Next — Inspect change in function attributes, FP flags and arithmetic across the same-text fork outputs. Use paired controls to test whether any automatically added restrictions are expensive.
+
+### 2026-12-15 16:10:06 · direct · Same-call AIR attribute census with explicit synchronization
+Run air/scripts/py direct/scripts/attr_case.py run. Compare paired typed LLVM14 readback across five same-source direct and three MSC graphs. Saved direct/raw/attributes/{pair,attrs}.csv and private .ll views. Kept explicit TG counts fixed in MatMul and HairOnly.
+
+Next — Isolate the declaration and arithmetic edits, first checking the no-op writer, wrapper, and native controls for each pair.
+
+### 2026-12-15 16:11:32 · direct · Build independent paired controls for declarations and arithmetic
+Run air/scripts/py direct/scripts/attr_native.py run. Generate both originals, two unchanged round trips per pair, isolated AIR declaration removals and restorations, uniform call FMF removals and restorations and integer flag removals on MSC. Saved direct/raw/attributes/control*.csv plus private typed libraries. python3 direct/scripts/attr_capture.py run started.
+
+Next — Compare native hashes and metadata. Look for a reproducible effect of restoring declaration groups. Confirm unchanged controls before interpreting differences.
+
+### 2026-12-15 16:13:24 · direct · Strict PSOs separate declaration effects from arithmetic flags
+python3 direct/scripts/attr_capture.py run. See direct/raw/attributes/control-native-all.csv, per-key limits, library hashes and private native bodies. Compare left vs left-control and right vs right-control, then change declarations or arithmetic alone.
+
+Next — Check the fork prologue and isolate the effective declaration subset for RT.
+
+### 2026-12-15 16:13:24 · direct · Isolate LLVM loop strength reduction and compare the resulting AIR
+air/scripts/py direct/scripts/attr_prologue.py run then python3 direct/scripts/attr_capture.py run loop. Rebuild all eight graphs at -O2, -O2 -disable-lsr and -O0; save pass logs, before-writer IR, bitcode, library hashes and native code in direct/{raw,artifacts}/attributes.
+
+Next — Test whether matching the original attribute groups restores the native body with LSR disabled. Separate effective attributes, CFG and AIR legalization.
+
+### 2026-12-15 16:15:28 · direct · Factor the late integer fold out of the LSR effect
+python3 direct/scripts/attr_build.py links the existing explicit writer with one changed AIRPrepare.cpp. air/scripts/py direct/scripts/attr_fold.py run and python3 direct/scripts/attr_capture.py run fold. Four combinations per graph, 16 matched bitcode controls, two reused no-change images and 14 new strict PSOs. Saved fold-all.csv and fold-native-all.csv.
+
+Next — Use PR58 to check all four MatMul states in both orders. Test the declaration subset interaction on RT. Distinguish native scheduling from memory flags.
+
+### 2026-12-15 16:16:19 · direct · Separate readnone from memory and convergence
+air/scripts/py direct/scripts/attr_groups.py run groups then python3 direct/scripts/attr_capture.py run groups. On four responsive graphs, remove only readnone, argmemonly/readonly/writeonly, convergent or nounwind. Restore declarations to both non-LSR variants. Saved groups-native-all.csv.
+
+Next — Check basic-block emission order, pointer views and the remaining effects of intrinsic legalization. Complete the paired PR58 runs.
+
+### 2026-12-15 16:17:06 · direct · PR58 and PR68/71 tests of the two prologue switches
+python3 direct/scripts/attr_replay.py run. Logs direct/raw/attributes/{fold0,fold1,loop0,loop1,hair}-pr.csv plus both orders of full JSON, buffers and samples. MatMul holds explicit sync fixed for all four edges. Hair compares no-LSR to the loop pass with late folding enabled.
+
+Next — Change only serialization order to test the remaining native differences. Separate the HairOnly LSR signal from any basic-block effect.
+
+### 2026-12-15 16:18:42 · direct · Check basic-block order and symbol sensitivity
+air/scripts/py direct/scripts/attr_order.py run and python3 direct/scripts/attr_capture.py run block. Save forward and inverse CFG matches in block-layout.csv, 15 library hashes and strict captures. Applied LLVM14 lower-switch separately to two MSC inputs, keeping an unmodified-switch control.
+
+Next — Isolate symbol presence and argument names, then test the typed pointer views. Consider an SSA/ABI-preserving replay for any actionable timing change.
+
+### 2026-12-15 16:20:30 · direct · Alpha conversion is a surprisingly strong AIR control
+air/scripts/py direct/scripts/attr_symbols.py run symbols then python3 direct/scripts/attr_capture.py run symbols. Use reversible, collision-checked naming of arguments, blocks and SSA results only. Reread every library, canonicalize and require byte-identical normalized bitcode. See symbols.csv, symbols-native-all.csv.
+
+Next — Disentangle argument, label and SSA result names. Normalize opaque pointer views and verify each exact function against the no-prologue version.
+
+### 2026-12-15 16:22:03 · direct · Independent argument, result and block name controls
+air/scripts/py direct/scripts/attr_symbols.py run split then python3 direct/scripts/attr_capture.py run split. Save the extra 32 strict native comparisons in split-native-all.csv. Also compare function bodies using Homebrew llvm-dis via air/scripts/py direct/scripts/attr_pointer.py run.
+
+Next — Complete pointer metadata controls. Cross-validate the name effect with repeats and partial block naming. Test Apple loop-reduce on retained MSC libraries.
+
+### 2026-12-15 16:22:22 · direct · Finish transparent cast controls
+python3 direct/scripts/attr_capture.py run pointer. Join pointer-native-all.csv to groups-native-all.csv and fold-native-all.csv by primary hash. Hold unnamed locals and declaration groups fixed. Add datalayout and the six module flags.
+
+Next — Measure Apple loop-reduce with verify-only controls on the MSC route. Retain the 9a6e exception as a separate question.
+
+### 2026-12-15 16:23:23 · direct · Apple pass manager controls on seven MSC libraries
+Compare metal-opt -debug-pass-manager -passes=loop-reduce against verify and loop-simplify,lcssa. Run air/scripts/py direct/scripts/attr_oldloop.py run, then python3 direct/scripts/attr_capture.py run oldloop (in progress). Original, copy, prerequisites and full chain plus canonical anonymous variants, preserving ABI, calls and declaration groups. Saved oldloop-build.csv and *.trace.
+
+Next — Distinguish the native effects from prerequisite changes, then dispatch paired replays with fixed label conventions.
+
+### 2026-12-15 16:24:19 · direct · Strict Apple loop-pass controls on MSC
+Reopen and extract the 49 PSOs in oldloop-native-all.csv. Compare each chain both before and after anonymization. python3 direct/scripts/attr_transfer.py run started with the existing PR58 scoped and PR68/71 tools.
+
+Next — Pair unoptimized MatMul, shader-readable MatMul, baseline and two-slot HairOnly, plus direct label and repeated loop controls. Reuse intact RT runners for cross-source timing.
+
+### 2026-12-15 16:26:08 · direct · LSR transfer is negative in the paired MSC lighting variant
+Read pair-{base,reduce,srv,hairclosed,votes}.csv written by attr_transfer.py while the same job runs the label and direct replication controls. Each arm verified against its PR58 or PR68/71 reference.
+
+Next — Complete the remaining running pairs then use attr_rt.py. In parallel isolate the extra 1,252 casts on byte GEPs and 784 duplicated i32 views in the unmatched direct compiler image.
+
+### 2026-12-15 16:26:56 · direct · Second order check and fixed-name dispatch
+attr_transfer.py completed all seven contrasts. Use python3 direct/scripts/attr_transfer.py audit to confirm library, tool and pair fingerprints in transfer.csv. Started python3 direct/scripts/attr_rt.py run on the 11 Resolve and four Gather profiles.
+
+Next — Finish the live RT panel and qualify the exceptional pointer-use edge before any further pointer conversion.
+
+### 2026-12-15 16:27:46 · direct · Full RT loop-pass crossover with group votes intact
+python3 direct/scripts/attr_rt.py run. Reused writer_rt for four serial Gather profiles and 11 intact Resolve cases under both dispatch orders. MSC compares Apple prerequisite-only with full loop reduction. Direct compares the two settings of -disable-lsr with late folding fixed. See loop-rt, rt.log and the original binary hash checks.
+
+Next — Test the typed pass against more intact Resolve inputs with the same CPU evidence, then revisit the signs on the optimized mask and prefix variants.
+
+### 2026-12-15 16:28:27 · direct · Controlled pointer retagging recovers the last no-pass main
+air/scripts/py direct/scripts/attr_views.py run and python3 direct/scripts/attr_capture.py run map. Change only AS1 pointers loaded from AS2 descriptor slots and insert i32* to i8* before each byte GEP, separately duplicating word-address casts. The first script refused an unrecognized direct use. Handle the four verified HairOnly atomics explicitly. Check view-stats.csv and map-native-all.csv.
+
+Next — Cross-check the four pointer combinations against both CPU references. Audit the combined 275-library experiment and mark the direct milestone before family testing.
+
+### 2026-12-15 16:29:31 · direct · Matched CPU and same-code tests for four pointer representations
+python3 direct/scripts/attr_view_rt.py run. Reuse the 6- and 8-sampler drivers for 11 cases. The four arms vary loaded type and cast reuse independently, holding the full opaque function constant. See views-rt/pairs.csv and per-case command samples.
+
+Next — Run bash direct/scripts/attr_audit.sh. Save findings in ATTRIBUTES.md. Move the typed loop-reduce test to the larger matched Resolve sample.
+
+### 2026-12-15 16:32:24 · direct · AIR writer isolation milestone before the wider transfer test
+Read ATTRIBUTES.md. bash direct/scripts/attr_audit.sh checked the retained set and python3 direct/scripts/attr_summary.py audit independently confirmed every transition. Both are now invoked by the audit script. No broken local links. Python source, Bash syntax and git diff --check passed.
+
+Next — Switch to AIR. Reuse prefix_device, nested_replay and prior host proofs for 20 Resolve inputs × stock/optimized MSC. Retain unoptimized copies and compare the isolated Apple LSR pass after identical prerequisites.
