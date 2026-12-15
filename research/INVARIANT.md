@@ -30,3 +30,5 @@ The [LLVM invariant.load rule](https://llvm.org/docs/LangRef.html#invariant-load
 All eight panels improve for the long cases. The two-read case at scale is close to flat. These are deliberately repeated immutable reads on synthetic inputs. The experiment does not by itself show an opportunity in WinMac.
 
 Run `bash air/scripts/table_audit.sh` after `bash agx/scripts/base_audit.sh`. Use `run` on fresh output to build the hosts, create the programs and retime. The saved [audit log](air/raw/table/audit.log) and [runner](air/scripts/table_clock.py) cover archived code, timing order, correctness reports and retained outputs.
+
+**Transfer result.** The [full scan](CORPUS.md) finds no device-stored pointer in the 770 emitted MSC libraries. The 44-program native ablation does not support applying this transformation to WinMac.

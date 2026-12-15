@@ -5344,3 +5344,83 @@ Next — Document bounded result and measure prevalence of barrier-crossing poin
 Read RESOURCE-BASE.md and INVARIANT.md. The paired audits complete with the saved artifacts. 61 blind predictions, 169 donor controls and four arms of ordered repeated loads.
 
 Next — Inventory real MSC outputs and barriers. Only consider invariant loads on provably stable fields.
+
+### 2026-12-15 19:03:18 · air · Full reference DXIL cohort rebuilt
+Run cargo build --locked --offline --release -p winmac-shader --example vote_emit in msc/artifacts/vote then python3 air/scripts/corpus_make.py run and python3 air/scripts/corpus_convert.py run build. Bare vote_emit with all STUDY variables removed. Exact DXIL SHA256 selects reuse in plan.csv.
+
+Next — Inspect conversion log and type-preserving disassembly. Scan all pointer loads and barrier separations.
+
+### 2026-12-15 19:04:54 · air · MSC conversion and direct pointer census
+python3 air/scripts/corpus_convert.py run convert and python3 air/scripts/corpus_scan.py run control direct. Driver configuration Apple10 flags 0x696 for all 550 fresh conversions. Reuse plan includes 129 exact RT matches with exceptions 776d and 8bbc. Scan compares typed operands by SSA identity and local expression shape.
+
+Next — Finish typed verification and full MSC scan. Investigate the two Gather profile differences and scalar or indirect alternatives.
+
+### 2026-12-15 19:05:35 · air · Census rejects AS1 table reload as a broad WinMac target
+air/scripts/py air/scripts/corpus_text.py run and python3 air/scripts/corpus_scan.py run msc. Verify LLVM 14 in per-module contexts, compare raw and normalized local address expressions. All 770 modules disassembled, 549251 loads and 9020 barriers across 166 modules.
+
+Next — Measure the fate of structurally repeated AS2 accesses in real MSC code. Focus on HairOnly, programs with a barrier and both Gather profiles.
+
+### 2026-12-15 19:07:02 · air · EarlyCSE recovers the same AIR load counts with or without a promise
+python3 air/scripts/corpus_roots.py run prepare pilot. Derive fields only by direct casts and address arithmetic from read-only indirect-buffer metadata. Skip loads through unknown pointers. Seven real MSC libraries, identity, annotated and four Apple pass variants. CPU verification first.
+
+Next — Compare native archives independently of IR and expand the control to the remaining 37 inputs.
+
+### 2026-12-15 19:07:33 · air · Two large programs gain a further three AIR pointer CSEs
+python3 air/scripts/corpus_roots.py run others. Compare EarlyCSE with MemorySSA on the other 37 programs with and without the AS2 flags. Hold the DXIL, ABI and synchronization constant.
+
+Next — Check strict archives and identify the six fields. Inspect provenance and available bindings before dispatch.
+
+### 2026-12-15 19:09:03 · air · Apple MemorySSA budget explains the six extra handles
+python3 air/scripts/corpus_cap.py run. Sweep -earlycse-mssa-optimization-cap=0,1,128,500,65536 with no new assumptions. Match functions after stripping just the added invariant annotation. See correlated.csv and caps.csv.
+
+Next — Capture the cap-only controls, compare with ordinary CSE and flags. Check distinct native results on safe replay layouts.
+
+### 2026-12-15 19:10:25 · air · Cap sensitivity disappears on Gather and both Resolve paths
+python3 air/scripts/corpus_budget.py run pilot build. Reuse existing Apple EarlyCSE archives where possible. Six source libraries, no invariant annotations, caps 0, 500 and 65536.
+
+Next — Reuse identical libraries for native comparisons. Test whether the 304-load Resolve reduction matters at 256 groups, with two orders on existing active and inactive inputs.
+
+### 2026-12-15 19:11:27 · air · 197 strict Metal pipelines reject the proposed table edit
+python3 air/scripts/corpus_native.py run pilot others and python3 air/scripts/corpus_review.py run. Compare main, prefix, metadata and relocations for all 44 original, flagged, CSE and flagged+CSE cases with identity and GVN controls on seven.
+
+Next — Check unannotated cap controls and replay physically changed code. Stop working on invariant annotations for this ABI.
+
+### 2026-12-15 19:12:20 · air · Native cap controls and four-library Resolve replay
+python3 air/scripts/corpus_budget.py run pilot native and python3 air/scripts/corpus_device.py run pilot lit.fade.4 lit-uneven late-uneven. Exact digest reuse for identical files. Resolve trials reuse the prefix host, strict library archives, 1 and 256 groups, forward and reversed rotating four-arm panels.
+
+Next — Check the other 19 admitted Resolve programs with only the single unannotated 500-pass treatment, avoiding duplicate cap work.
+
+### 2026-12-15 19:13:10 · air · Matched structural reduction across 19 more Resolve pairs
+python3 air/scripts/corpus_budget.py run panel build. Only the original and ordinary EarlyCSE with MemorySSA at 500. Reuse stock and guarded prefix libraries and preserve their bytecode digests.
+
+Next — Strict PSO and device test via corpus_budget.py run panel native and corpus_device.py run panel lit.fade.4 lit-uneven late-uneven. Analyze interaction and identify outliers.
+
+### 2026-12-15 19:14:40 · air · Zero unchanged mains among 38 additional Resolve controls
+python3 air/scripts/corpus_budget.py run panel native. Use the exact archived stock and prefix inputs for all comparisons, compile just one new treatment for each. See air/raw/corpus/budget/panel-native.csv.
+
+Next — Device replay is in progress in session 97896. Inspect the paired results, review corpus_transfer.py run and audit. Continue with the next independent question.
+
+### 2026-12-15 19:16:32 · air · Resolve transfer does not support ordinary MemorySSA cleanup
+python3 air/scripts/corpus_device.py run panel lit.fade.4 lit-uneven late-uneven then python3 air/scripts/corpus_transfer.py run. A summary string-to-int issue was fixed before reporting. Retain 120 paired program/profile rows with both orders and all timing intervals.
+
+Next — Join prior non-MemorySSA controls by exact library and compare load sites. Audit, save and switch directions.
+
+### 2026-12-15 19:17:15 · air · Bitcode and typed text give equal IR with different files
+python3 air/scripts/corpus_crossover.py run. Use previous rtcv non-MemorySSA EarlyCSE archives from the same 20 SHA-checked MSC inputs. Swap input forms between native bitcode and LLVM 14 text. Corrected lookup to use the actual rt/archive source path.
+
+Next — Check native equivalence and container details of the 40 crossovers before attributing the change to the pass.
+
+### 2026-12-15 19:18:49 · air · Text use order changes bitcode size but no tested native text
+python3 air/scripts/corpus_crossnative.py run and python3 air/scripts/corpus_uselist.py run. Compare strict archives at fixed pass for both input forms, sum llvm-bcanalyzer block sizes, toggle -preserve-bc-uselistorder on 8c99.
+
+Next — Run the complete saved-evidence audit, finish CORPUS.md and commit. Next direction will investigate a serialized library and native archive priority using own synthetic kernels.
+
+### 2026-12-15 19:19:38 · air · Matched compute study saved and converter research refreshed
+See CORPUS.md. gh api repos/sahib453/WinMac/pulls sorted by updated, and individual public /pulls/91, 209, 210 and 210/files summaries at replay/raw/pr-*-1913.json and pr-refresh-1913.tsv. Built a complete audit at air/scripts/corpus_audit.sh.
+
+Next — After the corpus audit, test library versus archive priority on the earlier reduced ballot family. Use fresh standalone processes and distinguish native from embedded AIR without any game artifacts.
+
+### 2026-12-15 19:20:13 · air · Complete descriptor and pass audit verified
+bash air/scripts/corpus_audit.sh > air/raw/corpus/audit.log. All original data and fresh results rechecked. CORPUS.md and the index link the evidence.
+
+Next — Switch to agx. Test archive-as-library semantics from PR 210 against the existing rsum, rmin and rmax donors and isolate external sampler relocations.

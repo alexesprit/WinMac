@@ -2137,3 +2137,35 @@
 - **agx · Sparse slot model stops at real nested reads** Verified zero direct formula matches in the measured regions. Masked candidate values 140,132,160,136 occur in 88,60,30,20 spans. No mapping from this alone to the actual heap indices. Field 4 plus the type 3 offset works in the controlled cohort.
 
 - **air · Reproduction scripts and bounded conclusions saved** Verified the short pointer controls, negative transfer to nested slots and exact scope of the preliminary synthetic latency improvement. No runtime edits.
+
+- **air · Full reference DXIL cohort rebuilt** Verified 770 local inputs including the 744 touched, 764 distinct wrapped DXIL streams. Reuse 216 previous outputs and four repeated DXIL inputs. HairOnly, NoHair and MatMul exactly match the replay references. Two hot RT inputs differ from the earlier study profile. Converting 550 with PR58.
+
+- **air · MSC conversion and direct pointer census** Verified 770 libraries, 764 distinct bitcode hashes. All 124 known device pointer reloads were detected. Among 131 direct RT kernels all 21847 pointer loads use constant storage, no barriers. 61 same-block structural repeats in 18 modules have no intervening barrier.
+
+- **air · Census rejects AS1 table reload as a broad WinMac target** Verified zero AS1 pointer loads. All 63490 pointer loads are from AS2. No repeated exact SSA operand on eligible AS1/2 loads within a block or separated in print order by a barrier. Structural matches give 6 same-block AS2 pointer and 49 AS2 scalar repetitions across a barrier, zero same-block AS1 crossings. 9529 AS1 pairs across blocks are not dominance proofs. The two differing Gather programs use mode 127 in hot.rs.
+
+- **air · EarlyCSE recovers the same AIR load counts with or without a promise** Verified 3646 safe-to-identify fields and 101 skipped in 44 selected libraries. EarlyCSE MemSSA gets 175→89 and 33→15 constant loads in the two targeted inputs, and 101→58 in HairOnly. Extra invariance saves zero loads over plain CSE or GVN in all seven. No live heap assumption.
+
+- **air · Two large programs gain a further three AIR pointer CSEs** Verified two exceptions 20b78ee12ecdb57d and f133e35efed2a48a fall from 66 to 63 constant loads each. All other pairs have equal counts. A changed AIR count has no speed interpretation.
+
+- **air · Apple MemorySSA budget explains the six extra handles** Verified both large cases reproduce default behavior at 500 and annotated bodies at 65536. The removed handles are 2D texture pointer reads with exactly one barrier and four consumers added to the earlier 15. All six can be eliminated without requiring any new alias contract.
+
+- **air · Cap sensitivity disappears on Gather and both Resolve paths** Verified all caps produce identical library SHA256 for 8c99 stock and prefix as well as 776d reference mode 0. HairOnly default and raised match. Two large programs remain distinct at all three caps. Only baseline vs one CSE treatment is relevant to Resolve replay.
+
+- **air · 197 strict Metal pipelines reject the proposed table edit** Verified 44/44 annotations alone have identical sections. 44/44 flagged EarlyCSE results match ordinary EarlyCSE, even the six extra handle folds. Plain EarlyCSE removed 2332 AIR loads, 1749 in 40 cases with all four sections unchanged. Four mains changed, including 8c99. GVN changed six of seven.
+
+- **air · Native cap controls and four-library Resolve replay** Verified cap-only arms are unchanged on 20b7, f133, HairOnly and 776d. Resolve changes both arms, all 36 reference entries exact. Preliminary median changes stock −2.02/−2.20/−1.56% and prefix +0.24/+0.58/+0.41%. No hint of additive gains.
+
+- **air · Matched structural reduction across 19 more Resolve pairs** Verified 5101 loads removed in each of the two additional 19-program panels. Each loses 1997 AS1 and 3104 AS2 loads. All static effect and barrier comparisons passed.
+
+- **air · Zero unchanged mains among 38 additional Resolve controls** Verified 38 larger mains, from +914 to +3256 bytes in stock and +608 to +4370 bytes in prefix. Median F14 change zero in both, prefix lengths unchanged. These counts cannot predict performance.
+
+- **air · Resolve transfer does not support ordinary MemorySSA cleanup** Verified 720 result entries at 1 and 256 groups. Totals per arm 5405 fewer AIR loads and all 20 mains larger. Preliminary active input +0.11% stock and +0.14% prefix median, only 8/20 improve both orders per arm. The uneven cases have high order variance. Single 8c99 benefit fails to transfer.
+
+- **air · Bitcode and typed text give equal IR with different files** Verified all 40 Apple-rendered texts agree within pass across the two input routes. All 40 files nevertheless differ. Simple EarlyCSE retains the original main in 20/20. MemorySSA removes another 1920 device and 865 constant reads across the same programs.
+
+- **air · Text use order changes bitcode size but no tested native text** Verified all 40 crossovers match main, prefix, metadata, relocations and complete text. Whole object differs in all 40. Only use-order and metadata-kind block sizes differ, with text route median +21642 and +21540 bytes for simple and MemorySSA. Explicitly disabling order removes block 18 without affecting printed IR.
+
+- **air · Matched compute study saved and converter research refreshed** Source review. [PR 209](https://github.com/sahib453/WinMac/pull/209) changes post effects by choice. [PR 91](https://github.com/sahib453/WinMac/pull/91) prewarms translations. [PR 210](https://github.com/sahib453/WinMac/pull/210) feeds a serialized archive to the library loader for FSR Lite. No overlap with the constant table tests. No upstream action.
+
+- **air · Complete descriptor and pass audit verified** Verified saved outputs, hashes, 770 typed modules, 44-program controls, 720 replay entries, 40 crossovers and the order toggle. No deployment recommendation.

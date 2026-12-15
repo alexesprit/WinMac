@@ -1872,3 +1872,7 @@ After that audit and the completed 20-program loop panel, run `bash air/scripts/
 ### Sparse buffers and immutable table loads
 
 From `research/` after the memory, bank and expansion studies, use `bash agx/scripts/base_audit.sh` and `bash air/scripts/table_audit.sh` in sequence. Append `run` to each command on a fresh tree with device access. The first command records predictions before emitting the held-out libraries. [Resource layout](RESOURCE-BASE.md) · [Table timings](INVARIANT.md).
+
+## Full compute census and unannotated EarlyCSE
+
+`bash air/scripts/corpus_audit.sh` checks the complete [matched study](CORPUS.md), including 770 input manifests, 197 strict comparisons, controls and 720 Resolve results. See [prerequisites](CORPUS.md#reproduce) before using `run`. The small saved-evidence joins are `python3 air/scripts/corpus_review.py audit` and `python3 air/scripts/corpus_transfer.py audit`.
