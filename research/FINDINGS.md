@@ -621,3 +621,39 @@
 - **msc · Branch reuse and neutral native result** Verified 36/36 branch arrays (2,048 groups) exact, private-only compiled identically to off. Preliminary branch 265.69→238.06 µs despite larger main. Single identical main removed an already unused ballot(true) in AIR. Of 142 fewer AIR ballots, 141 had SSA users.
 
 - **msc · Vote reuse milestone** Verified all seven single-edge hazards rejected while retaining 14 unaffected sites each. The two independent MSC and direct experiments, synthetic correctness and archive review are saved.
+
+- **direct · Direct RT graph cut and comparison** Verified first six graphs, three per family, have identical root bytes and dx.op multisets to the previous DXIL. Each has eight inline dwords and the formats SRV, six to nine static sampler records. Compute sizes 8×4×1 and 32×1×1.
+
+- **direct · All 131 RT graphs match their stage references** Verified 131/131 roots byte-identical to hot DXIL source layouts and operation multisets identical across all 131. All have 32-byte inline constants, SRV255 space 1 and a variable sampler table. Compile-only constraints remain.
+
+- **direct · RT operation and ABI inventory** Source and static inspection. 112 Resolve graphs use a separate dynamic sampler heap and 124 mark some resource selections nonuniform. 69 have implicit 2D samples and two have implicit 3D. MSC maps 1D sampling to 2D at y=0.5 and includes quad shuffles on implicit samples. Explicit zero-LOD handling alone is insufficient.
+
+- **direct · Image selector, first RT attempt** Verified LLVM and packaged first Gather. Resolve failed before emission at a structured buffer read with a register-valued byte field. The lighting selector accepts only constant fields. Inventory now resolves forward references to metadata constants.
+
+- **direct · Dynamic Resolve addresses and full graph packaging** Verified LLVM modules for six distinct programs including dynamic 3D gradients, atomic minimum and raw/structured dimensions. Four dynamic offset families. One combines the element index times 20 with a masked induction variable bounded by input data. Alignment is proven for accepted fields. In-bounds addressing requires valid runtime data and no overflow.
+
+- **direct · Six strict RT pipelines** Verified strict archive reload on both Gather and four Resolve programs with 32-wide execution, no static shared bytes. Complete AIR signature sets agree per program, 27–48 signatures each. No execution yet.
+
+- **direct · All 131 full RT AIR modules built** Verified all 131 LLVM verifications and library builds. Zero signature additions, omissions or type differences relative to the retained MSC AIR. This equality does not establish operand semantics or equivalent execution.
+
+- **direct · 131 live RT graphs reach strict device pipelines** Verified 124 Resolve and seven Gather full programs, each successfully reloaded with MTLBinaryArchive miss failure enabled. All width 32 with zero static threadgroup memory. No full program dispatch and no GPU speed claims.
+
+- **direct · Paired binding fixture source** Verified synthetic DXIL and directly constructed AIR available. No timings or semantic claims yet. Raw UAV output enabled for this fixture only. The complete RT corpus uses typed UAVs.
+
+- **direct · Complete RT archive and binding controls** Verified matching sample, gather, texture read/write, atomic and SIMD counts across all 131. Direct Resolve uses 16,574 vs 22,375 convert calls. Mains smaller for 121 of 124 Resolve, four of seven Gather larger. All 44,020 candidate direct branches in range. No performance inference.
+
+- **direct · First paired fixture launch blocked in host** Negative. Output volume requested depth 32 with default 2D type. Changed only the synthetic host descriptor to 3D as required and rebuilt.
+
+- **direct · Binding fixture exposes quad-order discrepancy** Verified 768/1,024 lane IDs and 576 firstbit values per case differ for 8×4 with implicit derivatives. Other fields and atomic, typed and 3D results agree across three cases. The MSC layout places physical lanes in 2×2 logical quads. Initial direct selection was linear. All retained implicit programs are 32×1. No retained 8×4 uses dx.op.sample.
+
+- **direct · Quad mapping confirmed in binding probe** Verified corrected mapping gives zero main-word mismatches for two control programs × three sampler cases vs MSC. Row ordering changed 768 2D and 512 3D samples on an unclamped vertical gradient. Input clamp cut this to 256 each. No retained program enters 8×4 implicit rule.
+
+- **direct · Independent binding oracle and interpolation** Verified all fields on 24 runs after modeling positive half-texture interpolation with ties away, including precise prediction of negative layout differences. Unrounded CPU mismatched 640 implicit samples per linear run. Examples 640.75→641, 896.625→896.5, 897.25→897.5. No such differences for nearest.
+
+- **direct · Quad scope controls** Verified all 12 new runs exact, including reported physical lane, numeric probe values, sample levels and guards. The 32×1 implicit and 8×4 explicit-only cases both require row order on this device with this toolchain.
+
+- **direct · Four paths agree on all RT binding controls** Verified all 48 outputs × 41,984 words agree with the independent CPU model and MSC plus guards. Native sizes are retained. These single-dispatch validations are too short for speed evidence. The probes use hand-constructed WinMac SSA, not recovered RT program inputs.
+
+- **direct · Deterministic four-path controls** Verified identical SSA, layout and DXIL on re-emission for four programs. All four cleanup variants have identical native main hashes to the corresponding MSC program. Single-run costs are retained as diagnostics only.
+
+- **direct · Full RT backend and quad probe milestone** Verified material saved for all 131 strict pipeline reloads and 84 controlled runs. Direct selection remains experimental.

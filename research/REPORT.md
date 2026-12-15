@@ -6,6 +6,8 @@
 
 **Evidence labels.** Verified means an executed test or artifact check. Source identifies a code path by inspection. Preliminary means short paired measurements on this device. Hypothesis means a mechanism, generalization or proposal that still needs a test. All times below are **median GPU microseconds**. No game execution or FPS estimate. The post-link bytes of arbitrary game pipelines remain unknown.
 
+**Resolve and Gather.** [Direct AIR selection](RT-SSA.md) reached strict pipeline reload on all 131 retained programs without writing DXIL. Four-path probes caught and corrected a 2D quad ordering error. These probes have synthetic data. The full shaders still lack execution inputs.
+
 **Lighting extension.** [Direct selection on the retained lighting programs](LIGHT-AIR.md) passed 45 paired replay comparisons. HairOnly full coverage with two-slot voting measured about 568 vs 581–584 µs via MSC. Cleanup alone slowed MSC in this test. The magnitude and mechanism are less compelling than the Wave64 optimization.
 
 **Direct backend.** [Three complete retained MatMul programs](SSA-AIR.md) now run from symbolic WinMac lowering directly to AIR. With identical source passes the aggregate timing difference from MSC changes sign across run orders. Concrete view and single-owner information is more useful. A guarded specialization reached 16.42 ms vs 21.58 for cleaned direct and 17.58 for Metal on the weighted synthetic profile. See the separate report for guard costs omitted, fallback tests and limits of this finite proof.

@@ -1,0 +1,32 @@
+# Full Resolve and Gather compilation from WinMac SSA
+
+[Graph exporter](direct/scripts/rt_graph.py) · [Selector](direct/scripts/rt_air.py) · [Stages](direct/raw/rt/stages.csv) · [Device probes](direct/src/rt_fixture.rs) · [Commands](REPRODUCE.md#full-rt-graphs-and-binding-tests)
+
+**Verified scope.** For seven CS_Gather_Classified and 124 CS_RaytracingResolve containers, WinMac's late symbolic graph can go directly to a Metal library and strict M5 Pro pipeline without serializing DXIL or running MSC. Retain DXIL/MSC as the reference. The complete programs have **not** been dispatched. Input textures, buffer contents, resource bounds, sampler states and launch parameters are missing. A separate test of the binding model is executable.
+
+## Where to split
+
+**Source.** This extends the [lighting](LIGHT-AIR.md) and [matrix](SSA-AIR.md) experiments. [The new adapter](direct/scripts/rt_graph.py) keeps the original [hot options](direct/src/bin/hot.rs), moves the existing split after WinMac cleanup and adds constant arrays. It uses the same Module plan, compute StageBinding and [root generation](../crates/winmac-gpu/src/pipeline/layout.rs). A tripwire forbids the DXIL writer. The graph still uses DX-specific operation semantics, WinMac's lane analysis, resource choices and dispatch assumptions. The selector reads only the graph and the host layout. Separate audit tools open the other path's DXIL, AIR and archives.
+
+**Verified.** [All 131 graphs](direct/raw/rt/graphs.csv) match their reference's serialized root bytes and dx.op call multisets. The 32-byte inline constants are followed by the formats SRV at byte 32, and an address at byte 40 when using static samplers. Bind resource heap 0, dynamic sampler heap 1 and root 2. The sampler table index and heap index are distinct. A descriptor spans 24 bytes. Read a buffer address or sampler at +0 and a texture ID at +8. The low word at +16 gives the byte count for the buffer dimension tests and a minimum LOD bit pattern for implicit image samples. Only the annotated kinds with tested signatures are admitted. Structured fields may be computed. The address code proves alignment for the observed dynamic forms but relies on valid backing allocations and no overflow.
+
+**Verified.** 112 Resolve graphs use sampler heap calls, and 124 contain nonuniform resource handles. The [operation survey](direct/raw/rt/ops.csv) also exposed cube directions, 1D textures represented by 2D views, integer texture buffers, unsigned atomic minimum, texture dimensions, dynamic levels and implicit samples. The latter use quad neighbors and gradients. An explicit-only lighting implementation would not cover these operations.
+
+## Compilation does not establish performance
+
+**Verified.** All 131 direct modules verified with LLVM before and after cleanup. Their Apple intrinsic declarations and types match the corresponding MSC sets. Every [pipeline](direct/raw/rt/archive.csv) reopened with archive miss failure enabled and the same required dimensions. All reported width 32 and zero static shared bytes. Pairs agreed in sample, gather, read, write, atomic, quad-shuffle and SIMD call counts. Some arithmetic and loads differ. Counts below are totals over distinct programs, without frequency weighting.
+
+| Family | MSC bytes | Direct bytes | Direct mains smaller | AIR convert calls, MSC → direct | Sampler loads, MSC → direct |
+|---|---:|---:|---:|---:|---:|
+| Gather | 311,320 | 313,248 | 3/7 | 48 → 48 | 52 → 186 |
+| Resolve | 21,915,852 | 21,394,268 | 121/124 | 22,375 → 16,574 | 1,212 → 4,044 |
+
+**Verified with limits.** All 44,020 direct displacement candidates were in range under the [validated field rules](BRANCHES.md). This does not give a complete CFG. Median paired native size was 1.010× for Gather and 0.975× for Resolve. No timing can be inferred. The [prior traffic test](LIGHT-AIR.md) also cautions against predicting latency from sampler counts.
+
+## Binding controls and the quad counterexample
+
+**Verified.** [Four fixtures](direct/src/rt_fixture.rs) use the real WinMac Module builder with synthetic operations. The CPU model, a separate [handwritten MSL kernel](direct/src/rt_reference.metal), original WinMac DXIL through MSC, cleaned MSC AIR and direct selection agree. The 48 four-way runs comprise four programs × three sampler profiles × four GPU paths. Each compared 41,984 output words plus guards. [The host](direct/src/rt_host.m) and [checker](direct/scripts/rt_oracle.py) check 32 main words per lane, an integer texture buffer, 3D texture and atomic minima. Cases include a per-lane resource index, 2D and 3D gradients, clamped LOD, X-positive cube face, gather component order, a static sampler, two dynamic samplers and structured reads. The tests deliberately use affine texels, exact powers of two and a positive, bounded half texture grid. The unrounded CPU model differed at 640 interpolated words per linear dispatch in the first probe. The [earlier measured half rounding](GATHER.md) predicts all words including ties. The probe is a correctness test. Single short command-buffer durations have no comparative weight.
+
+**Negative and corrected.** The initial direct backend treated the local linear index as the DXIL index. In an 8 × 4 group with implicit derivatives this changed **768 of 1,024 lane IDs** and 576 FirstbitHi values. A second test varying only logical y also changed 768 2D and 512 3D sample values with no LOD clamp. In the MSC AIR the logical x,y were explicitly rebuilt from physical quads. For physical lane p in this one wave, x is 2 × ((p / 4) mod 4) + p mod 2 and y is 2 × (p / 16) + ((p / 2) mod 2) using integer division. This follows the 2D neighboring-lane rule in the [Shader Model 6.6 derivative specification](https://microsoft.github.io/DirectX-Specs/d3d/HLSL_SM_6_6_Derivatives.html). The exact inter-quad order is an observation on this implementation.
+
+**Verified.** Rebuilding the logical index while preserving physical SIMD and quad IDs restored every field. The [linear negative](direct/raw/rtbind2-audit.csv) is kept. [32 × 1 with implicit sampling](direct/raw/rtline-four-audit.csv) and [8 × 4 explicit-only](direct/raw/rtlevel-four-audit.csv) used row order. The 8 × 4 derivative case affects none of the retained 131 graphs. The correct selection is deliberately restricted to the observed geometries. All four cleaned MSC archives matched the unmodified mains exactly. Probe DXIL, SSA and layout reproduced byte for byte from the committed harness.

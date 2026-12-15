@@ -1554,3 +1554,93 @@ Next — Save reproducible votes report and audits. Explore coverage for larger 
 VOTES.md and REPRODUCE.md include commands, comparisons, controls, limitations and local raw links. Rechecked all four synthetic cases and perturbations to the direct matcher.
 
 Next — Switch to direct RT selection. Trace representative full Resolve and Gather graph support before deciding between PSO-only coverage and a smaller validated extension.
+
+### 2026-12-15 04:49:35 · direct · Direct RT graph cut and comparison
+python3 direct/scripts/rt_graph.py install first review uses private graph split after ordinary cleanup, explicit constant-array records and retained hot_options(0 or 127). DXIL writer remains guarded. Exact root serialization and call inventory compared against rt/raw/series.csv targets.
+
+Next — Export remaining profiles and enumerate call shapes. Add static root checks and typed selection for missing operations.
+
+### 2026-12-15 04:50:15 · direct · All 131 RT graphs match their stage references
+python3 direct/scripts/rt_graph.py all review. direct/raw/rt/graphs.csv and direct/artifacts/rt/*.ssa, *.root and *.layout. Captured full layout, including embedded data arrays.
+
+Next — Measure operation coverage and verify how MSC handles dimensional resources and quad gradients.
+
+### 2026-12-15 04:51:15 · direct · RT operation and ABI inventory
+python3 direct/scripts/rt_inventory.py writes direct/raw/rt/ops.csv. Inspect matching MSC signatures from rt/artifacts and series. Sampled control points for sampler heap, implicit gradients, 1D views, atomics and texture read-after-write.
+
+Next — Implement ABI-specific selection in an isolated backend. Model buffer dimension, sparse channels and gradients, then compare signatures at PSO creation.
+
+### 2026-12-15 04:53:44 · direct · Image selector, first RT attempt
+air/scripts/py direct/scripts/rt_air.py 776d835da5ffa646 9a6eb0b35e956927. Added root validation, sampler heap, dimensions, 2D gradients, RW and typed writes, cube and 3D selection and quad-index ABI.
+
+Next — Check range and alignment of dynamic field addresses, then validate strict PSOs.
+
+### 2026-12-15 04:54:38 · direct · Dynamic Resolve addresses and full graph packaging
+Direct RT selector now handles dynamic subrecord offsets on structured reads. Check alignment recursively over constant, multiply, and, add. Invoke air/scripts/py direct/scripts/rt_air.py with 9a6eb0b35e956927 87df99711607dd60 0ae69044bfd15035 d5131e7000dad14f 3a6594961b9247e7.
+
+Next — Load the six strict PSOs without dispatch and compare all call signatures with MSC.
+
+### 2026-12-15 04:55:50 · direct · Six strict RT pipelines
+msc/artifacts/archive-panel on the first six rt.metallib files grouped by 8 4 1 and 32 1 1. Logs first-gather.pso and first-resolve.pso. Compare all @air function declarations with the MSC-typed artifacts.
+
+Next — Scale to all 131 compile targets, capture shares and control-flow fields. Add executable fixtures for the new ABI.
+
+### 2026-12-15 04:56:41 · direct · All 131 full RT AIR modules built
+air/scripts/py direct/scripts/rt_batch.py build review generates verified typed modules, LLVM cleanup, final text, bitcode-backed libraries and SHA records. direct/raw/rt/build.csv compares exact sets of AIR function signatures.
+
+Next — Load and archive every PSO with the original geometry. Build independent tests for these bindings, gradients, dimensions and texture operations.
+
+### 2026-12-15 04:58:45 · direct · 131 live RT graphs reach strict device pipelines
+python3 direct/scripts/rt_batch.py archive review. Reused six existing strict captures then loaded remaining 125 through the same descriptor. Archive SHA, library SHA, geometry, width and static bytes in direct/raw/rt/archive.csv, per-program logs there.
+
+Next — Check native branch displacement candidates and call-count changes. Compare controlled bindings and sample behavior from a shared WinMac module.
+
+### 2026-12-15 04:59:21 · direct · Paired binding fixture source
+python3 direct/scripts/rt_fixture.py build then air/scripts/py direct/scripts/rt_air.py rtcase. Same 166-live-instruction graph through Shader::finish, DXIL and symbolic output. Initial converter adapter used parents[2] from a deeper directory and missed the input, now corrected.
+
+Next — Convert and execute against a controlled mip chain with dynamic and static samplers, structured buffers, remote stores, dimensions and guards.
+
+### 2026-12-15 05:00:59 · direct · Complete RT archive and binding controls
+python3 direct/scripts/rt_compare.py audit checks source, root, library and archive hashes and signature sets, then counts calls and displacement anchors. rt_fixture.py convert via existing PR converter produced the paired synthetic library.
+
+Next — Execute binding controls, then isolate the differing conversion calls and test only credible mechanisms.
+
+### 2026-12-15 05:01:19 · direct · First paired fixture launch blocked in host
+xcrun clang -O2 -fobjc-arc -framework Foundation -framework Metal direct/src/rt_host.m -o direct/artifacts/rt/host. First run direct/raw/rtbind failed Metal validation in the descriptor before dispatch.
+
+Next — Rerun to a new directory, verify all writes and guard words.
+
+### 2026-12-15 05:02:35 · direct · Binding fixture exposes quad-order discrepancy
+direct/artifacts/rt/host direct/artifacts/rt direct/raw/rtbind1 rtcase rtcase-rt. Inspect reported lane IDs + FirstbitHi per logical thread and the address arithmetic in rtcase-typed.original.ll. See Microsoft Shader Model 6.6 compute derivatives spec.
+
+Next — Build a y-gradient test to observe the effect on sampling. Exercise original and adjusted mappings against MSC and independent predictions.
+
+### 2026-12-15 05:03:50 · direct · Quad mapping confirmed in binding probe
+python3 direct/scripts/rt_fixture.py --vertical build convert. air/scripts/py direct/scripts/rt_quad.py preserves original linear negative plus fixed. Run host to direct/raw/rtbind2 with rtcase rtcase-rt rtcase-fixed rtquad rtquad-rt rtquad-fixed.
+
+Next — Independently verify CPU values and guards, add a true 32×1 derivative test and an 8×4 explicit-only negative.
+
+### 2026-12-15 05:04:25 · direct · Independent binding oracle and interpolation
+python3 direct/scripts/rt_oracle.py. CPU computes coordinates, mips, 32 exports, three side outputs, clamps, active lane IDs and guards. First unrounded prediction retained in direct/raw/rt/rtbind1-unrounded.csv.
+
+Next — Add 32×1 implicit and 8×4 explicit controls to isolate the rule, then compare B and MSL on the fixture.
+
+### 2026-12-15 05:05:27 · direct · Quad scope controls
+rt_fixture.py --line and --explicit build convert, rt_air.py rtline rtlevel, rt_host and rt_oracle. Raw data rtline1/ and rtlevel1/.
+
+Next — Compare all four paths on all four geometries and sampling modes. Then isolate recurring Resolve conversion differences.
+
+### 2026-12-15 05:06:44 · direct · Four paths agree on all RT binding controls
+python3 direct/scripts/rt_four.py build run check. Compare one WinMac graph through MSC, cleaned MSC after instcombine/simplifycfg/GVN/DCE, direct AIR and handwritten MSL with analytical gradients. Filtered mip chains, array gauges, nonuniform descriptors, linear and nearest, static and dynamic tables, atomics and typed writes.
+
+Next — Verify probe re-emission determinism and archive hashes, document then investigate redundant Resolve conversions.
+
+### 2026-12-15 05:07:46 · direct · Deterministic four-path controls
+rt_fixture.py verify for baseline, --line, --vertical, --explicit re-emits into fresh scratch. python3 direct/scripts/rt_four.py check compares the CRC-free SHA of main bodies between A and B.
+
+Next — Save RT-SSA.md and probe reproduction commands. Test the conversion inventory next.
+
+### 2026-12-15 05:08:09 · direct · Full RT backend and quad probe milestone
+RT-SSA.md and REPRODUCE.md include source boundary, compile-only qualification, failed probe, corrected layout, raw links and commands.
+
+Next — Switch to AIR. Identify causes of the 5,801-call widening difference. Test MSC-only cleanup, compare native bodies and assess where it can matter on hardware.

@@ -807,3 +807,45 @@ python3 msc/scripts/reuse_test.py --branch audit
 python3 msc/scripts/reuse_panel.py review
 python3 msc/scripts/reuse_dead.py
 ```
+
+## Full RT graphs and binding tests
+
+After the live-graph compiler, RT series, private converter and strict archive-panel setup above. Keep the Metal component tools on PATH. Run from this directory. The full program list has no dispatch step. Graph, build and archive tables resume missing hashes.
+
+```sh
+python3 direct/scripts/rt_graph.py install first all review
+python3 direct/scripts/rt_inventory.py
+air/scripts/py direct/scripts/rt_batch.py build review
+python3 direct/scripts/rt_batch.py archive review
+python3 direct/scripts/rt_compare.py audit
+```
+
+The following commands dispatch only the four synthetic fixtures. Existing paths in raw hold the recorded run. Use fresh destinations and corresponding checker labels when taking additional measurements.
+
+```sh
+for mode in baseline vertical line explicit
+do
+    if test "$mode" = baseline
+    then python3 direct/scripts/rt_fixture.py build convert verify
+    else python3 direct/scripts/rt_fixture.py "--$mode" build convert verify
+    fi
+done
+air/scripts/py direct/scripts/rt_quad.py
+air/scripts/py direct/scripts/rt_air.py rtline rtlevel
+python3 direct/scripts/rt_four.py build
+python3 direct/scripts/rt_four.py run check
+```
+
+The labels rtcase-rt and rtquad-rt retain the original incorrect linear mapping. The positive four-path test uses the fixed suffix for these programs. The initial host descriptor error is saved in direct/raw/rtbind/stderr.log. To reproduce the negative and discriminating controls on a clean run, after building the host, use the following.
+
+```sh
+a=direct/artifacts/rt
+mkdir direct/raw/rtbind1 direct/raw/rtbind2 direct/raw/rtline1 direct/raw/rtlevel1
+"$a/host" "$a" direct/raw/rtbind1 rtcase rtcase-rt >direct/raw/rtbind1/runs.csv
+"$a/host" "$a" direct/raw/rtbind2 rtcase rtcase-rt rtcase-fixed rtquad rtquad-rt rtquad-fixed >direct/raw/rtbind2/runs.csv
+"$a/host" "$a" direct/raw/rtline1 rtline rtline-rt >direct/raw/rtline1/runs.csv
+"$a/host" "$a" direct/raw/rtlevel1 rtlevel rtlevel-rt >direct/raw/rtlevel1/runs.csv
+python3 direct/scripts/rt_oracle.py
+```
+
+For offline review, use only rt_compare.py audit, rt_four.py check and rt_oracle.py. They require the retained local sidecars and regenerate the CSV summaries. [Interpretation](RT-SSA.md).
