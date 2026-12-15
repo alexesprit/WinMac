@@ -364,6 +364,11 @@ impl Metal {
     /// A compute pipeline from a DXIL container that carries its root
     /// signature.
     pub(crate) fn compute_pipeline(&self, dxil: &[u8]) -> Result<ComputePipeline, String> {
+        self.title_compute_pipeline(dxil, None)
+    }
+
+    /// The title identity allows a Direct AIR lookup. Internal helpers pass no identity.
+    pub(crate) fn title_compute_pipeline(&self, dxil: &[u8], hash: Option<&[u8; 32]>) -> Result<ComputePipeline, String> {
         let mut a = PipelineArgs {
             kind: cached_kind(),
             dxil: dxil.as_ptr() as u64,
@@ -373,6 +378,7 @@ impl Metal {
             threads: [0; 3],
             convert_us: 0,
             build_us: 0,
+            title_hash: hash.map_or(0, |hash| hash.as_ptr() as u64),
             err: [0; 256],
         };
         // SAFETY: the entry's struct; `dxil` outlives the call.

@@ -79,6 +79,7 @@ PROBE
 #define WINMAC_HAVE_MFX_FG 0
 #endif
 #import <objc/message.h>
+#import <objc/runtime.h>
 #import <QuartzCore/QuartzCore.h>
 #import <QuartzCore/CAMetalLayer.h>
 #include <CommonCrypto/CommonDigest.h>
@@ -101,7 +102,7 @@ typedef uint32_t NTSTATUS;
 typedef uint64_t u64;
 
 // Raised whenever an entry, an argument struct or a stream command changes.
-#define ABI 32
+#define ABI 33
 
 static id<MTLDevice> device;
 static id<MTLCommandQueue> queue;
@@ -3480,7 +3481,7 @@ static void on_big_stack(void (^body)(void))
 
 // 6: a compute pipeline from a DXIL container that carries its root
 // signature; `threads` is its thread-group size.
-struct pipeline_args { u64 kind, dxil, len, ok, handle, threads_x, threads_y, threads_z, convert_us, build_us; char err[256]; };
+struct pipeline_args { u64 kind, dxil, len, ok, handle, threads_x, threads_y, threads_z, convert_us, build_us, title_hash; char err[256]; };
 // The blit option that moves a combined depth-stencil texture's depth plane
 // to or from a buffer (Metal refuses such a blit without one); none for any
 // other texture (WINMAC_METAL_DEPTH_PLANE_COPY).
@@ -3551,6 +3552,7 @@ static void conc_drop(u64 handle)
 }
 
 #include "hair-exchange.h"
+#include "direct-air.h"
 
 static NTSTATUS make_pipeline(void *p)
 {
@@ -3585,7 +3587,14 @@ static NTSTATUS make_pipeline(void *p)
                 }
             }
         }
-        if (!pipeline && use_binary_archive()) {
+        NSString *air_shader = nil;
+        if (!pipeline && a->title_hash && air_mode())
+            pipeline = air_pipeline(device, (const void *)(uintptr_t)a->dxil, a->len,
+                                    (const unsigned char *)(uintptr_t)a->title_hash,
+                                    @[@(a->threads_x), @(a->threads_y), @(a->threads_z)], &air_shader);
+        if (air_shader) {
+            objc_setAssociatedObject(pipeline, &air_shader_key, air_shader, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        } else if (!pipeline && use_binary_archive()) {
             MTLComputePipelineDescriptor *cd = [MTLComputePipelineDescriptor new];
             cd.computeFunction = function;
                         pthread_rwlock_rdlock(&archive_lock);
@@ -3616,6 +3625,7 @@ static NTSTATUS make_pipeline(void *p)
             return 0;
         }
         a->handle = hand_out(pipeline);
+        if (air_shader) fprintf(stderr, "winmac_metal: direct-air selected shader=%s handle=0x%llx\n", air_shader.UTF8String, a->handle);
         const char *conc_list = getenv("WINMAC_METAL_CONCURRENT_PIPES");
         const char *shadow = a->len == 3860 && a->threads_x == 8 && a->threads_y == 8 &&
                              a->threads_z == 1 ? getenv("WINMAC_SHADOW_26") : NULL;
@@ -5797,6 +5807,9 @@ static NTSTATUS submit(void *p)
         id<MTLBuffer> rt_scratch = nil;
         u64 rt_scratch_used = 0;
         int rt_scratch_slot = -1;
+        NSMutableDictionary *workload = workload_on() ? [NSMutableDictionary new] : nil;
+        const BOOL air_enabled = air_mode() != nil;
+        u64 air_direct = 0, air_indirect = 0;
         u64 cur_cpipe = 0, cur_ch0 = 0, cur_ch1 = 0;
         int cur_ctlab = 0, cur_rtlab[4] = {0, 0, 0, 0};
         const bool reuse_args = bindings_enabled();
@@ -6206,6 +6219,9 @@ static NTSTATUS submit(void *p)
                     else for (u64 r = 0; r < records; r++)
                         [compute dispatchThreadgroupsWithIndirectBuffer:scratch indirectBufferOffset:off + 20 * r
                                                  threadsPerThreadgroup:MTLSizeMake(o[13], o[14], o[15])];
+                    workload_add(workload, o[8], 1, direct ? 1 : records);
+                    if (air_enabled && objc_getAssociatedObject(OBJ(o[8]), &air_shader_key))
+                        air_indirect += direct ? 1 : records;
                     compute_dirty = 1;
                     compute_wrote_since_enc = 1;
                     break;
@@ -6229,6 +6245,7 @@ static NTSTATUS submit(void *p)
                         last_info = info;
                         has_info = true;
                     }
+                    workload_add(workload, cur_rpipe, 3, records);
                     for (u64 r = 0; r < records; r++) {
                         u64 rec = off + 32 * r;
                         if (reuse_args && object_scratch) {
@@ -6243,6 +6260,7 @@ static NTSTATUS submit(void *p)
                     }
                     break;
                 }
+                workload_add(workload, cur_rpipe, 3, records);
                 for (u64 r = 0; r < records; r++) {
                     u64 rec = off + 20 * r;
                     if (o[0] == 0 || (o[0] == 1 && rect_expanded_next))
@@ -6318,6 +6336,8 @@ static NTSTATUS submit(void *p)
                         shadowProbe(vertical) &&
                         shadowEncode(commands, compute, OBJ(o[0]), OBJ(o[1]), vertical)) break;
                 }
+                workload_add(workload, o[0], 0, 1);
+                if (air_enabled && objc_getAssociatedObject(OBJ(o[0]), &air_shader_key)) air_direct++;
                 [compute dispatchThreadgroups:MTLSizeMake(o[5], o[6], o[7])
                         threadsPerThreadgroup:MTLSizeMake(o[8], o[9], o[10])];
                 break;
@@ -7164,6 +7184,7 @@ static NTSTATUS submit(void *p)
                 render_dirty = 1;
                 FP_COUNT(fp_rp);
                 FP_ADD(fp_rp, o[3]);
+                workload_add(workload, cur_rpipe, 2, 1);
                 [render drawPrimitives:(MTLPrimitiveType)o[0] vertexStart:o[1] vertexCount:o[2] instanceCount:o[3] baseInstance:o[4]];
                 break;
             case K_DRAW_INDEXED:
@@ -7171,6 +7192,7 @@ static NTSTATUS submit(void *p)
                 render_dirty = 1;
                 FP_COUNT(fp_rp);
                 FP_ADD(fp_rp, o[5]);
+                workload_add(workload, cur_rpipe, 2, 1);
                 [render drawIndexedPrimitives:(MTLPrimitiveType)o[0] indexCount:o[1]
                                     indexType:o[2] ? MTLIndexTypeUInt32 : MTLIndexTypeUInt16
                                   indexBuffer:OBJ(o[3]) indexBufferOffset:o[4]
@@ -7314,6 +7336,7 @@ static NTSTATUS submit(void *p)
                     has_info = true;
                 }
                 render_dirty = 1;
+                workload_add(workload, cur_rpipe, 2, 1);
                 [render drawMeshThreadgroups:MTLSizeMake((count + vertices - 1) / vertices, instances, 1)
                  threadsPerObjectThreadgroup:MTLSizeMake(vertices, 1, 1)
                    threadsPerMeshThreadgroup:MTLSizeMake(prims, 1, 1)];
@@ -7324,6 +7347,7 @@ static NTSTATUS submit(void *p)
                 FP_COUNT(fp_rp);
                 FP_ADD(fp_rp, o[0] * o[1] * o[2]);
                 render_dirty = 1;
+                workload_add(workload, cur_rpipe, 2, 1);
                 [render drawMeshThreadgroups:MTLSizeMake(o[0], o[1], o[2])
                  threadsPerObjectThreadgroup:MTLSizeMake(1, 1, 1)
                    threadsPerMeshThreadgroup:MTLSizeMake(o[3], o[4], o[5])];
@@ -7736,6 +7760,8 @@ static NTSTATUS submit(void *p)
             (void)tlab;
             (void)rt_scratch;
             (void)cb_retain;
+            if ((workload || air_direct || air_indirect) && done.status == MTLCommandBufferStatusCompleted)
+                workload_done(workload, air_direct, air_indirect);
             if (gt_copy) {
                 if (done.status == MTLCommandBufferStatusCompleted) gt_account(gt_sb, gt_copy, gt_count);
                 free(gt_copy);

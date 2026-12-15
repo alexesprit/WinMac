@@ -798,6 +798,10 @@ pub(crate) fn host_shader_with(
         options.frame_seconds_at =
             crate::exposure_rate::step_byte_for(rule, &blake3::hash(container).to_hex()[..16]);
     }
+    static WORKLOAD_OPTIONS: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if *WORKLOAD_OPTIONS.get_or_init(|| std::env::var_os("WINMAC_SHADER_WORKLOAD").is_some()) {
+        tracing::info!(hash = %blake3::hash(container), ?options, "shader workload: effective translation options");
+    }
     let translate =
         |c: &[u8]| winmac_shader::emit::translate_with(c, options).map_err(|e| e.to_string());
     // Diagnostic (`WINMAC_HALVES_REPORT=<16-digit hashes>`, comma list, or `all`): these

@@ -316,6 +316,38 @@ fn dump_compute(hash: &str, container: &[u8], host: &winmac_shader::emit::HostSh
     let _ = std::fs::write(dir.join(format!("{hash}.compute.txt")), text);
 }
 
+// Workload sidecars are emitted from the pipeline path, including translation-cache hits.
+fn workload_stage(
+    shader: &Shader,
+    container: &[u8],
+    host: &winmac_shader::emit::HostShader,
+    root: impl FnOnce() -> winmac_shader::emit::root::RootLayout,
+) -> Option<String> {
+    use std::{path::PathBuf, sync::OnceLock};
+    static DIR: OnceLock<Option<PathBuf>> = OnceLock::new();
+    let dir = DIR.get_or_init(|| {
+        let path = PathBuf::from(std::env::var_os("WINMAC_SHADER_WORKLOAD").filter(|v| !v.is_empty())?);
+        std::fs::create_dir_all(&path).ok()?;
+        Some(path)
+    }).as_ref()?;
+    let key = blake3::hash(container).to_hex();
+    let stem = format!("{}.{}.{}", shader.hash, shader.stage, key);
+    let file = dir.join(format!("{stem}.dxil"));
+    let metadata = format!(
+        "original_blake3={}\nroot_params={:?}\nuser_data={:?}\nroot_cbvs={:?}\nroot_srvs={:?}\nroot_uavs={:?}\nsamplers={:?}\nused={:?}\nmemory={}\nmemory_writes={}\n",
+        blake3::Hash::from_bytes(shader.full_hash), root().params,
+        host.user_data, host.root_cbvs, host.root_srvs, host.root_uavs, host.samplers,
+        shader.translated().map(|translated| &translated.used), host.memory, host.memory_writes
+    );
+    let result = std::fs::write(&file, container)
+        .and_then(|()| std::fs::write(dir.join(format!("{stem}.txt")), metadata));
+    if let Err(error) = result {
+        tracing::warn!(%error, path = %file.display(), "shader workload: pipeline sidecar write failed");
+        return None;
+    }
+    Some(stem)
+}
+
 const STATIC_GLASS_PIXEL: &str = "b37565055f2f7d3b";
 const STATIC_GLASS_MESH: &str = "ba8d52f4ea1a1bac";
 
@@ -448,11 +480,23 @@ impl MetalPipeline {
             };
             let compute_samplers = vec![stage_samplers(Visibility::All)];
             dump_compute(&shaders[0].hash, &c, host[0].0);
-            return match m.compute_pipeline(&c) {
+            let variant = workload_stage(&stages[0].0, &c, host[0].0, || layout.root.for_stage(Visibility::All));
+            let bound = layout.root.samplers.is_empty() || compute_samplers[0] != 0;
+            static AIR_ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+            let air = *AIR_ON.get_or_init(|| matches!(std::env::var("WINMAC_DIRECT_AIR").as_deref(), Ok("validated" | "experimental")));
+            let result = if bound && air {
+                m.title_compute_pipeline(&c, Some(&stages[0].0.full_hash))
+            } else {
+                m.compute_pipeline(&c)
+            };
+            return match result {
                 Ok(p) => {
                     // With the bridge's GPU times: which program a pipeline it names is.
                     if names_handles() {
                         tracing::info!(handle = format_args!("{:#x}", p.handle), ?shaders, threads = ?p.threads, "metal: compute pipeline made");
+                        if let Some(variant) = variant {
+                            tracing::info!(handle = format_args!("{:#x}", p.handle), %variant, "shader workload: exact compute variant");
+                        }
                     }
                     Some(count_made(0, MetalPipeline {
                     compute: true,
@@ -515,6 +559,9 @@ impl MetalPipeline {
         let Some(containers) = containers else {
             return refuse(2, "container", shaders);
         };
+        for (((shader, visibility), (host, _)), container) in stages.iter().zip(&host).zip(&containers) {
+            let _ = workload_stage(shader, container, host, || layout.root.for_stage(*visibility));
+        }
         let is_mesh = stages[0].1 == Visibility::Mesh;
         let fragment = (containers.len() > 1).then(|| containers[1].as_slice());
         let first = match &geometry {
@@ -600,6 +647,8 @@ fn names_handles() -> bool {
     *ON.get_or_init(|| {
         std::env::var_os("WINMAC_METAL_GPU_TIMES").is_some()
             || std::env::var("WINMAC_METAL_FRAME_LEVELS").as_deref() == Ok("2")
+            || std::env::var_os("WINMAC_SHADER_WORKLOAD").is_some()
+            || std::env::var("WINMAC_WORKLOAD_STATS").as_deref() == Ok("1")
     })
 }
 

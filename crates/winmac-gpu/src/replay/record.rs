@@ -93,7 +93,11 @@ fn outside_sources(folder: &std::path::Path) -> std::io::Result<()> {
 pub fn container(hash: &str, bytes: &[u8]) {
     static FOLDER: OnceLock<Option<PathBuf>> = OnceLock::new();
     let folder = FOLDER.get_or_init(|| {
-        let folder = Settings::from_env()?.folder;
+        let folder = Settings::from_env().map(|s| s.folder).or_else(|| {
+            std::env::var_os("WINMAC_SHADER_WORKLOAD")
+                .filter(|v| !v.is_empty())
+                .map(PathBuf::from)
+        })?;
         let made = outside_sources(&folder)
             .and_then(|()| crate::make_dir(&folder.join("containers")));
         match made {
