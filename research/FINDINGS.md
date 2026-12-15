@@ -1225,3 +1225,11 @@
 - **rt · Live-plan inventory covers 2666 of 2682 compute registrations** Verified static graphs for 1488 of 1490 programs with AMD buffer stores. Both missing writers hit an unnamed struct in the export adapter. Others include WinMac lane mask join rejections. A registry entry alone gives no proof of runtime execution.
 
 - **rt · All 1490 writer graphs and all 635 timed compute hashes recovered** Verified static coverage 2669/2682. Two formerly blocked writers emit CAS and eight raw stores each. A control with local atomics retains byte-identical SSA, layout and root. All 635 timed keys present with total historical 35.6343 ms/frame as summed from that file. The 13 remaining trace programs reject lane-mask joins. No claim of exact runtime flag parity or shader performance.
+
+- **rt · One close classification writer among 25680 buffer payloads** Verified static matching. 115 hashes have an 8-bit candidate and 26 of them a nearby atomic index. Requiring both within one edge leaves four typed alternatives from only 690e (CS_ClassifyRayTiles). All six CS_ClassifyTiles variants directly pack at bit 16. Source inspection suggests matching dimensions and 32 classes on 690e. Runtime association unknown.
+
+- **rt · Classifier and 25 extra consumers compile on both routes** Verified 26 matching root blobs, 26 matching live call multisets at DXIL, 52 libraries. The classifier in each AIR has five SIMD OR and four max calls, including apparently duplicated inputs, plus two atomic adds. No dispatch results yet.
+
+- **rt · Frozen volume pass accepts all 50 new consumer modules** Verified transformation and library emission on all 25 additional consumer graphs via MSC and direct. This is compile coverage only. Host-side alias, list, and extent checks still required.
+
+- **rt · 102 out-of-sample strict pipeline lookups and reflections pass** Verified on M5 Pro. Both classifier PSOs and 50 base consumers reflect slots 0..2, the 50 extra transformed consumers also expose active read-write buffer 3. SIMD width 32 and zero static scratch throughout. Successful creation establishes no runtime speed or image result.

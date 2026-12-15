@@ -3064,3 +3064,23 @@ Next — Recover two anonymous CAS results without retrying the other graphs. Ma
 python3 rt/scripts/compute_more.py build run then audit. Isolated second adapter for anonymous tuple types. Use launcher descriptor_as_data on its one specific failure. Join profile cost from the 531-frame retained cost.txt. See rt/raw/classification/graphs-all.csv.
 
 Next — Identify packed XY producer candidates among live typed and raw stores, including all relevant measured and unmeasured entries.
+
+### 2026-12-15 10:37:06 · rt · One close classification writer among 25680 buffer payloads
+python3 rt/scripts/store_candidates.py run. Scan every live buffer writer for a nearby X plus Y shifted by 8 or 16 and an atomic result feeding the store index. Distinct uncast values within each store, depth cutoffs 5 and 10, tables in rt/raw/classification/stores.csv.
+
+Next — Prove the address/packing relation structurally on both sides. Emit the intact classifier. Bound its inputs, execute it and pass real GPU-generated lists to a consumer using synthetic resources.
+
+### 2026-12-15 10:38:27 · rt · Classifier and 25 extra consumers compile on both routes
+python3 rt/scripts/class_compile.py emit, air/scripts/py rt/scripts/class_compile.py air, python3 rt/scripts/class_compile.py convert run then audit. Reuse direct/scripts/rt_air.py and the stock emitter with the PR58 converter. See rt/raw/classification/compile.csv and compile/ in artifacts.
+
+Next — Create strict PSOs for the 52 new libraries. Check whether the earlier Gather proof also transfers to the other 25.
+
+### 2026-12-15 10:39:19 · rt · Frozen volume pass accepts all 50 new consumer modules
+python3 rt/scripts/class_holdout.py build with MetalToolchain PATH. Reuse family_air.separate, proof, promote and compile_air without new acceptance rules. Slots and logs under classification/slots in both raw and artifacts.
+
+Next — Validate 102 strict archives and reflection records. Build structural address proof and controlled ClassifyRayTiles dispatch.
+
+### 2026-12-15 10:39:57 · rt · 102 out-of-sample strict pipeline lookups and reflections pass
+python3 rt/scripts/class_holdout.py reflect. Use the prior family reflection helper, archive reload with fail-on-miss and the feasibility extractor. Retain every binary in rt/artifacts/classification/native, table rt/raw/classification/slots/native.csv.
+
+Next — Check exact list and consumer indices and safely run the classifier with deterministic inputs.
