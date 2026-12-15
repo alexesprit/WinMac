@@ -1,6 +1,6 @@
 # Uniform inputs on M5 Pro
 
-[Commands](REPRODUCE.md#uniform-buffer-reads) · [Read-only field tests](agx/scripts/mem_fields.py) · [Substitutions](agx/scripts/mem_swap.py) · [Raw data](agx/raw/memory/) · [Prior texture controls](IMAGE.md)
+[Commands](REPRODUCE.md#uniform-buffer-reads) · [Read-only field tests](agx/scripts/mem_fields.py) · [Substitutions](agx/scripts/mem_swap.py) · [Raw data](agx/raw/memory/) · [Prior texture controls](IMAGE.md) · [Placement and timing](BANK.md)
 
 **Verified on device.** Two pipelines can have identical archived `__TEXT`, including both the main and the constant program, yet read different inputs. In synthetic constant-buffer probes a single byte in `__GPU_METADATA` selects the bound Metal buffer. Field-only substitutions changed the result in 25/25 pairs. Another 15 pairs changed only the input word base. Keep this metadata alongside program bytes, ABI, descriptor, function constants and relocations when comparing translations. This experiment does not reveal the post-link instruction bytes of arbitrary pipelines.
 

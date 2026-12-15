@@ -1844,6 +1844,10 @@ Run from `research/` with the saved [prefix families](PREFIX-PANEL.md), [typed c
 
 After the loop panel, `bash air/scripts/row_study.sh audit` reassembles and verifies the [count-placement experiments](LOOP-PANEL.md#does-moving-the-count-help) without issuing GPU work. Use `run` only on fresh `row` subdirectories of the loop outputs. The script runs the probes and intact timings sequentially. Records include `air/raw/loop/row/{plans-native,anchors,forward,diffs}.csv` and individual logs under `intact-compare`.
 
+## Read-only placement
+
+Follow the uniform buffer experiment below, then run `bash agx/scripts/bank_audit.sh` to audit the [timings and layouts](BANK.md#reproduce).
+
 ## Uniform buffer reads
 
 From `research/`, run `bash agx/scripts/mem_audit.sh audit` for the saved [uniform program and binding study](UNIFORM.md). On a fresh pair of `agx/artifacts/memory` and `agx/raw/memory` directories, `bash agx/scripts/mem_audit.sh run` builds and executes the probes then verifies all substitutions in order. It reuses the study extractor, `agx/artifacts/probe.m` and the retained original and cross-target RT artifacts. See `agx/raw/memory/audit.log` and the script for individual steps. Inspect symbols with `nm -nm agx/artifacts/memory/ds1-0-397.obj`. The initial GPU results can be audited without the network.

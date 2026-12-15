@@ -8,6 +8,8 @@
 
 **Loop optimization.** A [20-program Apple loop reduction test](LOOP-PANEL.md) found under 0.5% median gain across the tested paths, with mixed signs. The guarded WinMac prefix alone saved 5.75% on the active-row input and won both orders on all 20. A separate internal-value observer checks 2,640 row events. Single-pass timings can change even when the altered loop never runs in the CPU reference.
 
+**Uniform placement.** In [controlled tests](BANK.md), changing one flat read-only input from constant to device saved 7% at 250 words. On the same indirect argument table the scalar layout improved by 6% and the packed layout regressed. Test the actual bindings before drawing conclusions.
+
 **Bindings and native equivalence.** [Uniform input controls](UNIFORM.md) show that identical archived text can return different results. A single metadata byte selects a different bound buffer. All 25 binding edits passed on two inputs. We found the corresponding root pointer descriptor on 84 of 262 archived RT paths. Every AIR path retains the pointer read. Keep the descriptor data with each archive.
 
 **New native evidence.** [Private access and last-use tests](PRESSURE.md) verify a slot field and one-bit difference on the M5 Pro. Device archives show a nonzero private frame in 87/124 Resolve and 7/7 Gather on each frontend. The stress test gives a large cost for excess live values. Changing load order stopped helping on ordinary immutable reads. Narrowing proven 16-bit values is a stronger lead. No blanket rewrite is warranted.

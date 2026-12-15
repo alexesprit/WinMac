@@ -1943,3 +1943,35 @@
 - **agx · All 262 inputs read the root pointer, only 84 carry the descriptor** Verified IR and objects. Exactly one matching pointer read in every input. Type 5 with binding 2, count 2 and offset 8 occurs in both routes for 22 Resolve, direct only for 33 Resolve and seven Gather, neither for 69 Resolve. All 262 selected metadata record lists match both offline targets. Source analysis maps this read to the slot-999 buffer address. Absence does not identify the alternative hardware mechanism or any cost.
 
 - **agx · Uniform program and metadata milestone audited** Verified 307 unique synthetic kernels and 174 substitutions, with two complete buffer oracles each. Entry ds1-0-8192 is shared by two source panels. The audit rechecks this evidence and 786 archive records. Observations do not establish arbitrary post-link identity.
+
+- **agx · A 249-to-250 uniform-input transition** Verified 40 source variants on both inputs. At 249 words a type-5 record covers 248 words and f1 = 256. At 250 it disappears, f1 = 12 and f0 jumps from 3 to 70. Mains shrink 6,010 to 5,782 bytes. The two fixed root words are already absent from type 5 even on short controls, so capacity alone is not a sufficient explanation. No timing inference.
+
+- **agx · Hold 250 physical input words fixed, change the lowering** Verified all 32 cases. At 250 the last-eight constant split preserves coverage for 242 words with f0 = 8. Device qualification on the main argument gives f0 = 11 and a 2,752-byte prefix. The unchanged control has f0 = 70. The alternatives have different setup and no timing conclusion yet.
+
+- **agx · Reject overlapping constant-input measurements** Verified negative. The consecutive encoder check rejected the first 250-word timing group with 12 overlaps among 47 neighboring intervals. All 48 outputs verified. Do not use the first timing set for performance conclusions.
+
+- **agx · First ordered panel shows a 250-word effect** Verified all 384 ordered outputs and zero adjacent counter overlaps. At 250 words the two orders give preliminary −46%/−24% for device input and −28%/−22% for the constant tail split versus the monolithic constant. At 249 the split costs about 6%. The forward 250 baseline is unstable. Treat the magnitude as provisional.
+
+- **agx · Large panel bounds the apparent speed gap** Verified 384 additional outputs. Preliminary device-qualified versus constant at 250 words −6.27/−2.92%, 256 −7.17/−9.30%, 288 −4.91/−6.73%. At 249 the same change costs 5.47/2.44%. Tail split is inconsistent. Much of the earlier magnitude did not persist.
+
+- **agx · Narrow compiler differences before controlled AIR isolation** Verified for this pair. Besides the changed pointer address space and metadata, the constant case carries a function-level writeonly attribute. The output parameter also has writeonly, which must be preserved. These attributes confound a pure resource-class comparison.
+
+- **agx · Address-space transformation reproduces exact donor bitcode** Verified on four pairs. Retagging one input and its GEP/load users, the entry type and buffer metadata, plus removing function-level writeonly, reproduces the reserialized device MSL bitcode byte-for-byte. The retained constant and device containers differ in RLST and SLST. Compare both before interpreting timing.
+
+- **agx · The buffer class reproduces the native change, writeonly alone is neutral** Verified 32 complete output buffers. Removing only the function memory effect reproduces constant main, prefix, GPU metadata and relocations. Retagging also reproduces device main, prefix, metadata and relocations, with either reflection trailer set. Same inputs, identical buffer slots and same mathematical work. No guarantee for tools relying on reflection.
+
+- **agx · Ordered AIR ablation confirms about 7% at identical work** Verified all 384 dispatch outputs with complete 262,144-lane comparisons and no timestamp overlap. Preliminary matched pairs at 249: −0.08/−0.59%, 250: −7.17/−7.16%, 256: −7.54/−6.88%, 288: −7.46/−7.77%. All within-pair median differences under 0.6% in absolute value. A clear synthetic effect, with no direct WinMac timing inference.
+
+- **agx · Additional counts argue against an unconditional threshold rule** Verified the same native relationships, 64 imported readbacks and 768 ordered output snapshots. At 251 and 264 device is faster in both orders, while 64, 224 and 384 change signs. One 320-word within-pair control reaches 22.1%, so magnitudes in this extension are unreliable. At 320 and larger f0 can be identical while the two prefixes still differ. The first matched study motivates transfer testing only.
+
+- **agx · The 250-word break is sensitive to layout and input schedule** Verified 63 additional strict programs. uint4 grouping reproduces the main and prefix at all seven sizes, even when load count falls from 258 to 66 at 256. Preliminary threshold depends on layout. Odd starts already lose coverage by 248, moving definitions earlier in reverse order loses it at 249, and using two root words early changes the break to 251 in this sample. The latter changes the arithmetic, so it is only a pressure diagnostic.
+
+- **agx · Indirect table reproduces the placement change** Verified both 4104-byte table layouts use air.indirect_buffer, differ in outer AS and keep nested AS1. All 40 readbacks pass. 249 to 250 inline reads sends F0 from 2 to 72 in AS2, while AS1 goes from 3 to 8. No F14 signal.
+
+- **agx · The indirect layout changes the grouping result** Verified 36 readbacks, different main and prefix in all 18 comparisons. In AS2 the F0 jump moves to 251. This is an interaction experiment, so keep scalar and vector timings separate.
+
+- **agx · Indirect class result depends on scalar versus packed layout** Preliminary at n=250 on the same table scalar AS1 saves 5.80/6.17%, packed AS1 costs 1.30/2.53%. Packing AS2 alone saves 5.43/5.90%. Both layouts favor AS1 above 250 through 512 on this set. All outputs exact.
+
+- **agx · Disjoint allocation control keeps the flat crossover** Verified 768 outputs and guards. Preliminary relative paired times at n=249 change by under 1%, then −7.21/−7.10% at 250. Individual absolute medians for 256 and 288 can even reverse the result amid large clock swings. Use matched ratios only.
+
+- **agx · Placement study closed before intact transfer** Verified primary F0 is 11 for flat AS1 at 250 and 8 for the scalar indirect and separate tail cases. Restrict interpretations to measured layouts.

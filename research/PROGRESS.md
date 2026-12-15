@@ -4859,3 +4859,83 @@ Next — Check whether identical constant access can cross the descriptor bounda
 Run bash agx/scripts/mem_audit.sh audit. See agx/raw/memory/audit.log and UNIFORM.md. Review preserved sources and automatic exclusions. Working runtime unmodified.
 
 Next — Test the field-1 plateau with static constant reads and actual uniform pressure. Check whether the same AIR access can switch representation and whether it matters to execution.
+
+### 2026-12-15 17:21:44 · agx · A 249-to-250 uniform-input transition
+Run python3 agx/scripts/bank_case.py run first. Supply disjoint root words from the nonzero binding host and data at word 512, fold a varying-length immutable array into each lane via multiply and XOR. See bank-first-view.csv.
+
+Next — Create an identical-work 250-word counterfactual, verify both CPU references and compare short paired GPU times. Sweep controls to separate representation and actual amount of work.
+
+### 2026-12-15 17:22:51 · agx · Hold 250 physical input words fixed, change the lowering
+Run python3 agx/scripts/bank_split.py run. Reuse the strict synthetic binding host. Point slot 3 into the same read-only input, with adjusted indices. Compare the four counts 249, 250, 256 and 288, eight cases each. Verify complete output hashes against the unsplit version for both inputs. See split-pilot-view.csv.
+
+Next — Time equivalent cases in balanced orders using meta_clock and the retained replay timestamp code.
+
+### 2026-12-15 17:24:17 · agx · Reject overlapping constant-input measurements
+First bank_time.py run common 1024 used interleaved independent output buffers. Retain reproduction via BANK_UNORDERED=1. See agx/raw/memory/timing/ and the first failure in common.log. Install the older meta_ordered schedule in a separate copy with bank_time.py run build.
+
+Next — Require no overlap in every trial using the existing shared-output GPU clear and snapshot. Measure both orders.
+
+### 2026-12-15 17:24:37 · agx · First ordered panel shows a 250-word effect
+python3 agx/scripts/bank_time.py run common 1024. Use the prior ordered schedule with separate output snapshots and CPU validation for 65,536 lanes. Record 11 paired readings after trial zero and reverse the four-program panel. See memory/ordered/common-1024.csv.
+
+Next — Test more groups and an independent pair of equal-sized load interventions before attributing any speedup to placement.
+
+### 2026-12-15 17:24:54 · agx · Large panel bounds the apparent speed gap
+Run python3 agx/scripts/bank_time.py run common 4096. All 262,144 lanes are compared for each dispatch. Check trace manifests and ordering in memory/ordered/common-4096.csv.
+
+Next — Test a version with the same single-buffer ABI and a separated last use, plus the controls near the allocation boundary. Evaluate the precision of any occupancy or transfer claim.
+
+### 2026-12-15 17:25:52 · agx · Narrow compiler differences before controlled AIR isolation
+Use the existing archive_ir.ir extraction on bank-c-ends-250-1-512.archive and the device twin. Compare the retained .ll files using diff -U0. Both produce 252 scalar loads, 250 multiplies and 252 XORs.
+
+Next — Create an isolated AIR ablation that removes only the function-level effect and one that also retags the x pointer and metadata. Check for exact equality to the MSL device reference. Keep bindings unchanged.
+
+### 2026-12-15 17:27:39 · agx · Address-space transformation reproduces exact donor bitcode
+Run python3 agx/scripts/bank_air.py run host create. The first flat runtime metallib failed the MSC-only single trailer check in transform.log. The recovered build in transform-flat.log reuses ballot.flat for HSRP, HDYN, RLST and SLST. Compare all typed IR against reassembled inputs and record bank-transform.csv.
+
+Next — Validate the intact and three imported controls under strict archive reuse. Localize any remaining native difference to AIR, packaging or effect attributes.
+
+### 2026-12-15 17:27:59 · agx · The buffer class reproduces the native change, writeonly alone is neutral
+Run python3 agx/scripts/bank_lib.py run. Start with each retained library, produce four control metallibs, reopen each with strict archives and compare to both source MSL references. See bank-library.csv.
+
+Next — Time these four imported variants as two independently generated equal-native pairs, using the ordered host and duplicate controls.
+
+### 2026-12-15 17:28:45 · agx · Ordered AIR ablation confirms about 7% at identical work
+python3 agx/scripts/bank_ablate.py run build then run 4096. Compare the original reassembled constant graph, attribute-only graph, retagged graph and matched device graph. Use the ordered host, average the matched-control times per trial and report median paired changes in memory/imported/ablation-4096-pairs.csv.
+
+Next — Test the range of the effect using identical controls at unseen counts. Compare with single-buffer grouping and distinguish the representation change from a total input size heuristic. Screen the actual RT roots for a potential intervention.
+
+### 2026-12-15 17:29:56 · agx · Additional counts argue against an unconditional threshold rule
+Run python3 agx/scripts/bank_hold.py run msl prepare native time on eight preselected sizes. See imported/held-4096-pairs.csv and stretch/bank-library.csv. Separate duplicate controls from the paired effect before interpreting signs.
+
+Next — Map the representation break against vector grouping, arithmetic-only and sparse loads. Compare the same ABI arrangement on an indirect-buffer fixture before moving to an intact program.
+
+### 2026-12-15 17:30:57 · agx · The 250-word break is sensitive to layout and input schedule
+Run python3 agx/scripts/bank_shape.py run with seven sizes and nine layouts. See bank-shape.csv and shape.log. Check every transformed program against the CPU and require the declared equivalent cases to match the original output buffer.
+
+Next — Validate the resource-class change separately on a true argument-buffer struct with a live nested device address and on matching resource layouts. Preserve the simple effects before moving onward.
+
+### 2026-12-15 17:33:40 · agx · Indirect table reproduces the placement change
+Run python3 agx/scripts/bank_heap.py run host pilot extra. A Tier 2 argument table stores a live pointer to a second resource alongside inline fields. Compare the same class change and 20 pipelines to the flat reference at ten sizes. Logs memory/indirect-{pilot,extra}.csv.
+
+Next — Time the indirect case with duplicate source controls and audit the panel before opening intact AIR.
+
+### 2026-12-15 17:34:24 · agx · The indirect layout changes the grouping result
+Run python3 agx/scripts/bank_nested.py run build control. Keep the 4,104-byte table and nested pointer fixed, replace uint with uint2, verify the same hash and compare sections in memory/indirect-control.csv.
+
+Next — Compare address classes within each layout and the layout effect at n=250.
+
+### 2026-12-15 17:34:44 · agx · Indirect class result depends on scalar versus packed layout
+Run python3 agx/scripts/bank_nested.py run 4096, four interleaved variants and reverse order. See memory/indirect/nested-4096-pairs.csv. Validate all 864 full outputs and guards.
+
+Next — Audit input study, record the counterexample to a layout-blind threshold and test transfer.
+
+### 2026-12-15 17:35:30 · agx · Disjoint allocation control keeps the flat crossover
+Run python3 agx/scripts/bank_isolate.py run build 4096. Use root bytes in a separate allocation and bind just the three active arguments. Reuse AIR controls. See memory/disjoint/separate-4096-pairs.csv.
+
+Next — Consolidate all layouts and rejected samples before transfer.
+
+### 2026-12-15 17:36:36 · agx · Placement study closed before intact transfer
+BANK.md links the ordered runs and rejected controls. bash agx/scripts/bank_audit.sh passed, including 48 imported and 38 indirect variants. The data remains under agx/{raw,artifacts}/memory.
+
+Next — Check read-only outer descriptor and root pointer uses in the retained Resolve and Gather MSC and direct libraries. Require metadata and ABI agreement, then compare strict device archives.

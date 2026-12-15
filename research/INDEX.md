@@ -6,7 +6,7 @@ All experiments are isolated here. No game launch or runtime edits. Scripts, aut
 
 | Direction | Current result | Evidence |
 |---|---|---|
-| Native AGX | Execution-checked fields in arithmetic, SIMD operations, divergence and threadgroup addressing. Exact post-link bytes of arbitrary pipelines remain unverified. | [Native report](agx/README.md) · [Uniform inputs](UNIFORM.md) · [Narrow fields](SUBWORD.md) · [Pressure](PRESSURE.md) · [Offline controls](OFFLINE-ARCHIVES.md) · [Image stores](IMAGE.md) · [Signed fields](MODIFIERS.md) · [Unary fields](UNARY.md) · [Cross-stage mapping](NATIVE-FMA.md) · [Branch fields](BRANCHES.md) · [Feasibility bundle](agx/artifacts/study/Report.md) · [Runs](agx/raw/) |
+| Native AGX | Execution-checked fields in arithmetic, SIMD operations, divergence and threadgroup addressing. Exact post-link bytes of arbitrary pipelines remain unverified. | [Native report](agx/README.md) · [Uniform inputs](UNIFORM.md) · [Read-only placement](BANK.md) · [Narrow fields](SUBWORD.md) · [Pressure](PRESSURE.md) · [Offline controls](OFFLINE-ARCHIVES.md) · [Image stores](IMAGE.md) · [Signed fields](MODIFIERS.md) · [Unary fields](UNARY.md) · [Cross-stage mapping](NATIVE-FMA.md) · [Branch fields](BRANCHES.md) · [Feasibility bundle](agx/artifacts/study/Report.md) · [Runs](agx/raw/) |
 | AIR | Typed MSC bitcode round trips to device execution. Targeted FP16, loop and barrier edits work. General cleanup gave mixed results. | [Loop reduction](LOOP-PANEL.md) · [Upper-half AIR](UPPER.md) · [Gather loops](VOLUME-LOOP.md) · [Widening control](WIDEN.md) · [MatMul](AIR-MATMUL.md) · [LDS proof](LDS.md) · [Loop and barrier tests](SYNC.md) · [Scripts](air/scripts/) |
 | Direct backend | LLVM 23 passes 262 strict RT archive checks and five fresh graph tests. Matched lowering gave similar MatMul times and a small HairOnly gain. | [Pass isolation](ATTRIBUTES.md) · [LLVM writer](LLVM-WRITER.md) · [Lighting](LIGHT-AIR.md) · [Direct SSA](SSA-AIR.md) · [Architecture and LLVM fork](ARCHITECTURE.md) · [Probes](direct/raw/) |
 | WinMac and MSC | Analyses for observable half bits, participation and guarded resource selection. The LDS range proof changes 41 archived mains in 770 inputs. Two-slot votes improved HairOnly by about 8% in offline replay. | [Internal values](EXIT-VALUES.md) · [20-program lookup panel](PREFIX-PANEL.md) · [WinMac prefix](PREFIX.md) · [Intact coefficient loops](COEFFICIENTS.md) · [Selector controls](SELECTORS.md) · [DXIL loop hints](DXIL-LOOPS.md) · [Source modifier transfer](MODIFIERS.md#end-to-end-attribution-from-wave64-source) · [Ballot reuse](VOTES.md) · [Wave64](WAVE64.md) · [Wave32](WAVE32.md) · [Textures](TEXTURES.md) · [Typed readers](READERS.md) · [Bounds](LDS.md) · [Emitter coverage](msc/raw/demand-summary.txt) |
@@ -18,7 +18,7 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 17:20:25 · agx — Uniform program and metadata milestone audited
+- 2026-12-15 17:36:36 · agx — Placement study closed before intact transfer
 - 2026-12-15 17:05:51 · air — Row movement milestone verified before native memory study
 - 2026-12-15 16:32:24 · direct — AIR writer isolation milestone before the wider transfer test
 - 2026-12-15 14:51:48 · msc — Exit checks complete before returning to AGX
