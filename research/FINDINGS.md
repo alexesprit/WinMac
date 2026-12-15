@@ -967,3 +967,47 @@
 - **rt · Shared bits eliminate almost all local-mask benefit** Verified 176 matched snapshot pairs change 7168 output words each. No CPU or guard errors. Same three useful bits per lane. Preliminary shared median mask saving −0.15 to +0.25 µs across both backends and orders. Width 7.49 to 7.90 µs. Review log in progress.
 
 - **rt · Multi-program Resolve experiment audited** Verified 6336 ordered intervals across 132 panels and 176 distinct path keys. All outputs and guards correct. The 22 hashes account for 28.1% of the rounded historical Resolve family weights, without a scene-level prediction.
+
+- **rt · Nested scalar selection reached and differentiated on CPU** Verified original b516 skipped in plain. Four and 24 active lane visits per inner call in first and all. Leaving the nested broadcasts while changing outer traversal gives 12 input mismatches each at v33783 and v33807. Whole output 292 still equal. Removing both restores own values. No GPU yet.
+
+- **rt · Three nested reads depend on the current record** Verified in shift, 96 visits per inner site, zero differences before changing traversal, 84 each at two sites on the local-only model. Whole 292 still agrees. Source dependence reaches fixed slot 73, ctz of the current uniform bit and v32179, a counter from zero. A shared triple eliminates the mismatches.
+
+- **rt · Observable failure when traversal moves without its consumers** Verified CPU. Traversal alone changes 12,20,4,4 of 32 words. The nested-only and joint per-lane controls match stock in each case. lit-shift executes the three nested calls 96 times each. Some inputs now also reach the later mask and only part of the width selector.
+
+- **rt · Independent address and predicate checks for eight nested inputs** Verified 32 cases including exact nonzero predictions. Otherwise identical inputs with different coefficients can hide 84 wrong operand choices per site. Late width retry sometimes splits into two partitions. The model checks disjoint coverage and orders within each partition.
+
+- **rt · Manual AIR variants rebuilt for both routes** Verified library assembly only. One negative variant leaves the three inner broadcasts in place. The combined variant maps all six sites to their operands. GPU check pending.
+
+- **rt · Device confirms the exact nested mask counterexample** Verified all 64 one-group snapshots and repeats. Both backends give exactly 12,20,4,4 corrupted words on the traversal-only negative. All 64 including these match their own CPU model bitwise. Larger CPU admits succeeded. Predicted 3072,5120,1024,1024 errors.
+
+- **rt · Larger execution exactly reproduces both models** Verified 56 stock-exact rows and 8 deliberate negative rows. For both routes all rows, including the negatives, agree with the corresponding CPU predictions. Corruption counts 3072,5120,1024,1024. Guards intact.
+
+- **rt · The combined nested fix saves GPU time** Preliminary. In lit-plus MSC 166.83/166.78→150.02/150.65 µs. Direct 168.31/169.28→151.65/151.76. Shared near zero gain. lit-shift MSC has one high stock median, 195 vs 179, keep both. Inner only does not consistently help. Verified wrong control changes 5120 of 8192 on both backends.
+
+- **rt · Narrow uniformity screen finds twelve extra sites** Verified structurally on 457 sites. 12 candidate loops with 2 or 3 nested first operations each, 85 ordinary loops unchanged, 8 rejected for 20 preheader values, 1 other latch. Conditional on defined calculations, stable inputs and wave convergence. No dispatch authorization from structure alone.
+
+- **rt · Latch and preheader variants expose nine external terms** Verified negative at this step. All nine extra loops read an add outside the ownership body. No increase in accepted count. The add is near each bit preheader.
+
+- **rt · Uniform word arithmetic raises conditional coverage to nineteen** Verified structural. 19 conditional loops beyond 85 ordinary, including all seven earlier unmodified loops in the 22-program panel. Two chains depend on nested broadcasts and remain refused. Initialize no runtime changes.
+
+- **rt · Selector rejects all 237 graph mutations** Verified. All five originals produce one record. Every listed corruption produces no record. Conditional graph tests only, no floating-point or alias proof.
+
+- **rt · Private WinMac compiler emits the nested unit** Verified 9a6e emission. Two selects and the unused OR disappear on dead code elimination. The remaining OR and four first operations become identities. All other live definitions, positions, control edges, layout and root signature match.
+
+- **rt · Nineteen nested compiler hits with 112 unchanged controls** Verified. Eleven three-broadcast regions and eight two-broadcast regions. The remaining 112 preserve DXIL and live SSA exactly. No changes to layout or root constants.
+
+- **rt · Both backends drop precisely the planned calls** Verified in 57 comparisons across DXIL, MSC AIR and direct AIR. Remove two ORs plus the control broadcast and 2 or 3 nested broadcasts in each. All other counted intrinsic totals unchanged.
+
+- **rt · Guarded compiler reproduces manual native bodies** Verified all 38 archive bodies change. MSC byte deltas range from -4510 to +448, median -102. Direct deltas range from -1018 to +628, median -36. Both 9a6e mains exactly match manual edits, including a direct main 628 bytes larger than stock.
+
+- **rt · Counterexample crosses all seven compatible programs** Verified CPU. On each program the naive path has 12 and 20 wrong words on lit-shift and lit-plus respectively, zero for shared. Paired changes and inner-only remain bit-exact on all programs. Six use one comparison slot and one uses two.
+
+- **rt · All eighty-four compiler replay controls agree** Verified. All outputs match the independent per-program host model, including both typed buffers, unchanged sentinels and the guard. Saved native hashes match the precompiled originals and transformed programs.
+
+- **rt · Large nested host panel admitted** Verified 84 rows. At 256 groups naive lit-shift and lit-plus produce 3072 and 5120 wrong words per shader. Paired edits are exact. Only baseline and paired compiler changes enter the next time comparison.
+
+- **rt · First ordered compiler measurements** Verified 84 clocked rows satisfy CPU output, sentinel, native hash and timestamp checks. Directional measurements pending reversed order.
+
+- **rt · Reversed nested replay also matches** Verified 84 more changes and controls pass snapshot, ordering, input and native checks. Intact libraries from the live compiler.
+
+- **rt · Nested panel verification and directional benefit** Verified all saved controls and timed rows against their intended models. Preliminary per-program median reductions under lit-shift MSC 10.87/10.98%, direct 10.94/10.91%. Lit-plus about 10% both. Shared -0.83 to +0.46%. Existing hardware controls so far exercise word zero.

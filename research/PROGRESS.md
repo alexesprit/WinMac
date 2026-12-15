@@ -2419,3 +2419,113 @@ Next — Finish the stored-data audit and commit the multi-program milestone. Ke
 sh rt/scripts/sibling_audit.sh. See RESOLVE-PANEL.md and REPRODUCE.md#resolve-panel. Host bytecode, 48-interval panels, cached PSOs, snapshots and rejections under rt/{artifacts,raw}/siblings.
 
 Next — Next investigate the three nested first-lane values in b516 reached through b488 on early 9a6e. Inputs depend on the traversal bit, fixed root 73 and outer counter. Never assume first-lane is pure without proving its argument is uniform at the original use.
+
+### 2026-12-15 08:12:53 · rt · Nested scalar selection reached and differentiated on CPU
+python3 rt/scripts/nested_cpu.py build plain first all. Early 9a6e, type 3 set in slot 73 word 6 and two unit directions in half pairs. Record lanes, masks, first values and selected byte offsets. See rt/raw/nested.
+
+Next — Find an observable counterexample and verify finite operands. Determine what dependency proof can make the combined replacement safe.
+
+### 2026-12-15 08:13:20 · rt · Three nested reads depend on the current record
+python3 rt/scripts/nested_cpu.py shared unit shift plus tilt. Trace b516 and its input slice. Compare raw inputs to what the inner selection returns.
+
+Next — Inspect payload formation and find inputs that propagate the internal mismatch to an observable word. Keep conditional uniformity distinct from purity.
+
+### 2026-12-15 08:14:17 · rt · Observable failure when traversal moves without its consumers
+python3 rt/scripts/nested_cpu.py lit-shift lit-plus lit-tilt lit-all. Slot 73 packed field pairs at bytes 12,28,40 raise otherwise zero attenuation. Check complete 292 writes.
+
+Next — Match per-lane access and handle footprints including later participation. Prepare three AIR substitutions on each backend and compare edited GPU outputs. Isolate later optimization as an independent factor.
+
+### 2026-12-15 08:15:40 · rt · Independent address and predicate checks for eight nested inputs
+python3 rt/scripts/nested_admit.py audit 1. Trace operand, first lane, active mask, per-lane position and record offset at three nested sites, with the altered outer controls and their original.
+
+Next — Scale to 8192 lanes and replay the eight one-group pilots with the compiler-generated controls edited only in AIR.
+
+### 2026-12-15 08:16:35 · rt · Manual AIR variants rebuilt for both routes
+With the Metal tools on PATH use python3 rt/scripts/nested_air.py prepare host. Match six calls in both versions and reassemble via the earlier AIR packer.
+
+Next — Verify strict archive hits, then compare complete buffers against stock and the known wrong model. Time only paths with validated results.
+
+### 2026-12-15 08:17:08 · rt · Device confirms the exact nested mask counterexample
+python3 rt/scripts/nested_admit.py run 256 and python3 rt/scripts/nested_device.py run 1 check. 8 inputs, 2 backends, 4 variants. Separate strict pipeline lookup per run.
+
+Next — Check all larger outputs and compare directional times. No compiler extension before hardware evidence.
+
+### 2026-12-15 08:17:43 · rt · Larger execution exactly reproduces both models
+python3 rt/scripts/nested_device.py run 256 check. Inspect compare-256-check.csv for 64 cases.
+
+Next — Measure corrected variants on both paths. Never score the incorrect control as an improvement.
+
+### 2026-12-15 08:18:23 · rt · The combined nested fix saves GPU time
+python3 rt/scripts/nested_device.py run 256 a then b. python3 rt/scripts/nested_audit.py review. All 128 timing rows match their individual models, including known wrong controls, across 768 stage intervals.
+
+Next — Investigate a guarded compiler implementation only for operands uniform inside the original bit iteration. Prove dependencies, challenge lane/loop/record and floating-point assumptions.
+
+### 2026-12-15 08:22:19 · rt · Narrow uniformity screen finds twelve extra sites
+python3 rt/scripts/nested_guard.py screen. Require a converged eight-word induction plus an independent watchdog, ctz of the broadcast, closed literal and arithmetic dependencies, and a single fixed typed raw view. Initial empty-preheader screen retained in rt/raw/nested/empty.csv.
+
+Next — Inspect nonempty preheaders and reversed latch separately. Challenge the test with malformed graphs and lane inputs. Compare compiler products with manual edits.
+
+### 2026-12-15 08:22:59 · rt · Latch and preheader variants expose nine external terms
+Repeat nested_guard.py screen allowing the paired exit tests ==8 or >=16384, or continue tests !=8 and <16384, plus straight-line arithmetic before the word loop. Retain preheader.csv.
+
+Next — Trace those adds to their definitions. Accept only when all inputs also pass the original uniformity proof.
+
+### 2026-12-15 08:23:53 · rt · Uniform word arithmetic raises conditional coverage to nineteen
+python3 rt/scripts/nested_guard.py screen [empty|preheader] reproduces earlier screens. Default traces preheader additions and shifts to the same two roots. Check all nested inputs together.
+
+Next — Run negative controls. Perform private live compiler emission, compare AIR and AGX for both backends and retest admitted programs.
+
+### 2026-12-15 08:24:32 · rt · Selector rejects all 237 graph mutations
+python3 rt/scripts/nested_negative.py. Reparse mutated text for five structural classes and generate no device submission. Change a root to lane mask, one nested operand, exit, stride, bounds, read, overload, bypass, side effect or state use.
+
+Next — Require one indivisible compiler record per site and verify unchanged off-target hashes.
+
+### 2026-12-15 08:25:03 · rt · Private WinMac compiler emits the nested unit
+python3 rt/scripts/nested_emit.py build then emit 9a6e. Diff live graph against original. Corrected the audit to account for exactly three dead values.
+
+Next — Emit all 131 programs. Verify edits and no-hit hashes. Recreate libraries and archives on both paths.
+
+### 2026-12-15 08:25:53 · rt · Nineteen nested compiler hits with 112 unchanged controls
+python3 rt/scripts/nested_emit.py emit. Fix the CLI hash resolver for full Gather IDs and compare all available reference hashes, binding layouts, live edges and definitions.
+
+Next — Test the 38 converted products and compare manual reference native bodies. Establish which subset can be replayed with nonzero nested branches.
+
+### 2026-12-15 08:26:22 · rt · Both backends drop precisely the planned calls
+With Metal tools on PATH, air/scripts/py rt/scripts/nested_series.py direct, python3 rt/scripts/nested_series.py msc, then python3 rt/scripts/nested_series.py calls. Reuse the PR58 adapter and WinMac SSA emitter.
+
+Next — Archive 38 strict pipeline controls. Verify native hashes for the manual reference and compare candidate results against CPU over the previously admitted seven.
+
+### 2026-12-15 08:27:53 · rt · Guarded compiler reproduces manual native bodies
+python3 rt/scripts/nested_series.py archive native. Save strict standalone archives and extracted functions, compare against the same backend and manual combined edit.
+
+Next — Check all seven admitting earlier loop controls against per-program host evaluation. Avoid performance claims from the archive sizes.
+
+### 2026-12-15 08:28:09 · rt · Counterexample crosses all seven compatible programs
+python3 rt/scripts/nested_panel.py build and run 1. Instrument program-specific word, ctz and offset operands derived from the selector, verify full masks, stored words, unchanged guards, visits and admissible handles.
+
+Next — Run 256 host groups. Reuse admitted synthetic fixtures and strict PSOs for unmodified vs compiler-changed hardware execution.
+
+### 2026-12-15 08:29:24 · rt · All eighty-four compiler replay controls agree
+python3 rt/scripts/nested_replay.py build then run check. Reuse exact strict archives for four-way MSC and direct, before and after the compiler edit. One group in each of seven programs and three workloads.
+
+Next — Check the larger host panel and time in two orders with stage timestamps and output snapshots.
+
+### 2026-12-15 08:30:10 · rt · Large nested host panel admitted
+python3 rt/scripts/nested_panel.py run 256. Require the same handle, visit, sample, address and sentinel checks on all 8192 lanes.
+
+Next — Measure the 7 x 3 x 4 panel twice. Re-read archived hashes and guard data from every submitted variant.
+
+### 2026-12-15 08:30:32 · rt · First ordered compiler measurements
+python3 rt/scripts/nested_replay.py run a. Use the preloaded archives and four-way timing harness.
+
+Next — Test reversed order b and verify the saved outputs independently.
+
+### 2026-12-15 08:30:52 · rt · Reversed nested replay also matches
+python3 rt/scripts/nested_replay.py run b. Reverse the four libraries and rotate twelve rounds, each over eight independent output sets.
+
+Next — Recompute paired deltas from saved rows. Record dependence on ownership diversity.
+
+### 2026-12-15 08:31:44 · rt · Nested panel verification and directional benefit
+sh rt/scripts/nested_verify.sh. Cross-check raw negative cases, stage counts, archive hashes, input and output files and 2016 timestamp intervals in the new compiler series.
+
+Next — Document. Test the word-index assumption on one or more nonzero words, including an empty gap, before widening claims.

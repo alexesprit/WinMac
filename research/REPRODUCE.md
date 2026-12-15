@@ -1152,3 +1152,51 @@ sh "$s/sibling_audit.sh"
 ```
 
 The host-only `all` and `next` tests intentionally keep failed binding attempts. Only the combinations accepted in `sibling_admit.py` go to the Metal runner. The `run-9a6e-u32-256-a` folder records an earlier failed host assertion. Successful timing trials use the `clock-` prefix. The harness checks hashes of the saved build products. Keep the scan, host, archive and measurement sets together.
+
+## Nested first-lane reads
+
+[Results and assumptions](NESTED.md) · [Independent replay audit](rt/scripts/nested_verify.sh)
+
+Run after [the Resolve panel](#resolve-panel) and its dependencies. All files below are inside the study. Keep the sibling interpreter, library archives and verified typed input layouts in place. Use the Metal toolchain on PATH as above. Rebuilding host executables may change hashes even for unchanged source. To verify a retained run, start with `sh rt/scripts/nested_verify.sh`. Build commands below target fresh outputs.
+
+```sh
+s=rt/scripts
+python3 "$s/nested_cpu.py" build plain first shared unit shift plus tilt all lit-shift lit-plus lit-all lit-tilt
+for groups in 1 256
+do
+    python3 "$s/nested_admit.py" run "$groups"
+done
+python3 "$s/nested_air.py" prepare host
+python3 "$s/nested_device.py" run 1 check
+for order in check a b
+do
+    python3 "$s/nested_device.py" run 256 "$order"
+done
+python3 "$s/nested_audit.py" audit
+```
+
+The manual panel includes an intentionally incorrect control. Only run it on the validated fixture. Do not install the libraries or use them in the runtime.
+
+```sh
+s=rt/scripts
+python3 "$s/nested_guard.py" screen empty
+python3 "$s/nested_guard.py" screen preheader
+python3 "$s/nested_guard.py" screen
+python3 "$s/nested_negative.py"
+python3 "$s/nested_emit.py" build
+python3 "$s/nested_emit.py" emit
+air/scripts/py "$s/nested_series.py" direct
+python3 "$s/nested_series.py" msc
+python3 "$s/nested_series.py" calls archive native
+python3 "$s/nested_panel.py" build
+python3 "$s/nested_panel.py" run 1
+python3 "$s/nested_panel.py" run 256
+python3 "$s/nested_replay.py" build
+for order in check a b
+do
+    python3 "$s/nested_replay.py" run "$order"
+done
+sh "$s/nested_verify.sh"
+```
+
+`rt/artifacts/nested` holds disposable compiler, runner and library products. `rt/raw/nested` holds all logs, gate decisions, models, executable hashes, timing intervals, native outputs and snapshots. The manual device folder names start with `device-`, compiler panels with `series-`. The latter always contain only correct variants. The grouping in `host-series-256.csv` includes the CPU-only negative control for each program.
