@@ -25,6 +25,8 @@
 
 ## Uniform inputs
 
+[Indexed read and metadata controls](../DEVICE-READS.md) isolate data-dependent operands, grouping and a G17g framing discrepancy.
+
 [Constant program and input mappings](../UNIFORM.md) isolate constant-word displacement, binding metadata and uniform selector stride. Changing just a metadata byte redirects a valid synthetic buffer read without any difference in archived text.
 
 ## Image stores

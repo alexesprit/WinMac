@@ -1857,3 +1857,9 @@ Follow the uniform buffer experiment below, then run `bash agx/scripts/bank_audi
 ## Uniform buffer reads
 
 From `research/`, run `bash agx/scripts/mem_audit.sh audit` for the saved [uniform program and binding study](UNIFORM.md). On a fresh pair of `agx/artifacts/memory` and `agx/raw/memory` directories, `bash agx/scripts/mem_audit.sh run` builds and executes the probes then verifies all substitutions in order. It reuses the study extractor, `agx/artifacts/probe.m` and the retained original and cross-target RT artifacts. See `agx/raw/memory/audit.log` and the script for individual steps. Inspect symbols with `nm -nm agx/artifacts/memory/ds1-0-397.obj`. The initial GPU results can be audited without the network.
+
+## Indexed device reads
+
+Run `bash agx/scripts/lane_audit.sh` from `research/` for the saved [selector and grouping tests](DEVICE-READS.md). The script needs the retained feasibility host, the pinned G17g decoder under `agx/artifacts/tools/m5-agx-decoder`, and the uniform panel above. On fresh outputs use `bash agx/scripts/lane_audit.sh run`. The plan step requires that its held-out shaders have never been generated there. For partial recovery use the individual script commands in order with `audit` on completed steps. The `lane_depend` host requires its two bounded permutation data files. Use only the provided harness for those kernels.
+
+Inspect a two-read case with `python3 agx/scripts/device_window.py agx/artifacts/memory/pack-0-vxyz-y.bin`. Compare [the public field outputs](agx/raw/memory/grid-g17g.csv) and [saved audit](agx/raw/memory/grid-audit.log).

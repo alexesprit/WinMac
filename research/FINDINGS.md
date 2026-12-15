@@ -2047,3 +2047,29 @@
 - **rt · Crossover rejects the apparent win in the combined one-class job** Verified 1,440 additional command streams and 3,200 bookend surfaces. Preliminary one-class MSC stock −11.90% with identical −16.40%, direct −0.56% with identical −0.57%. Do not claim a gain here. Four-class all changes cost 9.86/20.93% MSC/direct. Isolated classes 2 and 18 both add cost on both routes. Split regressions survive controls.
 
 - **rt · Indirect placement audit passed and recent PRs reviewed** Verified all indirect placement checks. Preliminary losses on four active classes and sparse lists outweigh the grid-only improvements. [Tables and controls](INDIRECT-PLACEMENT.md). Source review found no overlap with the new upstream optimizations. The replay inputs are explicitly initialized.
+
+- **agx · Grid coordinate vs index mode** Verified all 21 MSL kernels match two 64 KiB CPU outputs each. Holding the scalar and coordinates live moves byte 3 of the read window among 0, 2, 4 and 6 in step with the coordinate destination, including 0 for x in xvyz. Preliminary evidence for an operand in place of the public index-mode description. The compiler also reordered coordinate reads.
+
+- **agx · Stable selector witnesses from preloaded coordinates** Verified all 24 new coordinate selections with two inputs. All 24 unordered axis pairs differ at one byte of the entire main with equal prefix, metadata and relocations. Candidate field is twice the position written by the 0x?c coordinate operation. The 0x1802 tail is identical between different source indexes including zero.
+
+- **agx · A one-byte selector chooses the live address operand** Verified 48 directional substitutions on two 64 KiB inputs each. Byte 3 divided by two selects the previously populated coordinate position 0–6 for the tested programs. Zero can mean a varying index and 4 or 6 can be scalar. The public idx_mode name and following fixed 0x00 index_reg do not explain these changes. No inference about other variants or true instruction boundaries.
+
+- **agx · Vector element width and scalar coalescing take different routes** Verified 66 new output pairs. Preliminary patterns show uint4* selects 78 even for one used component, while four adjacent uint* reads select 18/18/18/18 at stride one, 38/38 at two, 78 at four and 58/18 at four with bias 397. Seventeen vector pairs differ at one position, four others also change mode bit 2.
+
+- **agx · Stride, split boundaries and type 6 candidates** Verified 34 more one-byte substitutions on typed operands. Initial width model fits 168/178, missing ten unsplit reads at strides 8, 16 or 32. Using lowbit(stride) without a four-word cap fits 178/178 after seeing these errors. 397→403 can alter a metadata literal with the whole main and prefix fixed. Hypothesis requires a blind test.
+
+- **agx · Precompiled holdout predictions for stride grouping** Hypothesis. Test strides 5–256 with both small immediates and large offsets. Bounds checked in host and oracle.
+
+- **agx · Blind scalar grouping matches 258 of 258** Verified. New uint stride and bias variants match every split prediction with 516 full-buffer comparisons. This predicts observed candidate widths for simple lanes. It does not establish transaction count, performance, or all compiler lowering.
+
+- **agx · Relocating a read group through compute field 13** Verified exact group change on 88 donors twice and 46 strictly loaded metadata-only substitutions, widths 1–4. The other 42 change main too. A multiset of 16-bit offsets at least 256 matches 368/372, with four counterexamples containing a halved value. The field is compute table slot 13. General type 6 record semantics are unverified.
+
+- **agx · Moving the first read earlier isolates fourteen additional literals** Verified 14/14 earlier moves reproduce the target with just its metadata literal and exact two-input outputs versus 0/14 for later moves. Includes the initial three words at 397, complementary to the shifted last word at 400. Ordering correlates with compilation. General causality unverified.
+
+- **agx · Dependent address controls with bounded permutation buffers** Verified 64 new CPU/GPU pairs. The dependent 0x20 tail occurs with immediate chaining. A guard or device barrier yields a 0x00 tail with data still coming from memory and all 24 unordered pointer pairs differing at one 0x?f record. Unguarded scalar sources reordered too.
+
+- **agx · Preceding read positions predict the consumer index** Verified 48 directional substitutions using previous scalar reads and 32 vector kernels. Chained data changes with the following 0x00 field fixed. Immediate chaining is a separate 0x20 test. Initial inspection of two candidate Resolve loops sees four repeated wide plus narrow pairs and empty compute field 13. These observations require independent localization.
+
+- **agx · Dependent vector data with 0x20 fixed** Verified 60 directional substitutions through the fixed 41 20 80 suffix. Only byte 3 changes. A public 10-byte load decode at the first +4 covers six bytes of the independently varied next region starting at +8. Restrict any correction to tested forms.
+
+- **agx · Read-window recognizer and G17g comparison audited** Verified 681 distinct kernels and 250 substitutions, 1,862 output comparisons in all. Of 1,491 template hits, 1,443 recognized, 48 intentionally excluded. Across 32 paired uint4 and dependent reads the G17g decoder extends 20 first reads into a proven consumer selector and labels 12 other first words operand_word. Six second reads also start with operand_word.

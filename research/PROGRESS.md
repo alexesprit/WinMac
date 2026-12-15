@@ -5119,3 +5119,68 @@ Next — Run bash rt/scripts/indirect_audit.sh. Verify bank labels and new upstr
 Run bash rt/scripts/indirect_audit.sh. Retain rt/raw/placement/audit.log. Checked gh api repos/sahib453/WinMac/pulls by update time in replay/raw/pr-refresh-1808*.tsv and pr-review-1808.json. [189](https://github.com/sahib453/WinMac/pull/189) reuses encoders, [195](https://github.com/sahib453/WinMac/pull/195) specializes taps, [202](https://github.com/sahib453/WinMac/pull/202) initializes skipped ray activation and [207](https://github.com/sahib453/WinMac/pull/207) handles fully cached pipelines. All four replay heads remain unchanged.
 
 Next — Return to AGX. Isolate lane-varying offsets and width in device loads using existing mem_case pairs, then test transfer against grouped Resolve reads.
+
+### 2026-12-15 18:13:35 · agx · Grid coordinate vs index mode
+python3 agx/scripts/lane_case.py run host initial. Four permutations of uint4 coordinates and a scalar read. Include separate strided and biased variants. See agx/raw/memory/grid-initial.csv and xyz-*.bin in agx/artifacts/memory.
+
+Next — Force all three coordinates live before reading and isolate the selector by a compiler-emitted one-byte change.
+
+### 2026-12-15 18:14:14 · agx · Stable selector witnesses from preloaded coordinates
+python3 agx/scripts/lane_live.py run. Add either a 59-lane guard or an earlier output plus device-memory threadgroup barrier. Check agx/raw/memory/grid-pairs.csv.
+
+Next — Predict the changed byte from the initial register writes only. Require exact donor and strict reload. Test alternate widths and destinations.
+
+### 2026-12-15 18:14:58 · agx · A one-byte selector chooses the live address operand
+python3 agx/scripts/lane_field.py run. Use initial grid-coordinate writes to predict byte 3 of the fourteen-byte scalar window before inspecting its target. Strict reload requires an exact synthetic donor. See agx/raw/memory/grid-index-swaps.csv and grid-scalar.csv.
+
+Next — Hold the word read width fixed while changing vector stride and vice versa. Then test independent loaded indexes.
+
+### 2026-12-15 18:15:59 · agx · Vector element width and scalar coalescing take different routes
+python3 agx/scripts/lane_width.py run. Test typed uint, uint2 and uint4 inputs with only some channels used, plus scalar sequences. Keep the first coordinate write and its barrier. See agx/raw/memory/grid-width-windows.csv.
+
+Next — Use direct vector witnesses for another selector substitution. Extend to a dependent read with a bounded data-driven index and measure the potential cross-over with load ordering.
+
+### 2026-12-15 18:17:15 · agx · Stride, split boundaries and type 6 candidates
+python3 agx/scripts/lane_shapes.py run typed hold fit. Compare a predicted alignment up to four words with 114 additional step and offset variants plus prior data. Inspect agx/raw/memory/grid-fit.csv, grid-typed-swaps.csv and ds4-32-397.*.
+
+Next — Predeclare wider stride edge cases with a prediction CSV. Extract FlatBuffer literals by table path, then test exact metadata-only donor substitutions.
+
+### 2026-12-15 18:17:46 · agx · Precompiled holdout predictions for stride grouping
+python3 agx/scripts/lane_predict.py run plan. Commit to grouping four adjacent uint accesses by position divided by the low bit of a nonzero stride. Plan agx/raw/memory/grid-plan.csv SHA-256 8e1ac67e9b8cf7872561508b1167d1544c3a09b1f12032aed0b879d63465111e saved before compiling any of its 258 cases.
+
+Next — Run python3 agx/scripts/lane_predict.py run test and retain any counterexamples.
+
+### 2026-12-15 18:18:29 · agx · Blind scalar grouping matches 258 of 258
+Run python3 agx/scripts/lane_predict.py run test. Confirm agx/raw/memory/grid-plan.csv hash and compare grid-blind-result.csv. Output and archive digests in grid-blind.csv.
+
+Next — Test metadata literal ownership by moving one selected group to a distinct word offset. Parse table 0 field 13 by FlatBuffer offsets.
+
+### 2026-12-15 18:19:43 · agx · Relocating a read group through compute field 13
+python3 agx/scripts/lane_pool.py run catalog build inspect test. The private compiler test shifts one contiguous group by +64 or +1024 words. Inspect grid-literals.csv, grid-pool-matches.csv and grid-pool-swaps.csv under agx/raw/memory.
+
+Next — Keep the first base lower than the second when moving it. Check whether order explains missed isolates. Use the verified mapping on indirect-index forms and Resolve controls.
+
+### 2026-12-15 18:20:16 · agx · Moving the first read earlier isolates fourteen additional literals
+python3 agx/scripts/lane_order.py run. Pair +64 and −64 on the initial group of every multi-group control, using grid-order-comparison.csv and grid-order-swaps.csv.
+
+Next — Use dependent indexes through bounded byte views and packed scalar controls to test the counterexample to idx_mode with address data loaded by the GPU.
+
+### 2026-12-15 18:21:28 · agx · Dependent address controls with bounded permutation buffers
+python3 agx/scripts/lane_depend.py run. Two seeded permutations on 16,384 entries are checked before any invocation. Repeated reads from one to sixteen hops, padded and scalar results plus three independently loaded indexes. grid-chase.csv and grid-chase-pairs.csv.
+
+Next — Predict from the high nibble of each producer and force all three inputs into a single uint4 load to separate a selector from the 0x20 tail.
+
+### 2026-12-15 18:22:14 · agx · Preceding read positions predict the consumer index
+python3 agx/scripts/lane_chain.py run vectors scalars. Compute registers directly from three producer high nibbles, with a guard or device barrier. Compare vector producer pairs under grid-vector-pairs.csv.
+
+Next — Predict uint4 selector from its destination plus channel. Follow with AIR controls to identify why the native Resolve signatures differ from the simple stride rule.
+
+### 2026-12-15 18:22:49 · agx · Dependent vector data with 0x20 fixed
+python3 agx/scripts/lane_packed.py run. Project producer destination plus channel into byte 3. Check the seven chain lengths up to sixteen represented in grid-chain-count.csv and the new grid-packed-swaps.csv.
+
+Next — Compare exact spans and fields against the saved G17g database. Audit synthetic coverage and write a reproducible note before intact Resolve transfer.
+
+### 2026-12-15 18:24:42 · agx · Read-window recognizer and G17g comparison audited
+python3 agx/scripts/lane_audit.py run. Run bash agx/scripts/lane_audit.sh offline. Each device_window.py detection has six field corruptions, a truncation and an odd-address rejection. Decoder revision and records are in grid-audit.log and grid-g17g.csv.
+
+Next — Write the local reproduction note and test scope, then correlate the actual five Resolve row loops with controlled alignments.
