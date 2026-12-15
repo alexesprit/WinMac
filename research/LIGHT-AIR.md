@@ -28,3 +28,21 @@
 **Negative.** The [sampler test](direct/scripts/light_sampler.py) keeps the rest of lowering fixed. It compares loading all four table entries at entry vs later in the body and the root's pointer vs the identical table bound at 1. These experiments require four valid immutable samplers. The existing [PR71](https://github.com/sahib453/WinMac/pull/71) intervention includes a light-word change. This test helps isolate placement alone. The eager form cuts 42 AIR sampler loads to four. All four resulting 148,540-byte mains had distinct hashes. Across eight pairs the full medians were 566–568 µs and multi 125.9–126.5. No useful sampler-only gain.
 
 **Negative.** [Small controls](direct/raw/any-controls.csv) compared SIMD any/all with zero tests of ballot masks including groups with inactive lanes. A missing early exit in the first test harness caused 40 mismatches, confirmed in generated AIR and corrected. All four corrected controls passed. The runtime ballot bodies were 12 bytes smaller in each pair. The separate offline MSL compiler emitted 64-bit ballots. HairOnly uses 32-bit ballots and all 197 results feed shared stores. Local comparison replacement has no direct coverage. The [Wave64 study](WAVE64.md) explains the scratch and barrier requirements.
+
+## Direct sampler arguments
+
+**Verified.** The [private direct emitter](direct/scripts/light_slots.py) reproduces all three saved metallibs exactly, then swaps table access for four explicit arguments. This removes [41/41/37 sampler loads](direct/raw/slots/emit.csv) and [13/13/1 external references](air/raw/slots/direct-native.csv) without changing group storage. It reuses the [private PR71 host](SLOTS.md), which binds both interfaces to identical states in every trial. All [18 replay pairs](air/raw/slots/direct-pairs.csv) match the original canonical output planes. Six replay sidecars agree with the [separate strict controls](air/raw/slots/direct-last.csv) on main, prefix, relocations and GPU metadata. Stats vary. Three differ in loader serialization, retaining the same mask.
+
+**Preliminary.** Forward and reversed pairs at 96 samples per path, normalized to table → direct arguments in GPU µs.
+
+| Full case | Forward | Reverse |
+|---|---:|---:|
+| HairOnly | 608.29 → 610.75 | 616.71 → 620.21 |
+| Two-slot votes | 569.90 → 570.00 | 578.65 → 578.90 |
+| NoHair companion | 312.44 → 307.75 | 305.00 → 301.02 |
+
+The small improvement on the companion does not extend to the full HairOnly cases. Multi-light absolute times vary strongly. Keep the existing table unless another workload justifies the extra ABI.
+
+**Verified counterexample to an unconstrained scan.** Three [compile-only permutations](direct/scripts/light_slot_swap.py) change only the four location indices by XOR 1, 2 or 3. Every corresponding native main changes exactly the [73/73/95 bytes](direct/raw/slots/differential.csv) expected for the program, with identical offsets and XOR values. All [241 direct sites](direct/raw/slots/sites.csv) pass the [selector reader](SELECTOR.md) and agree with the AIR use multiset. A blind scan gives two [extra NoHair windows](direct/raw/slots/extras.csv), including an impossible rank 15. These permutations have intentionally different bindings and are never dispatched.
+
+Use `bash direct/scripts/light_slots_audit.sh` from `research/` to re-render in a temporary folder and check the saved comparisons and [raw runs](air/raw/slots/runs/). Append `run` for a new experiment tree after the direct lighting graphs and [private PR71 runner](SLOTS.md#reproduce) are available.

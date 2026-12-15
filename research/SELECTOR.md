@@ -39,3 +39,5 @@ The [input generator](agx/scripts/select_sample.py) changes the horizontal coord
 ## Reproduce
 
 From `research/` run `bash agx/scripts/selector_audit.sh` to verify [saved data](agx/raw/selector/audit.log). Append `run` on a clean experiment tree after the [sampler prerequisites](SAMPLERS.md), [770-library census](CORPUS.md) and [lighting controls](SLOTS.md). The [script](agx/scripts/selector_audit.sh) freezes plans before new compilations, reuses the earlier synthetic host builder and invokes the offline target comparison. All per-process inputs, outputs and digests stay in [raw/selector](agx/raw/selector/), generated hosts, shaders, IR, objects and archives in [artifacts/selector](agx/artifacts/selector/). Negative pilots are retained locally and excluded from the clean run.
+
+**Independent transfer.** The [direct graph permutations](LIGHT-AIR.md#direct-sampler-arguments) confirm the 241 expected sites on a second route. They also show two false positives from scanning at every even offset.

@@ -1896,3 +1896,5 @@ From `research/` use `bash air/scripts/slot_audit.sh`. See [inputs and methods](
 ## Direct texture and sampler selectors
 
 From `research/` use `bash agx/scripts/selector_audit.sh`. [Methods and prerequisites](SELECTOR.md#reproduce) · [Driver](agx/scripts/selector_audit.sh) · [Last audit](agx/raw/selector/audit.log). Append `run` only for a fresh build or to resume after a checkpoint.
+
+From the same tree run `bash direct/scripts/light_slots_audit.sh` for the [graph-derived controls](LIGHT-AIR.md#direct-sampler-arguments). The nine binding permutations are compile-only.

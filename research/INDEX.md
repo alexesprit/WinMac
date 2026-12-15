@@ -18,10 +18,10 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
+- 2026-12-15 20:45:14 · direct — Direct sender and binding controls audited
 - 2026-12-15 20:39:41 · agx — Selector study audited before returning to direct AIR
 - 2026-12-15 20:11:06 · air — Private lighting binding study audited and linked
 - 2026-12-15 18:11:55 · rt — Indirect placement audit passed and recent PRs reviewed
-- 2026-12-15 16:32:24 · direct — AIR writer isolation milestone before the wider transfer test
 - 2026-12-15 14:51:48 · msc — Exit checks complete before returning to AGX
 - 2026-12-15 11:17:57 · replay — Guarded matrix milestone to native image stores
 - 2026-12-14 23:14:08 · report — Performance and ABI comparison recorded

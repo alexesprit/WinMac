@@ -5839,3 +5839,33 @@ Next — Audit everything with bash agx/scripts/selector_audit.sh. Save concise 
 bash agx/scripts/selector_audit.sh passed. See SELECTOR.md and agx/raw/selector/audit.log. Reuse scripts and artifacts. All edits for execution were to local synthetic sibling copies.
 
 Next — Check isolated direct AIR samplers in lighting replay and inspect dynamic texture-format branches for practical specialization. Preserve the existing runtime and reference inputs.
+
+### 2026-12-15 20:41:03 · direct · Direct lighting argument ABI renders without MSC
+air/scripts/py direct/scripts/light_slots.py run. Use only the three retained WinMac SSA graphs and a private emitter class. direct/raw/slots/emit.csv, direct/artifacts/slots/*.ll and private host copies.
+
+Next — Use slot_native and the existing private PR71 host with the identical four states bound both ways.
+
+### 2026-12-15 20:41:34 · direct · Six strict PSOs from original and edited lighting graphs
+python3 air/scripts/slot_native.py run direct, direct/raw/slots/native.log and air/raw/slots/direct-native.csv. Use fixed 8×8 and 4×8 replay geometry.
+
+Next — Run slot_more.py with bound and direct. Inspect graphs and actual typed-buffer ABI while replay runs.
+
+### 2026-12-15 20:42:36 · direct · Sampler argument cost fails to transfer to direct AIR
+python3 air/scripts/slot_more.py run bound direct 96 under the private host lock. Read direct/raw/slots/bound.log, air/raw/slots/bound-*-timings.csv and per-case runs. Opposite order loads in second suite.
+
+Next — Inspect graph positions and format tag alternatives, retain direct controls and add a small native check across both backends.
+
+### 2026-12-15 20:43:09 · direct · Blind transfer shows false positives in NoHair
+Apply agx/scripts/selector_fields.py to the new direct and earlier MSC slot variants at every even main offset. Compare with air/raw/slots/lighting-sites.csv. Native equivalent 48 position 6 and loader mask 15 on both.
+
+Next — Create a direct graph sibling with the same four declarations and reversed binding metadata for compile-only differential validation. Score the unchanged scanner against native diffs.
+
+### 2026-12-15 20:44:31 · direct · Nine AIR permutations identify all 241 direct lighting sites
+air/scripts/py direct/scripts/light_slot_swap.py run, python3 air/scripts/slot_native.py run permutes, python3 direct/scripts/light_slot_check.py run. These nine PSOs are compile-only. direct/raw/slots/{differential,sites,extras}.csv and air/raw/slots/{direct-last,direct-pairs}.csv.
+
+Next — Recheck byte-for-byte direct graph generation and replay from stored data. Document this boundary. Then select real workloads for the format-tag control.
+
+### 2026-12-15 20:45:14 · direct · Direct sender and binding controls audited
+bash direct/scripts/light_slots_audit.sh passed. Added checks for identical sampler masks in isolated archives and private replay sidecars. python3 direct/scripts/light_slot_check.py audit. See LIGHT-AIR.md section on direct sampler arguments.
+
+Next — Switch to format tag coverage on actual AIR. Distinguish paired one-texel reads from conversion, gap and stride logic. Select controlled workloads before any new compiler change.

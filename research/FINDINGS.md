@@ -2335,3 +2335,15 @@
 - **agx · Distinguish internal sampler resources from explicit sampler slots** Verified all 770 masks zero. 505 sample-related entries use 47, 227 remaining texture users use 48 (182 with reads and 45 write-only), 38 use neither. An internal resource 48 is not evidence of a user argument or sampled operation by itself.
 
 - **agx · Selector study audited before returning to direct AIR** Verified field evidence and failed transfers documented. G17g/G17S offline outputs match on the 86 paired tests. This is a diagnostic aid and has no timing result.
+
+- **direct · Direct lighting argument ABI renders without MSC** Verified exact reproduction of three previously executed direct metallibs with the original backend. The new variants remove the sampler table loads and add four explicit slots. LLVM verifies all six. No device claim yet.
+
+- **direct · Six strict PSOs from original and edited lighting graphs** Verified strict PSO creation. Threadgroup memory remains 1520/1520/16 bytes. Explicit sampler slots remove 13/13/1 relocations. Main bytes move by +274/-308/-112. No inference about cost.
+
+- **direct · Sampler argument cost fails to transfer to direct AIR** Verified 18/18 pairs and original output planes. Preliminary full-mask medians table→slots 608.292→610.750 and 616.708→620.208 µs for HairOnly, 569.896→570.000 and 578.646→578.896 for two-slot. Empty companion 312.437→307.750 and 305.000→301.021. Multi timings drift strongly. No broad improvement.
+
+- **direct · Blind transfer shows false positives in NoHair** Preliminary. Counts and ranks match for both HairOnly versions in both routes. NoHair got 96 and 97 vs 95 expected, including one impossible rank 15. All three surplus windows have byte 6 equal to 0x22. Keep the field reader restricted to known sites.
+
+- **direct · Nine AIR permutations identify all 241 direct lighting sites** Verified 723/723 changes exactly XOR 1,2,3 at 241 offsets +5. Two extra NoHair candidates never change, including rank 15. Six replay archives agree on main, prefix, relocations and GPU metadata. Three differ in loader bytes while retaining the expected masks. Do not count the raw scan.
+
+- **direct · Direct sender and binding controls audited** Verified masks 0 in the table variants and 15 at +168 with explicit bindings. Negative main-workload timing holds on both lowering routes. No runtime edit.
