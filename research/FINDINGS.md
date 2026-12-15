@@ -2389,3 +2389,37 @@
 - **rt · Physical duplication in private synthetic outputs measured** Verified checksums of 16650 synthetic output planes in two completed Gather studies. 16216 repeated plane files account for 20583457280 bytes. Private raw plane-sha256.csv in each study saves all original digests before physical sharing.
 
 - **rt · All 16650 synthetic Gather planes reverified after APFS sharing** Verified 9600+7050 byte-identical plane digests, separate inodes with COW. No changes to library, archive, measured times, user input, runtime or replay utility. Local free space recovered from 26 to 46 GiB during this operation.
+
+- **air · Prefixed libraries preserve all admitted view choices** Verified 856 decisions in each backend with exact agreement after the WinMac prefix transformation. Three dynamic choices per program and route remain unresolved.
+
+- **air · 80 prefixed format AIR builds verified** Verified all 80 libraries serialized with expected integer and remaining float counts. These are IR results pending hardware.
+
+- **air · Resolve typed read opportunity narrowed to observed components** Source plus preliminary host evidence. 37 of 41 admitted reads consume x only, four use xyz in inactive slot 51. Slots 67/95 collectively read 221184 times and only the first 32 bytes per host trace. Both address and view exist in each 24-byte descriptor and both are resident. Actual device transactions unknown.
+
+- **air · Strict prefix variants and factorial pilot passed** Verified 80 strict archive reloads and 144/144 exact pilot planes. Preliminary on one program, added format choice saved 1.76% MSC and 1.54% direct on prefixed code. Both beat clean stock by 9.24% and 8.57%. Positive multiplicative interaction suggests partial overlap.
+
+- **air · A handwritten buffer read uses another intrinsic signature** Verified MSL texture_buffer<uint,read> emits u.v4i32 with final integer 1. Both WinMac routes use s.v4i32 with final integer 0 on the studied input reads. No behavior assigned to that integer yet.
+
+- **air · Format benefit largely survives prefix specialization** Verified 960 arm checks and 2880 exact output planes. Preliminary median marginal −1.64% MSC (68/80) and −2.25% direct (80/80), multiplicative interaction +0.13% and −0.05%. Both edits beat clean stock by 4.61% and 6.26% in this mix.
+
+- **air · Five isolated read controls built** Verified single-function libraries for original MSL and four repacks using u1 u0 s1 s0, differing only in sign spelling and final mode. No result assumed before GPU.
+
+- **air · R32Uint spelling and mode controls produce identical native reads here** Verified 5×102844 full rows against the CPU, including 90 out of range per arm. X matched a bounded word or zero. Y/Z are 0, W is 1. Five strict pipeline hits and identical 158-byte archive mains. No general inference about modes, coherence or runtime binding.
+
+- **air · 736 scalar read candidates per compiler path** Verified before transformation, 736/816 choices per route have one aggregate result use and one extract of X. 80 read multiple components from 51 and stay untouched. 356 scalar sites use 67/95 in the fixture.
+
+- **air · Unmodified library control confirms two-site combination** Verified 960 additional arm checks, 2880 exact planes. Preliminary additional format −1.65% MSC and −2.18% direct. Both transformations vs original −10.85% and −11.14% on two-site cases, 20/20 orders per backend. Same-main direct cleanup +0.06%, MSC cleanup +0.01% despite changed bytes.
+
+- **air · Six guarded word-read pilot libraries verified** Verified static reductions 44→26, 25, 7 integer texture reads. Both programs gain 101 AIR loads for the 37-site edit. Three dynamic float reads, two stores, fence count and branch counts preserved. Device effect untested.
+
+- **air · Independent combination audit complete** Verified previously retained CPU fixtures, proof chains, native identities, per-call timing tables, two contrasts over 1920 checks and all 5760 saved planes. No changes to the runtime.
+
+- **air · Six scalar variants reached strict Metal PSOs** Verified strict reload. MSC repeated +1716 B, other +436 B, both −2136 B. Direct −3960, −5140 and −3950 B. Private f14 changes in opposite directions, no timing inference.
+
+- **air · Bounded R32Uint pilot has a backend-dependent gain** Verified 72 arms, 216 exact planes. Preliminary vs format-only control, repeated/other/both +1.31/+0.53/−0.50% MSC, −0.67/−1.15/−3.22% direct. Direct both won 66/66 trials. MSC partials lose all six order medians. This does not establish transfer.
+
+- **air · Sixteen scalar and binding controls reject** Verified six bad width/tag records and five perturbed uses in each route rejected. Rechecked 45 per-width comparisons and identical numeric/native hashes of five synthetic libraries. Binding proof limited to retained, recorded host layout.
+
+- **air · All 120 word and split AIR variants verified** Verified seven integer texture reads remain per fully edited program. Both backends add 101 loads in 19 programs and 89 in one. The first 32 bytes of slots 67/95 account for 221184 host reads on 19 lit inputs and 278528 on 19 late inputs, fewer on 0d0e.
+
+- **air · Scalar pilot and combination sources ready for reuse** Verified all pilot checks regenerate including 16 rejections, all five synthetic mains, 72 replay arms and paired trial statistics.

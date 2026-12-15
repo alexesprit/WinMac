@@ -5974,3 +5974,88 @@ Next — Keep every path, permission and modification time. Use APFS copies only
 For placement and family in turn ran python3 rt/scripts/plane_clones.py STUDY share followed by the same command with audit, across only our generated synthetic gpu-*.bin planes. See rt/raw/{placement,family}/plane-sha256.csv. Use audit only for routine verification.
 
 Next — Return to AIR. Use the same proof and combo timing with a four-way per-backend factor comparison against prefixed and original programs.
+
+### 2026-12-15 21:06:54 · air · Prefixed libraries preserve all admitted view choices
+python3 air/scripts/view_combo.py run proof panel. Rechecked actual guard configurations and compared (operation, mode, root, byte bias, slot) multisets from all 40 prefixed programs to the unmodified sources. air/raw/views/combo-proof.log and HASH/prefix/matches.csv.
+
+Next — Emit matched controls and view variants for prefixed AIR, archive strictly and interleave the four arms per backend.
+
+### 2026-12-15 21:07:30 · air · 80 prefixed format AIR builds verified
+python3 air/scripts/view_combo.py run build panel. See air/raw/views/combo-build.log, per-program prefix/build-clean-all.csv and air/artifacts/views/HASH/prefix/. Same unmodified compiler and matched cleanup as the main format test.
+
+Next — Strict compile/reload then four-arm pilot against base, view, prefix and both. Compute trial-paired interaction and group by the independent active-site witness.
+
+### 2026-12-15 21:08:49 · air · Resolve typed read opportunity narrowed to observed components
+Inspected view_inputs.choose, Proof.calls, def-use chains and prefix_admit.access over the original 8c99 lit-uneven 256 cpu.log while prefix native controls compile. See msc/raw/coeff/transfer/8c99-lit-uneven-256-split-stock and rt/artifacts/nested/four-6.mm.
+
+Next — Keep writes, dynamic indices and vector uses. Test a bounds-safe R32Uint buffer alternative, separating tiny repeated reads from the rest, after the prefixed panel.
+
+### 2026-12-15 21:09:36 · air · Strict prefix variants and factorial pilot passed
+python3 air/scripts/view_combo.py run native panel, then run factor pilot lit-uneven late-uneven. python3 air/scripts/view_interaction.py run factor pilot lit-uneven late-uneven. See air/raw/views/combo-{native,pilot}.log and interaction-pilot.log.
+
+Next — Repeat the four-way on the remaining 19 programs. Break down by 0/1/2 active prefix sites.
+
+### 2026-12-15 21:09:36 · air · A handwritten buffer read uses another intrinsic signature
+Built air/src/word.metal with metal -std=metal3.1 -fmodules-cache-path=... -c, metal-opt -S -passes=verify and metallib to air/artifacts/word/probe.*. Default module cache was blocked so the cache is local.
+
+Next — Compile the four crossed AIR cases, use distinct immutable backing buffers containing the same words to respect MSL no-alias metadata, and record all lanes.
+
+### 2026-12-15 21:11:42 · air · Format benefit largely survives prefix specialization
+python3 air/scripts/view_combo.py run factor rest lit-uneven late-uneven and python3 air/scripts/view_interaction.py run factor panel lit-uneven late-uneven. First summary attempted the empty two-site late group. Limit the breakdown to nonempty strata, retaining all observations. See air/raw/views/interaction-panel.log and combo-factor-panel-*.csv.
+
+Next — Compare against unmodified libraries in the same command. Direct cleanup can double as an identical-main timing control.
+
+### 2026-12-15 21:11:42 · air · Five isolated read controls built
+python3 air/scripts/word_probe.py run build. air/src/word.m and word.metal, probe variants in air/artifacts/word, signatures in air/raw/word/libraries.csv.
+
+Next — Compare saved output against CPU for all coordinates and nine sizes, including edge coordinates, then compare archived bodies.
+
+### 2026-12-15 21:12:03 · air · R32Uint spelling and mode controls produce identical native reads here
+python3 air/scripts/word_probe.py run device and audit build and audit device. See air/raw/word/{device.log,native.csv,checks.csv} with all .bin rows. Apple MSL spec section on texture buffers page 45 defines the expected OOB value for R formats.
+
+Next — Lower single-component reads with known nonempty immutable R32Uint views via safe pointer index and zero selection. Skip unknown, multi-component and written slots.
+
+### 2026-12-15 21:13:38 · air · 736 scalar read candidates per compiler path
+python3 air/scripts/word_ir.py run panel on the actual 20 programs. air/raw/word/plan.log plus HASH/proof.csv trace the matching aggregate and sole X use after all view guards.
+
+Next — Build separate bounds-safe readers for all, 67/95 only, and other singleton views. Compare within the same format specialization to isolate the access cost.
+
+### 2026-12-15 21:13:46 · air · Unmodified library control confirms two-site combination
+python3 air/scripts/view_combo.py run unmodified panel lit-uneven late-uneven then python3 air/scripts/view_interaction.py run unmodified panel lit-uneven late-uneven. See air/raw/views/interaction-orig.log and combo-unmodified-panel-*.csv.
+
+Next — Complete independent combo audit before extending the read test. Keep guard-only evidence separate from an actual runtime selection rule.
+
+### 2026-12-15 21:14:46 · air · Six guarded word-read pilot libraries verified
+python3 air/scripts/word_build.py run build pilot. Baseline exactly the matched format-only input. Partition X-only reads into 18 repeated and 19 other sites, plus both, for each path. air/raw/word/build-pilot.log and 8c99…/build.csv.
+
+Next — Archive then compare all four libraries on identical synthetic CPU-gated fixtures. Inspect timer and native main deltas separately.
+
+### 2026-12-15 21:15:12 · air · Independent combination audit complete
+bash air/scripts/view_combo_audit.sh audit. Preserved air/raw/views/audit-combo.log and VIEW-FORMAT.md. Entries for the emerging scalar study are in WORD-READS.md.
+
+Next — Continue the new scalar read experiment. Keep the untouched controls available for the next pass.
+
+### 2026-12-15 21:15:24 · air · Six scalar variants reached strict Metal PSOs
+python3 air/scripts/word_build.py run native pilot. See air/raw/word/native-pilot.log and 8c99…/native-repeated-other-both.csv.
+
+Next — Check all three independent fixtures and both orders against the original view-only input before extending.
+
+### 2026-12-15 21:16:05 · air · Bounded R32Uint pilot has a backend-dependent gain
+python3 air/scripts/word_device.py run device pilot lit-uneven late-uneven lit.fade.4 and corresponding summary. First try stopped before GPU because the new output folder lacked commands.csv. The experiment now copies and verifies the original proof file. See air/raw/word/{pilot2.log,pilot-summary.log}.
+
+Next — Build the other 19 programs. Test both original uneven inputs with the same control and gather data on whether small-range address slots predict performance.
+
+### 2026-12-15 21:16:46 · air · Sixteen scalar and binding controls reject
+python3 air/scripts/word_controls.py run. See air/raw/word/negative.csv and host.csv. Uses in-memory records only. Fixture code and executable identities checked in all four Resolve runners.
+
+Next — Keep these rejections in the saved audit and examine the panel across the two independent backend routes.
+
+### 2026-12-15 21:17:11 · air · All 120 word and split AIR variants verified
+python3 air/scripts/word_build.py run build rest with the pilot retained. See air/raw/word/build-rest.log and HASH/build.csv. Checked counts using per-program host access records in msc/raw/coeff/transfer/.
+
+Next — Continue strict native capture then compare both conditions. The narrow read footprint might justify testing a small constant window only with a direct proof.
+
+### 2026-12-15 21:17:42 · air · Scalar pilot and combination sources ready for reuse
+bash air/scripts/word_audit.sh audit pilot. Prior combination audit complete. See air/raw/word/audit-pilot.log, WORD-READS.md and VIEW-FORMAT.md.
+
+Next — Allow the existing native capture of the other 114 pipelines to finish. Then test the two input conditions and compare with the original assignment of hot slots.

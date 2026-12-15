@@ -48,7 +48,7 @@
 
 **Guarded replacement.** [A same-run comparison](GUARDED.md) adds the PR 59 guard and kernel. At K1536 via MSC, the source passes measured 146–148 µs and additional AIR specialization 123–125. Guarded Metal with the stock fallback measured 134–135. A forced guard miss took 4,002 with stock and 170 with the improved fallback. Both the 176 numerical and 120 exceptional output arrays passed their respective checks. The translated compiler path remains important outside the specialized grid.
 
-**Runtime format choices.** On the [20-program Resolve panel](VIEW-FORMAT.md), guarded integer formats allowed 856 choices to be removed per backend. All 4,536 tested output planes matched under synthetic bindings. Preliminary median changes vs unedited libraries were −1.52% MSC and −1.78% direct. Just 34/60 and 41/60 program/case pairs improved in both orders. This is a candidate for combination tests, with no live evidence of tag stability.
+**Runtime format choices.** On the [20-program Resolve panel](VIEW-FORMAT.md), guarded integer formats allowed 856 choices to be removed per backend. All 4,536 tested output planes matched under synthetic bindings. Preliminary median changes vs unedited libraries were −1.52% MSC and −1.78% direct. Just 34/60 and 41/60 program/case pairs improved in both orders. In a [controlled repeat together with the pre-DXIL prefix optimization](VIEW-FORMAT.md#combining-with-the-winmac-prefix-change), the format edit added −1.65% and −2.18% over prefix alone. The two-site cases saved 10.85% and 11.14% together against untouched libraries. There is no live evidence of tag stability or site frequency.
 
 ## Experimental design
 
