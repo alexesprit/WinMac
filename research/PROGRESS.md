@@ -6729,3 +6729,78 @@ Next — Audit the stage, preserve the failure, and move to pre-DXIL recognition
 Run bash replay/scripts/matrix_reuse.sh audit to check shader and host identities, 26.0 failure and 26.2 fix, guard, result and timing files. Summarize in MATRIX.md with controls and prior weighted comparisons.
 
 Next — Move to direct graph checks. Read direct SSA helpers then prove recurrence links and operand layout, count deliberate counterexample rejections, and inspect vector geometry. Preserve all b2 and b3 artifacts.
+
+### 2026-12-15 23:41:43 · direct · Pre-DXIL pairing survives half packing
+Test whether the actual data flow can separate tiled and vector programs without shader names. python3 replay/scripts/matrix_pattern.py diagnose. Trace byte provenance across integer permutes, shifts, packing and half narrowing. See replay/raw/matrix-hardware/pattern0.log.
+
+Next — Require complete Cartesian products, both loop backedges, outputs and precise rounding. Test mutations and make the resource/layout gap explicit.
+
+### 2026-12-15 23:42:42 · direct · Tile recurrence matcher traces both backedges
+Run python3 replay/scripts/matrix_pattern.py run with no program names in acceptance logic. Require 16 independent accumulators, two complete 4-by-4 products, 64 guarded half sources, zero initial values, two loop edges and final additions. See replay/raw/matrix-hardware/{pattern,chains}.csv.
+
+Next — Scan the complete compute census and test rejection sensitivity, especially accepting a correct local recurrence with the wrong storage mapping.
+
+### 2026-12-15 23:44:15 · direct · Arithmetic match is necessary but insufficient
+Run python3 replay/scripts/matrix_mutations.py run. Across six exports and three FP16 graphs, mutate one relationship while preserving instruction counts. See replay/raw/matrix-hardware/pattern-mutations.csv.
+
+Next — Check resource indices, uniform phases, lane ownership and exact K order in actual exported graphs for all recorded sizes. Continue the streaming compute scan without starting a second copy.
+
+### 2026-12-15 23:47:00 · direct · E457 needs path-sensitive address checks
+Apply the first version of matrix_route.Route.check_control to the three retained graphs. Propagate data dependence from typed loads and LDS to the union of branch and address inputs.
+
+Next — Preserve the static counts and dynamically trace taint along actual predecessor edges, fail on any executed address or branch reading it. Continue the corpus scan.
+
+### 2026-12-15 23:48:06 · direct · Scalar workload triggers a logical B extent failure
+Generate instrumented control and address traces with python3 replay/scripts/matrix_route.py run route1 pilot. Retain the original failed run. Per-input marks flow to 30 ambiguous e457 address/control values to check only the chosen predecessor.
+
+Next — Retain address identity for padding, require physical backing and exclude padding from all committed results. Measure the exact extra footprint. Validate the inferred padding behavior on GPU.
+
+### 2026-12-15 23:48:31 · direct · A padding tag isolates one extra B half
+Retain physical view bounds while tagging reads beyond the logical matrix as invalid for any active output. Run python3 replay/scripts/matrix_route.py run route2 pilot on the three retained graphs with slots 39,0,137 in two flag modes.
+
+Next — Run all 68 sizes and negative wiring controls. Test poisoning that single value on the GPU using the existing host.
+
+### 2026-12-15 23:49:05 · direct · Address model covers 68 recorded sizes
+Run python3 replay/scripts/matrix_route.py run route2 all at each dimension on integer slot 39 and float slots 0 and 137. Per-thread control flow, concrete index tags, barrier phases, LDS conflicts, C read and single-writer checks. See replay/raw/matrix-hardware/route2/all*.csv.
+
+Next — Test padding and deliberate last-legal-word changes on GPU. Run the layout and barrier mutants against the generated traces.
+
+### 2026-12-15 23:49:20 · direct · Full pre-serialization census finished with refusals
+Run python3 replay/scripts/matrix_scan.py run. Stream through all 2,734 local compute containers with the existing study exporter, reusing existing graphs and keeping only row-level hashes and diagnostics in replay/raw/matrix-hardware/survey-graph.jsonl.
+
+Next — Inspect all 482 refusals via a read-only isolated exporter. Check actual sizes and addition chains for competing FP32 rectangles. Complete the B padding probe first.
+
+### 2026-12-15 23:50:05 · replay · GPU poison test agrees with the predicted dead read
+Run python3 replay/scripts/matrix_padding.py run padA. Replace the first half after B with eight patterns including signed zeros, subnormal, maximum finite, infinities and NaNs. Positive control changes the last valid half instead. All 32 recorded e457 sizes, integer and float views, stock, FP16, six, four-column, SIMD reuse and MPP step.
+
+Next — Retain the CPU trace and run the three wrong-layout controls on every active graph. Complete the coverage check on refused and non-matching graphs.
+
+### 2026-12-15 23:50:31 · direct · Routing checks reject all nine retained storage and sync mutants
+Run python3 replay/scripts/matrix_route_checks.py run badRoute on each retained graph. Mutants change one read index, zero a store or disable the first barrier without changing arithmetic. See replay/raw/matrix-hardware/badRoute/checks.csv.
+
+Next — Extend read-only graph inventory to atomics and global constants in a fresh temporary build. Search for alternate product/reduction networks and measure the properties of the vectors.
+
+### 2026-12-15 23:52:21 · direct · Coverage reaches 1,015 of 1,016 observed compute IDs
+Run python3 replay/scripts/matrix_missing.py run extra1 build then run extra1 run. A private inventory-only export carries global and atomic records. Temporary build and graphs release space immediately. See replay/raw/matrix-hardware/extra1/complete.csv.
+
+Next — Audit the direct reduction geometry in high-arithmetic graphs. Distinguish element products with shared operands from genuine long repeated matrix dots and independent vector work.
+
+### 2026-12-15 23:56:09 · direct · Broader screen narrows active FP32 candidates
+Run python3 replay/scripts/matrix_geometry.py run with SHA-checked graph regeneration and per-program retained metrics. Inspect replay/raw/matrix-hardware/geometry.csv. Follow explicit FP32 products, FMad/FMA and adds to ordered windows. Search operand grids.
+
+Next — Inspect the actual BC7 sources, masks, store uses, order and profile frequency. Cross-check observed graphics stages with inventory-only graphs. No transformation follows from counts.
+
+### 2026-12-15 23:57:27 · direct · BC7 exposes a small symmetric FP32 matrix
+Inspect the only active hit with 4-by-4 sharing of eight-term windows. Reconstruct ba2e from the recorded graph SHA using matrix_geometry.recover. Inspect the first select, multiply and the FMad chains. Check the isolated graphics build with python3 replay/scripts/matrix_stages.py run graphics1 pilot.
+
+Next — Verify the complete 16-term geometry, control and live uses on disk. Finish scanning the graphics stages. Test FP32 operand support and rounding feasibility before benchmarking anything isolated.
+
+### 2026-12-15 23:58:33 · direct · Observed graphics programs screened
+Run python3 replay/scripts/matrix_stages.py run graphics1 full. Temporarily copy only the private study source, record inventory graphs without emitting game code, and join three openings and the stationary render binds. See replay/raw/matrix-hardware/graphics1/{metrics,graphics}.csv.
+
+Next — Inspect skinning, the BC7 Gram product, and raymarch reconstruction sharing. Keep these separate from the three tiled and three vector compute families.
+
+### 2026-12-15 23:59:21 · direct · Recognition, routing and cross-stage inventory audited
+Run bash replay/scripts/matrix_recognition.sh audit. Link MATRIX-MATCH.md to MATRIX.md and the index. Check compiler identities, mutation and census tables, repeat bounded CPU route tests and compare GPU array readbacks.
+
+Next — Continue with the non-GEMM candidates and the active vector reduction families. Give priority to shared weights, arithmetic order and actual group layout.

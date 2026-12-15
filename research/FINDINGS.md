@@ -2691,3 +2691,33 @@
 - **replay · Input coordinates truncated at old MPP deployment target** Verified on macOS 26.6.2 with metalfe 32023.922.4. Each 26.0 input exposed just 256 unique slots of 512 for both half and float destinations. The 26.2 variant exposed 512/512. Destinations covered all 256 at both targets. Header and AIR select operand-aware accessors at 26.2. Device tensor input versions do not use the affected accessors.
 
 - **replay · Audit complete before semantic recognition** Verified audit exit 0. Source and hardware constraints documented. Reused exact SIMD is sensitive to shape and loses to direct arithmetic in aggregate. Unknowns include stage eligibility, binding proof, real numeric distributions and actual accelerator issue.
+
+- **direct · Pre-DXIL pairing survives half packing** Verified. Each of six tiled exports and three retained FP16 graphs gives 64 one-use Mul-to-FMad inputs, 32 horizontal adds and 32 accumulator updates. Eight left and eight right quartets each occur four times. Four vector exports instead have one left quartet shared by four right quartets. Three other graphs fail rounding completeness. These are structural leads.
+
+- **direct · Tile recurrence matcher traces both backedges** Verified all six tiled graphs and three retained graphs pass with 16 chains each. Two wave vectors and two threadgroup-reduced vectors have a 1×4 local pattern. Other control graphs reject. Address, barrier and general FP32 shape coverage still open.
+
+- **direct · Arithmetic match is necessary but insufficient** Verified. All 81 arithmetic and feedback corruptions rejected. All nine consistent operand swaps kept the pattern. All 27 wrong read index, zero LDS store and disabled barrier examples also pass the local recurrence filter, a deliberate counterexample to authorizing replacement on that basis.
+
+- **direct · E457 needs path-sensitive address checks** Verified. f842 and 0709 have no intersection. e457 has an ambiguous phi after a conditional typed load. The same predicate reappears on the outgoing edge, so a path-insensitive test cannot settle the real dependency. These are source-level dependencies, not evidence of dynamic indexing.
+
+- **direct · Scalar workload triggers a logical B extent failure** Verified in the CPU model. f842 passed 2,457,600 pair checks at the 50×128×128 pilot. e457 failed the conservative B extent at thread 56 in phase 9. The graph issues four scalar reads at once despite N=3. This may be an inactive output read within the allocation.
+
+- **direct · A padding tag isolates one extra B half** Verified in the bounded address model. The 21×32×3 case reads exactly one half past B per group. The tag reaches no committed result, 2,016 active terms each. All selected taint, order, shared-memory phase and C ownership checks passed on each pilot.
+
+- **direct · Address model covers 68 recorded sizes** Verified in the model. 20,920,800 ordered pairs and 293,775 committed words across 435 threadgroups pass. E457 issues one extra read of exactly the half following B per group, 195 in total. No extra A terms, none from 0709 or f842. All executed ambiguous e457 controls use untainted values. Only the tested graph settings, slice zero and physical ranges.
+
+- **direct · Full pre-serialization census finished with refusals** Verified. 2,252 exports include only the same six 4×4 and four 1×4 FP16 matches. 1,016 IDs were observed across captures, with three tiled, three vector and 191 unexported. Total refused 482, including 202 with atomics. Five active graphs have at least one 2×8 product rectangle, insufficient evidence of a full matrix.
+
+- **replay · GPU poison test agrees with the predicted dead read** Verified. Altering padding changed zero of 476,640 outputs. Changing the last valid word instead changed 19,860 of 59,580, with a visible change in every array. CPU, GPU, stock and guard checks passed. Does not establish safety outside an actual backing allocation.
+
+- **direct · Routing checks reject all nine retained storage and sync mutants** Verified all nine failed in their first group at K/input checks or missing synchronization. All pass arithmetic recognition alone. The two-layer test checks the selected programs, dimensions and view model. No automatic general rewrite authorized by these examples.
+
+- **direct · Coverage reaches 1,015 of 1,016 observed compute IDs** Verified. 468 of 482 prior refusals recovered with zero new matches. Of 2,734 programs, 13 unobserved RT shadow graphs have unsupported mask joins and observed CS_MinTimestepReduce lacks a supported descriptor form. The separate RDNA2 census has zero fused operations for that one. Thirty-nine observed candidates still show a broad 2×8 FP32 reuse signal.
+
+- **direct · Broader screen narrows active FP32 candidates** Verified within the screen. Of 858 observed graphs with at least four potential products, none has a direct same-block 4×4 grid of nonconstant SSA operands. One has a 4×4 arrangement of vectors using eight-term windows, CompressBC7Mip0. Four other programs have three-way eight-term sharing. The 39 broad 2×8 hits lack that deeper reuse. PHIs, reordered reductions and fresh conversions can hide patterns.
+
+- **direct · BC7 exposes a small symmetric FP32 matrix** Preliminary source evidence. Ten 15-FMad paths start with a guarded multiply, consistent with contracting two 4×16 panels of the same data to a symmetric result. Only 16 B and 122 C opening calls were recorded. Graphics pilot recovered all six observed packed-multiply pixels, none with a matrix pattern.
+
+- **direct · Observed graphics programs screened** Verified 821 pixel, 466 mesh and 197 vertex stage exports. No direct 4×4 SSA product grid and no FP16 recurrence hit. All six active pixel shaders with packed half multiplies are Octa variants. Seventeen mesh programs share at least one eight-term vector among multiple products. PSO binds measure presence, not vertex counts or GPU time.
+
+- **direct · Recognition, routing and cross-stage inventory audited** Verified audit exit 0. No runtime edits. Stage inventory build uses an isolated source copy and discards its build cache. Evidence labels and exclusions are in MATRIX-MATCH.md.
