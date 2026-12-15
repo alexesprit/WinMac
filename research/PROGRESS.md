@@ -1274,3 +1274,48 @@ Next — Record code, profile assumptions and replay coverage. Switch to the ind
 python3 scripts/lds_audit.py. See LDS.md, scope requirements, exact commands and local prepared controls.
 
 Next — Switch to rt. Identify a tractable stage in the seven Gather inputs and build a bounded execution test with a CPU reference if possible.
+
+### 2026-12-15 03:48:16 · rt · Select a texture-fed Gather region
+Inspect seven typed Gather inputs with rt/scripts/traversal.py and review previous compiler-next, compiler-screen and LARP legacy tests. The highest-ranked Gather 776d has a 404-line block starting at %1719 with three phis and one exit. Retain the intervening 400 instructions.
+
+Next — Build synthetic local scalar, texture and table inputs using the original AIR kernel signature. Keep every live output observable and compare against host arithmetic before comparing candidate edits.
+
+### 2026-12-15 03:49:32 · rt · Retain all 400 AIR instructions and 3D samples
+python3 rt/scripts/gather.py. Guard by input SHA. Verify all incoming SSA values, bitcast aliases and all 14 fixed offsets into the two 4 KiB buffers. Emit a pinned 8×4 wrapper and a separate host module with calls to implement sampling.
+
+Next — Create seeded nonconstant 3D textures, coordinate and arithmetic fixtures and verify against CPU.
+
+### 2026-12-15 03:50:22 · rt · CPU oracle and 3D texture fixtures
+clang++ -std=c++17 -O2 -ffp-contract=off rt/src/gather_cpu.cpp rt/artifacts/gather/host.ll -o rt/artifacts/gather/cpu. Run with output folder and 32768. Clamp edges using independent nearest or eight-point equal-weight samples. Inputs and reference words in rt/artifacts/gather/.
+
+Next — Run baseline with strict pipeline lookup and compare flags and all floating results.
+
+### 2026-12-15 03:51:57 · rt · First 3D-sampling device reference and negative controls
+python3 rt/scripts/gather_run.py run gather0 0123456 original. Strict archive hits, 32,768 lanes and 16 words per lane, 12 samples × 8 dispatches, 256 sentinel bytes. See rt/raw/gather0/.
+
+Next — Model denormal mode explicitly and compare bitwise GPU controls. Test exact exponent predicate alternatives and a negative control on this region.
+
+### 2026-12-15 03:52:27 · rt · Change only host arithmetic to flush denormals
+python3 rt/scripts/gather_host.py build gather0. Apple SDK fenv.h FE_DFL_DISABLE_DENORMS_ENV active only during each table evaluation. Assert all data, addresses and textures byte-identical to the previous pack. Keep both result sets.
+
+Next — Use GPU differential testing for exponent predicates and independently test each candidate including signed zero and signaling NaNs.
+
+### 2026-12-15 03:53:50 · rt · Compare exponent tests on texture-bearing arithmetic
+python3 rt/scripts/gather_edit.py. gather_run.py run gather1 0123456 original ftz shift mag drop, then gather2 in reverse. Change the 46 masks in the block plus one incoming predicate. FTZ uses ordered comparison to zero. Shift tests unsigned (word << 1) < 2^24. Negative controls compare only signless zero or eliminate checks.
+
+Next — Validate all binary32 encodings on a controlled device probe. Quantify texture ordering with identical inputs and preserved lanes.
+
+### 2026-12-15 03:55:25 · rt · Stage comparison for exponent alternatives
+Compare gather1 and gather2 bodies.csv. Retain a separate failed test removing the 47 comparisons.
+
+Next — Switch briefly to AIR controls. Stream every FP32 word through the FTZ predicate and complete WinMac round-trip programs. Then return to texture scheduling.
+
+### 2026-12-15 03:55:38 · air · Streaming all-bit controls pass a pilot
+python3 air/scripts/sweep.py build pilot. Independent CPU comparison of loaded exponent predicates and four complete WinMac/direct f32→half→f32 programs in 4,194,304-word batches. See air/raw/sweep-test.csv.
+
+Next — Run the remaining full domain as one contiguous sweep with per-batch logs.
+
+### 2026-12-15 03:56:23 · air · All binary32 patterns, six strict pipelines
+python3 air/scripts/sweep.py full then check. Audit consecutive first and last IDs in 1,024 chunks and their outputs against an independent Python struct half conversion. Readback comparison was on every word with a CPU half cast or integer predicate and 64 guards each. See air/raw/sweep-all.csv and air/artifacts/sweep/sweep-all/.
+
+Next — Return to Gather. Test texture ordering with matched addresses, guards and exact GPU output.

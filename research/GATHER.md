@@ -1,0 +1,25 @@
+# Five 3D samples in CS_Gather_Classified
+
+**Scope.** The historical [hot profile](rt/artifacts/hot.csv) ranks 776d first among seven Gather hashes. The 1.5851 ms historical slot cost includes the profiling overhead. Missing textures, resource contents, classification and indirect dispatch arguments prevent faithful replay of the entire shader. [Commands](REPRODUCE.md#gather-sampling-and-binary32-controls).
+
+## Execution fixture
+
+**Verified.** [The extraction script](rt/scripts/gather.py) checks the original typed AIR hash, 400 contiguous instructions from block 1719 between its three incoming phis and branch, and every incoming SSA value, output and address. The printed body matches after renaming, including the five 3D samples at level 0, 14 loads from two device tables, 14 FMA calls and 46 exponent masks. One incoming predicate uses another exponent test. The wrapper exports all 13 distinct floating live-outs, including the sources of four additional bitcasts, plus the branch decision and two intermediate predicates.
+
+The original entry argument metadata and 8 × 4 geometry are retained. Resource records are synthetic. Bind nine 24-byte records at buffer 0 for input and output, two disjoint 4 KiB tables and five 32³ RGBA16Float textures. Pointers are at byte 0, texture IDs at byte 8. Buffer 1 supplies a sampler ID. Buffer 2 is an unused root placeholder. All accesses are bounded by construction. [Device host](rt/src/gather.m) uses strict archive hits. The [CPU program](rt/src/gather_cpu.cpp) runs the same arithmetic represented in host IR with independent volume lookups and host intrinsics. This validates the wrapper and floating point behavior. It cannot detect errors shared with the source equations.
+
+**Verified.** [Seven distributions](rt/raw/gather-cpu.csv), 32,768 lanes each. Coherent voxel centers, scattered centers, a constant texel, edge clamping, subnormal stress, nonfinite stress, and trilinear positions with eight equal weights. The first GPU run disagreed with the host on 4,779 subnormal and 1,233 nonfinite predicate words. Switching only host arithmetic to the Apple SDK flush-to-zero environment removed all predicate discrepancies [across 688,128 flags](rt/raw/gather0/ftz.csv). All finite error measures |GPU − CPU| / max(1, |CPU|) were ≤1.68 × 10⁻⁸. There were still 39,067 differences in NaN encoding on the exceptional fixture.
+
+## Exponent tests
+
+**Source.** `emit/lower.rs` implements legacy products as a multiply, exponent tests on both operands and a positive-zero select. Other masks implement subnormal flushing. The previous compiler-next study found the ordered-absolute-value threshold and integer minimum variants unhelpful. [This experiment](rt/scripts/gather_edit.py) uses a direct ordered comparison with zero, relying on the measured target mode, or a shifted-word unsigned test. Two negative controls use only the magnitude-zero condition or suppress all 47 tests.
+
+**Verified.** Both candidates matched the original GPU bits in all 14 [forward](rt/raw/gather1/scores.csv) and [reverse](rt/raw/gather2/scores.csv) comparisons. Negative controls changed 985 and 1,463 words respectively in the exceptional suite. The shift version reproduced the [entire 1,698-byte native body](rt/raw/gather1/bodies.csv). The floating comparison had the same length but a different hash. Removing tests gave 1,070 bytes and incorrect outputs.
+
+**Preliminary.** [Reverse paired medians](rt/raw/gather2/medians.csv), GPU µs per dispatch, 12 trials × eight dispatches. Original→floating test gave 12.53→12.47 coherent, 38.67→38.67 scattered and 90.22→90.17 trilinear. The initial run drifted strongly. Even dropping tests gave 12.43, 38.51 and 90.37. No reason to add a compiler pass on this evidence. Compare identical distributions within each run.
+
+## Binary32 coverage
+
+**Verified.** [The streaming test](air/scripts/sweep.py) checks a separate predicate module and five complete synthetic [GFX10 round-trip paths](direct/src/synthetic.rs) with the actual converter and direct backend. In [1,024 chunks](air/raw/sweep-all.csv) each consumes every one of the 4,294,967,296 bit patterns once. The [device driver and CPU check](air/src/sweep.m) use loaded inputs and separate output buffers. The predicate produces three bits for ordered zero, shifted-word magnitude below the smallest normal and true signless zero. All outcomes matched integer expectations, including both signs and NaNs. The stock integer lowering, signed repair, tagged demand, stock AIR rewrite and direct AIR matched a CPU nearest-even half conversion followed by widening with a canonical positive NaN. No output or canary error. The audit verifies contiguous coverage, library hashes and 12,288 boundary outputs with a second host implementation. GPU timing in this log covers the whole set of six dispatches. No per-path performance conclusion.
+
+**Limit.** The target contract applies to these builds and uses. It provides no justification to change a raw stored half, a different conversion mode, or another device without rechecking. No observed effect is extrapolated to all 39 samples in the complete shader.

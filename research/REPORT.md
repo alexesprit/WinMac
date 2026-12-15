@@ -157,6 +157,8 @@
 
 **Hypothesis.** Lane-local traversal deserves investigation only if the loop body is independent across lanes, preserves per-lane ordering and has no derivative, collective, uniform-index or shared side-effect dependency. The adaptive heuristic often loses to always-lane traversal and has no universal advantage. For Gather, seek representative classification inputs and texture locality evidence. The two current generic changes do not hit its seven programs.
 
+**Follow-up, verified.** [A 400-instruction section of Gather](GATHER.md) now runs on the M5 Pro with five actual 3D sample operations and synthetic inputs. Ordered floating comparison with zero preserved device bits but provided little benefit. Removing exponent checks gave a shorter, incorrect native program. An independent [all-binary32 sweep](GATHER.md#binary32-coverage) verified the predicate and five FP32→half→FP32 implementations on this toolchain. The earlier lack of full capture bindings still applies.
+
 ## Full native-program controls
 
 **Verified.** The [straight-line prototype](ARCHITECTURE.md#end-to-end-compute-slice) now accepts ten complete synthetic compute programs, including group indexing, descriptor loads, x4 buffer addressing and storage. Against actual WinMac DXIL → MSC, all ten matched bit for bit across 1,048,576 words each. See [controls](direct/raw/gfx/), [rounding](direct/raw/exceptional/) and [commands](REPRODUCE.md#full-synthetic-gfx10-programs). The packed and round-toward-zero programs used the fallback. Under the same valid descriptors, both rooted and CBV variants of the unsigned fixture yielded a 186-byte archived main. Dynamic direct AIR matched the 122-byte earlier folded main. These streaming tests do not establish a throughput gain.

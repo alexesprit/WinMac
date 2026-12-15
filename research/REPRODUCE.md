@@ -701,3 +701,22 @@ python3 scripts/lds_audit.py
 ```
 
 The final command checks local evidence independently of any Metal execution. The controls import the existing synthetic native layout and standalone lock replay host. See [results and contract](LDS.md#transfer-to-the-winmac-emitter).
+
+## Gather sampling and binary32 controls
+
+Requires the four original RT anchors, typed AIR, Metal toolchain PATH, and previous synthetic full, signed, demand, integer stock and direct AIR builds. New device runs require fresh directories. Run the last three checks to audit the retained outputs.
+
+```sh
+python3 rt/scripts/gather_run.py build
+python3 rt/scripts/gather_run.py run gather0 0123456 original
+python3 rt/scripts/gather_host.py build gather0
+python3 rt/scripts/gather_edit.py
+python3 rt/scripts/gather_run.py run gather1 0123456 original ftz shift mag drop
+python3 rt/scripts/gather_run.py run gather2 6543210 drop mag shift ftz original
+python3 air/scripts/sweep.py build pilot full
+python3 rt/scripts/gather_run.py check gather0 gather1 gather2
+python3 rt/scripts/gather_host.py gather0
+python3 air/scripts/sweep.py check
+```
+
+The full control streams 4 Mi words per batch to six pipelines. Only counters, first/last words and hashes are needed for the sweep audit. Original per-lane results of the Gather region are under `rt/raw/gather*/`. [Interpretation](GATHER.md).

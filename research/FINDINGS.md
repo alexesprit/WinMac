@@ -509,3 +509,21 @@
 - **msc · Localize redundant proofs to compiler stages** Verified 18 changed DXIL pairs already yield identical typed AIR. Twelve more, including 1,625 proofs in two modules, match after simplifycfg. Ten differ even after that cleanup but reach identical native mains. All 41 changed mains differ at both earlier stages. R16 post and pre variants differ at just two exchanged pairs of halfwords per body, meaning unassigned.
 
 - **msc · Emitter bounds milestone and audit** Verified all retained 770 rows, changed native hashes, 40 controls and 2,808 matrix buffers. Source proof remains a disabled private change. A broader host integration would need a correct exact-geometry cache contract.
+
+- **rt · Select a texture-fed Gather region** Source and static evidence. Five sample_texture_3d calls, 14 constant-offset buffer loads, 14 FMA and 46 exponent masks. The earlier legacy studies tested same-source and finite operands, descriptor reuse and general cleanup. No binding-complete Gather fixture available.
+
+- **rt · Retain all 400 AIR instructions and 3D samples** Verified the typed printer preserved the 400 instructions after SSA renaming. Output captures all 13 distinct floating live-outs, the branch flag and two additional predicates. The new arguments replace upstream control and data. No run yet.
+
+- **rt · CPU oracle and 3D texture fixtures** Verified seven host datasets, 32,768 lanes each. Coherent coordinates visit all 32³ voxels, scattered 20,729, constant one, clamped 289. Both arithmetic branches visited. Five ordinary sets and the subnormal set finite. Nonfinite suite has 54,642 exceptional outputs. Shared host IR tests sampling and intrinsics, not an independent implementation of the original equations.
+
+- **rt · First 3D-sampling device reference and negative controls** Verified all repeats stable, guards intact. Ordinary cases 0–3 and 6 have zero flag errors, max absolute error divided by max(1,|reference|) ≤1.68e−8. Subnormal and nonfinite cases have 4,779 and 1,233 predicate differences. Preliminary large gap between constant and scattered samples with first-run clock drift.
+
+- **rt · Change only host arithmetic to flush denormals** Verified all 688,128 branch flags agree. Subnormal case drops from 9,146 differences to five tiny roundoff differences. Exceptional suite has 39,067 NaN encoding differences and one small finite error, zero finite/nonfinite mismatches. Strong support for FTZ on this isolated path.
+
+- **rt · Compare exponent tests on texture-bearing arithmetic** Verified ordered compares and shifted integer predicate preserve device output bits over all seven fixtures and reversals. Negative controls diverge in the exceptional suite, 985 and 1,463 words. Preliminary FTZ does not help end-to-end here. Reverse medians 12.53→12.47 µs coherent, 38.67→38.67 scattered, 90.22→90.17 trilinear. Initial sets drift. No source pass warranted.
+
+- **rt · Stage comparison for exponent alternatives** Verified the shifted-integer arm and original share a complete archived native body. FTZ is also 1,698 B with a different hash. Dropping checks gives 1,070 B with minor time change and incorrect results.
+
+- **air · Streaming all-bit controls pass a pilot** Verified 16,777,216 input words per path including negative NaNs, strict lookup, no mismatches or canary errors. The four batch types do not establish full coverage yet.
+
+- **air · All binary32 patterns, six strict pipelines** Verified 4,294,967,296 inputs on each of six pipelines. Zero predicate, conversion or canary mismatches. The predicate compares ordered equality with the exponent mask, unsigned shift and ordinary zero controls. The complete GFX10 round-trip uses stock integer, signed, demand, stock AIR rewrite and direct AIR. Widened NaNs canonicalized. Does not authorize raw half substitution.
