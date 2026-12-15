@@ -1443,3 +1443,36 @@ sh rt/scripts/list_audit.sh
 ```
 
 The audit uses saved clocks, lists, expected order and surface digests. In the target tables `ymajor` sorts by row, with x varying fastest. `xmajor` sorts by column. The `ready` control receives preordered keys before timing. For prepasses the first counter interval covers ordering and the second covers Gather. For split runs the two stages are producer and writer. All comparisons use enclosing GPU command durations.
+
+## Classification and indirect Gather
+
+See [CLASSIFICATION.md](CLASSIFICATION.md). Use the same local compiler-next container directory and 531-frame profile as the [RT graphs](#full-rt-graphs-and-binding-tests). Complete the [family](#full-seven-program-runs-and-typed-checks), [sparse and layout](#ordering-prepass-and-fixed-membership-controls) runs first. Keep `direct/artifacts/rt/compiler`, `direct/artifacts/cargo/debug/hot`, `rt/artifacts/family/reflect` and the Metal toolchain PATH. Python 3 with Z3 bindings and the `z3` executable are installed here. Use `air/scripts/py` for the separate typed-LLVM environment. Commands use `research/` as the working directory.
+
+```sh
+# With the existing evidence, audit offline without recompiling or dispatching.
+sh rt/scripts/class_audit.sh
+
+# On a fresh local experiment tree after the prerequisites
+python3 rt/scripts/class_graph.py run
+python3 rt/scripts/class_atomic.py build run
+python3 rt/scripts/compute_census.py run
+python3 rt/scripts/compute_more.py build run
+python3 rt/scripts/store_candidates.py run
+python3 rt/scripts/class_compile.py emit
+air/scripts/py rt/scripts/class_compile.py air
+python3 rt/scripts/class_compile.py convert run
+python3 rt/scripts/class_holdout.py build reflect
+python3 rt/scripts/class_relation.py run
+python3 rt/scripts/class_witness.py run
+python3 rt/scripts/class_model.py build run
+python3 rt/scripts/class_device.py build
+python3 rt/scripts/class_device.py run
+python3 rt/scripts/class_link.py build
+python3 rt/scripts/class_link.py run
+python3 rt/scripts/class_indirect.py build
+python3 rt/scripts/class_indirect.py run
+```
+
+`run 0` on the two link drivers selects the full class-18 job. Extend the job list with another checked fixture and class before generating a new case. Reruns reuse existing tagged directories and verify retained hashes. Use a new tag for a changed harness. Keep the first failed graph records. The second adapter works in a different compiler directory.
+
+[Graph inventory and hashes](rt/raw/classification/graphs-all.csv), [proof files](rt/raw/classification/relation-full/), [producer timing](rt/raw/classification/producer/device.csv), [paired list](rt/raw/classification/link/results.csv) and [fresh indirect timing](rt/raw/classification/indirect/results.csv) are local. The generated headers, Metal libraries and binary outputs are in `rt/artifacts/classification/`. The paired and indirect drivers reuse `rt/{artifacts,raw}/family/{link,indirect}-*`. Each meta.json records the exact executable, environment additions, shape and comparison order. `stream.bin` stores one full active prefix per row of times.csv in dispatch order.

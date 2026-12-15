@@ -3109,3 +3109,13 @@ Next — Link classifier and consumers with nonzero bases. Compare GPU-generated
 python3 rt/scripts/class_link.py build then run. Bind the classifier output texture and GPU address directly in the consumer heap with W, H and the true class base. Freeze the GPU permutation for 12 paired rotations after warmup. Reuse the sparse image and range-record oracles. See rt/raw/classification/link/results.csv and rt/raw/family/link-*.
 
 Next — Time fresh classifier and count-driven indirect consumer in the same command buffer. Check for a crossover and whether sorting or split holds up. Preserve compact reproduction instructions.
+
+### 2026-12-15 10:53:24 · rt · Fresh classification plus GPU indirect dispatch retains large-grid gains
+python3 rt/scripts/class_indirect.py build then run. One timed command resets counter headers, dispatches 690e, passes its count to the rank/copy kernel and dispatches Gather indirectly. Verify full lists, guards, every key, all final images and dense scratch. See rt/raw/classification/indirect/results.csv, family/indirect-*/classify.csv and artifact stream.bin.
+
+Next — Measure the fixed cost with paired direct/indirect and shared command controls. Reuse multiple actual class programs per classifier and test a count-aware reorder policy.
+
+### 2026-12-15 10:54:37 · rt · Classification checkpoint and standalone audit pass
+sh rt/scripts/class_audit.sh rechecks 13 recorded studies and the independent solver cases without GPU execution. See CLASSIFICATION.md, REPRODUCE.md and rt/raw/classification/audit.log.
+
+Next — Use fresh known-count versus indirect commands with shared and distinct encoders, tracking command time separately from encoder time.
