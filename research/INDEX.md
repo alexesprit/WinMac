@@ -10,19 +10,19 @@ All experiments are isolated here. No game launch or runtime edits. Scripts, aut
 | AIR | Typed MSC bitcode round trips to device execution. Targeted FP16, loop and barrier edits work. General cleanup gave mixed results. | [MatMul](AIR-MATMUL.md) · [Loop and barrier tests](SYNC.md) · [Scripts](air/scripts/) |
 | Direct backend | Limited GFX10 compute subset through WinMac semantics, independently constructed AIR and guarded fallbacks. | [Architecture and LLVM fork](ARCHITECTURE.md) · [Probes](direct/raw/) |
 | WinMac and MSC | Analyses for observable half bits, participation and guarded resource selection. Two-slot votes improved HairOnly by about 8% in offline replay. | [Wave64](WAVE64.md) · [Wave32](WAVE32.md) · [Textures](TEXTURES.md) · [Emitter coverage](msc/raw/demand-summary.txt) |
-| Offline replay | Four matched matrix paths and paired lighting trials. At 64 × 1536 × 128 the half-use prototype measured about 189 µs vs 3,783 µs baseline. | [Per-run summary](replay/raw/summary.csv) · [Scripts](replay/scripts/) · [Audit](scripts/verify.py) |
+| Offline replay | Four matched matrix paths and paired lighting trials. At 64 × 1536 × 128 the half-use prototype measured about 189 µs vs 3,783 µs baseline. | [68 recorded shapes](SHAPES.md) · [Per-run summary](replay/raw/summary.csv) · [Scripts](replay/scripts/) · [Audit](scripts/verify.py) |
 | Resolve and Gather | 131 matched stage pairs. 85 structurally eligible loops in 53 Resolve hashes. Isolated arithmetic responds strongly to mask distribution. Full replay remains unavailable. | [Loop screen](TRAVERSAL.md) · [Slice tests](SLICE.md) · [Stage hashes](rt/raw/series.csv) |
 
 Timings are exploratory. The reports distinguish device evidence, source analysis, preliminary timings and hypotheses. The full log preserves earlier approaches and corrections.
 
 ## Latest checkpoints by direction
 
+- 2026-12-15 03:14:44 · replay — Reproducible per-layout and frequency-weighted comparison
+- 2026-12-15 03:13:22 · direct — Matched direct heap results on every retained shape
 - 2026-12-15 03:03:53 · agx — Cross-stage and distance analysis saved
 - 2026-12-15 02:52:25 · msc — Source-level marker replay
 - 2026-12-15 02:30:45 · rt — Retained Resolve loop milestone
 - 2026-12-15 01:55:55 · air — Unroll selection on tagged WinMac and 131 RT hashes
-- 2026-12-14 23:41:27 · direct — Audited complete direct programs and negative controls
-- 2026-12-14 23:16:52 · replay — PR71 reversed and combined results complete
 - 2026-12-14 23:14:08 · report — Performance and ABI comparison recorded
 - 2026-12-14 23:11:18 · inventory — Local decoder and input backups checked
 - 2026-12-14 23:09:14 · architecture — Frontend reuse boundary and upstream comparison

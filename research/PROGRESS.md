@@ -1079,3 +1079,48 @@ Next — Document PC-distance masks, cross-stage mapping and measured inner span
 Rechecked marker_check, marker_run check and fma_reconcile check from saved results. See NATIVE-FMA.md and BRANCHES.md. Tools touch no working compiler and never execute edited branches.
 
 Next — Switch to replay. Join the preserved matrix/frequency.csv with native-abc/bench.m and test the real distribution of dimensions using synthetic data and the tagged compiler.
+
+### 2026-12-15 03:05:56 · replay · Join actual dimensions and the three current compiler inputs
+python3 replay/scripts/shapes.py inputs emit. Hash-check preserved native-abc sources and frequency.csv, import into the ignored replay work area. Use stock, signed, tagged and disjoint-scope WinMac compilers. Check all four DXIL outputs for the first shader against earlier MatMul studies.
+
+Next — Run PR58 conversion for six distinct new programs. Determine if the two smaller variants suffer extra Wave64 overhead. Test stock AIR and fixed-trip loop recognition.
+
+### 2026-12-15 03:07:02 · replay · Three compiler paths reach the two smaller layouts
+python3 replay/scripts/shapes.py convert passes. Reuse PR58 converter validation and stock_demand from the untouched MSC libraries. See replay/raw/shapes/conversion.log. Inspect dx.op.barrier modes and AIR loop calls.
+
+Next — Measure non-aligned and N=3 variants with the ABI-preserving native-abc bench and strict archive check. Test a controlled reduction in LDS rendezvous only after validating access phases.
+
+### 2026-12-15 03:08:53 · replay · Five-way hardware pilot with captured dimensions
+python3 replay/scripts/shape_bench.py build then pilot. Pinned native-abc bench with the PR71 strict archive helper. Fresh scalar and RGBA texture descriptors, same root, dense finite inputs in separate ranges of shared A/C. See replay/raw/shapes/pilot/. Call metal from the toolchain PATH because xcrun metal resolves a stub.
+
+Next — Add matched direct AIR with explicit row-tail, narrow three-column and descriptor ABI guards. Run the complete dimension set and both resource layouts before interpreting deltas.
+
+### 2026-12-15 03:10:07 · direct · Direct AIR reaches all three matrix contracts
+air/scripts/py direct/scripts/tails.py reuses our existing direct AIR arithmetic, redirecting inactive A rows, predicating each output row and loading exactly three B/C components for R16. python3 replay/scripts/shape_bench.py six. One and three chained calls, finite random, integral and special values.
+
+Next — Verify the complete 68-shape distribution with both allocations. Separate the binding path from arithmetic by supplying direct AIR the same MSC heap and then actual textures.
+
+### 2026-12-15 03:11:00 · replay · Matched six paths on the full recorded distribution
+python3 replay/scripts/shape_bench.py full split then python3 replay/scripts/shape_check.py full split. The reversed schedule also switches to independent A and C allocations. See replay/raw/shapes/{full,split}/{checked.json,medians.csv,weighted.csv}.
+
+Next — Build and compare direct AIR using the actual heap and texture IDs to isolate the three-column cost. Keep the same number of threads, dispatches and output model.
+
+### 2026-12-15 03:11:16 · direct · Select two end-to-end binding controls
+Reuse the direct AIR arithmetic and the shape pilot for a pointer-in-heap and texture-in-heap experiment. Model buffer 0 as 24-byte entries, buffer 2 as root words with the table offset at dword 4, slot 3 as a device pointer.
+
+Next — Prepare both entry ABIs from the authored AIR alone. Test strict pipeline creation with the existing loader, then compare synthetic outputs and timing.
+
+### 2026-12-15 03:12:48 · direct · Hand-authored AIR reads the live replay heap and texture views
+air/scripts/py direct/scripts/heap_gemm.py then python3 replay/scripts/shape_bench.py binding and python3 replay/scripts/shape_check.py binding. No MSC or linked library templates in these variants. Root+16 points to the table offset. Buffer 0 entries are 24 B, with a pointer at 0 and a texture at 8. Test read-write textures with and without explicit pre-read texture fences.
+
+Next — Test complete dimensions and both layouts on these additional ABIs, then use the same controls on real 8×8 MSC AIR to separate texture fences from LDS synchronization.
+
+### 2026-12-15 03:13:22 · direct · Matched direct heap results on every retained shape
+python3 replay/scripts/shape_bench.py heapall heapsplit followed by python3 replay/scripts/shape_check.py heapall heapsplit. Regenerate the independent heap pointer, texture and explicit texture-fence arms. Verify all retained outputs and hashes.
+
+Next — Finish the dimension and ABI report. Then switch to AIR experiments on smaller groups. Isolate the contributions of texture fences, repeated R16 access and conservative split-wave barriers.
+
+### 2026-12-15 03:14:44 · replay · Reproducible per-layout and frequency-weighted comparison
+python3 replay/scripts/shape_check.py pilot six full split binding heapall heapsplit and python3 replay/scripts/shape_table.py. Cross-check outputs, frequency weights and every module before saving SHAPES.md.
+
+Next — Switch to AIR. Test read-only handle fences on the two new 8×8 layouts with separate and shared-range controls, then split out LDS effects.

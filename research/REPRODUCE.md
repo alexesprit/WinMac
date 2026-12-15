@@ -621,3 +621,21 @@ python3 agx/scripts/distance_audit.py
 ```
 
 For saved runs only, run marker_check, marker_run check, fma_reconcile check and distance_audit. The last also reads all 131 original Resolve and Gather mains. To inspect one file independently, run `python3 agx/scripts/distance.py agx/artifacts/corpus/loop1.bin`. It prints the input filename, offset, raw window, displacement, target and adjacent bytes. Read the [scope of the masks](BRANCHES.md) before using them on another program.
+
+### Matrix dimensions and heap controls
+
+Requires the earlier direct GEMM, stock/signed/tagged/scope compilers, saved 16×16 AIR variants, local three containers and the Metal toolchain on PATH. The [source resolver](replay/scripts/shapes.py) accepts STUDY_ABC pointing to the earlier native-abc folder containing bench.m, frequency.csv and matrix.metal. It verifies their hashes and retains a local copy. `metal` on PATH must point to the actual toolchain binary. Here the Xcode `xcrun metal` stub reported a missing toolchain. All output folders are local and ignored. For a repeat on the same machine choose fresh labels in the experiment wrapper so no results are replaced.
+
+```bash
+python3 replay/scripts/shapes.py inputs emit convert passes
+python3 replay/scripts/shape_bench.py build pilot
+air/scripts/py direct/scripts/tails.py
+python3 replay/scripts/shape_bench.py six full split
+air/scripts/py direct/scripts/heap_gemm.py
+python3 replay/scripts/shape_bench.py binding heapall heapsplit
+# Offline checks and summaries
+python3 replay/scripts/shape_check.py pilot six full split binding heapall heapsplit
+python3 replay/scripts/shape_table.py
+```
+
+Each replay/raw/shapes subfolder retains the plan, library and archive hashes, load log, measurements and an outputs.bin with the GPU and CPU halves in validation-row order. The time of a validation row (trial −1) is never used. See [recorded dimensions](SHAPES.md).
