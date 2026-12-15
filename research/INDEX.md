@@ -139,3 +139,23 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-14 23:53:03 · msc — Complete 32-bit input sweep for narrow then widen
 
 - 2026-12-14 23:53:36 · msc — Eight independent composition tests passed
+
+- 2026-12-14 23:56:00 · msc — Literal shift-count extension has no measured reach
+
+- 2026-12-14 23:57:54 · agx — Signed operand corpus and candidate FMA fields
+
+- 2026-12-14 23:59:04 · agx — First held-out FMA field predictions
+
+- 2026-12-14 23:59:49 · agx — 37 field-isolated synthetic substitutions
+
+- 2026-12-15 00:00:23 · agx — Cancellation discriminates fused behavior
+
+- 2026-12-15 00:01:45 · agx — Variable FP16 regions and 24 more independent field checks
+
+- 2026-12-15 00:03:09 · agx — Store displacement separated from FMA context
+
+- 2026-12-15 00:04:07 · agx — Unexpected conditional active mask
+
+- 2026-12-15 00:05:07 · agx — Divergence distinguishes ballot from reduction under one-sided control flow
+
+- 2026-12-15 00:06:35 · agx — Branch shape and explicit masks isolate the divergence effect

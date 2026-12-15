@@ -225,3 +225,26 @@ python3 direct/scripts/full_run.py check-composition 5 probe_{serial,mac,short,l
 ```
 
 The [generator](msc/src/composition.rs) uses four x4 lanes per thread for serial FMA, changing packed operands, propagation of raw bits and bitwise payload tests. Inputs for packed chains include every half pattern in each half, a deterministic exceptional panel and pseudorandom words. The original full-program runner rotates paths. Timings use 12 post-warmup command buffers per path with 16 dispatches and inter-dispatch buffer barriers each. The oracle for these probes is stock WinMac. See [GPU log](msc/raw/composed-gpu.log) and [saved buffers](direct/raw/composed/).
+
+**Negative extension.** After composition and census, `python3 msc/scripts/masked.py --build` handles masked constant shifts in another private tree. Then `python3 msc/scripts/convert.py --synthetic probe_pack.masked probe_escape.masked` and `CHECK_VARIANTS=masked python3 direct/scripts/full_run.py check-masked 5 probe_pack probe_escape`. The pack case retained 8/12 repairs. It saved no additional sites on the [126 partially covered inputs](msc/raw/masked.csv), and the control showed timing movement comparable to the change. Leave this extension out of the primary pass.
+
+## Additional native probes
+
+After the original feasibility bundle is restored and agx/scripts/build.py has produced the local probe, use Python with math.fma (3.13 or later). Commands from research/. These are authored synthetic inputs. All substituted binaries must be exact matches to another compiler-emitted body.
+
+```sh
+python3 agx/scripts/operands.py
+python3 agx/scripts/operands.py --held
+python3 agx/scripts/fma_fields.py --held
+python3 agx/scripts/field_swaps.py
+python3 agx/scripts/fused.py
+python3 agx/scripts/fpview_test.py --swap
+python3 agx/scripts/fpview_hold.py --run
+python3 agx/scripts/fpview_hold.py --extra
+python3 agx/scripts/store_field.py
+python3 agx/scripts/divergence.py --run
+python3 agx/scripts/archive_ir.py d1_active d1_vote d1_sum d1_prefix
+python3 agx/scripts/explicit.py --swaps --run
+```
+
+[AGX details](agx/README.md#follow-up-on-operands-and-arithmetic-framing). The mask diagnostic saves both predictions even where they disagree. Test inputs, per-lane outputs, source, emitted main and containers are in agx/artifacts/operands.

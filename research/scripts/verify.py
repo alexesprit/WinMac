@@ -147,6 +147,31 @@ def composition():
             left,right=[R/'direct/artifacts/full'/('probe_'+case+'.'+v+ext) for v in ('signed','demand')]
             assert (sha(left)==sha(right))==(case in ('pack','escape'))
     print('8 composed shader programs match stock, 2 byte-identical controls')
+def fields():
+    a=R/'agx/artifacts/operands'
+    for label,count in [('fma',64),('fma-held',200),('fma-displaced',32),('fma-extra',41)]:
+        table=rows('agx/raw/'+label+'-corpus.csv')
+        assert len(table)==count
+        for r in table:
+            assert r['hash']==sha(a/(r['name']+'.bin'))
+            for k in ('whole','dyadic'):
+                assert sha(a/(r['name']+'.'+k+'.out'))==r[k]
+    assert len(rows('agx/raw/fpview.csv'))==264
+    for label,count in [('fma-swaps',37),('fpview-swaps',24),('store-field',22),('mask-swaps',36)]:
+        assert len(rows('agx/raw/'+label+'.csv'))==count
+    fused=rows('agx/raw/fused.csv')
+    assert len(fused)==64 and all(x['fused_mismatches']=='0' and x['separate_mismatches']=='64' for x in fused)
+    for tag,count,miss in [('hold',32,'unrecognized'),('adjusted',32,'ok'),('extra',41,'ok')]:
+        res=rows('agx/raw/fpview-'+tag+'.csv')
+        assert len(res)==count and all(r['status']==miss for r in res)
+    for name,num,misses in [('diagnostic',129,523),('context',60,0)]:
+        data=rows('agx/raw/mask-'+name+'.csv')
+        assert len(data)==num and sum(int(x['branch_miss']) for x in data)==misses
+        for x in data:
+            assert x['guards']=='0' and min(int(x['branch_miss']),int(x['full_miss']))==0
+            filename=x.get('name',x.get('probe'))+'.'+x.get('data',x.get('dataset'))+'.out'
+            assert sha(a/filename)==x['hash']
+    print('337 FMA forms, 119 field/selector trials, 189 divergent-mask cases checked')
 def sweep():
     data=rows('msc/raw/float-scan.csv')
     assert len(data)==512*3
@@ -165,3 +190,4 @@ if __name__=='__main__':
     demand()
     sweep()
     composition()
+    fields()

@@ -309,3 +309,53 @@ Next — Execute the eight synthetic composed cases and inspect constant-masked 
 python3 msc/scripts/composition.py build then convert, python3 direct/scripts/full_run.py composed 5 probe_{serial,mac,short,long,pack,escape,feedback,expose}. Full results in direct/raw/composed/ and msc/raw/composed-*.log. Every half in both slots and mixed exceptional inputs for long chains. Stock as differential oracle.
 
 Next — Preserve the tagged result. Test masked constant shifts, identify additional reachable families, and check whether more changes affect GPU time before extending the pass.
+
+### 2026-12-14 23:56:00 · msc · Literal shift-count extension has no measured reach
+After demand_census and composition, run python3 msc/scripts/masked.py --build then python3 msc/scripts/convert.py --synthetic probe_pack.masked probe_escape.masked. CHECK_VARIANTS=masked python3 direct/scripts/full_run.py masked 5 probe_pack probe_escape. See msc/raw/masked*.
+
+Next — Switch to AGX. Test operands and conversions with a disjoint differential set, signed data and divergent SIMD masks. Preserve the existing 115 + 66 study unchanged.
+
+### 2026-12-14 23:57:54 · agx · Signed operand corpus and candidate FMA fields
+python3 agx/scripts/operands.py from research/. Reuse probe and extractor, add stdin raw float triples, write then strictly reload on an independent dyadic dataset. Four permutations × four signs × two precisions × two live-output sets. agx/raw/fma-corpus.csv and agx/artifacts/operands/.
+
+Next — Predict unseen permutations and repeated-operand templates, validate output changes via single-field compiler-proven swaps. Test if FP16 compact cases select an implicit destination operand.
+
+### 2026-12-14 23:59:04 · agx · First held-out FMA field predictions
+python3 agx/scripts/operands.py --held then python3 agx/scripts/fma_fields.py --held. Use two new permutations plus every repeated operand choice where the three sources remain live via outputs. See agx/raw/fma-{predictions.log,held-corpus.csv,held-fields.csv}.
+
+Next — Verify independent fields by strictly loaded archive substitutions. Isolate the FP16 layout shift in the remaining cases.
+
+### 2026-12-14 23:59:49 · agx · 37 field-isolated synthetic substitutions
+python3 agx/scripts/field_swaps.py. Require an emitted equal-length body differing only within one hypothesized field and two numerically distinct expected results. Reload with the original source in strict mode. agx/raw/fma-swaps.csv and agx/raw/fma-swaps.log.
+
+Next — Test fused versus separately rounded arithmetic. Locate the multiple possible compact and extended half forms after one, two or three conversions and validate their observability.
+
+### 2026-12-15 00:00:23 · agx · Cancellation discriminates fused behavior
+python3 agx/scripts/fused.py strictly reloads all 64 training archives with a generated cancellation triple for each lane and sign pattern. Compare exact fused and separately rounded paths including all guard words. See agx/raw/fused.csv and agx/artifacts/operands/cancel-*.
+
+Next — Finish a context-constrained recognizer that does not need the kernel name and validate variable FP16 fields.
+
+### 2026-12-15 00:01:45 · agx · Variable FP16 regions and 24 more independent field checks
+python3 agx/scripts/fpview_test.py --swap. See agx/scripts/fpview.py, agx/raw/fpview{.csv,-swaps.csv,.log}. Consume a restricted set of preparation signatures, then test signatures around 4, 6 or 8 byte variable FP16 regions. Only authored synthetic inputs are candidates for substitution.
+
+Next — Freeze signatures and test on kernels with new addressing. Check integer conversion and execution-mask semantics independently.
+
+### 2026-12-15 00:03:09 · agx · Store displacement separated from FMA context
+python3 agx/scripts/fpview_hold.py --run, then --extra, python3 agx/scripts/store_field.py. Keep the first rejected set as agx/raw/fpview-hold.csv. Compare adjusted and untouched extra cases, store-field.csv, fma-{displaced,extra}-corpus.csv.
+
+Next — Test active mask and reduction controls with branch divergence and signed-conversion inputs. Preserve narrow recognizers with exact limitations.
+
+### 2026-12-15 00:04:07 · agx · Unexpected conditional active mask
+python3 agx/scripts/divergence.py --run. The first strict CPU comparison failed. Retain agx/raw/mask-first-failure.log and agx/artifacts/first-active with source, output and archive.
+
+Next — Collect all masks and reduction diagnostics, test equivalent explicit predicates and examine AIR for branch simplification.
+
+### 2026-12-15 00:05:07 · agx · Divergence distinguishes ballot from reduction under one-sided control flow
+python3 agx/scripts/divergence.py --run keeps 43 cases × three runtime inputs, guards and both cohort predictions in agx/raw/mask-diagnostic.csv. python3 agx/scripts/archive_ir.py d1_active d1_vote d1_sum d1_prefix extracts actual embedded AIR.
+
+Next — Test explicit membership, conditional stores, equivalent reductions, vary branching and compare a real DXIL and MSC path. Avoid blanket assumptions about active-lane semantics.
+
+### 2026-12-15 00:06:35 · agx · Branch shape and explicit masks isolate the divergence effect
+python3 agx/scripts/explicit.py --swaps --run. See agx/raw/mask-{swaps,context}.csv. Test explicit membership, conditional store only, additional live reduce in branch or a dynamic loop. Also swap sum to AND/OR/XOR/min/max/exclusive on three predicates and two fixtures.
+
+Next — Switch to MSC. Reproduce with DXC, the same converter, explicit predicates, and inspect WinMac masks. Check where online vs offline AIR compilation diverges.
