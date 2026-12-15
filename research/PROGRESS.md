@@ -4064,3 +4064,128 @@ Next — Trace b790–795 and construct a valid synthetic indirect table for the
 See PREFIX-PANEL.md, REPRODUCE.md and msc/raw/coeff/transfer. The sibling audit passed. Separate host experiments prefix_middle.py and prefix_coords.py currently stop after the class and different probes.
 
 Next — Continue b790–795 on the third middle case. Save the ABI rejection probes, synthetic field choices, executable controls and any new device checks separately.
+
+### 2026-12-15 14:29:47 · msc · All three middle branches can be reached
+python3 msc/scripts/prefix_middle.py run visibility visibility0 visibility1. Enter the nonmatching class path, select an allowed indirect record at slot 16 word zero, set bit 7 and the upper byte of slot 73 word 24. The zero row variants alter one actual coefficient. msc/raw/coeff/transfer/visibility.log.
+
+Next — Attempt transfer to the 15 programs sharing these paths. Freeze the slot and mask inputs, prove exact block deltas and independently observe outgoing state on the edited and unmodified host.
+
+### 2026-12-15 14:30:26 · msc · Middle activation transfers across sampler layouts
+python3 msc/scripts/prefix_domain.py run special-0 index-0 match-0. Reuse four actual typed-view cells, one synthetic record, original class input and no-shadow or zero-result branches on every matching program. msc/raw/coeff/transfer/domain/basics.log.
+
+Next — Use record seven to exercise count 24 and the bounded tail. Check outgoing phi values and strict host invariants on both graphs before GPU dispatch.
+
+### 2026-12-15 14:30:54 · msc · All remaining sibling tails execute on the original interpreter
+python3 msc/scripts/prefix_domain.py run special-7 index-7 match-7. Change the visited record to seven where the supplied count is 24. msc/raw/coeff/transfer/domain/tail.log.
+
+Next — Check both interpreters, trace the exact incoming edge, counts, typed masks, ranges and read changes. Consider an experimental output observer to compare internal GPU values directly.
+
+### 2026-12-15 14:32:04 · msc · All 71 sibling lookups have host execution evidence
+python3 msc/scripts/prefix_paths.py run host. Verify 80 typed addresses, forecast all per-site counts and compare outgoing lane values for each domain. See msc/raw/coeff/transfer/domain/host*.csv and outgoing/.
+
+Next — Run one-group strict checks on all middle cases. Examine the feasibility of routing the loop result into an existing typed output for a stronger on-device witness.
+
+### 2026-12-15 14:33:11 · msc · Strict intact middle-domain replay
+python3 msc/scripts/prefix_paths.py run gpu. Reuse nested four-way compatibility host with previously admitted assets. See msc/raw/coeff/transfer/domain/device-*.csv.
+
+Next — Add a reversible live-SSA diagnostic substituting only the word stored at a known output. Compare intermediate values against the separately recorded per-lane sequence. Do not time the diagnostic.
+
+### 2026-12-15 14:34:45 · msc · Standalone diagnostic compiler builds
+python3 msc/scripts/prefix_watch.py run builds the second private compiler from the verified prefix copy. msc/src/prefix_watch.inc threads a per-lane result through actual reached predecessors. It substitutes only the four data operands of an explicit integer buffer store. msc/raw/coeff/transfer/watch/build.log.
+
+Next — Emit two graphs for ad87, prove store geometry, compare all CPU outputs with the independent event stream, then try strict GPU reload.
+
+### 2026-12-15 14:35:28 · msc · Live SSA diagnostic emits both intact graph variants
+python3 msc/scripts/prefix_wemit.py run emit word ad87. Select the sole integer store reached by all lanes whose runtime handle is 290. Inspect every store in exported SSA and compile the two actual host bytecodes. See msc/raw/coeff/transfer/watch.
+
+Next — Validate expected active-lane values against both CPU observer graphs. Generate both backends and verify strict archive reload.
+
+### 2026-12-15 14:36:35 · msc · The diagnostic matches the independent host stream
+python3 msc/scripts/prefix_wemit.py run emit word ad87 followed by direct under air/scripts/py, msc and archive. python3 msc/scripts/prefix_wcpu.py run word ad87. See msc/raw/coeff/transfer/watch.
+
+Next — Replay these four PSOs. If exact, extend to the 15 programs and test a per-lane rolling checksum across all matched exits.
+
+### 2026-12-15 14:37:15 · msc · Exact internal word readout on M5 Pro
+python3 msc/scripts/prefix_wdevice.py run word ad87. Reuse strict four-library host, replacing only synthetic output 290 data. See msc/raw/coeff/transfer/watch/first-gpu.log and per-case device buffers.
+
+Next — Expand exact readout to all 15 sibling programs. Validate the independent sequence checksum on both host and GPU.
+
+### 2026-12-15 14:37:25 · msc · Sequence observation host pilot
+python3 msc/scripts/prefix_wemit.py run emit fold 8c99 and python3 msc/scripts/prefix_wcpu.py run fold 8c99. Compare sequential incoming values including the site number, multiplication modulo 2^32 and XOR against the independent stock phi log.
+
+Next — Expand both types of diagnostic, preserve controls, then compile both library routes.
+
+### 2026-12-15 14:38:01 · msc · Expanded single-word diagnostics on host
+python3 msc/scripts/prefix_wemit.py run emit word and python3 msc/scripts/prefix_wcpu.py run word. See msc/raw/coeff/transfer/watch/word-{build,cpu}.log and per-hash manifests.
+
+Next — Convert and archive all exact observers. Check each output against actual untouched-graph observations and compare stage digests.
+
+### 2026-12-15 14:38:20 · msc · Complete sequence control on host
+python3 msc/scripts/prefix_wemit.py run emit fold and python3 msc/scripts/prefix_wcpu.py run fold. The stock event stream is traced separately before either diagnostic graph is evaluated.
+
+Next — Finish converting and archiving all 140 diagnostic libraries, then run strict replay without timings.
+
+### 2026-12-15 14:39:26 · msc · Observer conversions and branch failure controls
+Both prefix_wemit.py run direct and run msc for word and fold produced 140 diagnostic libraries. python3 msc/scripts/prefix_checks.py run probes words preserves the negative status codes and cross-checks the intact final arrays. See msc/raw/coeff/transfer/{middle/outcomes,domain/complete}.csv.
+
+Next — Complete strict archive and GPU checks on both panels. Retain the zero-only limitation and diagnostics as a separate result from the timed code.
+
+### 2026-12-15 14:40:39 · msc · Late multiplier alternative preserves the lookup
+python3 msc/scripts/prefix_domain.py run scale-0 scale-7. Source trace at ad87 b809 uses the high bits of raw record byte 16 as a half multiplier after v51131. Set the packed multiplier to zero with the original row inputs, leaving the shadow index valid.
+
+Next — Compare both hosts and emit actual GPU observer words for these two alternative inputs. Keep the previous all-zero comparison.
+
+### 2026-12-15 14:40:47 · msc · M5 Pro exact diagnostic panel passes the original six branch fixtures
+python3 msc/scripts/prefix_wemit.py run archive word and python3 msc/scripts/prefix_wdevice.py run word. See msc/raw/coeff/transfer/watch/word-{archive,device}.log and strict result files.
+
+Next — Build and test the independent checksum archive set. Add two alternative fixtures without changing the PSOs for the index case.
+
+### 2026-12-15 14:41:04 · msc · Index arm has two nonzero reference words
+python3 msc/scripts/prefix_paths.py run host scale-0 scale-7. msc/raw/coeff/transfer/domain/scale-host.log and host-scale-*.csv.
+
+Next — Use the same intact and diagnostic libraries for device readbacks on both new fixtures. Extend the observer controls and audit.
+
+### 2026-12-15 14:41:46 · msc · Thirty more intact middle inputs
+python3 msc/scripts/prefix_paths.py run gpu scale-0 scale-7. python3 msc/scripts/prefix_checks.py run words. The same word PSOs use the two added sensitivity fixtures through prefix_wcpu.py run word. See msc/raw/coeff/transfer/domain/{scale-device.log,complete.csv}.
+
+Next — Check the device observer on the nonzero cases, then verify checksums for all earlier and later visits. Audit each evidence level.
+
+### 2026-12-15 14:42:31 · msc · Zero-only confound removed on the M5 Pro
+python3 msc/scripts/prefix_wdevice.py run word after including scale-0 and scale-7. Reused existing controls and added 120 results. See msc/raw/coeff/transfer/watch/word-more.log and per-program data.
+
+Next — Finish the existing fold archive batch and verify all checksum outputs. Consider using one dispatch group per event ordinal to read individual early and late values without collisions.
+
+### 2026-12-15 14:44:20 · msc · Raw observer audit and ordinal readout compiler
+python3 msc/scripts/prefix_wverify.py run word rechecks saved device bytes at every position. python3 msc/scripts/prefix_sequence.py run build and run emit 8c99 construct a third private compiler with two carried fields, count and payload. See msc/raw/coeff/transfer/{watch/checked-word.csv,sequence/build.log}.
+
+Next — Compare eight group traces to the single-group baseline and select exit j in group j. Complete pending fold archive and GPU work before final audit.
+
+### 2026-12-15 14:45:32 · msc · Device checksum transfer and repeated-group pilot
+python3 msc/scripts/prefix_wemit.py run archive fold then prefix_wdevice.py run fold and prefix_wverify.py run fold. python3 msc/scripts/prefix_ordinals.py run 8c99. msc/raw/coeff/transfer/{watch/checked-fold.csv,sequence/}.
+
+Next — Repeat host validation across the 16 active programs. Dispatch original and changed ordinal builds with the same eight-group ABI and compare every word.
+
+### 2026-12-15 14:48:18 · msc · Ordinal diagnostic replicated all 10080 host values
+python3 msc/scripts/prefix_sequence.py run emit then python3 msc/scripts/prefix_ordinals.py run. Compile via air/scripts/py msc/scripts/prefix_sequence.py run direct and python3 msc/scripts/prefix_sequence.py run msc with Metal toolchain. msc/raw/coeff/transfer/sequence/
+
+Next — Run archive on ordinal builds and strict direct eight-group checks using existing typed host without timing.
+
+### 2026-12-15 14:49:34 · msc · Ordinal observer passes the two-site device pilot
+python3 msc/scripts/prefix_odevice.py run 8c99 uses eight identical host-verified input groups to select each ordinal in group order. msc/raw/coeff/transfer/sequence/first.log.
+
+Next — After the remaining direct archives complete, run the full observer series and read back all archived outputs in the exit audit.
+
+### 2026-12-15 14:50:19 · msc · Completed the diagnostic archive matrix
+python3 msc/scripts/prefix_sequence.py run archive using the M5 Pro PSO writer. msc/raw/coeff/transfer/sequence/archive.log and watch/{msc,direct}-arch.csv
+
+Next — Finish readbacks currently in progress and validate from preserved files.
+
+### 2026-12-15 14:50:27 · msc · Exact GPU words at 71 sibling sites
+python3 msc/scripts/prefix_odevice.py run. Every ordinal checked against the independent intact CPU stream and both other output slots. msc/raw/coeff/transfer/sequence/{device.log,checked-ordinal.csv}.
+
+Next — Recheck all files with prefix_exit_audit.sh and document isolation limits.
+
+### 2026-12-15 14:51:48 · msc · Exit checks complete before returning to AGX
+bash msc/scripts/prefix_exit_audit.sh checked prior host failures, device traces, archives and all reference files. See EXIT-VALUES.md and msc/raw/coeff/transfer/exit-audit.log.
+
+Next — Return to AGX. The uint recognizer in PRESSURE.md missed all 14 ushort pressure controls. Determine whether packed live values leave identifiable private traffic before choosing any practical narrowing experiment.

@@ -35,6 +35,12 @@ def config(h,case):
     probes={'different':[(0,73,26,1<<16,1)],'class':[(0,18,13,8190,1)],
             'inside':[(0,18,13,8189,1),(0,73,26,1<<16,1)]}
     if case in probes:return config(h,'sentinel')[0]+probes[case],*rest
+    if case in ('visibility','visibility0','visibility1'):
+        cfg=config(h,'mask')[0]
+        cfg.extend([(0,73,26,1<<16,1),(0,16,0,1<<7,1),(0,73,24,255<<24,1)])
+        if case=='visibility0':cfg.append(fixtures.buf(73,172,0.))
+        if case=='visibility1':cfg.append(fixtures.buf(73,204,0.))
+        return cfg,*rest
     table={'positive':[fixtures.buf(65,1788,1.)]}
     if case in ('mask','lower','layer','sentinel','bit15','triple'):
         assert h==a_hash

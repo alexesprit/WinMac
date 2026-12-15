@@ -1625,3 +1625,53 @@
 - **msc · A second middle subpath is reachable** Verified the raw word at structure index zero, slot 18 byte 52, masked to 13 bits, reaches the b784 path for 8190. b823 is bypassed. A nonmatching class in the high half of slot 73 byte 104 instead reaches b795. Three CPU traces pass access checks.
 
 - **msc · Transfer report and checkpoint before middle-domain work** Verified repeated benefits under long synthetic counts across multiple programs, with the disabled shift, noisy reverse panel and weak short case recorded. Timing remains preliminary. All artifacts remain private.
+
+- **msc · All three middle branches can be reached** Verified b806 executes 16 iterations in the ad87 CPU test. Both row-zero controls take b833 and pass. The otherwise identical nonzero control stops at the missing depth array as expected. Together with b784 and b823 all three middle arms are now exposed, subject to separate numerical validation.
+
+- **msc · Middle activation transfers across sampler layouts** Verified 45/45 original host probes. Each alternate arm runs alone 16 times across 16 lanes with no access violations. Record zero is count two, so only the first step is covered.
+
+- **msc · All remaining sibling tails execute on the original interpreter** Verified 45/45 original CPU probes reach 368 steps in the chosen chain only. The original early, late mask and texture partition checks still pass. Output 292 matches the prior lit input in all special and match cases, and in four index cases. Final values can hide the lookup.
+
+- **msc · All 71 sibling lookups have host execution evidence** Verified 90 more host pairs. The other 45 sites now have exact 16-lane comparisons at count two and count 24 each. All 1,440 additional intermediate values match. This brings the host evidence to all 71 matching sites in the 20 additional programs.
+
+- **msc · Strict intact middle-domain replay** Verified 360 device result sets in 90 one-group dispatch cases. All three output surfaces agree exactly with the CPU on both original and edited compiler routes. Several sites remain poorly observable at the end of the shader.
+
+- **msc · Standalone diagnostic compiler builds** Verified the diagnostic hook compiles offline. The single-word mode needs one observed exit per selected lane. The fold mode is only a checksum. Neither has device evidence yet.
+
+- **msc · Live SSA diagnostic emits both intact graph variants** Verified the original and edited diagnostics retain root, slot and layout digests. Every other store is identical and the selected call retains its handle, index and write mask. The altered programs are for correctness checks only.
+
+- **msc · The diagnostic matches the independent host stream** Verified 12 complete diagnostic host passes. All 96 selected active values and all inactive seeds agree with the independent original trace. Block visits, slot counts, all mask and dimension observations, addresses and both untouched surfaces match. All four new PSOs reload from archives.
+
+- **msc · Exact internal word readout on M5 Pro** Verified on the device all 24 checks across two counts, three middle arms, two backends and two edit choices. Every active lane produces the exact observed intermediate word. Inactive lanes retain the seed and the two remaining outputs are unchanged. These are instrumented builds, not proof of arbitrary original machine state.
+
+- **msc · Sequence observation host pilot** Verified both CPU graphs reproduce all 32 lane checksums for each of five fixtures. The 720 underlying recorded values give five distinct output arrays. A checksum collision is possible, so this is complementary evidence.
+
+- **msc · Expanded single-word diagnostics on host** Verified original and edited graphs for 15 programs. The single-word output matches the independent observations on the 45 sites across both counts. Full block and resource checks remain unchanged in both diagnostic host programs.
+
+- **msc · Complete sequence control on host** Verified five one-group cases each over 20 programs. Both sets of graphs match all expected lane digests covering 10,080 recorded values. Four dormant controls retain only the initial seed. The digest cannot rule out collisions.
+
+- **msc · Observer conversions and branch failure controls** Verified 30 single-word and 40 sequence graphs compile on each path. Rechecked 13 exploratory cases including three refusals. The index arm has an exact zero exit in all 30 short and long controls. The two other arms produce 1.0 then 0.25.
+
+- **msc · Late multiplier alternative preserves the lookup** Verified the index arms of all 15 stock programs complete safely and execute 16 or 368 loop steps under the new controls. The later multiplier is distinct from the row value. Need verify the result bits and any early-path effects.
+
+- **msc · M5 Pro exact diagnostic panel passes the original six branch fixtures** Verified all 60 exact-word PSOs load from archives, and all 360 complete observer dispatch comparisons pass with identical word arrays between host and GPU. Includes the 15 zero-only cases which need sensitivity controls.
+
+- **msc · Index arm has two nonzero reference words** Verified 30 host pairs, exact counts and all typed addresses, with outgoing values 0x3f800000 and 0x3e800000 across every index arm. In contrast the earlier probes emit zero. No change to code between these inputs.
+
+- **msc · Thirty more intact middle inputs** Verified 120 more intact result sets, now 480 middle comparisons. The three branches yield 1.0 at the short count and 0.25 at the long count when exposed by the host readout. The original index controls still report zero.
+
+- **msc · Zero-only confound removed on the M5 Pro** Verified 480 observer comparisons across the eight fixtures. All 45 selected middle sites returned the exact internal GPU words 1.0 and 0.25 on their nonzero controls. The 15 index sites also return zero on the preceding controls. The PSOs are diagnostic variants.
+
+- **msc · Raw observer audit and ordinal readout compiler** Verified all 1,920 independently observed middle words across 480 exact device comparisons. The two ordinal builds use the original groupId.x symbolic value and compile through the host and DXIL writers. Correctness on replicated workgroups is unverified.
+
+- **msc · Device checksum transfer and repeated-group pilot** Verified 400/400 device checks on 80 checksum pipelines covering 10,080 host exits. New ordinal pilot on 8c99 reproduces per-lane histories in each of eight groups on original and edited graphs for five inputs. Exactly 16 lanes see three exits and 16 see six.
+
+- **msc · Ordinal diagnostic replicated all 10080 host values** Verified all 16 programs on five fixtures. Each of eight groups has the same histories as the one-group reference on both unmodified and edited graphs. Host diagnostic outputs reconstruct every one of 10080 events. 32 graphs convert through both routes.
+
+- **msc · Ordinal observer passes the two-site device pilot** Verified 720 payload and 560 inactive words on all four variants and all three complete surfaces on every submission. Five controls and 20 comparisons. No timing on observed kernels.
+
+- **msc · Completed the diagnostic archive matrix** Verified 102 libraries and native digests for each compiler path across three observer types. The 64 new pipelines cover 16 repeating programs. The observer post-link code may differ from every intact pipeline.
+
+- **msc · Exact GPU words at 71 sibling sites** Verified all 320 comparisons, 10080 exact per-lane exit words at 26 sites plus 10400 seeded positions through all four variants. Including single-exit tests this covers 12000 events across 71 sites. Restricted to the observed diagnostic builds and these synthetic values.
+
+- **msc · Exit checks complete before returning to AGX** Verified 480 intact and 1200 diagnostic comparisons on the new fixtures. No mismatch on 12000 selected exit events. Duplicate groups require independent input equivalence. Real resource distributions and execution of unobserved arms remain open.

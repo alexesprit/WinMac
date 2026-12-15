@@ -1765,3 +1765,37 @@ bash "$j/prefix_transfer_audit.sh"
 ```
 
 The two commands using `prefix_device.py` need normal device access. The audit checks all saved host manifests and visits, archived pipeline digests, individual sample rows and final arrays. It refreshes the earlier replay checker’s derived tables. The first instrumented trace of the output phi incorrectly matched an unregistered edge at value ID zero. See `transfer/outgoing.log` for that failure and `transfer/outgoing-edges.log` for the corrected batch.
+
+## Internal Resolve values
+
+[Study](EXIT-VALUES.md) after the coefficient transfer. From `research/`, the last command alone checks saved files and refreshes derived CSVs. Use the matching Metal toolchain on PATH. Device, MSC and archive commands require device access. The `probes` command constructs both versions of the address tracer, records the empty texture result and checks the three expected host failures. It never submits those failures.
+
+```bash
+j=msc/scripts
+python3 "$j/prefix_middle.py" run census positive
+python3 "$j/prefix_checks.py" run probes
+python3 "$j/prefix_domain.py" run special-0 index-0 match-0 special-7 index-7 match-7 scale-0 scale-7
+python3 "$j/prefix_paths.py" run host
+python3 "$j/prefix_paths.py" run gpu
+python3 "$j/prefix_checks.py" run words
+python3 "$j/prefix_watch.py" run
+for p in word fold; do
+    python3 "$j/prefix_wemit.py" run emit "$p"
+    python3 "$j/prefix_wcpu.py" run "$p"
+    air/scripts/py "$j/prefix_wemit.py" run direct "$p"
+    python3 "$j/prefix_wemit.py" run msc "$p"
+    python3 "$j/prefix_wemit.py" run archive "$p"
+    python3 "$j/prefix_wdevice.py" run "$p"
+    python3 "$j/prefix_wverify.py" run "$p"
+done
+python3 "$j/prefix_sequence.py" run build
+python3 "$j/prefix_sequence.py" run emit
+python3 "$j/prefix_ordinals.py" run
+air/scripts/py "$j/prefix_sequence.py" run direct
+python3 "$j/prefix_sequence.py" run msc
+python3 "$j/prefix_sequence.py" run archive
+python3 "$j/prefix_odevice.py" run
+bash "$j/prefix_exit_audit.sh"
+```
+
+The generated compilers live under `msc/artifacts/coeff/transfer`. Keep `msc/raw/coeff/transfer` with them. Per-program files record the exact arguments, slot tables, resources and library hashes. A new workload needs its own validated store and proof that group replication preserves the event history.
