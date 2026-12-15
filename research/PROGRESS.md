@@ -1024,3 +1024,58 @@ Next — Consolidate the conversion and native milestones. Attribute the 64 site
 python3 agx/scripts/cv_audit.py plus fma_attribution.py and fma_extend.py check. See NATIVE-FMA.md, agx/README.md and REPRODUCE.md for sources and all command groups.
 
 Next — Switch to cross-stage attribution. Use native decoding and tagged WinMac to identify RDNA operations and corresponding DXIL sites. Check measured-workload MatMul shape coverage separately.
+
+### 2026-12-15 02:49:30 · msc · Locate packed MatMul operations in decoded input
+Install msc/src/locate.rs in the private demand tree as an example. Run cargo run --offline -q -p winmac-shader --example locate -- with the MatMul container. See msc/raw/fma-locate.csv and fma-locate2.log.
+
+Next — Instrument only an isolated WinMac copy between container decode and range analysis. Toggle a packed addend sign and verify the decoded instruction structure before lowering from scratch.
+
+### 2026-12-15 02:50:31 · msc · Marker survives from GFX10 through native code
+python3 msc/scripts/markers.py prepare emit then convert archive on GPU. Private compiler uses the local decoder to verify only NEG_LO or NEG_HI for the third source changed before range analysis. The MSC utility needs device access. First sandbox attempt exited before conversion.
+
+Next — Run remaining 58 individual signs. Require exact decoded field, per-stage use and native identity checks. Replay a marker end to end and compare against the existing logical map.
+
+### 2026-12-15 02:51:30 · msc · Complete GFX10 to native attribution
+python3 msc/scripts/markers.py emit convert archive full, python3 msc/scripts/marker_check.py. Each reduction normalizes numeric SSA after removing only the decoded sign. See msc/raw/marker-map.csv and marker-proof.csv.
+
+Next — Replay source-level markers under the PR58 harness and compare archive mains, formula, full buffers and guards. Confirm portability to a different aligned shape or tile transformation.
+
+### 2026-12-15 02:52:25 · msc · Source-level marker replay
+python3 msc/scripts/marker_run.py build then run check. Twelve input-level mutations including all six code groups × five K pairs in an 80 × 264 × 72 dispatch, same PR58 executable. Compare exact outputs and saved archive bodies with the previous coordinate study.
+
+Next — Check whether marker fields survive alternative lowering choices and loop-unroll hints. Discard any matcher where a known control disagrees.
+
+### 2026-12-15 02:53:25 · agx · Sign signatures across alternative MatMul builds
+python3 agx/scripts/fma_panel.py build then archive check. Compare every addend-negated AIR against the corresponding baseline, four with unroll and six without. Record candidate intersections in agx/raw/fma-panel.csv.
+
+Next — Inspect per-site sign perturbations after unroll. Fit a restricted width distinction across independent contexts without treating it as a full disassembler.
+
+### 2026-12-15 02:55:10 · agx · Evaluate replication with independent sign changes
+python3 agx/scripts/fma_repeat.py build then archive check. Counts from 118 independently perturbed variants, with all 64 for stock-exact-tile2. Inspect agx/raw/fma-replicas.csv and fma-layouts.csv.
+
+Next — Explain the six unrolled exceptions by local insertions and mixed length forms. Test a probable branch displacement with synthetic kernels after consolidating the cross-stage results.
+
+### 2026-12-15 02:59:22 · agx · A displacement model from the five four-byte expansions
+Fit the scattered bits to the distances to two repeated loop headers and a common exit. python3 agx/scripts/distance.py agx/artifacts/corpus/loop1.bin replay/artifacts/current.metallib.archive.bin. Test independently with python3 agx/scripts/distance_test.py run short using the study harness and bounded modular loops.
+
+Next — Check longer and nested loops, use the decoded distances to validate all 128 archived replicas and then hold-out subsets.
+
+### 2026-12-15 02:59:52 · agx · Nested and long loop hold-outs
+python3 agx/scripts/distance_test.py run long nested. Compare each predicted end with the control token byte positions in agx/raw/distance-{long,nested}-edges.csv.
+
+Next — Hold out large bodies. Check the model against mixed-sign insertions and censuses across WinMac archives.
+
+### 2026-12-15 03:00:37 · agx · Reconcile the full unrolled marker including distance carries
+python3 agx/scripts/distance_test.py run verylong and python3 agx/scripts/fma_reconcile.py check pilot. Align insertions, shift predicted targets and verify every remaining byte and fixed field against the independent all-site compile.
+
+Next — Check twelve independent subsets including +4 through +20 expansion, and reject corruptions. Check more compiler bodies without inferring full disassembly.
+
+### 2026-12-15 03:02:22 · agx · Distance and product controls on 131 complete RT mains and one MatMul
+python3 agx/scripts/fma_reconcile.py build, then archive check for 12 held subsets. python3 agx/scripts/distance_audit.py verifies saved outputs, independent header and exit offsets, 65 product controls and corruption rejection. See agx/raw/distance-{rt,matmul,mul}.csv and fma-distance.csv.
+
+Next — Document PC-distance masks, cross-stage mapping and measured inner spans, commit. Follow up with real-frequency shape replay including unaligned and small kernels.
+
+### 2026-12-15 03:03:53 · agx · Cross-stage and distance analysis saved
+Rechecked marker_check, marker_run check and fma_reconcile check from saved results. See NATIVE-FMA.md and BRANCHES.md. Tools touch no working compiler and never execute edited branches.
+
+Next — Switch to replay. Join the preserved matrix/frequency.csv with native-abc/bench.m and test the real distribution of dimensions using synthetic data and the tagged compiler.

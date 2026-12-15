@@ -17,7 +17,7 @@
 | Integer AND → OR or XOR | iand +72 1A → 1C or 1B | Same registers and data |
 | Read offset, store offset | load1 +17 01 → 02. store0 +41 00 → 01 or 02 | Shifts in 32-bit element units for this kernel only |
 | Threadgroup neighbor | tg1 +41 01 → 02. tg1 +45 00 → 80 | Reads cross the 32-lane boundary, latter changes offset 1 to 33 |
-| Loop predicate | loop1 +42 42 → 82 or C2 | Changes the tested mask to 2 or 3. Branch target encoding remains unknown |
+| Loop predicate | loop1 +42 42 → 82 or C2 | Changes the tested mask to 2 or 3. [Later distance controls](../BRANCHES.md) identify both loop targets |
 
 **Preliminary framing.** The rsum sequence at +40 is `27 00 04 0a 27 80 a3 02 00 02`. A 10-byte template covers the changing region and predicts controlled variants. [ADevWithAnIdea/agx-re](https://github.com/ADevWithAnIdea/agx-re) consumes 12 bytes here as an add, including `37 00` at the end, and reports zero leftover bytes for the whole kernel. That add label conflicts with the substitution tests. Consuming bytes does not establish a boundary. [dougallj/applegpu](https://github.com/dougallj/applegpu/tree/28dd80468d4a6c94fa4dac34ed488196f5fedc5f) and [metal-profiler](https://github.com/imperatormk/metal-profiler/tree/45decf505ccb469267a5872066f4b0ba1d863484) miss the first word. The [Mesa Asahi](https://docs.mesa3d.org/drivers/asahi.html) 26.2.8 ISA test reached the one-second timeout. [Local outputs](raw/decoder-copy/).
 

@@ -409,3 +409,25 @@
 - **agx · Generalization to unseen tiles and K segments** Verified all 25 PR58 replays bit for bit under the earlier formula, including the two-segment tail and partial 64×64 tiles. Same native main as the smaller replay.
 
 - **agx · Native attribution milestone** Verified 153 conversion substitutions, ten new rounding substitutions, the contraction control and 125 numerical MatMul attribution replays. New local anchors are specific to the tested pipeline.
+
+- **msc · Locate packed MatMul operations in decoded input** Verified 555 decoded GFX10 instructions, 64 VGPRs, Wave64 and 32 v_pk_fma_f16 each producing a low and high half under zero sign modifiers. The initial contiguous-code assumption failed. native.rs inflates the embedded payload. PC means offset in the unpacked shader.
+
+- **msc · Marker survives from GFX10 through native code** Verified unmarked DXIL and archived main match demand. Six individual markers at the RDNA2 level produce the same single-bit offsets as AIR edits. All, six bit groups and the held-out subset give exactly as many changed bytes as tagged signs. DXIL fsub from negative zero becomes AIR fneg.
+
+- **msc · Complete GFX10 to native attribution** Verified all 73 inputs across 32 decoded packed FMAs and 64 individual halves. Every DXIL and AIR function body normalizes exactly, the extracted marker set always equals the source mask, and every native byte is predicted. The tagged build and stock-exact differ at 2,561 positions starting at 8,238, after all 64 markers.
+
+- **msc · Source-level marker replay** Verified 60 more full replays with the predicted sign changes and guards. Each independently archived body matched the corresponding non-replay compilation. The unmarked tagged shader, MSL, direct AIR and CPU expected buffers agree.
+
+- **agx · Sign signatures across alternative MatMul builds** Verified all six non-unrolled builds flip 64 bits exactly. The strict low nibble 1 test localized all 64 on four optimized builds but none on original or signed, whose low nibble is 9. Two sites escaped even the broad test in original. All four unrolled changes shifted length by 16 or 20 bytes, requiring independent singles.
+
+- **agx · Evaluate replication with independent sign changes** Verified 58 of 64 unrolled controls yielded exactly two 0x10 sign differences. Five gained four bytes and one changed a 0x10 bit and a 0x40 bit. In the non-unrolled versions byte 0 low nibble 1 vs 9 separates narrowed and still-observable FP32 results. The adjusted filter misses several unrolled markers.
+
+- **agx · A displacement model from the five four-byte expansions** Verified 19 distinct new MSL kernels on 64 lanes and guards. All 38 predicted PCs land exactly after the repeated header or at the common exit token. The same pattern fits loop1 and the long WinMac matrix. Preliminary branch interpretation pending longer held-outs. No edited branches executed.
+
+- **agx · Nested and long loop hold-outs** Verified 19 more device outputs and 56 additional edges across 10 long and nine nested loops. Forward spans reach 65,196 bytes. Seven backward targets follow the observed 9e60012e0020 variant, the others 9e60000e. No blind assumption of a fixed-length header.
+
+- **agx · Reconcile the full unrolled marker including distance carries** Verified 100/100 synthetic loop edges match exit and header tokens in 41 device-checked kernels. Range −171,172 to +235,898 bytes. In the 13,810 B MatMul main, 122 bit-4 sites, five four-byte expansions and one bit-6 site explain all 128 replicas. Only three branch distances moved in the all-site test.
+
+- **agx · Distance and product controls on 131 complete RT mains and one MatMul** Verified 13 combined addend profiles and 65 product profiles including +126 B fit the entire predicted layouts. All 240 one-bit corruptions rejected. All 43,628 candidates in 124 Resolve and 7 Gather archives land in range beside the target markers. Corroboration only. No proof of branch conditions, all edges, timing or post-link bytes.
+
+- **agx · Cross-stage and distance analysis saved** Verified the original marker maps, 60 RDNA-sign replays and unrolled carry controls from disk. The 65,894 B inner distance becomes 18,226 B on signed, 3,232 B on use analysis and 5,104 B for two iterations after hinting. This is localization only.

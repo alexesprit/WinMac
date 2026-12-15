@@ -603,3 +603,21 @@ python3 agx/scripts/fma_extend.py build run
 python3 agx/scripts/fma_attribution.py
 python3 agx/scripts/fma_extend.py check
 ```
+
+### Cross-stage signs and loop distances
+
+First finish the tagged compiler, loop variants and native FMA experiments. Start from the same private WinMac copy and Metal toolchain PATH as above. The following create private copies, emit deliberately altered shaders and run only compiler-produced programs. Run prepare on a fresh marker directory. Keep the original container and other inputs unchanged.
+
+```bash
+python3 msc/scripts/markers.py prepare emit full
+python3 msc/scripts/markers.py convert archive full
+python3 msc/scripts/marker_check.py
+python3 msc/scripts/marker_run.py build run check
+python3 agx/scripts/fma_panel.py build archive check
+python3 agx/scripts/fma_repeat.py build archive check
+python3 agx/scripts/distance_test.py run short long nested verylong
+python3 agx/scripts/fma_reconcile.py build archive check
+python3 agx/scripts/distance_audit.py
+```
+
+For saved runs only, run marker_check, marker_run check, fma_reconcile check and distance_audit. The last also reads all 131 original Resolve and Gather mains. To inspect one file independently, run `python3 agx/scripts/distance.py agx/artifacts/corpus/loop1.bin`. It prints the input filename, offset, raw window, displacement, target and adjacent bytes. Read the [scope of the masks](BRANCHES.md) before using them on another program.
