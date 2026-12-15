@@ -1757,3 +1757,79 @@
 - **air · Intact upper-half audit passes** Verified saved replay payloads, input provenance, archive hits, per-trial measurements, both Resolve panel designs, all four Gather profiles and the mapped direct SSA visits. No changed compiler default.
 
 - **air · Upper-half milestone before direct LLVM work** Verified pointwise output agreement on these controls and identified a measurable but small route dependence. No compiler or runtime default was changed. Resource-complete real inputs and physical load widths remain open.
+
+- **direct · Nested constant heap type cycle isolated** Verified the saved failure recurses through ptrTypeIdx/addType on a release build with assertions off. Corrects the earlier assertion label. Source shows an AS2 field incorrectly serving as its own implicit pointee. Private O0/O2 builds now emit identical MTLB and Apple reads the i64 AS2 pointer inside the struct. Working around an SDK change from 27.2 to 27.3 required skipping the old PCH. Stock binary unchanged.
+
+- **direct · Two nested-heap layouts execute on M5 Pro** Verified 98/98 full checks of 1,048,576 uint→float words across seven strict archive hits. Main identical at 84 B. One and two AS2 heap pointers move work to distinct 128-byte prefixes vs 64 B on the flat cases. Reflection still says float for the inner element. Manual GPU addresses used. Preliminary 16.54–17.01 µs, no speed claim.
+
+- **direct · Nominal texture repair uncovers separate pointer-load mismatch** Verified stock LLVM 23 serializes the buffer texture as i32*. Apple rejects it while the opaque Homebrew reader accepts it. The nominal variant gets past the declaration and fails the typed load/store constraint. No dispatch attempted.
+
+- **direct · LLVM 23 writer passes Apple verification on whole MSC MatMul** Verified Apple metal-opt reads and verifies the complete reserialized AIR. Kernel arguments changed from opaque MSC struct pointers to byte pointers, still AS2. Resource arguments preserved in the emitted metadata. Device equivalence pending.
+
+- **direct · Whole converter MatMul survives a second writer and PR58** Verified 10/10 byte-identical MatMul pairs, 360512 elements, stable outputs with all guards intact including exceptional inputs. Overall PR reports fail on 6 cases with additional arms or independent oracle disagreement. Main 78554→81168 B, mixed times. LLVM adds fast_math_enable and denorms_disable on this input. Four additional lighting and RT inputs correctly stopped on unresolved slot types.
+
+- **direct · Fast-math metadata ablation and handle-table boundaries** Verified all ten MatMul pairs still equal and the 81168-byte native main is identical with or without the three added compile options. This rejects that cause of the size change here only. Source and diagnostics show AS2-to-AS2 sampler chains and texture-to-depth casts. Limiting untyped intermediates to cast-only or nested load users moved three tests to a GEP mismatch.
+
+- **direct · GEP repair verified on MSC lighting and directly emitted RT** Verified four of five modules parse and verify with metal-opt. HairOnly MSC needs 26 explicit GEP views. Both direct RT modules pass. Gather already passed without this change. Direct HairOnly advanced to an invalid record. MatMul library identical to preserve. No new GPU claims.
+
+- **direct · PR68 and PR71 verify reserialized HairOnly** Verified byte equality and passing PR reports on all six lighting cases. Preliminary candidate slower in all six in this order, full 1274→1351 µs. Main 151514→151814 bytes. Both MSC RT anchors also pass metal-opt. The LLVM 14 typed reader independently rejects direct HairOnly with Invalid record.
+
+- **direct · Integer atomic operand types unblock direct HairOnly** Verified three explicit i32 address views at direct atomic calls change the invalid record into readable verified AIR. The other six libraries are unchanged. Reversed MSC HairOnly matches all six again, full 877→937 µs. High timing variability, no gain seen.
+
+- **direct · Direct lighting also executes through LLVM 23** Verified six additional full-graph pairs byte equal with passing PR reports, including the two-light case. AGX main 149176→149580 B. Preliminary full 658.27→660.25 µs, no gain.
+
+- **direct · Typed writer pilot expands to sixteen libraries** Verified all 16 libraries passed LLVM 23 serialization, Homebrew opaque readback and both Apple parsing and verification, including seven further shader IDs. Device capture is a separate test.
+
+- **direct · Strict archive pilot on the first eight shader pairs** Verified 16 strict hits, zero unchanged mains, four unchanged prefixes. Main sizes vary −5690 to +1290 bytes and f14 varies −16 to +32. No assumption on performance or numerical fidelity.
+
+- **direct · 258 of 262 full RT libraries survive both readers** Verified all but 0ae69044bfd15035 and a73284b60aa303ed in both routes. Four guard refusals for distinct Metal resources sharing an opaque LLVM function signature. This safety check prevented serialization with a potentially wrong type. No claims about execution of the 258.
+
+- **direct · Four-way intact anchor pilots on Resolve and Gather** Verified Gather profile 2 has all ten output planes byte equal across four libraries and matches the saved MSC GPU reference. Six planes still differ from the CPU calculation as before. Resolve uneven matches CPU with identical writes across all four libraries. Preliminary uneven changes −0.21/−0.21% MSC vs +1.81/+0.91% direct. No broad benefit.
+
+- **direct · Distinct declaration keys repair the four overloaded modules** Verified Apple readback and verification on all four. The guard exposed 2D and 3D mip-count, null and dimension queries with the same opaque signature. Direct and MSC differ in enumeration order. Full numerical coverage still limited to replayable anchors.
+
+- **direct · Direct text bypasses both MSC and the old LLVM bitcode writer** Verified all four are accepted as textual input by the LLVM 23 llc target, then by the Apple reader and verifier. No MSC or earlier AIR library is used for these compilations. Execution pending.
+
+- **direct · Final prototype verifies 262 of 262 RT libraries** Verified 131 MSC and 131 direct inputs pass both readers and Apple verification. The 258 previously working outputs are byte identical, making the corresponding ongoing native capture reusable. Only the four repaired outputs require additional archive capture.
+
+- **direct · Regenerated before serialization with the legacy writer disabled** Verified five fresh source builds from h0 both, lighting zero, 9a6e, 776d and 2302. Identical SSA and IR hashes to the previous exports. Relative input names changed the binary bytes, but all five Apple readbacks agree except ModuleID and source_filename. Manifests from-ssa.json and legacy.json retain the precise file hashes.
+
+- **direct · Strict capture complete for the first successful writer configuration** Verified 258 strict device hits, zero unchanged archived mains, 76 identical prefixes. All six Resolve and four Gather profiles in both orders passed GPU checks. Gather has known CPU deltas, unchanged between routes. Timings mixed.
+
+- **direct · All 262 verified prototype libraries reach strict device pipelines** Verified 262/262 strict pipelines, all main hashes change. Same prefix 73/124 MSC Resolve and 3/7 MSC Gather vs zero on direct. The f0 field is unchanged everywhere. f14 dropped on 28 modules and rose on 48. Ten additional libraries from five direct source pairs load with matching SIMD widths and shared bytes. These are archive results only.
+
+- **direct · Full from-graph RT replay passes both architectures** Verified 320 Gather surface checks relative to previous GPU output and 132 Resolve library runs across eleven cases with full CPU checks. Preliminary 9a6e once 4.6–4.7% ahead of MSC but within 0.4% of the identical-text legacy path. Re-reading the earlier PR reports independently verifies 38 equal pairs including the known extra comparator failures.
+
+- **direct · Direct source replay shows a repeatable matrix regression** Verified all 34 pairs equal and all numeric MatMul and lighting reports pass. Exceptional overall reports still disagree with the separate expected values. Preliminary K1536 143.75→157.75 and 144.31→160.10 µs, slower despite fewer IR instructions. Verified +16 workgroup barriers in MatMul and +55 in HairOnly after LLVM 23, no other change to call counts.
+
+- **direct · Controlled omission of the fork’s barrier insertion stage** Source shows the pass examines memory ops and branches and can insert barriers at store blocks. Verified MatMul jumps 2→18 AIR calls and has 16 more matching TG windows in the archive. HairOnly 463→518, with 53 more matching windows. The explicit control retains exactly 2 and 463 AIR barriers. Scope is limited to kernels with existing synchronization.
+
+- **direct · Barrier insertion explains the matrix regression, not a general speedup** Verified 34/34 pairs byte equal. MatMul removes exactly 16 additional group windows with both rendezvous windows intact. Preliminary K1536 156.13→140.21 µs and 157.63→141.21, a 10.2–10.4% reduction. HairOnly 516→463 tracked windows but full 621.60→617.63 and 615.65→617.15, inconsistent. Do not disable barrier inference for unknown kernels.
+
+- **direct · First explicit synchronization contract declined a valid matrix input** Verified the first h0 FWFW request fell back. The initial rule rejects any other name containing .fence, including air.fence_texture_buffer_1d generated by the typed texture lowering. No invalid dispatch.
+
+- **direct · Guarded opt-in retains the original barrier sequences** Verified 12 builds. All three positive tags retained exactly the input barriers. All six malformed tags produce byte-identical libraries to the respective default. Missing-tag builds emit 16 extra barriers in all three programs. The contract validates transfer only, not a synchronization proof for arbitrary programs.
+
+- **direct · Preserve execute permissions on the isolated harness copy** Verified failed launch had no timing samples. No shader or GPU failure, and no changes to the original replay executable.
+
+- **direct · Synchronization contract passes the chained matrix diagnostic** Verified 108 diagnostic arrays and guards equal including modes 0, 1, 5 and one or three dispatches on all three layouts. The CPU/stock NaN bit differences affect both paths. Native tracked TG windows fall 16→0 on h0 and 24→9 on h1 and h2. No timing claim from the pilot.
+
+- **direct · 68 shapes and two orders confirm inference overhead in aggregate** Verified 816 additional numerical arrays equal, zero guard errors across both orders. Preliminary weighted sums over 2592 dispatches 37.131→33.945 and 32.491→30.363 ms (−8.58%, −6.55%). 39/68 and 46/68 shape wins, 29 in both. Earlier source-optimized MSC measured 35.921 and 30.704 in the same runs. This recovers a fork-specific translation loss.
+
+- **direct · Cross-test finds a regression when combining pointer repairs** Verified flat inputs pass. Both nested inputs now recurse through addType/ptrTypeIdx again, this time traversing a struct element. The earlier nested-only binary remains good. Source indicates the newly inserted descriptor cast changes argument inference from the member pointer to its enclosing structure.
+
+- **direct · Combined pointer rule uses declared shape and per-load type** Verified all four previously isolated inputs now pass Apple parsing and verification under one build. The previous abi variant remains an explicit negative control. No compiler warnings on the combined build.
+
+- **direct · One combined compiler now passes both heap contracts** Verified 70/70 CPU comparisons of 1048576 uint inputs, strict PSOs and the original 84-byte main on all five inputs. Combined writer addresses both prior failures.
+
+- **direct · One writer reproduces all 282 retained successes and fallback controls** Verified 282/282 byte-identical libraries from unified/llc, covering 262 previously captured RT pipelines, five raw graphs, 12 positive or fallback tagged assemblies and the MatMul and lighting baselines. The 70 additional automatic and explicit heap checks passed with this build.
+
+- **direct · Standalone nominal overloads execute without retained inputs** Verified 32/32 strict reload dispatches, four combinations of 2D and 3D declaration order and ABI with eight texture shapes. All 73728 query words correct and all 1024 guard words intact. This exercises actual overloads and the nested path with no game file.
+
+- **direct · Synthetic query order control and unsupported mixed-AS2 rejection** Verified query order has no effect on either 242-byte main within a layout. Nested vs flat differ. A mixed-AS2 attempt stopped in the isolated compiler with its uniform-scalar error (SIGABRT). This is a PoC refusal, not a graceful in-process fallback.
+
+- **direct · All retained LLVM writer checks pass offline** Verified the full audit exits successfully. Snapshot upstream.tsv still reports d817b702. Strict capture and output proofs are stored separately. The audit regenerates derived summaries only.
+
+- **direct · Public source refresh and writer interpretation** Source review confirms unchanged heads for PR 56/58/59/68/71. PR183 concerns prewarm archive persistence. PR189 changes indirect encoder reuse on M2. PR194 and PR195 optimize authored ambient Metal code. PR196 tracks bridge toolchains. None performs the LLVM writer or explicit source contract work.
+
+- **direct · LLVM writer milestone ready for local preservation** Verified combined build, strict pipeline, raw input and device panels recorded in LLVM-WRITER.md. The synchronization opt-in is narrowly scoped. Attribute retention and nontrivial control-flow differences remain open.

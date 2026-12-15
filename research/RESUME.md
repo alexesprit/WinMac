@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 15:29:25 UTC
+# Resume from 2026-12-15 16:06:45 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — air · Upper-half milestone before direct LLVM work
+Last checkpoint — direct · LLVM writer milestone ready for local preservation
 
-Next — Switch to direct. Inspect the saved LLVM 23 build, earlier nested-pointer assertion and opaque texture mismatch. Test a reversible writer fix or legal input normalization and require device execution.
+Next — Inspect change in function attributes, FP flags and arithmetic across the same-text fork outputs. Use paired controls to test whether any automatically added restrictions are expensive.

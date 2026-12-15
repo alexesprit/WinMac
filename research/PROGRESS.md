@@ -4394,3 +4394,193 @@ Next — Finish study notes and commands. Before switching, save the local miles
 All commands and limits are in UPPER.md and REPRODUCE.md. The synthetic and intact audits passed. air/raw/upper and air/artifacts/upper preserve all outputs.
 
 Next — Switch to direct. Inspect the saved LLVM 23 build, earlier nested-pointer assertion and opaque texture mismatch. Test a reversible writer fix or legal input normalization and require device execution.
+
+### 2026-12-15 15:33:30 · direct · Nested constant heap type cycle isolated
+Recheck d817b702 branch, inspect the earlier llc stack (direct/raw/llvmstudy/stack.txt) and ValueEnumerator.cpp. Test a homogeneous address-space-2 leaf override. python3 direct/scripts/writer_build.py nested then direct/artifacts/llvmstudy/nested/llc -march=air -O2 -filetype=obj direct/artifacts/generic.ll -o direct/artifacts/llvmstudy/heap2.metallib. Host and hashes in direct/raw/llvmstudy/host.log.
+
+Next — Execute automatic metadata with heap indirection, validate all words against CPU and compare strict archives. Then investigate typed textures.
+
+### 2026-12-15 15:34:47 · direct · Two nested-heap layouts execute on M5 Pro
+python3 direct/scripts/writer_heap.py then from direct/artifacts/llvmstudy run ./run {heap0,heap2,heap-dual0,heap-dual2,c,two,fork2}.metallib, saving ../../raw/llvmstudy/heap.{csv,log}. From research use agx/scripts/extract direct/artifacts/llvmstudy/*.archive and python3 direct/scripts/writer_results.py audit.
+
+Next — Try recovering texture and sampler types from intrinsics, isolate remaining failures, exercise numerical PR58 fixtures.
+
+### 2026-12-15 15:36:22 · direct · Nominal texture repair uncovers separate pointer-load mismatch
+Run python3 direct/scripts/writer_build.py nominal. For mode stock and nominal use python3 direct/scripts/writer_case.py mat MODE replay/artifacts/current.metallib. Preserve raw and pre-write dumps below direct/{artifacts,raw}/llvmstudy/mat-*. An intrinsic operand rule restores Metal nominal texture types in the value map.
+
+Next — Keep per-load pointer provenance in the writer only, then check both Apple parsing and strict PR58 output.
+
+### 2026-12-15 15:37:01 · direct · LLVM 23 writer passes Apple verification on whole MSC MatMul
+python3 direct/scripts/writer_build.py slots then python3 direct/scripts/writer_case.py mat slots replay/artifacts/current.metallib. Store a TypedPointerType key for the pointee of each handle slot, serialize via typeIdx and addType. See direct/artifacts/llvmstudy/mat-slots2/{pre,opaque,typed}.ll and direct/raw/llvmstudy/mat-slots2.log.
+
+Next — Compare an isolated copy of current against output with the existing PR58 tool. Check byte comparison, numerical reports and both archived regions.
+
+### 2026-12-15 15:38:03 · direct · Whole converter MatMul survives a second writer and PR58
+Copy replay/artifacts/current.metallib as reference.metallib beside mat-slots2/output. Use replay/scripts/run.py with absolute label direct/raw/llvmstudy/mat-slots2 and both stems, 36 trials and ten fixtures (see manifest.json). agx/scripts/extract direct/artifacts/llvmstudy/mat-slots2/*.archive. Also use writer_case.py slots on A-hair, light-hair-0 and direct 9a6e and 776d.
+
+Next — Disable implicit compile options in a control. Log unresolved pointers and inspect users before widening coverage. Recheck both output and archived code.
+
+### 2026-12-15 15:39:08 · direct · Fast-math metadata ablation and handle-table boundaries
+python3 direct/scripts/writer_build.py preserve then writer_case.py mat preserve replay/artifacts/current.metallib and the ten-fixture PR58 command from direct/raw/llvmstudy/mat-preserve2/manifest.json. Test four additional inputs with preserve and handles. Apple readback of both MatMul variants differs only in the three compile options and file ID.
+
+Next — Check final typed GEP sources, inserted casts and slot descriptor types. Diagnose differences from the original MatMul by separating passes and bitcode emission.
+
+### 2026-12-15 15:39:58 · direct · GEP repair verified on MSC lighting and directly emitted RT
+python3 direct/scripts/writer_build.py targets. Repeat writer_case.py TAG targets PATH for mat, hair, hair-direct, resolve-direct and gather-direct. For each GEP use its actual result element in the writer and introduce a typed cast when the base disagrees with its source.
+
+Next — Use existing PR lighting replay against MSC HairOnly. Check other retained shapes and inspect the typed v1 record failure.
+
+### 2026-12-15 15:40:52 · direct · PR68 and PR71 verify reserialized HairOnly
+Use 72 samples per lighting case as in direct/raw/llvmstudy/hair-targets2/manifest.json then agx/scripts/extract direct/artifacts/llvmstudy/hair-targets2/*.archive. Run writer_case.py resolve and gather targets with respective MSC libraries from rt/artifacts.
+
+Next — Inspect call operands and type consistency. Use PR lighting reverse order and the retained Resolve and Gather runners to check whether differences are real.
+
+### 2026-12-15 15:41:37 · direct · Integer atomic operand types unblock direct HairOnly
+Inspect byte GEPs before air.atomic.global.*.i32 in hair-direct-targets2/pre.ll. python3 direct/scripts/writer_build.py formal then rerun all seven cases with writer_case.py. Reverse PR lighting order with 116 trials in hair-targets2-back.
+
+Next — Use the same PR tool on the direct lighting pair, and isolated copies through both RT runners. Audit the compiled libraries and result hashes.
+
+### 2026-12-15 15:42:18 · direct · Direct lighting also executes through LLVM 23
+Copy replay/artifacts/light-hair-0.metallib beside hair-direct-formal2/output as reference. Run PR68/71 in input order using 80 samples and the saved manifest. Extract both archives. No STUDY_DIRECT setting for lighting since both use the native replay ABI.
+
+Next — Apply the seven-case writer to the 131 existing RT pairs. Check both anchors in the existing strict dispatchers. Include separate main, prefix and whole-object controls.
+
+### 2026-12-15 15:43:10 · direct · Typed writer pilot expands to sixteen libraries
+python3 direct/scripts/writer_suite.py build run 8. Read original and direct pairs from rt/raw/series.csv in profile order and record tool, input hash, pre-write IR, output IR, verification and diagnostics. Original libraries stay read-only.
+
+Next — Complete strict archive pilot and extend the compilation screen to the 131 retained pairs. Do not infer dispatch correctness from this count.
+
+### 2026-12-15 15:43:46 · direct · Strict archive pilot on the first eight shader pairs
+python3 direct/scripts/writer_suite.py native run 8. Reuse archive-panel for strict PSOs and agx/scripts/extract for the member and body. Compare against prior archives in direct/raw/llvmstudy/formal-native-8.csv.
+
+Next — Run paired fixtures for 776d and 9a6e. Complete the family screen with the same helpers.
+
+### 2026-12-15 15:44:32 · direct · 258 of 262 full RT libraries survive both readers
+python3 direct/scripts/writer_suite.py build run 131. Saved all compiler dumps and hashes in direct/artifacts/llvmstudy and direct/raw/llvmstudy/formal-build-131.csv. Both MSC and the no-MSC route use independent existing inputs.
+
+Next — Check replay and strict capture. Use per-declaration type identity to resolve the four exceptions rather than silently choosing a sibling.
+
+### 2026-12-15 15:45:38 · direct · Four-way intact anchor pilots on Resolve and Gather
+python3 direct/scripts/writer_rt.py run formal gather 2 (then 3 4 5) and resolve uneven (then off first eight other once). Reuse upper_gather, upper_resolve, whole_device and nested_replay under isolated new paths. Run both orders.
+
+Next — Audit remaining profiles and code screens. Repair signature collisions by selecting an independent serialization key per overloaded declaration.
+
+### 2026-12-15 15:45:59 · direct · Distinct declaration keys repair the four overloaded modules
+python3 direct/scripts/writer_build.py abi then writer_case.py TAG abi for both 0ae6 and a732 stages, using rt/artifacts/series/HASH.metallib and direct/artifacts/rt/HASH-rt.metallib. The PTM side key disambiguates the bitcode function and call records for different nominal types without inserting typed pointers into LLVM IR.
+
+Next — Run final writer across both routes and test identity on unaffected files. Compile direct generated text through the new writer with no legacy LLVM writer.
+
+### 2026-12-15 15:46:39 · direct · Direct text bypasses both MSC and the old LLVM bitcode writer
+python3 direct/scripts/writer_case.py source-NAME abi PATH for NAME mat, hair, resolve and gather. Use replay/artifacts/shapes/h0-ssaBR.ll, direct/artifacts/module/light-hair-0.ll, direct/artifacts/rt/9a6eb0b35e956927-rt.ll and direct/artifacts/rt/776d835da5ffa646-rt.ll respectively. These are the original direct generators’ pre-cleanup renderings.
+
+Next — Regenerate from WinMac SSA independently and verify source equality. Replay with the actual direct heap ABI. Distinguish differences caused by LLVM cleanup from serialization.
+
+### 2026-12-15 15:47:21 · direct · Final prototype verifies 262 of 262 RT libraries
+python3 direct/scripts/writer_suite.py build run 131 abi. Compare each input and library hash against formal-build-131.csv in the same order. Reader controls are saved in direct/raw/llvmstudy/*.log and the two build manifests.
+
+Next — Capture four repaired outputs and join by library hash. Regenerate raw sources directly using both isolated WinMac exporters and validate end-to-end.
+
+### 2026-12-15 15:48:41 · direct · Regenerated before serialization with the legacy writer disabled
+python3 direct/scripts/writer_source.py run and audit from the research directory with metal-opt in PATH. This invokes both saved Rust exporters on local CDXIL files, requires identical graphs and layout, renders text with the former bitcode module unavailable, and compiles via abi/llc. air/scripts/py direct/scripts/writer_raw.py run separately creates no-cleanup typed controls.
+
+Next — Compare unoptimized legacy serialization of identical text with LLVM 23, original MSC and prior cleaned direct controls. Reuse prior GPU archives only on exact hash matches.
+
+### 2026-12-15 15:49:36 · direct · Strict capture complete for the first successful writer configuration
+python3 direct/scripts/writer_suite.py native run 131. For every passing formal output, reload the archive strictly using its own dispatch shape then extract the AGX compute object and members. Results in formal-native-131.csv. Follow-up dispatch logs in formal/.
+
+Next — Join by input and library hash with the final writer manifest. Capture four new PSOs and five source pairs independently. Reuse the scoped PR58 runner for raw matrix comparisons.
+
+### 2026-12-15 15:50:12 · direct · All 262 verified prototype libraries reach strict device pipelines
+python3 direct/scripts/writer_device.py run fresh join. Reuse 258 captured libraries only after exact SHA-256 checks and capture the four changed ones. See direct/raw/llvmstudy/abi-native-131.csv, fresh-native.csv and abi-device.log.
+
+Next — Run the no-cleanup inputs across the same dispatch panels, check CPU controls and distinguish modifications to actual AIR operations from encoding noise.
+
+### 2026-12-15 15:51:13 · direct · Full from-graph RT replay passes both architectures
+python3 direct/scripts/writer_rt.py run from-ssa GROUP for gather, resolve and sibling. Compare MSC, raw legacy, cleaned direct and fresh LLVM 23. No other device jobs during dispatch. python3 direct/scripts/writer_pr.py run earlier verifies 38 previously saved replay pairs.
+
+Next — Run raw-source MatMul and lighting in both orders. Preserve reports and isolate why identical-text libraries give different AGX.
+
+### 2026-12-15 15:52:08 · direct · Direct source replay shows a repeatable matrix regression
+python3 direct/scripts/writer_pr.py run mat hair. PR58 scoped and PR68/71 from-ssa raw14 vs raw23, counterbalanced library and fixture order. Check raw reports, fixed and exceptional payloads. Count air.* calls via llvmlite typed readback.
+
+Next — Locate barrier insertion, confirm execution sites, separate this effect from lost attributes and other writer changes on hardware.
+
+### 2026-12-15 15:52:51 · direct · Controlled omission of the fork’s barrier insertion stage
+python3 direct/scripts/writer_build.py explicit and writer_case.py source-mat or source-hair explicit direct/artifacts/llvmstudy/from-ssa/NAME.ll. Check AIRTGBarrierInsert.cpp and AIRTargetMachine.cpp. Compare typed calls and the independently controlled agx/scripts/sync_view.py windows.
+
+Next — Replay paired compiler outputs with the same metadata and dispatch ABI. Extract strict PSOs and check whether remaining native differences affect the result.
+
+### 2026-12-15 15:54:07 · direct · Barrier insertion explains the matrix regression, not a general speedup
+python3 direct/scripts/writer_barriers.py run mat hair. Compare the private abi and explicit variants on identical source text using both orders. Check strict native synchronization windows, calls, PR guards and hashes. Raw files explicit-source-* in direct/raw/llvmstudy.
+
+Next — Try positive opt-in only when the WinMac exporter supplies complete synchronization. Include negative controls. Evaluate all three matrix cases through the existing numerical panel.
+
+### 2026-12-15 15:55:35 · direct · First explicit synchronization contract declined a valid matrix input
+python3 direct/scripts/writer_build.py sync then python3 direct/scripts/writer_sync.py run. The test compiles the unannotated and exporter-annotated copies of exactly one source, then verifies the decision and bytes. Retained the first failure under direct/raw/llvmstudy/sync-first.
+
+Next — Whitelist only that exact independent texture operation. Rerun both controls, the two wrong-sequence inputs and all three products.
+
+### 2026-12-15 15:56:02 · direct · Guarded opt-in retains the original barrier sequences
+python3 direct/scripts/writer_build.py sync then python3 direct/scripts/writer_sync.py run. WinMac graphs define the FWFW and nine-T sequences. Compare complete, missing, truncated and wrong sequences per graph. Rebuild now accepts independent air.fence_texture_buffer_1d calls without touching them.
+
+Next — Run the existing shape harness and audit against the three controls. Include numeric and exceptional fixtures and two orders of the original frequency table.
+
+### 2026-12-15 15:56:44 · direct · Preserve execute permissions on the isolated harness copy
+writer_shapes.py first pilot stopped before any execution. The isolated copy lacked the source bench-study execute bit. Retained the empty schedule under sync/pilot-noexec and log under sync-noexec.log. Reapply copymode only to the hash-checked harness copy. python3 direct/scripts/writer_sync.py run.
+
+Next — Resume the pilot and both full schedules in a single process.
+
+### 2026-12-15 15:57:20 · direct · Synchronization contract passes the chained matrix diagnostic
+python3 direct/scripts/writer_shapes.py run pilot full reverse. Examine pilot plan, outputs.bin, checked.json, native.csv and compiler inputs in direct/raw/llvmstudy/sync and direct/artifacts/llvmstudy/sync/shapes. Reused bench-study, shape_bench and shape_check.
+
+Next — Audit all measured rows in both orders. Compare weighted short-shape changes to longer PR58 work.
+
+### 2026-12-15 15:57:47 · direct · 68 shapes and two orders confirm inference overhead in aggregate
+python3 direct/scripts/writer_shapes.py run pilot full reverse. Use the copied bench-study and prior frequency counts. Compare sync/{full,reverse}/{checked.json,weighted.csv,medians.csv,native.csv} under direct/raw/llvmstudy. Nine timed trials per variant and shape after two warm-ups.
+
+Next — Independently audit all saved results and C++ variants, document concise reproductions and commit locally. Keep fallback for incomplete inputs.
+
+### 2026-12-15 15:58:26 · direct · Cross-test finds a regression when combining pointer repairs
+Pass both earlier automatic-heap IR fixtures and two flat controls through the later abi variant with writer_case.py check-NAME abi PATH. Check direct/raw/llvmstudy/check-*.log and pre.ll, inspect frames in the local llc crash reports.
+
+Next — Select the default leaf from the generated argument structure and actual AS2 loads. Test a combined build on all regressions and require output identities for the authenticated libraries.
+
+### 2026-12-15 15:59:05 · direct · Combined pointer rule uses declared shape and per-load type
+python3 direct/scripts/writer_build.py unified. Repeat writer_case.py on check-heap, check-heap-dual, check-two, check-explicit. Select the homogeneous leaf when the argument structure itself contains an AS2 field, including after a cast obscures the immediate use.
+
+Next — Require GPU execution on nested and flat inputs. Recompile the final proof set to byte-identical libraries with this single binary.
+
+### 2026-12-15 15:59:25 · direct · One combined compiler now passes both heap contracts
+In direct/artifacts/llvmstudy/unified/heap run ../../run {heap2,heap-dual2,c,two,explicit}.metallib. Extract with agx/scripts/extract. Saved direct/raw/llvmstudy/unified-heap.{csv,log} and unified-heap-extract.log.
+
+Next — Recheck all prior RT, annotated and symbolic outputs using this one compiler. Save hash comparisons and a minimal synthetic regression fixture.
+
+### 2026-12-15 16:00:23 · direct · One writer reproduces all 282 retained successes and fallback controls
+python3 direct/scripts/writer_final.py run and audit. The unified build includes nominal types, scalar slots, view and call repair, improved nested heap handling and the opt-in synchronization contract. Compile each of the authenticated sources and compare library hashes independently.
+
+Next — Create a small redistributable synthetic resource test that needs both 2D and 3D nominal overloads and check it on the GPU. Include a guard for an unsupported mixed heap. Then audit and document.
+
+### 2026-12-15 16:01:52 · direct · Standalone nominal overloads execute without retained inputs
+python3 direct/scripts/writer_fixture.py. In direct/artifacts/llvmstudy/query run ./query {flat0,flat1,nested0,nested1}.metallib saving ../../../raw/llvmstudy/query.csv. agx/scripts/extract direct/artifacts/llvmstudy/query/*.archive. Flat variants use pointer loads. Nested variants use generated argument buffers, i64 table reads and inttoptr.
+
+Next — Capture an explicit mixed-type rejection, add a consolidated no-GPU audit, finish documentation and checkpoint. Refresh public research before selecting the next compiler opportunity.
+
+### 2026-12-15 16:02:24 · direct · Synthetic query order control and unsupported mixed-AS2 rejection
+python3 direct/scripts/writer_fixture.py audit and reject. Record the deliberate mixed i32/i64 input and rejected diagnostic only, with no GPU dispatch. Start bash direct/scripts/writer_audit.sh to re-read the entire evidence set.
+
+Next — Validate the no-GPU audit, review upstream changes and document the writer before a local milestone.
+
+### 2026-12-15 16:03:18 · direct · All retained LLVM writer checks pass offline
+bash direct/scripts/writer_audit.sh > direct/raw/llvmstudy/all-checks.log. This re-reads source, library and native hashes, all PR outputs and timing schedules, CPU proofs and the no-GPU dispatch audits. Refresh fork commit using gh api repos/imperatormk/llvm-project/commits/metal-target-poc.
+
+Next — Write LLVM-WRITER.md with concise commands, interpretation and boundaries. Review the new WinMac changes through PR 200 before changing direction.
+
+### 2026-12-15 16:05:35 · direct · Public source refresh and writer interpretation
+Compare replay/raw/pr-refresh-1603{,-2}.tsv against the 11:11 snapshots. Read the descriptions and patches of PR 183, 189, 194, 195 and 196 with gh api (replay/raw/pr-{review,files}-1603.json). Draft LLVM-WRITER.md with the full device scope.
+
+Next — Finish the reproduction guide, check links, and mark this phase with a local commit. The next direct question is whether operation attributes and convergence annotations survive the fork.
+
+### 2026-12-15 16:06:45 · direct · LLVM writer milestone ready for local preservation
+Read LLVM-WRITER.md and the direct links in REPORT.md, INDEX.md, ARCHITECTURE.md and REPRODUCE.md. Verified all local report links, Python source parsing, Bash syntax and git diff --check. Kept all generated code and measurements in ignored directories.
+
+Next — Inspect change in function attributes, FP flags and arithmetic across the same-text fork outputs. Use paired controls to test whether any automatically added restrictions are expensive.
