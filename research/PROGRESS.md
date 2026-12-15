@@ -6174,3 +6174,43 @@ Next — Audit the saved compiler panel, then examine applicability on Gather.
 bash msc/scripts/sign_audit.sh audit > msc/raw/view/audit.log. See SIGN-KEY.md for the compiler, snapshot contract and negative controls.
 
 Next — Transfer the guard to all seven Gather programs with the existing place_grid host. Verify slot words and output surfaces, then compare against identical-program timing controls.
+
+### 2026-12-15 21:42:47 · msc · Actual class-list and mask view snapshots for Gather
+python3 msc/scripts/sign_gather.py run emit. Compile msc/src/view_gather.cpp against the retained wide.hpp and check the exact place_grid source. msc/raw/view/gather/{emit.log,snapshots.csv,emit.csv}.
+
+Next — Convert and compare actual MSC and direct AIR calls. Verify 8 × 4 PSOs before device trials.
+
+### 2026-12-15 21:43:41 · msc · Fourteen strict Gather variants from one compiler pass
+python3 msc/scripts/sign_gather.py run PHASE for msc direct check native. msc/raw/view/gather/{ir.csv,native.csv}. Compare calls in rooted DXIL, exported SSA, both AIR forms and archived components.
+
+Next — Test full 1,024-group images against retained references with a repeated reference arm inside each timing series.
+
+### 2026-12-15 21:44:46 · msc · A null control weakens the case for general Gather format selection
+python3 msc/scripts/sign_gather.py run device then run summary. msc/raw/view/gather/{pairs,summary}.csv. Six rotated builds with two identical references per backend and reverse order. Full 1,024-group grids.
+
+Next — Separate class and optional RGBA view sites on the three eligible programs with longer commands and retained duplicates. Check that the opposite signs survive.
+
+### 2026-12-15 21:45:59 · msc · Specialize only selected view origins
+python3 msc/scripts/sign_choose.py run build then run emit. New isolated compiler includes msc/src/view_choose.inc. msc/raw/view/gather/selected.csv. Limit the key to the class list or the RGBA pair.
+
+Next — Reload both partial variants with each compiler and check type counts. Repeat the three crossover cases in each of two mask states using eight sets.
+
+### 2026-12-15 21:46:42 · msc · Separating the optional view decision leaves f1 unchanged
+python3 msc/scripts/sign_choose.py run PHASE for msc direct native. msc/raw/view/gather/selected-native.csv and log. Compare list-only and RGBA-only with full selection.
+
+Next — Run both orders on the full six-case subset. Compare null and each partial key to the full key.
+
+### 2026-12-15 21:47:50 · msc · Longer Gather trials confirm a specific direct regression
+python3 msc/scripts/sign_choose.py run device then run summary. msc/raw/view/gather/selected-{pairs,summary}.csv. Three intact programs, mask zero and one, ten rotated arms, reverse order, eight independent grids per command.
+
+Next — Record the lost view-table dependency and compare f1 against precise metadata records. Audit and checkpoint before testing float and mixed dispatches.
+
+### 2026-12-15 21:48:41 · msc · Root view pointer and metadata tracked across forty Gather libraries
+python3 msc/scripts/sign_metadata.py run. msc/raw/view/gather/metadata.csv and metadata-typed.log. Retained first failure in metadata.log when a float pointer defeated the initial byte-only matcher.
+
+Next — Run saved-evidence audit and document this transfer. Next exercise mixed typed views with valid committed bindings and explicit fallback.
+
+### 2026-12-15 21:49:54 · msc · Gather format study and offline recheck complete
+bash msc/scripts/sign_gather_audit.sh audit > msc/raw/view/gather/audit.log. GATHER-KEY.md lists commands and scope.
+
+Next — Test the opposite sign dynamically on synthetic mixed-format bindings. Validate class payloads as finite normal values, ensure no extra memory or output ownership risk in the CPU interpreter and run only admitted snapshots, including fallback.

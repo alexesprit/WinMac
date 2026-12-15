@@ -2469,3 +2469,19 @@
 - **msc · Matched early and late format placements on device** Verified 1,440 more planes. Preliminary early vs late stock/prefix changes MSC −0.172/−0.090%, direct +0.207/−0.093% with frequent order reversals. No clear advantage. The pilot metadata comparison describes four local sections, not universal metadata identity.
 
 - **msc · Format selection study archived and audited** Verified complete local audit of the 131-graph screen, negative controls, 80 strict variants and all 4,320 recorded plane checks. No shipping change. Source review of the retained Gather grid host found matching R32Uint class views and optional RGBA32Uint views, at 8 × 4 × 1.
+
+- **msc · Actual class-list and mask view snapshots for Gather** Verified all ten 1,024-group fixture walks. Integer views correspond to class slot 273 and optional RGBA slot 21. Three mask=1 fixtures exercise 150,436 extra reads each in the host model. All seven rewrites preserve the rooted ABI and 8 × 4 shape while dropping 13 float arms in SSA.
+
+- **msc · Fourteen strict Gather variants from one compiler pass** Verified 13 integer reads and no float arm in each seven-library set. All PSOs report SIMD 32, zero static threadgroup memory at 8 × 4. The main of 84ea MSC grew 170 bytes. Thirteen others shrank 142–402 bytes. Metadata field f1 fell by four in every case.
+
+- **msc · A null control weakens the case for general Gather format selection** Verified 1,200 texture checks against retained MSC images. Preliminary median vs geometric mean of same-trial duplicates −1.56% MSC and +0.36% direct. Null median absolute changes 3.78% and 2.05%. Four of ten cases improve both orders per route. Direct on active bc6c improved in both, 87df regressed.
+
+- **msc · Specialize only selected view origins** Verified 30 checks for three programs. All-key matches prior result exactly. Changing a selected sign falls back to stock. Unselected changes reproduce the partial graph and DXIL. Unknown, duplicate and empty requests fail closed. Mutants were never submitted.
+
+- **msc · Separating the optional view decision leaves f1 unchanged** Verified all 12 new variants. One or two float loads remain in the intended forms. All partial keys preserve field f1, whereas taking both reduces it by four. 87df direct list grows eight bytes and its f14 rises 496 to 512. Field labels are descriptive, not causal.
+
+- **msc · Longer Gather trials confirm a specific direct regression** Verified 1,200 additional image files with all eight sets compared by host. Preliminary full changes on 12 orders −6.09% MSC and +1.16% direct. Nulls reach about 20%. Direct 87df slows in all four additional orders and all four original orders. Direct bc6c active has one reversal. No broad recommendation.
+
+- **msc · Root view pointer and metadata tracked across forty Gather libraries** Verified pointer at root byte 32 present in each original and partial AIR and absent for full keys. Direct type 5 records correspond exactly to the pointer (binding 2, word 8, count 2). No MSC type 5 here. In all 40 cases f1 equals type 6 start plus count, consistent with a placement shift. Causality for speed remains unknown.
+
+- **msc · Gather format study and offline recheck complete** Verified end-to-end audit of two compiler builds and both timing series, 2,400 image comparisons in total. No general promotion.

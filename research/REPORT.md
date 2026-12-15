@@ -52,6 +52,8 @@
 
 **Early format choice.** A [private compiler prototype](SIGN-KEY.md) matches both arms and checks the view key before choosing the edge. With a fixed synthetic layout, format selection alone measured −1.85% MSC and −2.39% direct in 80 ordered comparisons per backend. The [early vs late comparison](SIGN-KEY.md#where-to-specialize) found no consistent performance advantage for placement. The main obstacle is proving the key against the final table, including late fixups.
 
+**Gather transfer.** [All seven intact programs](GATHER-KEY.md) retained exact outputs in 2,400 surface checks including the partial-key tests. No broadly useful speedup. On 87df direct AIR, selecting both integer views lost time in eight of eight orders, even though its main shrank by 402 bytes. The [root-pointer record](GATHER-KEY.md#resource-attribution) disappears in fully specialized direct programs.
+
 **Word reads.** Replacing bounded R32Uint reads via [the same backing buffer](WORD-READS.md) gave a misleadingly positive pilot. Across 20 programs and two inputs it cost 1.33% MSC and saved 0.53% direct against format-only controls. Retain the typed accesses.
 
 ## Experimental design

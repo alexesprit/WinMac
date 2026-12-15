@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 21:42:01 UTC
+# Resume from 2026-12-15 21:49:54 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — msc · Format selection study archived and audited
+Last checkpoint — msc · Gather format study and offline recheck complete
 
-Next — Transfer the guard to all seven Gather programs with the existing place_grid host. Verify slot words and output surfaces, then compare against identical-program timing controls.
+Next — Test the opposite sign dynamically on synthetic mixed-format bindings. Validate class payloads as finite normal values, ensure no extra memory or output ownership risk in the CPU interpreter and run only admitted snapshots, including fallback.
