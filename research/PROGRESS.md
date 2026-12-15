@@ -2879,3 +2879,28 @@ Next — Keep the voxel consumer fixed. Test device counter loads vs SSA indexin
 Generate panel-scores.csv and panel-stages.csv with python3 rt/scripts/depth_suite.py index. Verify matching local libraries, inputs, previous GPU outputs, per-encoder counters, CPU intervals, first-order timing and record fingerprints.
 
 Next — Commit the bounded split and negative controls with reproduction commands. Then compare alternate producer strategies against the stable voxel consumer.
+
+### 2026-12-15 09:44:03 · rt · Apple mem2reg produces three counter phis on MSC input
+Replace device counter reads with a private per-thread alloca initialized to zero and mirrored at early writes. Test metal-opt -S -passes=mem2reg and Homebrew LLVM opt on both forms. Save rt/artifacts/depth/promote-metal-opt-msc.ll.
+
+Next — Try a temporary target-neutral verifier input with stock opt and copy only SSA merge nodes back. Compare each tool’s phi graph on the same input.
+
+### 2026-12-15 09:44:55 · rt · Target-neutral LLVM finds matching phis on both IR paths
+python3 rt/scripts/queue_promote.py probe and audit. Use the original typed text for device binaries. Remove target triple and layout in a temporary stock LLVM input for finding integer phis only, normalize names and require exact Apple phis on MSC.
+
+Next — Run the original and promoted producer with one identical voxel consumer. Require byte-identical headers and all final surfaces.
+
+### 2026-12-15 09:46:11 · rt · Counter promotion preserves all records with mixed timing evidence
+Use six reg-{short,high,full,b4,tiny,base} panels with identical voxel post library and distinct producer variants. Measure both compute stages with span_time.py and compare directly to the counter-load version of the same route.
+
+Next — Check overlapping writes with an intentionally missing overflow mask and validate fallback order independently of the ordinary non-overlap cases. Then assess the source-level generalized proof.
+
+### 2026-12-15 09:48:08 · rt · An overlapping write makes the overflow mask observable
+Force the later interval to begin at zero in a controlled copy of the high profile and compare to expected pixels reconstructed from the unedited final color, cutoff and earlier ranges. python3 rt/scripts/queue_overlap.py build, run, audit. Restore the original input by selecting stock.
+
+Next — Verify gains on fresh single dispatches with alternate list orders and a simultaneous direct control. Begin a family-wide structural proof if the cost advantage transfers.
+
+### 2026-12-15 09:51:57 · rt · Paired single-dispatch test across eight input and list combinations
+Use queue_cases.txt once-* with python3 rt/scripts/depth_replay.py run, then python3 rt/scripts/queue_results.py index. Compare each promoted split with the same route unsplit. One CPU wall bracket included 301 µs beyond the samples. Both CPU/GPU timestamp pairs match exactly for every run, so check containment and actual timestamp equality separately.
+
+Next — Commit the controlled counter and overlap experiments. Test whether both loops can be recognized safely across all seven Gather programs.

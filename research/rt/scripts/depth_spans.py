@@ -5,6 +5,9 @@ def capacity(plan):
     return int(plan[4:].removesuffix('layers').rstrip('t'))
 def source_for(h,route,kind,plan,phase):
     n=capacity(plan)
+    if kind=='reg-voxel' and plan=='span6layers':
+        from queue_promote import test
+        return encode(h,route,'register6',test(h,route,'audit'),phase)
     if plan.endswith('layers'):
         from layer_build import options
         assert kind=='all' or kind in options

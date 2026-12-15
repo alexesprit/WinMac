@@ -1,0 +1,14 @@
+reg-short 776d short span6layers 0 row 8 8 msc msc-voxel msc-reg-voxel direct-voxel direct-reg-voxel
+reg-high 8bbc high span6layers 1 row 8 8 direct-reg-voxel direct-voxel msc-reg-voxel msc-voxel msc
+reg-full 8bbc full span6layers 0 row 8 8 msc msc-voxel msc-reg-voxel direct-voxel direct-reg-voxel
+reg-b4 776d b4 span6layers 1 row 8 8 direct-reg-voxel direct-voxel msc-reg-voxel msc-voxel msc
+reg-tiny 776d tiny span6layers 0 row 8 8 msc msc-voxel msc-reg-voxel direct-voxel direct-reg-voxel
+reg-base 776d base span6layers 1 row 8 8 direct-reg-voxel direct-voxel msc-reg-voxel msc-voxel msc
+once-curve 776d curve span6layers 0 row 1 10 msc msc-clear direct msc-reg-voxel direct-reg-voxel
+once-high2 776d high2 span6layers 1 row 1 10 direct-reg-voxel msc-reg-voxel direct msc-clear msc
+once-units 776d units span6layers 0 row 1 10 msc msc-clear direct msc-reg-voxel direct-reg-voxel
+once-mix 8bbc mix span6layers 1 row 1 10 direct-reg-voxel msc-reg-voxel direct msc-clear msc
+once-short 8bbc short span6layers 0 morton 1 10 msc msc-clear direct msc-reg-voxel direct-reg-voxel
+once-full 8bbc full span6layers 1 col 1 10 direct-reg-voxel msc-reg-voxel direct msc-clear msc
+once-high 776d high span6layers 0 random 1 10 msc msc-clear direct msc-reg-voxel direct-reg-voxel
+once-base 8bbc base span6layers 1 row 1 10 direct-reg-voxel msc-reg-voxel direct msc-clear msc

@@ -1357,3 +1357,19 @@ python3 rt/scripts/depth_suite.py run
 ```
 
 [Initial cases](rt/scripts/defer_suite.py) and [depth cases](rt/scripts/depth_cases.txt) contain the exact argument lists. For one new depth panel pass a row with a fresh tag to `python3 rt/scripts/depth_replay.py run`, followed by `python3 rt/scripts/span_time.py run TAG` for a counter build. Each row identifies tag, program, depth profile, plan, private volume flag, order, independent grids per command, sample count and builds in rotation order. The plan suffix `t` adds timestamps and `layers` additionally selects alternative MSL writers. The data under `rt/{artifacts,raw}/defer` and `rt/{artifacts,raw}/depth` include headers and colors, native code for both stages, PSO hashes, clocks, layouts, final views, executable digests and invocation metadata.
+
+### SSA count and overlap extensions to the interval tests
+
+Run after building the interval hosts, the layer writers and `t-high`. Use the Metal toolchain PATH above for the first two build commands and Homebrew LLVM at `/opt/homebrew/opt/llvm/bin/opt`. The overlap run creates new directories and intentionally fails on reuse. Use audit on this machine.
+
+```sh
+python3 rt/scripts/queue_promote.py probe
+python3 rt/scripts/queue_overlap.py build
+python3 rt/scripts/queue_overlap.py run
+python3 rt/scripts/queue_results.py run
+
+python3 rt/scripts/queue_promote.py audit
+python3 rt/scripts/queue_results.py audit
+```
+
+[Panel inputs](rt/scripts/queue_cases.txt) use the depth driver format. The last audit checks both capacities and the 14 performance panels in `rt/{raw,artifacts}/{queue,depth}`, including [paired ratios](rt/raw/queue/comparisons.csv). The compiler probes save stderr and intermediate bitcode disassemblies.

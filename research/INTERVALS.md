@@ -47,3 +47,26 @@
 | base | 79.0 | 78.3 | 637.0 | 420.6 | −35.6% |
 
 **Preliminary.** The base run was unusually slow. Compare variants within each rotated panel. Medians of paired ratios can differ from ratios of medians. [The full audit](rt/scripts/depth_suite.py) covers 139 build runs, 1,390 surface checks and 1,330 timed samples including the tail-only, overflow and stage experiments. The effect depends on the distribution of writes and work before them. No frame-level estimate follows.
+
+## Keeping the count in SSA and testing overlapping ranges
+
+**Verified.** [Promote just the private count](rt/scripts/queue_promote.py) when a column belongs to one lane throughout the producer. The two count reads become three phi nodes. Keep header writes for the consumer. Homebrew LLVM 23 rejects the AIR target in this invocation, but runs `mem2reg` on a copy without the target lines. Only the integer phi placement and incoming values are taken back into typed AIR. Apple `metal-opt` agreed after renaming for both MSC programs. It rejected the independent modules over device buffer metadata. This method avoids replacing the entire module with stock LLVM output.
+
+[Six panels](rt/raw/queue/comparisons.csv) keep the final writer fixed, use eight independent grids per command, and check the promoted version against the initial split within each backend. The records were byte-identical, including padding. **Preliminary.** The first encoder's paired median was lower in 11/12 comparisons. The end-to-end change ranged from −15.4% to +10.2%. There is no evidence here for a general policy of promoting device loads.
+
+**Verified negative control.** [Expand the last range](rt/scripts/queue_overlap.py) to overwrite 172,105 earlier voxels per texture, while preserving the last color and alpha test. The CPU reconstructs expected pixels from the original tail and the independently enumerated thresholds. For a [one-slot list](rt/raw/queue/overlap1/delta.csv), removing just the overflow mask updates made 1,094,478 and 388,140 bytes wrong on each path. With protection both paths were exact. With [room for six](rt/raw/queue/overlap6/delta.csv), all writers reproduced the new expected result. This test uses the original memory count and modified synthetic bounds.
+
+**Preliminary.** Eight more panels ran a single grid per command. The whole GPU duration includes scratch clear, both dispatches and their transition. Compare promoted split with unsplit on the same route. All 400 image checks passed and the two record buffers matched for each fixture. Median paired change in ten rounds follows.
+
+| Program and depth | List | MSC | Direct |
+|---|---|---:|---:|
+| 776d curve | row | −33.8% | −26.8% |
+| 776d high2 | row | −19.8% | −9.6% |
+| 776d units | row | −18.8% | −18.9% |
+| 8bbc mix | row | −17.7% | −37.7% |
+| 8bbc short | Morton | +3.7% | −10.0% |
+| 8bbc full | column | −29.9% | −0.4% |
+| 776d high | random | −71.8% | −71.3% |
+| 8bbc base | row | −21.8% | −31.6% |
+
+The control with the unchanged shader plus clear and an empty writer ranged from −8% to +37%. The synthetic random case stresses store locality. No evidence establishes the game's distribution. In one trial of `once-curve` the outside wall bracket exceeded the timestamp sample interval by 301 µs. [The audit](rt/scripts/queue_results.py) retains that trial, checks that the GPU and CPU sample times coincide exactly, and checks stage containment and total duration. All 640 measured command times remain in the two panels of six and eight fixtures.

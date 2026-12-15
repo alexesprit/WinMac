@@ -1151,3 +1151,13 @@
 - **rt · One thread per voxel recovers the writer cost without changing the producer** Verified 350 images and exact producer body and records. Preliminary short second pass 282→44 µs, b4 269→37, full 193→66. Paired total vs unmodified MSC −30%, −54%, −4%, −36%, −12% respectively. Four- and seventeen-layer variants often regress. The base run was unusually slow overall, so do not compare absolute times between panels.
 
 - **rt · All 32 variable-depth cases are recoverable** Verified 139 build runs and 1,390 image checks, 1,330 timed samples, 50 rows with per-encoder times. See rt/raw/depth/panel-scores.csv and panel-stages.csv. The earlier zero-start suite is separate.
+
+- **rt · Apple mem2reg produces three counter phis on MSC input** Verified MSC promotion with three phis. Stock opt rejects the air64 architecture. Apple metal-opt rejects the direct module due to missing max_device_buffers metadata. No device speed inference.
+
+- **rt · Target-neutral LLVM finds matching phis on both IR paths** Verified stock opt rejects all four unchanged target triples. metal-opt accepts both MSC inputs. After renaming SSA values in block order, both tools agree on every incoming edge. The temporary target-neutral route works on direct too. Four libraries assembled after inserting only the three phis, replacing count uses and dropping two reads. No native register claim.
+
+- **rt · Counter promotion preserves all records with mixed timing evidence** Verified identical intermediate bytes and consumer bodies with 300 additional exact image comparisons. Eleven of twelve producer medians declined, but the unchanged consumer also varied materially. Whole-command paired promotion changes ranged from −15.4% to +10.2%. The SSA switch is a working option, not a proven standalone speedup.
+
+- **rt · An overlapping write makes the overflow mask observable** Verified 172,105 overlapping layer writes per volume. Original and masked one-slot variants match on both routes. Removing only mask writes causes exactly 1,094,478 and 388,140 wrong bytes in volumes 284 and 283 respectively on each path. Six-slot lists and voxel, cursor and selection variants agree exactly. This is an intentionally modified shader for correctness only.
+
+- **rt · Paired single-dispatch test across eight input and list combinations** Verified 400 more image comparisons, with 8 panels × 5 builds × 10 measured command times. All voxel records match across routes. Preliminary 15/16 paired medians favor the split. 8bbc short MSC regressed 3.7%, random-order 776d high improved 71% on both. Unchanged shader plus empty second pass ranged from −8 to +37%.
