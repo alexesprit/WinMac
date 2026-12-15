@@ -1489,3 +1489,68 @@ Next — Count eligible zero-test users in the live graph. Focus on optimization
 python3 direct/scripts/light_check.py check validates 45 pairs, 15 stages, the DXIL inventories and archive identity. Scanned uses of ballot results in hair-v2 and light-hair-2 and inspected PR66/71 hardcoded site groups.
 
 Next — Save the lighting backend milestone. Then test if the repeated two-word publications can be reused without hardcoded sites, after accounting for other barrier obligations.
+
+### 2026-12-15 04:35:22 · direct · Same-block exchange safety plan
+Inspected the original and capped symbolic modules. There are 15 within-block duplicate ballot calls on HairOnly at both caps. PR66/71 patches refer to exact DXIL positions. The graph approach can use a previous pair of live SSA masks instead.
+
+Next — Build two controls, preserving all barriers or removing redundant private events only where another group barrier orders every intervening conflict. Check raw outputs and timings before any earlier optimization.
+
+### 2026-12-15 04:38:17 · direct · Duplicate-vote controls
+Direct retained graph, exact 64-thread caller. air/scripts/py direct/scripts/light_reuse.py build matches predicates and indices, checks private scratch and escape edges. Save decisions in direct/raw/light-hair-*-sites.csv.
+
+Next — Compare both controls and stock with the PR71 replays and archive captures.
+
+### 2026-12-15 04:38:53 · direct · Apple coalesces most empty vote intervals
+python3 replay/scripts/run.py via ssaReuseNo, ssaReuseSafe, ssaReuseA. Recheck 10 pairs with light_check.audit/native. direct/raw/light-reuse*.csv hold stats, replay/raw/ssaReuse*/ retain inputs and planes.
+
+Next — Reverse pair and introduce a private emitter optimization only if benefit repeats, retaining all barriers.
+
+### 2026-12-15 04:39:25 · direct · Reverse-order vote result
+python3 direct/scripts/reuse_check.py check includes ssaReuseBack and ssaReusePair. Direct control matched both orders, all six input cases.
+
+Next — Switch to MSC. Tag exact equal ballot predicates in the private compiler, with no shader IDs or removed barriers. Require an exact full 64-thread group and keep disabled code byte-identical.
+
+### 2026-12-15 04:40:56 · msc · Earlier exchange reuse reproduced
+python3 msc/scripts/reuse_build.py install prepare. Private emit/lower changes in msc/artifacts/study-reuse. Keep scratch reservations, cyclic barriers, and disable on non-64 groups. Same-block SSA key only.
+
+Next — Convert all five with the existing offline MSC and compare against original and fast-first controls. Add independent synthetic stress.
+
+### 2026-12-15 04:41:28 · msc · MSC passes through both exchange variants
+With toolchain on PATH, python3 msc/scripts/reuse_build.py convert. See msc/raw/reuse-convert.log and replay/artifacts/hair-{r2,rp,r0,f2,fr}.*.
+
+Next — Compare the two ways to eliminate the second vote, both orders and joint effects.
+
+### 2026-12-15 04:42:46 · msc · Ballot reuse transfers to MSC and fast-first loses
+direct/scripts/reuse_check.py emit check reads direct/raw/emit-reuse*.csv, validates 20 pairs in replay/raw/emit*. Disabled controls match the upstream lighting DXIL. The direct vs MSC pair shares 182 ballots and 329 native group windows.
+
+Next — Exercise changing EXEC in loops against CPU, and check 770 inputs for reach and off/on identity.
+
+### 2026-12-15 04:43:33 · msc · Mask-changing synthetic fixtures assembled
+python3 msc/scripts/reuse_test.py fixtures builds distributions where EXEC changes 64 times inside a loop. One or two first reads plus mask count. Private test module reuses native(), prologue and store() from upstream. GFX10 words, decode, form and DXIL in msc/artifacts/waves/rep_*.
+
+Next — Use existing rotating Metal runner for 2,048 label groups versus CPU. Separate lockstep-source test if needed.
+
+### 2026-12-15 04:44:22 · msc · Reuse census
+python3 msc/scripts/reuse_census.py scan matches the earlier 770-input reader profile. Changed cases include disabled SHA assertions. msc/raw/reuse-census.csv records all attempts and msc/artifacts/reuse-panel holds pairs. Nine synthetic variants converted via reuse_test.py convert_tests.
+
+Next — Compile and compare the changed pairs on Metal without dispatch. Run synthetic loop oracle now.
+
+### 2026-12-15 04:44:41 · msc · Full changing-mask CPU differential
+python3 msc/scripts/reuse_test.py run audit with the existing rotating lock harness and strict archives. C constructs a 64-bit mask each iteration. Python reconstructs the last write per lane independently. msc/raw/reuse/{one,pair,prefix} store inputs, expected, guard words, outputs, log and timing.
+
+Next — Count the final changes in each of the 31 distinct pairs and validate lockstep as a source separately.
+
+### 2026-12-15 04:46:04 · msc · Archive outcomes of earlier vote reuse
+python3 msc/scripts/reuse_panel.py prepare archive review via private MSC and strict archive-panel. SHA verification on all DXIL, AIR counts and 62 mains in msc/raw/reuse-final.csv, reuse-impact.csv. python3 msc/scripts/reuse_test.py --branch fixtures adds one native lockstep-source test.
+
+Next — Model the branch result independently and run the fixture. Explain the one identical main.
+
+### 2026-12-15 04:46:52 · msc · Branch reuse and neutral native result
+python3 msc/scripts/reuse_test.py --branch convert_tests run audit. C forms each 64-bit EXEC, Python sorts labels and independently hashes two 32-bit halves with the remote lane. python3 msc/scripts/reuse_dead.py checks uses in all 62 AIR modules.
+
+Next — Save reproducible votes report and audits. Explore coverage for larger Resolve and Gather graphs next.
+
+### 2026-12-15 04:47:54 · msc · Vote reuse milestone
+VOTES.md and REPRODUCE.md include commands, comparisons, controls, limitations and local raw links. Rechecked all four synthetic cases and perturbations to the direct matcher.
+
+Next — Switch to direct RT selection. Trace representative full Resolve and Gather graph support before deciding between PSO-only coverage and a smaller validated extension.

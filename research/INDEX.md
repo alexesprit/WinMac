@@ -9,7 +9,7 @@ All experiments are isolated here. No game launch or runtime edits. Scripts, aut
 | Native AGX | Execution-checked fields in arithmetic, SIMD operations, divergence and threadgroup addressing. Exact post-link bytes of arbitrary pipelines remain unverified. | [Native report](agx/README.md) · [Cross-stage mapping](NATIVE-FMA.md) · [Branch fields](BRANCHES.md) · [Feasibility bundle](agx/artifacts/study/Report.md) · [Runs](agx/raw/) |
 | AIR | Typed MSC bitcode round trips to device execution. Targeted FP16, loop and barrier edits work. General cleanup gave mixed results. | [MatMul](AIR-MATMUL.md) · [LDS proof](LDS.md) · [Loop and barrier tests](SYNC.md) · [Scripts](air/scripts/) |
 | Direct backend | Three full matrix and two lighting programs through WinMac SSA. Matched lowering gave similar MatMul times and a small HairOnly gain. | [Lighting](LIGHT-AIR.md) · [Direct SSA](SSA-AIR.md) · [Architecture and LLVM fork](ARCHITECTURE.md) · [Probes](direct/raw/) |
-| WinMac and MSC | Analyses for observable half bits, participation and guarded resource selection. The LDS range proof changes 41 archived mains in 770 inputs. Two-slot votes improved HairOnly by about 8% in offline replay. | [Wave64](WAVE64.md) · [Wave32](WAVE32.md) · [Textures](TEXTURES.md) · [Typed readers](READERS.md) · [Bounds](LDS.md) · [Emitter coverage](msc/raw/demand-summary.txt) |
+| WinMac and MSC | Analyses for observable half bits, participation and guarded resource selection. The LDS range proof changes 41 archived mains in 770 inputs. Two-slot votes improved HairOnly by about 8% in offline replay. | [Ballot reuse](VOTES.md) · [Wave64](WAVE64.md) · [Wave32](WAVE32.md) · [Textures](TEXTURES.md) · [Typed readers](READERS.md) · [Bounds](LDS.md) · [Emitter coverage](msc/raw/demand-summary.txt) |
 | Offline replay | Four matched matrix paths and paired lighting trials. At 64 × 1536 × 128 the half-use prototype measured about 189 µs vs 3,783 µs baseline. | [68 recorded shapes](SHAPES.md) · [Per-run summary](replay/raw/summary.csv) · [Scripts](replay/scripts/) · [Audit](scripts/verify.py) |
 | Resolve and Gather | 131 matched stage pairs. 85 structurally eligible loops in 53 Resolve hashes. Isolated arithmetic responds strongly to mask distribution. Full replay remains unavailable. | [Loop screen](TRAVERSAL.md) · [Resolve slice](SLICE.md) · [Gather samples](GATHER.md) · [Stage hashes](rt/raw/series.csv) |
 
@@ -17,10 +17,10 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 04:33:45 · direct — Lighting audit and exchange census
+- 2026-12-15 04:47:54 · msc — Vote reuse milestone
+- 2026-12-15 04:39:25 · direct — Reverse-order vote result
 - 2026-12-15 04:03:26 · rt — Gather scheduling and texture audit saved
 - 2026-12-15 03:56:23 · air — All binary32 patterns, six strict pipelines
-- 2026-12-15 03:46:09 · msc — Emitter bounds milestone and audit
 - 2026-12-15 03:21:28 · replay — Reject unsafe texture and allocation combinations at binding time
 - 2026-12-15 03:03:53 · agx — Cross-stage and distance analysis saved
 - 2026-12-14 23:14:08 · report — Performance and ABI comparison recorded

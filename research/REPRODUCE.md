@@ -780,3 +780,30 @@ python3 direct/scripts/any_check.py build device
 ```
 
 Check existing results without GPU access using `python3 direct/scripts/light_check.py check` and `python3 direct/scripts/any_check.py check`. The check requires the local fixtures and sidecars. [Interpretation and controls](LIGHT-AIR.md).
+
+## Same-block Wave64 votes
+
+Use the previous live lighting graphs, private study-lds tree, reader census, converted light libraries, wave harness, archive-panel and toolchain PATH. These commands build into ignored directories only. The replay commands require fresh labels. The scripts list the names and can be imported to run fresh copies of those steps.
+
+```sh
+air/scripts/py direct/scripts/light_reuse.py build
+python3 direct/scripts/reuse_check.py run extract
+python3 msc/scripts/reuse_build.py install prepare convert
+python3 direct/scripts/reuse_check.py emit run extract
+python3 msc/scripts/reuse_test.py fixtures convert_tests run
+python3 msc/scripts/reuse_test.py --branch fixtures convert_tests run
+python3 msc/scripts/reuse_census.py scan
+python3 msc/scripts/reuse_panel.py prepare archive review
+```
+
+Recheck retained outputs offline.
+
+```sh
+PYTHONPATH=direct/scripts python3 -c 'from light_reuse import guard_tests; guard_tests()'
+python3 direct/scripts/reuse_check.py check
+python3 direct/scripts/reuse_check.py emit check
+python3 msc/scripts/reuse_test.py audit
+python3 msc/scripts/reuse_test.py --branch audit
+python3 msc/scripts/reuse_panel.py review
+python3 msc/scripts/reuse_dead.py
+```

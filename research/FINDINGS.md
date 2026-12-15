@@ -595,3 +595,29 @@
 - **direct · SIMD reduction controls passed** Verified — all live words and inactive sentinels match. Offline MSL emits air.simd_any and air.simd_all vs i64 ballot. Runtime archive bodies were 144 vs 132 and 182 vs 170 bytes. No speed conclusion. Hair uses an i32 ballot, so an actual AIR test is separate.
 
 - **direct · Lighting audit and exchange census** Verified — both 197 ballots feed stores directly. Rerouting direct zero tests would find none here. Same predicate and block accounts for 15 redundant ballots before checking pair shape. Early data from the graph, no performance implication. All 45 matched payloads pass the independent audit.
+
+- **direct · Same-block exchange safety plan** Source — each duplicate uses a distinct two-word scratch array. The uncapped case generally has another WG barrier preceding it. At cap 2 some intervening loads remain between barriers. A barrier may protect another allocation after scratch coloring. No indiscriminate deletion.
+
+- **direct · Duplicate-vote controls** Verified in SSA and LLVM. 15 redundant two-word publications. Keeping all barriers leaves 349. Requiring no intervening shared access or write to coalesce barriers leaves 328 on two-slot and 436 on original. No timing inference.
+
+- **direct · Apple coalesces most empty vote intervals** Verified all ten pairs exact including multi. 197→182 ballots with 349 AIR barriers gave 329 native group windows vs explicit 328 AIR/328 native. Preliminary 566.81→537.15 µs full, 126.50→119.67 multi, explicit removal 567.50→536.81 full. Keeping barriers in AIR saves a proof obligation with near-identical timing.
+
+- **direct · Reverse-order vote result** Verified all 18 comparisons byte-identical. Preliminary reverse full 537.46 vs 567.33 µs and multi 119.46 vs 126.15. Explicit barrier edits vs retained 537.15 vs 537.94 and 119.23 vs 119.71. Keep synchronization in the compiler experiment.
+
+- **msc · Earlier exchange reuse reproduced** Verified disabled emits identical original and two-slot HairOnly DXIL. 13 prior exact exchanges and two uncombined lockstep source pairs. With the upstream halves_fast_first option eight hits remain. No hardware claim for these new paths yet.
+
+- **msc · MSC passes through both exchange variants** Verified five converted. AIR preserves the 349 or 463 barriers and the 182 ballots for both-source reuse. Fast-first alone produces 197 ballots and 307 barriers, with reuse it produces 189 and 307.
+
+- **msc · Ballot reuse transfers to MSC and fast-first loses** Verified exact on six fixture cases. Preliminary reverse 580.15→558.50 µs with two slots, stock 630.63→590.92 µs. First full pair elevated for both. Existing fast-first with two slots 580→593.90 even at 307 barriers. With reuse 575.17 vs 557.85 without fast-first. Chosen direct path still quicker 558.25→537.23.
+
+- **msc · Mask-changing synthetic fixtures assembled** Verified compilation and decode of three targeted programs, one or two private hits each. Both 48 and 128 thread guard controls byte-identical with the switch off or on. These are the walker path. No forced lockstep.
+
+- **msc · Reuse census** Verified 31 DXIL changes, 0 of 124 Resolve and 0 of 7 Gather. 217 private and 12 lockstep hits counted across compilation attempts, not yet verified in final writeouts.
+
+- **msc · Full changing-mask CPU differential** Verified all 108 GPU arrays on three workloads with 2,048 groups × 64 lanes and 64 changing masks, 393,216 unique reference positions. No errors. Preliminary 734→443 µs for two first reads and count, 428→348 µs one, prefix 733→443. Paired archive grew 1,432→1,770 bytes. An example of a faster larger shader.
+
+- **msc · Archive outcomes of earlier vote reuse** Verified 142 final ballot removals, DXIL and AIR agree, zero changes in group barrier counts. Native bytes differ in 30 pairs, group windows fall in 17 and PSO shared bytes in 22. No corpus dispatch. Branch with a data read of VCC and remote lane 40 selects lockstep naturally, one hit only when enabled.
+
+- **msc · Branch reuse and neutral native result** Verified 36/36 branch arrays (2,048 groups) exact, private-only compiled identically to off. Preliminary branch 265.69→238.06 µs despite larger main. Single identical main removed an already unused ballot(true) in AIR. Of 142 fewer AIR ballots, 141 had SSA users.
+
+- **msc · Vote reuse milestone** Verified all seven single-edge hazards rejected while retaining 14 unaffected sites each. The two independent MSC and direct experiments, synthetic correctness and archive review are saved.

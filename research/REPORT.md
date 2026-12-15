@@ -73,6 +73,8 @@
 
 ## 2. Wave64 vote scratch
 
+**Follow-up.** [Reuse both halves of an identical ballot in the same block](VOTES.md). This earlier emitter change saved roughly another 4% on two-slot HairOnly and passed independent CPU checks on changing masks. In the paired archive screen it changed 30 native mains. It keeps all AIR barriers. The existing fast-first switch removed more barriers but regressed this workload.
+
 **Source.** The HairOnly baseline already has 463 barrier and 197 ballot calls in DXIL. The same counts survive in AIR. [lockstep_stay](../crates/winmac-shader/src/emit/lower/exchange.rs#L685) exchanges conditions between host SIMD-groups through threadgroup scratch. [The prototype](air/scripts/scratch.py) identifies a private store, rendezvous, two reads and a trailing rendezvous. It walks control flow from each read to the next possible scratch write before another retained barrier. Sites connected by such an edge receive different storage. A loop that can reach itself keeps its trailing barrier. It recognizes one emitted shape and requires the original convergence guarantees.
 
 **Verified.** 145 sites and 175 possible next-write edges used four scratch slots and retained one trailing self-edge barrier. AIR barriers fell from 463 to 319. A narrow native signature fell from 459 to 316 candidates. The archived main changed from 151,514 to 150,382 bytes. Static counts do not measure executed barriers. In the six reversed cases the resolved images matched the original bytes.
