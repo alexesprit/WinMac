@@ -18,7 +18,7 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 11:37:05 · agx — Texture store methods and corpus check
+- 2026-12-15 11:44:50 · agx — Native destination milestone to AIR
 - 2026-12-15 11:17:57 · replay — Guarded matrix milestone to native image stores
 - 2026-12-15 11:10:09 · rt — Classifier milestone and upstream review handoff
 - 2026-12-15 09:05:14 · msc — Source attribution complete, move to intact Gather

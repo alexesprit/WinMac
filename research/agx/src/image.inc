@@ -1,7 +1,7 @@
         // The feasibility harness above supplies state, queue and the strict hit.
         const char *key=argv[3];
         unsigned length=strlen(key)==4?4:atoi(key+4);
-        assert(strlen(key)>=4 && length>=4 && length<=36);
+        assert(strlen(key)>=4 && length>=4 && length<=128);
         unsigned stride=1,pad=0,mip=0;
         if(strchr(key,'@')) {
             assert(sscanf(strchr(key,'@'),"@%u.%u.%u",&stride,&pad,&mip)==3);
@@ -33,8 +33,8 @@
         td.storageMode=MTLStorageModeShared;
         td.textureType=rank=='a'?MTLTextureType2DArray:rank=='3'?MTLTextureType3D:
             rank=='b'?MTLTextureTypeTextureBuffer:rank=='1'?MTLTextureType1D:MTLTextureType2D;
-        id<MTLTexture> images[36];
-        uint64_t ids[36];
+        id<MTLTexture> images[128];
+        uint64_t ids[128];
         NSUInteger row=texel*td.width,plane=texel*64,layer=plane*td.depth;
         MTLRegion region=MTLRegionMake3D(0,0,0,td.width,td.height,td.depth);
         BOOL allLevels=strchr(key,'+')!=NULL;

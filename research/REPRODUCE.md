@@ -1528,3 +1528,13 @@ done
 python3 agx/scripts/program_pairs.py
 python3 agx/scripts/image_view.py agx/artifacts/image/3ft4-w-0123-0123-xyz-1.bin
 ```
+
+For the high-selector extension, using the same runner and the 32-class Gather and original Resolve libraries. The numbered prototypes retain the unsuccessful scheduling attempts. Use `audit` to review saved runs, with `image_winmac.py` only reading existing libraries and saving its static CSV scan.
+
+```sh
+for script in image_many image_heap image_balance image_reverse image_select image_bits image_more
+do
+    python3 "agx/scripts/$script.py" run || break
+done
+python3 agx/scripts/image_winmac.py
+```

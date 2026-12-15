@@ -3254,3 +3254,48 @@ Next — Publish a local methods checkpoint and test target triple, AIR options 
 python3 agx/scripts/image_cross.py audit and python3 agx/scripts/image_index.py audit. See IMAGE.md and REPRODUCE.md. Restrict the direct selector to validated bits and compare dimensional and operand classes against all synthetic source programs.
 
 Next — Isolate HEAP +9 bit 0 using larger synthetic controls and known AIR calls. Follow up on any stronger bound for offline vs runtime differences in 9a6e.
+
+### 2026-12-15 11:38:31 · agx · Extended descriptor reproduced at selector 64
+python3 agx/scripts/image.py build then python3 agx/scripts/image_many.py run. Increase the synthetic heap to 40–128 active images at 8 and 24 bytes per entry. agx/raw/image/large.csv and large.log.
+
+Next — Fix the first 68 writes inside a branch and vary one live write on the complementary lane set. Test if that changes only +9 bit 0 and redirects the destination.
+
+### 2026-12-15 11:39:14 · agx · A repeated heap slot is hoisted
+python3 agx/scripts/image_heap.py run. Split the 64 lanes, 32 write all 68 images and 32 write one. Alternate the lone destination across the bank boundary. See agx/raw/image/heap.log.
+
+Next — Keep every slot live on both sides of the branch and swap the destinations in only one side. This removes the descriptor frequency difference.
+
+### 2026-12-15 11:40:02 · agx · Equal frequencies isolate main, prefix still moves
+python3 agx/scripts/image_balance.py run. Hold all 68 textures live in both arms, swap slots 64 apart only in the second arm. Compare both text regions separately. agx/raw/image/balanced.log.
+
+Next — Swap the first arm instead, leaving the second arm and descriptor assignment fixed. Check that only the first-arm values move.
+
+### 2026-12-15 11:40:38 · agx · Opposite-arm schedule stabilizes the preamble
+python3 agx/scripts/image_reverse.py run. Place all permuted accesses in the first arm and leave final uses identical. agx/raw/image/fixed.log and fixed.csv.
+
+Next — Execute predicted high-bit changes, then extend to all seven bits and 3D. Require exact full text, both CPU input sets and an independent change in each intended image.
+
+### 2026-12-15 11:41:19 · agx · The 0x81 store variant selects across 64 entries
+python3 agx/scripts/image_select.py run then audit. For each of six pairs toggle +9 bit 0 in two predicted stores, require exact full text of the donor, then compare all 68 textures and saved values. agx/raw/image/upper.csv.
+
+Next — Hold out 3D, other formats and all address bits. Compare recognized regions in actual WinMac and deferred programs.
+
+### 2026-12-15 11:42:33 · agx · Packed seven-bit selector passes independent 2D and 3D edits
+python3 agx/scripts/image_bits.py run. Choose two first-arm indices one selector bit apart, keep second-arm uses intact, check full GPU text, then validate two seeds against CPU and donor. agx/raw/image/seven.csv.
+
+Next — Use this restricted form to compare complete Gather outputs before and after splitting the volume writes. Check whether +5 bit 4 correlates specifically with changes to 3D stores.
+
+### 2026-12-15 11:43:42 · agx · Matched volume writes in all complete Gather pairs
+python3 agx/scripts/image_winmac.py. Scan 32×2×2 original and split Gather and 124×2 Resolve main bodies using upper-selector support. Verify input archive provenance and AIR calls. agx/raw/image/{regions,winmac}.csv.
+
+Next — Close the image milestone then test controlled per-loop unroll metadata in the intact Gather replay to attribute the fourfold replication.
+
+### 2026-12-15 11:44:24 · agx · Large-heap corpus cross-target validation
+python3 agx/scripts/image_more.py run. Reuse the same 26.6 deployment and 27 SDK pipeline for all 88 high-pressure and two-arm controls. agx/raw/image/more-programs.csv.
+
+Next — Document limits and hand off to AIR. The practical question is how unroll choices affect the 16 regions in each Gather.
+
+### 2026-12-15 11:44:50 · agx · Native destination milestone to AIR
+See IMAGE.md and REPRODUCE.md. Rechecked synthetic predicted bytes and stored GPU results with python3 agx/scripts/image_bits.py audit and image_more.py audit.
+
+Next — Switch to AIR and test independent unroll hints for the two volume loops, the original output guard and short paired GPU performance on the complete shader.

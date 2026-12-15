@@ -1301,3 +1301,21 @@
 - **agx · Full image controls agree on both offline targets and local archive** Verified 472/472 identical complete texts across G17g, G17S and local M5 Pro archives. 2634 synthetic writes, public signature matches 2279, restricted extension matches 2634, with 10 negative controls. This cannot compare hardware behavior on G17g.
 
 - **agx · Texture store methods and corpus check** Verified 2634 matching coarse dimension and type predictions. 194 synthetic edits across main, prefix and level tests, each on two seeds. Ordinary 1D/2D and buffer writes overlap. No inference of signedness or texture format.
+
+- **agx · Extended descriptor reproduced at selector 64** Verified 16 programs and 32 GPU outputs. +9 bit 0 flips at store 58 (zero-based) in the 64–112 cases on both strides. Preliminary packing of +3,8,9,10 gives consecutive indices from 6, crossing 63 there. 128 changes the start to 7 and seven high stores switch class.
+
+- **agx · A repeated heap slot is hoisted** Verified sixteen readbacks. Changing lone target 0 to 64 moves the selected descriptor first and reassigns the other 64, changing both main and prefix. No donor substitution attempted for this confounded test.
+
+- **agx · Equal frequencies isolate main, prefix still moves** Verified 16 arrays. Exactly two bytes in the first arm of the main differ by bit 0 of +9, but the constant program is allocated in reverse order of second-arm use and differs too. No edits executed.
+
+- **agx · Opposite-arm schedule stabilizes the preamble** Verified six pairs differ only at +9 bit zero at two 18-byte regions for each pair, constant program included. Both input sets agree with the CPU for all eight kernels. No native substitution executed at this stage.
+
+- **agx · The 0x81 store variant selects across 64 entries** Verified 12/12 edited runs redirected exactly the two intended textures in this allocation. Store selector 73 ↔ 9, 72 ↔ 8 and 71 ↔ 7 at 8 and 24-byte strides. The code preserves preamble and all other native words. No claim that selector 73 is logical slot 73.
+
+- **agx · Packed seven-bit selector passes independent 2D and 3D edits** Verified 35/42 exact predictions, all 70 dispatches correct. Each bit isolated on five layouts including 3D float and uint, 2D float, half and signed integer. One high-bit repeat overlaps prior training. Texture buffer changed adjacent code and all seven edits were skipped.
+
+- **agx · Matched volume writes in all complete Gather pairs** Verified static correlation. Every Gather has four 3D AIR calls and sixteen alternating 3D regions with two selectors. Original and split retain eight other regions too. Resolve 110/110 arms with one 3D AIR call have one matching window. All 138 arms without one have none. This is static evidence, not dynamic cost.
+
+- **agx · Large-heap corpus cross-target validation** Verified 88/88 complete texts identical with runtime archives on both offline targets. 11384 synthetic write sites in this set including repeated controls. 4649 meet the original gate. The extended detector matches counts and coarse dimensions on all inputs. No claim of universal sensitivity.
+
+- **agx · Native destination milestone to AIR** Verified the restricted high bit and coarse dimensions in controlled experiments. Seven texture-buffer substitutions were skipped. Exact post-link bytes, allocator invariants and untested encodings remain unresolved.

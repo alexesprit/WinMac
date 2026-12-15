@@ -17,10 +17,10 @@ def whole(obj,subtype):
     assert (cpu,target,kind)==(GPU_CPU,subtype,1)
     k,n,r=sec['__TEXT','__text'];assert r==0
     return blob[k:k+n]
-def run(tests):
+def run(tests,label='cross'):
     from elementary_cross import driver
     job=driver(d/'targets')
-    path=r/'cross.csv'
+    path=r/(label+'.csv')
     done={p['name'] for p in csv.DictReader(path.open())} if path.is_file() else set()
     with path.open('a',buffering=1) as stream:
         job.w=csv.writer(stream)
@@ -34,11 +34,11 @@ def run(tests):
             lib.write_bytes(ar[p:p+size])
             job.compile_one(t.key(),lib,'test',t.body())
             if i%50==0:print(i,flush=True)
-def audit(tests):
+def audit(tests,label='cross'):
     c=Counter()
     path=d/'targets'
-    files={p['name']:p for p in csv.DictReader((r/'cross.csv').open())}
-    with (r/'cross-programs.csv').open('w',buffering=1) as f:
+    files={p['name']:p for p in csv.DictReader((r/(label+'.csv')).open())}
+    with (r/(label+'-programs.csv')).open('w',buffering=1) as f:
         w=csv.writer(f)
         w.writerow('name writes public detected match_arch match_local runtime g17g g17s'.split())
         for i,t in enumerate(tests):

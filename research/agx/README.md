@@ -25,7 +25,7 @@
 
 ## Image stores
 
-[New image controls](../IMAGE.md) include 194 donor-checked edits and 472 complete cross-target comparisons. The constant program alone changes where a store lands in 90 cases.
+[New image controls](../IMAGE.md) include 194 initial donor-checked edits, 41 heap-selector substitutions including a repeat and 560 complete cross-target comparisons. The constant program alone changes where a store lands in 90 cases.
 
 ## Targets and specialization
 
