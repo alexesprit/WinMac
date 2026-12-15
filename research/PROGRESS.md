@@ -3174,3 +3174,83 @@ Next — Record the eight-mode comparison and investigate a cross-path format or
 python3 replay/scripts/guarded.py check-pilot check-forward check-back check-miss and python3 replay/scripts/guarded_edge.py audit. See GUARDED.md and raw tables.
 
 Next — Return to AGX using synthetic texture writes and strict donor controls. Locate what can be attributed to the deferred 3D store without trusting byte consumption.
+
+### 2026-12-15 11:19:46 · agx · M5 store signature misses a related form
+python3 agx/scripts/image_scan.py. Compare the exact byte gates in the bundled c677ff9 EXP-M5-22 against a looser even-address scan of 131 pairs. Upstream head confirmed by gh api. See agx/raw/image/screen*.csv.
+
+Next — Validate dimensions, store data and descriptor operands independently with the feasibility archive harness. Include argument-buffer objects, control loads, alternate slots and CPU image checks.
+
+### 2026-12-15 11:22:25 · agx · 36 control programs for native store framing
+python3 agx/scripts/image.py build and python3 agx/scripts/image.py run. Reuse the study probe and extractor on 2D, 3D, 2D arrays, 1D and texture buffers. Compare all outputs to CPU. See agx/raw/image/pilot.csv and agx/artifacts/image.
+
+Next — Introduce constrained live inputs and permute data and descriptors. Check for exact one-field donor pairs and reproduce the extended descriptor form.
+
+### 2026-12-15 11:23:48 · agx · Destination permutation isolates different stages
+python3 agx/scripts/image_fields.py run. Vary slot assignments, color sources and coordinates independently with four values kept live and a second strict-load input. Compare every byte outside 18-byte candidates and diff the extracted objects. agx/raw/image/perms*.csv.
+
+Next — Predict synthetic donor text with a fixed field rule in main or constant_program. Run edited archives on both inputs with the original MSL, retaining only exact donor predictions.
+
+### 2026-12-15 11:24:51 · agx · Main versus constant program destination fields change execution
+python3 agx/scripts/image_swap.py run and audit. Predict destination permutations using +8 bit 0 and +10 bit 2 for direct four-image stores or two-bit indices in a four-load constant-program pattern for heap writes. Require exact donor __TEXT,__text, unique source and zero relocations. See agx/raw/image/switch.csv.
+
+Next — Check unseen dimensions, formats and assignments. Generate the 0x81 variant via controlled descriptor pressure and investigate the coordinate operand.
+
+### 2026-12-15 11:25:52 · agx · Four-image destination predictor on unseen formats
+python3 agx/scripts/image_hold.py run and audit. Add uint, int and half source values, a 1D case and new slot permutations. agx/raw/image/{held,unseen}.csv.
+
+Next — Increase the number of live descriptors. Check prior same-main conclusions against full text and metadata before attributing the remaining signature.
+
+### 2026-12-15 11:26:55 · agx · Descriptor pressure breaks two more public byte gates
+python3 agx/scripts/image.py build and python3 agx/scripts/image_pressure.py run. Raise independently checked textures to 8–32 on three ABIs. See agx/raw/image/pressure*.csv.
+
+Next — Separate mask effects from width. Hold out formats and non-power-of-two counts. Increase live uniform pressure to test +9. Revisit same-main panels with the constant program.
+
+### 2026-12-15 11:28:47 · agx · Unobservable high-bit swap rejected by test oracle
+python3 agx/scripts/image_index.py run compiled 64 unseen controls. See agx/raw/image/index-pilot*.csv and index.log. At nine destinations the first high-bit exchange matched its donor but exchanged equal colors.
+
+Next — Use a discriminating palette for each tested address bit and preflight that every swapped destination differs. Reuse checked controls where the inputs are unchanged.
+
+### 2026-12-15 11:29:35 · agx · Thirty-two bound textures and two extended store forms
+python3 agx/scripts/image_index.py run then audit. Predict native text from selector fields +3 bit 0, +8 bits 0,3,4 and +10 bit 2. Require discriminating source colors. agx/raw/image/index-check.csv.
+
+Next — Check whether the constant program or relocation changes any earlier main equality conclusions. Then pursue +9=81 in heap cases.
+
+### 2026-12-15 11:30:03 · agx · Audit complete GPU text and relocation symbols in 453 earlier pairs
+python3 agx/scripts/program_pairs.py. Compare original to typed copy, same-block reuse and early CSE on 124 Resolve, plus 81 LDS pairs. Reuse archive section reader, check extracted main suffix and parse text relocations, including external names. See agx/raw/image/text-pairs.csv.
+
+Next — Generate +9=81 via preamble pressure, then check if the 9a6e link metadata or a different build flag accounts for the existing offline/runtime mismatch.
+
+### 2026-12-15 11:31:01 · agx · Live constant sweep does not reproduce 0x81
+python3 agx/scripts/image.py build and python3 agx/scripts/image_uniform.py run. Bind the same input coordinates read-only in another constant slot. Keep 1–64 uint4 inputs live through a CPU-verified recurrence, with four heap destinations. agx/raw/image/uniform.log.
+
+Next — Check explicit mip level, operand placement and the MSC heap layout, using the exact Apple intrinsic arguments and another synthetic bridge.
+
+### 2026-12-15 11:32:57 · agx · Mip level isolates byte 14 independently of heap stride
+python3 agx/scripts/image.py build and python3 agx/scripts/image_layout.py run. 56 2D, 3D and buffer controls varying 8 vs 24-byte descriptors, heap offset 0–6144 bytes, write-only vs read-write access or level 0–2. agx/raw/image/layout-codes.csv.
+
+Next — Test +14 via exact synthetic edits against identical three-level resources, checking untouched mip levels too. Explore per-handle uniform placement to drive +9.
+
+### 2026-12-15 11:33:49 · agx · All-level mip edits verified on identical resources
+python3 agx/scripts/image.py build and python3 agx/scripts/image_mips.py run then audit. CPU checks all three levels of each 32² or 32³ texture including unmodified texels. agx/raw/image/mip-edits.csv.
+
+Next — Study heap controls with per-resource uniform pressure and compare complete G17g/G17S text for the new synthetic corpus.
+
+### 2026-12-15 11:34:00 · agx · Mip artifact recheck caught filename collisions
+The first on-device pass checked each edit in memory. A later python3 agx/scripts/image_mips.py audit failed on the saved archive. Path.with_suffix removed the decimal level inside the experiment key. Switched to appended extensions.
+
+Next — Repeat only the mip edits under unique names and count them. Require a separate subsequent audit before using these records.
+
+### 2026-12-15 11:34:25 · agx · Mip edit evidence restored with unique names
+python3 agx/scripts/image_mips.py run && python3 agx/scripts/image_mips.py audit. Reused 12 compiled controls. New filenames append the extension to the full key. agx/raw/image/mip-edits.csv.
+
+Next — Test resource placement and use the existing offline compiler driver for complete text comparisons.
+
+### 2026-12-15 11:36:05 · agx · Full image controls agree on both offline targets and local archive
+Use the Metal toolchain on PATH. python3 agx/scripts/image_cross.py run. Extract original AIR from each control archive. Reuse cross.py and compare complete __TEXT,__text including the prefix after checking object subtypes 339/355. agx/raw/image/cross-programs.csv.
+
+Next — Publish a local methods checkpoint and test target triple, AIR options and uniform descriptor addressing in additional controlled kernels.
+
+### 2026-12-15 11:37:05 · agx · Texture store methods and corpus check
+python3 agx/scripts/image_cross.py audit and python3 agx/scripts/image_index.py audit. See IMAGE.md and REPRODUCE.md. Restrict the direct selector to validated bits and compare dimensional and operand classes against all synthetic source programs.
+
+Next — Isolate HEAP +9 bit 0 using larger synthetic controls and known AIR calls. Follow up on any stronger bound for offline vs runtime differences in 9a6e.

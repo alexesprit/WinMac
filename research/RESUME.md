@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 11:17:57 UTC
+# Resume from 2026-12-15 11:37:05 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — replay · Guarded matrix milestone to native image stores
+Last checkpoint — agx · Texture store methods and corpus check
 
-Next — Return to AGX using synthetic texture writes and strict donor controls. Locate what can be attributed to the deferred 3D store without trusting byte consumption.
+Next — Isolate HEAP +9 bit 0 using larger synthetic controls and known AIR calls. Follow up on any stronger bound for offline vs runtime differences in 9a6e.

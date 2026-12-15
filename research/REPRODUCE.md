@@ -1513,3 +1513,18 @@ Upstream refresh from the public API at 11:11 UTC, 15 December 2026. [First](rep
 gh api --paginate 'repos/sahib453/WinMac/pulls?state=all&sort=updated&direction=desc&per_page=100' --jq '.[]|[.number,.title,.head.sha,.merged_at,.updated_at,.user.login,.state,.base.sha,.head.ref]|@tsv'
 gh api 'repos/babyjiang7/WinMac/contents/tools/metal/frame-replay?ref=9d483d581afb3e33d78bb3784a300280ba2adb50' --jq '.[]|[.name,.sha]|@tsv'
 ```
+
+## Native image stores
+
+Start with the feasibility copy, retained RT pairs, LDS and widening panels and the Metal compiler directory on PATH. Generated MSL, library archives, Mach-O, mains, donor outputs and cross-target objects are in `agx/artifacts/image`. CSV evidence is in `agx/raw/image`. [Method](IMAGE.md). Run from this directory. Use `audit` in place of `run` to recheck saved data. The original pilot and permutation training panels precede the held-out and pressure tests. Their CSV columns `candidates` and `strict` use the original loose and public gates. The revised comparison is `cross-programs.csv`.
+
+```sh
+python3 agx/scripts/image_scan.py
+python3 agx/scripts/image.py build
+for script in image image_fields image_swap image_hold image_pressure image_index image_uniform image_layout image_mips image_cross
+do
+    python3 "agx/scripts/$script.py" run || break
+done
+python3 agx/scripts/program_pairs.py
+python3 agx/scripts/image_view.py agx/artifacts/image/3ft4-w-0123-0123-xyz-1.bin
+```

@@ -253,6 +253,8 @@
 
 ### Follow-up on native attribution
 
+**Verified.** [Destination and mip fields](IMAGE.md) were checked by 194 full-text donor substitutions. In 90 cases changing only the constant program changed where the texture write landed. The [stronger audit](agx/raw/image/text-pairs.csv) still finds matching text and relocations in all 411 equal-main pairs from the LDS and widening panels.
+
 **Verified.** [Full MatMul FMA attribution](NATIVE-FMA.md) maps all 64 narrowed FP32 FMAs to distinct addend-sign bits in the optimized archive main. Six sign subsets recover the K pair and repeating 4 × 4 output coordinate for each. All 125 whole replay checks matched predictions, including intentionally changed controls and the second K segment. In a normal-input counterexample, shortening the arithmetic to a half FMA changes 3076 to 3074. [Additional synthetic conversion controls](agx/README.md#conversions-and-packed-arithmetic) isolate sign, component, high/low and rounding fields.
 
 **Verified.** Extending the markers to decoded RDNA2 sign fields preserved exact correspondence through DXIL, MSC and AIR on 73 variants and another 60 replays. [A new displacement decoder](BRANCHES.md) found all 100 loop targets on 41 bounded test kernels. It resolves the size changes in the 128-copy MatMul after unrolling. The innermost backward span shrank from 65,894 to 18,226 to 3,232 bytes across stock, signed and use-optimized builds. The narrower barrier edits only changed the surrounding loop span. This localizes the changes without attributing a cycle count to the bytes.

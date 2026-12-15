@@ -23,6 +23,10 @@
 
 **Verified bounds on recognition.** The recognizer scans even offsets and reports only known templates. On the 115 controls its labels matched expected instances. The previous four collectives provide an extra check. `27 51 00 06 00 00` tracks 1, 2, 4 and 8 cross-SIMD rendezvous in the chain tests. The mem_none and mem_threadgroup controls by themselves compute the same arithmetic and cannot establish ordering. In a large program this signature is a candidate, subject to collisions, folding, alternative encodings and dead paths. No whole-function instruction totals or arbitrary operands are inferred.
 
+## Image stores
+
+[New image controls](../IMAGE.md) include 194 donor-checked edits and 472 complete cross-target comparisons. The constant program alone changes where a store lands in 90 cases.
+
 ## Targets and specialization
 
 **Verified.** [cross.py](scripts/cross.py) targets applegpu_g17g and applegpu_g17s with the same input and pipeline script, checks the Mach-O subtypes 339 and 355 and hashes the main. [All 123 pairs](raw/cross.csv) match across offline targets. The M5 Pro runtime matches 122. A Resolve shader has 66 differences over offsets 53538–53623, both lengths 288,446. The relocation is at relative offset 0x1a (0x231a in the object, main at 0x2300). Dropping the required thread dimensions did not change the runtime result. [link.py](scripts/link.py) compared the saved translation and packaging stages with the embedded AIR slice, original library and alternate SDK version. All six successful comparisons preserved the main and the external sampler relocations. Two 15.0 minimum-target attempts exited with signal 5 and no diagnostic. They are disabled by default.

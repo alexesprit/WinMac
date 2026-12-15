@@ -1269,3 +1269,35 @@
 - **replay · Exceptional inputs on supported mixed-kernel grids** Verified 120 stable arrays with no differences vs translated stock. Including NaNs, all guards intact. CPU comparison is intentionally a placeholder in this group. No inference of universal mixed-precision equivalence.
 
 - **replay · Guarded matrix milestone to native image stores** Verified all 320 arrays including pilot and the seven archived main hashes across all five panels. Results concern aligned layouts and do not test the bridge fingerprint.
+
+- **agx · M5 store signature misses a related form** Preliminary. At offset +9, 0x81 instead of 0x80 occurs 575 times among 2247 loose candidates. No other byte there. Gather 776d has 19 candidates in each build and 12 static AIR write calls. This identifies an experiment, not a count of instructions.
+
+- **agx · 36 control programs for native store framing** Verified 36/36 runs, 44 source writes and 44 matching regions. Ten read or buffer controls have none. Four adjacent writes on an 18-byte stride followed by stop. +5 bit 4 distinguishes observed 3D stores and +3 bit 2 tracks half vs float. These are correlations. No 0x81 yet.
+
+- **agx · Destination permutation isolates different stages** Verified 174 programs on two seeds, 438/438 store regions. 60 bare-binding pairs change only +8 and/or +10 at one or more stores. Heap permutations can leave main identical while changing the constant program. No isolated color permutation in this set.
+
+- **agx · Main versus constant program destination fields change execution** Verified 90 edits × two seeds, all CPU and donor image bytes correct. 30 change main only, 60 change only constant_program. Skipped 30 direct array or texture-buffer pairs. Their main prediction matched but the constant program differed as well. An archived main alone is insufficient for comparing work.
+
+- **agx · Four-image destination predictor on unseen formats** Verified 90 held-out programs × two inputs. Full text predictions passed for 30/30 constant and 18/30 direct pairs, all 96 edited executions matched donor and CPU. The 12 direct misses were 2D arrays and texture buffers, skipped per full-text gate.
+
+- **agx · Descriptor pressure breaks two more public byte gates** Verified 36 device passes. Public signature sees 221/336 writes. Preliminary extension accepts 0x3d at byte 0 and 0x82 at +7 and finds all 336. No 0x81 at +9, so texture count alone is insufficient. Still need independent negatives and exact substitutions.
+
+- **agx · Unobservable high-bit swap rejected by test oracle** Verified negative. A repeating 0123 palette cannot see a swap by four. The changed-output assertion refused the ninth pair. The first eight changed on both seeds. No evidence from the vacuous pair.
+
+- **agx · Thirty-two bound textures and two extended store forms** Verified 32/32 unforeseen assignments of 5–32 dense direct 2D or 3D textures. 480 redirected stores include 49 with +7=82 and 44 with leader bit 3. Both seeds on all 32 exact donor edits agreed with CPU and donor and changed output. The field is not a stable user slot.
+
+- **agx · Audit complete GPU text and relocation symbols in 453 earlier pairs** Verified 411 equal-main pairs all have equal complete text, relocation records, GPU metadata and architecture-specific link metadata. All differ in stats metadata. Three 9a6e pairs differ in GPU link metadata length, 408 vs 400 bytes. Six of 41 changed LDS bodies also differ in the prefix. Runtime post-link equality remains unknown.
+
+- **agx · Live constant sweep does not reproduce 0x81** Verified 22×2 arrays and 88 locations. +10 changes from 0x60 to the 0xc0 family between 29 and 31 vectors, while +9 stays 0x80. Preliminary widened selector matched 2274 source writes across the earlier 382 controls vs 1921 public gates.
+
+- **agx · Mip level isolates byte 14 independently of heap stride** Verified 112 selected-level outputs. Mip 1 or 2 changed +14 by 0x20 or 0x40 in all four groups with no other text changes. No +9=81 form. A read-write annotation alone also did not set the bit shared with arrays in WinMac controls.
+
+- **agx · All-level mip edits verified on identical resources** Verified all 24 directed level permutations × 2 seeds. Only +14 bits 5 and 6 changed at 96 stores across direct and heap paths, moving the expected 8² or 8³ updates. No other text delta.
+
+- **agx · Mip artifact recheck caught filename collisions** Negative. The first 24 paired executions verified at runtime but only half of the distinct files survived. Do not rely on the initial archive set. Previous experiment names had no internal dots.
+
+- **agx · Mip edit evidence restored with unique names** Verified all 24 records are recoverable. Separate audit reads the original synthetic archive, all three levels per texture, each donor output and each edited archive. 48 edited dispatches pass both oracles.
+
+- **agx · Full image controls agree on both offline targets and local archive** Verified 472/472 identical complete texts across G17g, G17S and local M5 Pro archives. 2634 synthetic writes, public signature matches 2279, restricted extension matches 2634, with 10 negative controls. This cannot compare hardware behavior on G17g.
+
+- **agx · Texture store methods and corpus check** Verified 2634 matching coarse dimension and type predictions. 194 synthetic edits across main, prefix and level tests, each on two seeds. Ordinary 1D/2D and buffer writes overlap. No inference of signedness or texture format.
