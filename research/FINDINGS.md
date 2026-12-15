@@ -487,3 +487,25 @@
 - **air · Control baseline drift and isolate the loop hint** Verified 54 finite and 20 exceptional paired runs. Edge inputs are GPU differential only. Preliminary tagged 188.67→154.44 µs, SRV 175.38→142.58, hint 142.13→140.10. Pointer plus barrier with proof and hint 121.83 vs direct 119.63. The earlier large drift affects both references and candidates.
 
 - **air · Threadgroup proof milestone saved** Verified the geometry counterexample, separate barrier and range evidence, and full PR58 output equality for matched inputs. Preliminary improvement justifies a pre-DXIL pass.
+
+- **msc · Find the original guards in the lowering** Source. Mark only the existing aligned DS check where the dword index is probed against lds_dwords. DXIL already contains local IDs and direct integer operations. No need to infer the program or recognize a shader name.
+
+- **msc · Tagged check elimination before DXIL** Verified disabled output byte-identical on all six profiles, enabled 48/48 each, no other comparisons targeted. The 16×16 case takes 21,843 operand pairs, smaller groups 5,487. Details msc/raw/h*-src*.txt.
+
+- **msc · The six marked modules survive DXC and MSC** Verified DXC translation and MSC conversion of 6/6. Rooted sizes changed by only 232–248 bytes. GPU and general applicability remain separate checks.
+
+- **msc · First source coverage and comparison with AIR** Verified exact proof cardinalities and endpoints at 288/288 matrix sites, same order. 120 modules report marked guards, 81 change DXIL. All 81 revert to their existing hash when disabled. No marked access on Resolve or Gather. 33 inputs have multiple lowering attempts with different counts, so avoid using summed last-attempt counts as final output coverage.
+
+- **msc · Rust transfer produces equivalent matrix results** Verified 1,584 buffers and guards intact. Four of six archive bodies are byte-identical to AIR postprocessing. R16 bodies equal in length but differ. M200 K128 preliminary tagged 15.96→13.11 and SRV 14.89→12.02. M53 K32 R16 SRV 10.30→8.17.
+
+- **msc · 68-shape source and AIR ablation** Verified 1,224 more buffers (1,762,650 halves) matched. Preliminary weighted synthetic sums over 2,592 recorded dispatches in ms. Tagged 32.152/31.929→28.285/28.095, SRV 25.813/25.422→21.909/21.723. AIR and Rust are close in both cases. MSL 17.721/17.489 and direct heap texture 14.875/14.723. No FPS inference.
+
+- **msc · All changed modules through strict archive lookup** Verified 162/162 loads on 81 changed pairs. The last-attempt proof counts agree with the final unsigned DXIL test deltas for every pair, total 3,302, removing 2,220 conditional branches. AIR barrier counts and TG allocation unchanged. 40 final mains identical, 35 smaller, three larger and three different at equal size. Static changes alone would overstate gains.
+
+- **msc · GFX10 guard controls built** Verified Rust translation on 64 and 128 threads. Both retain all unknown or crossing checks and prove that the subtract-four/add-four address is in range, even for local ID zero.
+
+- **msc · Mixed-address GFX10 controls survive execution** Verified 30,720 CPU words over 40 device dispatches including invalid-write suppression, reads outside the allocation returning zero and a 32-bit wrapping address. Checks reduced 11→5 and 10→6. Archived main 486→368 and 418→366 B. No performance claim.
+
+- **msc · Localize redundant proofs to compiler stages** Verified 18 changed DXIL pairs already yield identical typed AIR. Twelve more, including 1,625 proofs in two modules, match after simplifycfg. Ten differ even after that cleanup but reach identical native mains. All 41 changed mains differ at both earlier stages. R16 post and pre variants differ at just two exchanged pairs of halfwords per body, meaning unassigned.
+
+- **msc · Emitter bounds milestone and audit** Verified all retained 770 rows, changed native hashes, 40 controls and 2,808 matrix buffers. Source proof remains a disabled private change. A broader host integration would need a correct exact-geometry cache contract.

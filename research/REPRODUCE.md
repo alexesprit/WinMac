@@ -684,3 +684,20 @@ python3 scripts/verify.py
 ```
 
 Exact pair names, samples, cases in order and library hashes for each aligned run are in `replay/raw/lds-*/manifest.json`. The last audit checks these against the local files. `python3 replay/scripts/shape_check.py phase phase-rev phase-k phase-check bounds bounds-rev lds lds-rev lds-wide lds-wide-rev` rechecks the other buffers in place.
+
+## Emitter bounds and corpus attribution
+
+From this directory after the preceding threadgroup work, reader corpus scan, lock probes, archive-panel and private Metal tools setup. The installation only writes under ignored `msc/artifacts/study-lds`. Run the commands in sequence, since the converter has a shared private build output. The first four device labels use fresh directories. The corpus scan and panel resume existing rows.
+
+```sh
+python3 msc/scripts/lds_build.py install prepare convert
+python3 msc/scripts/lds_device.py compare ldssrc ldssrc-rev native ldsstress
+python3 msc/scripts/lds_device.py ldspanel ldspanel-rev
+python3 msc/scripts/lds_census.py scan
+python3 msc/scripts/lds_panel.py prepare archive review
+python3 msc/scripts/lds_attribution.py
+python3 msc/scripts/lds_controls.py build convert device
+python3 scripts/lds_audit.py
+```
+
+The final command checks local evidence independently of any Metal execution. The controls import the existing synthetic native layout and standalone lock replay host. See [results and contract](LDS.md#transfer-to-the-winmac-emitter).

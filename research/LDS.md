@@ -31,3 +31,38 @@ This [proof log](air/raw/lds-proof.csv) contains 48 accepted sites for each of n
 **Preliminary.** [PR58 paired medians](replay/raw/summary.csv), 64 × 1536 × 128, six segments, 64 or 80 samples. The tagged path alone went from 188.67 to 154.44 µs with the proof. SRV alone went from 175.38 to 142.58. A separate two-way hint on the latter gave 142.13→140.10. With [bounded pointer loads](AIR-MATMUL.md), narrower barriers and the proof, the hint gave 124.42→121.83 vs direct AIR 119.63 and handwritten MSL 120.29. The latter path is a laboratory reference with extra binding and format assumptions. Initial paired runs showed clock drift, including references of 169 and 137 µs, so use within-run comparisons. All 54 ordinary runs matched CPU and GPU. Twenty additional exceptional-value runs matched by GPU bytes, with the existing CPU nonfinite exceptions preserved.
 
 See [commands](REPRODUCE.md#threadgroup-addresses) and [directions](INDEX.md).
+
+## Transfer to the WinMac emitter
+
+**Source.** [The private installation](msc/scripts/lds_build.py) marks only the original unsigned dword guard in `emit/lower.rs` during DS lowering. [The analysis](msc/src/lds.rs) runs in compute `Shader::finish` before clean-up. Seed the domains from DXIL threadIdInGroup, immediate words and small exact self-loop counters. Refuse unknown operations and unsupported recurrences. Use wrapping 32-bit arithmetic and conservative products with a work cap. If a guard is always true, replace its uses including terminators by true. Existing emission folds the branches. MSC then sees 80 constant selects on these matrix inputs. This can coexist with the FP16 pass and optionally the typed reader selection. The experiment is off unless `STUDY_LDS=fixed` on the private compiler. Exact NumThreads enforcement is an external precondition. Production would need a matching PSO, cache version and fallback.
+
+**Verified.** Disabled mode reproduced all six original tagged/reader profiles. All 288 range summaries had identical cardinality and endpoints to the post-MSC pass, in the same order, after normalizing bytes to words. In [four of six comparisons](msc/raw/lds-main.csv) complete archived mains were identical. In both R16 cases only [two pairs of 16-bit fields](msc/raw/lds-r16.csv) exchanged places, eight individual bytes per main. No assigned operand meaning. All 1,584 [paired](replay/raw/shapes/ldssrc/) and [stress](replay/raw/shapes/ldsstress/) buffers and another 1,224 in the distribution runs matched current results, including guard checks.
+
+**Verified.** [Synthetic GFX10 controls](msc/src/lds_controls.rs) through the real decoder, DXIL and MSC initialize all 128 shared words, try an out-of-range write, synchronize and read fixed offsets, opposite halves, wrapping addresses and runtime input. Of 11 checks in 64 threads, five remain. Of ten checks in 128 threads, six remain. [40 device runs](msc/raw/lds-mixed.csv) matched 30,720 CPU words exactly. The dynamic read is always checked. A valid address formed by subtracting and adding four across a 32-bit wrap is proved. These are correctness controls only.
+
+**Preliminary.** Sums of per-shape medians weighted by 2,592 **synthetic** dispatches for [68 shapes](SHAPES.md), in ms. Seven rotated samples of 32 dispatches each in [forward](replay/raw/shapes/ldspanel/weighted.csv) and [reverse](replay/raw/shapes/ldspanel-rev/weighted.csv) order. Split input allocations. The two equivalent source and AIR paths have similar performance. No in-game timing inference.
+
+| Profile | Forward | Reverse |
+|---|---:|---:|
+| Current translation | 348.965 | 344.216 |
+| Tagged FP16 | 32.152 | 31.929 |
+| Tagged + Rust proof | 28.285 | 28.095 |
+| Tagged + AIR proof | 28.340 | 28.044 |
+| Tagged + SRV | 25.813 | 25.422 |
+| Tagged + SRV + Rust proof | 21.909 | 21.723 |
+| Tagged + SRV + AIR proof | 21.867 | 21.454 |
+| Handwritten Metal | 17.721 | 17.489 |
+| Direct heap texture AIR | 14.875 | 14.723 |
+
+## Attribution across the retained corpus
+
+**Verified.** [120 of 770](msc/raw/lds-census.csv) inputs reached the marked path, 81 changed output. Disabling the proof reproduced the earlier profile hashes for every changed module. No hit on Resolve or Gather. Some shaders have multiple lowering attempts. The last-attempt proof count matched the actual reduction in unsigned DXIL comparisons against the LDS size in each changed pair. Total 3,302 comparisons and 2,220 conditional branches. The helper uses DXC disassembly, with no independent DXIL validator result. All 162 changed/control libraries passed MSC and strict Metal archive lookup. Threadgroup memory and AIR workgroup barrier counts were unchanged. No dispatch without a valid binding fixture.
+
+| First observed equivalence in the comparison | Pairs | Proved guards |
+|---|---:|---:|
+| Typed MSC output already identical | 18 | 96 |
+| Identical after applying Apple simplifycfg to both copies | 12 | 1,644 |
+| Still different after tested cleanup but native mains identical | 10 | 30 |
+| Archived native mains different | 41 | 1,532 |
+
+**Verified.** [Stage audit](msc/raw/lds-stage.csv) and [native comparisons](msc/raw/lds-impact.csv). The two largest DXIL reductions alone account for 1,625 proofs. The corresponding original AIR still had 800 constant branches each. Both variants reached identical native bodies. Of the 41 changed mains, 35 were smaller, three larger and three changed at equal size. Applying a pass independently demonstrates redundancy under that pass. It does not identify Apple's internal sequence. Screen candidate workloads for whole-main equivalence before timing. Retain full differential testing wherever bindings are available.

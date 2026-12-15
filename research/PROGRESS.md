@@ -1219,3 +1219,58 @@ Next — Document the AIR phase and range results and switch to source-level tra
 See LDS.md, linked commands and raw audits. All experimental sources are isolated.
 
 Next — Move to the copied Rust emitter. Verify disabled output identity, native equivalence, coverage and GPU timing before considering any recommendation.
+
+### 2026-12-15 03:38:29 · msc · Find the original guards in the lowering
+Inspect emit/lower.rs dword, bitcode.rs Module, shader.rs finish and h{0,2}-tagged.dxil.dis. Both layouts have a false-edge self-loop phi starting at zero, stepping by two until equality with 8 or 16. A second independent iteration guard is ORed into the exit.
+
+Next — Transfer the finite sets into the disposable Rust emitter before serialization and test disabled identity.
+
+### 2026-12-15 03:38:50 · msc · Tagged check elimination before DXIL
+python3 msc/scripts/lds_build.py install prepare. Insert tags in the aligned DS dword builder in a private copy. After lowering, before optimization, bound the SSA value of each live tagged check. Replace only proved comparison uses, including branch conditions, by true. Physical NumThreads enforcement required.
+
+Next — Validate DXIL through DXC/MSC, compare post-AIR and pre-DXIL proofs, scan the retained compute corpus.
+
+### 2026-12-15 03:39:22 · msc · The six marked modules survive DXC and MSC
+python3 msc/scripts/lds_build.py convert uses the recovered PR58 converter and original bindings. Inspect rooted .dxil.dis and -typed.original.ll in replay/artifacts/shapes/. See msc/raw/lds-convert.log.
+
+Next — Scan the 770 with unchanged compiler and compare end-to-end outputs.
+
+### 2026-12-15 03:40:19 · msc · First source coverage and comparison with AIR
+python3 msc/scripts/lds_census.py scan and python3 msc/scripts/lds_device.py compare. Compare against prior 770 reader profile hashes, rebuilding every changed shader with the pass disabled. Normalize byte/word units of the independent AIR proofs.
+
+Next — Audit final written DXIL and native results, plus replay correctness.
+
+### 2026-12-15 03:40:36 · msc · Rust transfer produces equivalent matrix results
+python3 msc/scripts/lds_device.py ldssrc ldssrc-rev native ldsstress. 9 × 32 trial pairs, output validation on exceptional numbers, tails and multiple segments, native main comparison.
+
+Next — Run 68 shapes both orders and validate the 81 changed final modules with DXC and MSC.
+
+### 2026-12-15 03:41:17 · msc · 68-shape source and AIR ablation
+python3 msc/scripts/lds_device.py ldspanel ldspanel-rev. Rotated 7 × 32 samples for nine implementations, all dimensions, split buffers and exact NumThreads. See replay/raw/shapes/ldspanel*/weighted.csv.
+
+Next — Now audit the 81 changed pairs without replaying any unknown binding. DXC helper is Disassemble, not a formal validator.
+
+### 2026-12-15 03:42:46 · msc · All changed modules through strict archive lookup
+python3 msc/scripts/lds_panel.py prepare archive review. Disassemble DXIL and use MSC via the extracted PR58 bridge. Compile and reload strict PSO for each exact group. No dispatch. See msc/raw/lds-{final,impact}.csv.
+
+Next — Build GFX10 controls including external addresses, underflow, wrapping addition, disjoint writes and out-of-bounds behavior.
+
+### 2026-12-15 03:43:52 · msc · GFX10 guard controls built
+python3 msc/scripts/lds_controls.py build. Emit two synthetic Wave64 programs with a 512-byte allocation, explicit barrier, fully initialized interior, out-of-range write, eight per-thread reads and dynamic byte addresses.
+
+Next — Run device and independent oracle including guard records.
+
+### 2026-12-15 03:44:20 · msc · Mixed-address GFX10 controls survive execution
+python3 msc/scripts/lds_controls.py convert device, then check. Pinned original and optimized PSOs for 64 and 128 threads. Ramp, reverse, boundary and seven seeded random address vectors per PSO, guard record per dispatch.
+
+Next — Separate MSC and final-compiler redundancy on unchanged native pairs.
+
+### 2026-12-15 03:45:11 · msc · Localize redundant proofs to compiler stages
+python3 msc/scripts/lds_attribution.py. Compare complete typed text in 81 pairs, plus copies passed through Apple simplifycfg alone or instcombine,simplifycfg,dce. Diff R16 archived mains by even halfwords. See msc/raw/lds-stage.csv.
+
+Next — Record code, profile assumptions and replay coverage. Switch to the independent Gather workload.
+
+### 2026-12-15 03:46:09 · msc · Emitter bounds milestone and audit
+python3 scripts/lds_audit.py. See LDS.md, scope requirements, exact commands and local prepared controls.
+
+Next — Switch to rt. Identify a tractable stage in the seven Gather inputs and build a bounded execution test with a CPU reference if possible.
