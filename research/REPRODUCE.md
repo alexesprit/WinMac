@@ -1837,3 +1837,7 @@ bash "$j/upper_intact_audit.sh"
 ```
 
 For focused checks, pass `pilot` and `rest` in sequence in place of `all` in the Resolve and duplicate scripts. The per-run arguments and binary digests live beside the raw measurements. Preserve both the original one-section writer failure in `build.log` and the rejected direct control in `intact-build.log`. They explain why the commands invoke different writers.
+
+## Loop reduction panel
+
+Run from `research/` with the saved [prefix families](PREFIX-PANEL.md), [typed controls](ATTRIBUTES.md) and sibling replay hosts. `bash air/scripts/loop_study.sh audit` checks existing results, including the row observer and CPU walks. The same command with `run` on a fresh loop output tree builds and executes in dependency order. It needs Xcode Metal tools, the local converter, offline Cargo sources and an available GPU. Keep the existing saved panel for auditing. Pass `run` only in a separate empty copy of the loop output directories with upstream artifacts in place. The script gives individual commands for restarts. See [loop reduction](LOOP-PANEL.md), `air/artifacts/loop/` and `air/raw/loop/audit.log`.

@@ -4679,3 +4679,83 @@ Next — Run bash direct/scripts/attr_audit.sh. Save findings in ATTRIBUTES.md. 
 Read ATTRIBUTES.md. bash direct/scripts/attr_audit.sh checked the retained set and python3 direct/scripts/attr_summary.py audit independently confirmed every transition. Both are now invoked by the audit script. No broken local links. Python source, Bash syntax and git diff --check passed.
 
 Next — Switch to AIR. Reuse prefix_device, nested_replay and prior host proofs for 20 Resolve inputs × stock/optimized MSC. Retain unoptimized copies and compare the isolated Apple LSR pass after identical prerequisites.
+
+### 2026-12-15 16:34:38 · air · Broaden the Resolve loop test with matched prefix graphs
+Started python3 air/scripts/loop_panel.py run in the private loop folder and python3 air/scripts/loop_archive.py run 3 for the first ready inputs. Use the prior 20-program prefix panel and exact slot sets. Reuse 2302 original pass libraries, verification traces and archives. New roots air/{artifacts,raw}/loop.
+
+Next — Finish in-progress builds and independent strict captures. Point the existing four-way nested replay host at this isolated cache and use its original 1- and 256-group CPU references.
+
+### 2026-12-15 16:35:36 · air · First three intact Resolve inputs under four Apple pass configurations
+The first three strict archive sets completed. Run python3 with air/scripts on sys.path and call loop_device.run("run","lit-uneven","probe",3). The expanded capture batch uses loop_archive.py run 11 and reuses prior stamps. Both the family compiler and archive sub-batch are in progress.
+
+Next — Inspect the introduced induction variables and isolate which loops actually change. Finish strict capture before the timed comparisons.
+
+### 2026-12-15 16:36:43 · air · Build all 40 Resolve inputs and bracket Apple pass indices
+loop_panel.py run completed all 20 × 2 source libraries. On the first stock library compare invoke(unwrap(source(targets[0],"stock").read_bytes()),"lsr",["-opt-bisect-limit="+str(n)]) at n=−1 and 2. Stored raw/loop/cut*.log and artifacts/loop/8c9910d177e922b6/slice/cut*.bc. The two live capture batches address disjoint sets after the first three.
+
+Next — Run a per-change trace to select a few causal bisection boundaries, without building 81 redundant native variants. Continue matched archive/correctness checks.
+
+### 2026-12-15 16:37:48 · air · Identify changed loop visits using Apple print-changed
+python3 air/scripts/loop_slice.py run stock, retaining compressed full trace, block labels, pass indices and hashes. Compare original shifts, address constants and typed loads at the five sites in stock-closed.ll with stock-lsr.ll. The 8c99 full print trace emits the same bitcode as before.
+
+Next — Capture selected pass boundaries and confirm output on the already admitted divergent input. Investigate whether simplifying the generated recurrences affects the amount of live state.
+
+### 2026-12-15 16:39:02 · air · All 80 archive controls and selected loop cuts built
+Finish the first 11 and last nine disjoint capture groups, then python3 air/scripts/loop_archive.py run joins against build.csv without recompilation. python3 air/scripts/loop_cuts.py build run prepared ten new boundaries plus two existing controls. The strict capture is running. The chained first time-test command has an invalid task token and will need a corrected run after it exits.
+
+Next — Use loop_device.py run both lit-uneven after the cut captures and the initial invalid CLI invocation finish. Check the four arms against CPU and contrast interactions at matched resource diversity.
+
+### 2026-12-15 16:39:51 · air · Five exact single-visit comparisons available
+Run python3 air/scripts/loop_cuts.py native run. The first timed command used an invalid task flag, read a missing manifest, and exited without dispatch. Added an explicit argument check. The corrected loop_device.py run both lit-uneven is in progress. Logs and cut summaries remain under air/raw/loop.
+
+Next — Validate the complete family timing by dispatch order and raw trials, then reuse the strict replay for the individual pass indices.
+
+### 2026-12-15 16:40:44 · air · Full 20-program interaction test on divergent counts
+Corrected command python3 air/scripts/loop_device.py run both lit-uneven. The first three probes were reused. Every retained CPU trace and read-count proof was rechecked. Saved lit-uneven-{1,256,pairs}.csv and per-dispatch GPU reports. A new cut panel and late-path panel started.
+
+Next — Check the isolated cuts on early, late and divergent paths and the 20-program late profile. Quantify the variability against actual scheduling order and whether native or AIR signatures isolate consistent wins.
+
+### 2026-12-15 16:41:42 · air · Late-path transfer and single-visit effects
+Run python3 air/scripts/loop_causal.py run lit-uneven early-uneven late-uneven and python3 air/scripts/loop_device.py run both late-uneven. Raw reports in air/raw/loop and its slice subdirectory.
+
+Next — Map the five shift/add sequences back through DXIL and WinMac SSA. Check actual visits under every current CPU fixture. Build a fixture which genuinely exercises those sites if necessary.
+
+### 2026-12-15 16:43:21 · air · Original 8c99 resources miss all five induction clusters
+Map word bases 401..404 and 424 back to a shared shifted index and offsets 1588..1600 and 1680, then raw-buffer loads on slot 65 in the WinMac SSA. Existing lit-uneven-256-split-stock CPU visits were zero for b551,555,1187,1361,1363. python3 air/scripts/loop_reach.py run reuses prefix_transfer and the SHA-checked split interpreter. Read reach/initial.csv.
+
+Next — Audit all prior fixture visits. Admit matched baseline and optimized CPU references for the new fixtures, verify touched addresses and controls, then test intact libraries and the isolated pass steps.
+
+### 2026-12-15 16:44:37 · air · Zero reach in 480 prior host traces and first real slot-65 closure
+Run python3 air/scripts/loop_admit.py run old, run first lit.fade.4 and run probe lit.fade.4. Join 198 stock/optimized block signatures, old CPU counts and the same slot-65 controls on the 20-program sample. See reach/{sites,previous,first-lit.fade.4-256,all-lit.fade.4-1}.csv.
+
+Next — Verify the complete series at 256 groups. Reuse the prior internal-value observation infrastructure for a GPU-visible oracle on a per-row transition. Replay the intact programs independently.
+
+### 2026-12-15 16:47:14 · air · Activate the five-address loops across all 20 programs
+Run loop_admit.py run all lit.fade.4 then loop_live.py run both lit.fade.4 and loop_live.py run cuts lit.fade.4 with python3 and air/scripts paths. CPU rows are checked on both versions. Retain complete control inputs, exact outputs and raw command times under air/raw/loop/reach. Building a separate observer via loop_observer.py.
+
+Next — Instrument a private WinMac export using the earlier per-lane observer. Compare pre/post Apple loop passes on the same row digest and explain differences in total slot traffic across programs.
+
+### 2026-12-15 16:50:26 · air · Isolated row observer builds, translates and preserves store layout
+Run python3 air/scripts/loop_observer.py run and loop_oemit.py run emit then run convert from the same scripts directory. Reuse prefix_watch, the existing emitter, PR conversion tools and slot manifest. Record exact watched IDs, hashes, logs, generated libraries and graphs under loop/{observed,reach/observer}.
+
+Next — Check the digest independently with actual row reads, including varying nonzero y/z/w/scale, then replay both AIR forms.
+
+### 2026-12-15 16:51:40 · air · Independent per-lane row oracle matches 2,640 events
+Run python3 air/scripts/loop_reads.py run build then run cpu. Add a read log to a private CPU interpreter copy. Strip its extra lines and require all original walk logs and outputs byte-identical. Compare all addresses and values against configured words, including strided nonzero vector and scalar tags. Fold the original schedule and compare with both diagnostic SSA graphs.
+
+Next — Archive and run all four diagnostic libraries. Explain 65 load differences using these same logging tools.
+
+### 2026-12-15 16:52:34 · air · LSR diagnostic executes with exact per-lane row digests
+Run python3 air/scripts/loop_odevice.py run build then run native gpu. Compare closed and reduced loops on each of the two observer graphs. Use the strict four-way archive host and byte checks against independently folded CPU event logs. See reach/observer/{variants,native,gpu}.csv.
+
+Next — Audit slot 65 access differences and inspect whether corresponding loop-invariant reads survive in the archive.
+
+### 2026-12-15 16:54:20 · air · Reconcile counted slot 65 traffic and selector movement
+Run python3 air/scripts/loop_traffic.py run. Compare 40 complete stock lane traces. Match changing offsets and SSA block counters to repeated bound sites. Match rawBufferLoad handle groups and the row base with the AIR constant pointer chains independently.
+
+Next — Close the logged pass panel. Then test controlled invariant count placement and branch elimination on this exact shape, using typed AIR and the diagnostic. Avoid another corpus benchmark unless this yields a meaningful device result.
+
+### 2026-12-15 16:55:50 · air · Loop panel and observer milestone audited
+bash air/scripts/loop_study.sh audit succeeds. See air/raw/loop/audit.log and LOOP-PANEL.md. This audit rechecks source graphs, saved CPU traces, strict archive products, measurements and observer digests.
+
+Next — Probe isolated count placement, if-conversion and scalar access grouping under the new oracle. Return to native uniform setup or experimental writer safety after this IR boundary.
