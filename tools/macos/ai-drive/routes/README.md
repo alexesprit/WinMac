@@ -1,5 +1,14 @@
 # Dockside Stanier drive
 
+[The noon route](dockside-stanier-noon.txt) is the default for new
+benchmarks. It uses the same start and finish, with passive road observations
+and a score gate at `(-2272.32, -5744.24, 4.69)`. The score gate is crossed
+along the incoming road segment. BenchDrive checks a 15 m horizontal
+corridor and 8 m road-height tolerance while keeping a single AI destination.
+The [benchmark runner](../README.md) applies traffic density zero, freezes
+the clock at noon during the drive, and scores full Metal intervals after
+the gate. Use the original route below with `--legacy-route`.
+
 [dockside-stanier.txt](dockside-stanier.txt) records the two endpoints used for the live AI driving test on Xbox Series build 1.0.2.1 under WinMac. The first line contains the Stanier's hexadecimal model key, starting heading in radians, and cruise speed in metres per second. The second and third lines are the start and finish in world XYZ. The captured finish heading was 2.34528 radians. Arrival is based on distance alone.
 
 ## Reproduce the drive
