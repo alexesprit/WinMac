@@ -2904,3 +2904,28 @@ Next — Verify gains on fresh single dispatches with alternate list orders and 
 Use queue_cases.txt once-* with python3 rt/scripts/depth_replay.py run, then python3 rt/scripts/queue_results.py index. Compare each promoted split with the same route unsplit. One CPU wall bracket included 301 µs beyond the samples. Both CPU/GPU timestamp pairs match exactly for every run, so check containment and actual timestamp equality separately.
 
 Next — Commit the controlled counter and overlap experiments. Test whether both loops can be recognized safely across all seven Gather programs.
+
+### 2026-12-15 09:54:16 · rt · All seven store pairs match, three MSC signatures move the heap
+Run python3 rt/scripts/family_screen.py index or audit. Cross the pre-DXIL texture types, XY and block IDs with the narrow existing AIR emitter and actual entry signatures. Save rt/raw/family/screen.csv.
+
+Next — Prove the store semantics, reject unsafe mutations and use a new direct Metal buffer argument instead of the experimental heap slot. Check strict device PSOs and extend whole replay.
+
+### 2026-12-15 09:56:31 · rt · Store and exit checks reject 322 local mutations
+Run python3 rt/scripts/family_check.py index or audit. Walk both AIR loops, predecessor sets, induction, exits, users, XY and vector definitions. Verify both exact store calls and whitelist known operations. Save rt/raw/family/mutants.csv.
+
+Next — Build 14 libraries with a dedicated buffer at index 3. Use pipeline reflection plus an execution check to validate the changed ABI.
+
+### 2026-12-15 09:57:28 · rt · Build a heap-independent pair of producer variants for every Gather
+Use Metal toolchain PATH and python3 rt/scripts/family_air.py build. Append an addrspace(1) uint4 pointer at buffer 3, extend the function type and argument metadata, run the guarded rewrite and splice promoted count phis. Save probes in rt/artifacts/family.
+
+Next — Probe Metal reflection with strict archive reload before dispatch. Compare the two old and new scratch paths byte-for-byte.
+
+### 2026-12-15 09:58:30 · rt · Metal reflects the new range argument after strict archive reload
+Build and run python3 rt/scripts/family_reflect.py build run for all 28 PSOs. Audit with family_reflect.py audit. Use the Metal archive helper, reload strictly with binding info, then extract the native main and save reflection.
+
+Next — Reuse the checked host with direct buffer 3, disable heap 319, compare two previously checked fixtures and extend guarded execution to the additional programs.
+
+### 2026-12-15 09:59:36 · rt · Dedicated buffer ABI reproduces saved images and range bytes
+Build and run python3 rt/scripts/family_trial.py build run. Use the checked two-stage host with an empty descriptor 319 and the new binding 3, one shared and one private output fixture, 8 timed rotations. Verify archive hashes against the independent reflection pass.
+
+Next — Extend the checked pre-DXIL CPU interpreter to the other five programs. Start with static layouts and the smaller programs, then verify lane operations for 87df.

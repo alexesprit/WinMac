@@ -1373,3 +1373,22 @@ python3 rt/scripts/queue_results.py audit
 ```
 
 [Panel inputs](rt/scripts/queue_cases.txt) use the depth driver format. The last audit checks both capacities and the 14 performance panels in `rt/{raw,artifacts}/{queue,depth}`, including [paired ratios](rt/raw/queue/comparisons.csv). The compiler probes save stderr and intermediate bitcode disassemblies.
+
+### Family-wide Gather screen
+
+Run after the interval and SSA count experiments. `build` of family_air needs the Apple Metal toolchain on PATH. The host and reflection probe compile with Xcode. Use `audit` on the saved runs to avoid overwriting artifacts.
+
+```sh
+python3 rt/scripts/family_screen.py index
+python3 rt/scripts/family_check.py index
+python3 rt/scripts/family_air.py build
+python3 rt/scripts/family_reflect.py build run
+python3 rt/scripts/family_trial.py build run
+
+for name in screen check air reflect trial
+do
+  python3 "rt/scripts/family_${name}.py" audit || exit 1
+done
+```
+
+The [family report](FAMILY.md) describes all host-side preconditions. The [raw evidence](rt/raw/family/) and [working files](rt/artifacts/family/) include IR, metallibs, PSO reflection, archived native code, final images, scratch snapshots and timestamps. The strict PSO probe runs without dispatch.

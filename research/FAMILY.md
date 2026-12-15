@@ -1,0 +1,15 @@
+# Testing the Gather split beyond two programs
+
+See [the two-pass design](INTERVALS.md) and [reproduction commands](REPRODUCE.md#family-wide-gather-screen). All input tables, images and class lists here are synthetic. These complete shaders retain game logic and remain in ignored directories.
+
+## Eligibility and a different ABI
+
+**Verified offline.** [All seven graphs](rt/raw/family/screen.csv) have two pairs of 3D writes to separate float volumes with identical XY. With the test root they target 284 and 283. The [screen](rt/scripts/family_screen.py) also detected an unsafe assumption. Three MSC signatures place the resource heap at argument 7. Using argument 6 as in the first two programs would have selected the root. Those mismatched modules were never submitted.
+
+[The proof prototype](rt/scripts/family_check.py) checks the actual typed AIR of each backend. It follows coordinates and colors through vector construction, checks mip, alpha and signed comparison, latch and safety cap, requires no escaping loop-local values, and rejects other users of those output handles. It also checks for unknown operations and that the coordinate and handle definitions cannot execute again after a store. It accepted the originals and renamed equivalents, and [rejected 322 local edits](rt/raw/family/mutants.csv) covering 23 failure kinds per module. Some negative inputs deliberately violate SSA. This is a restricted recognizer that relies on well-formed input IR.
+
+**Host conditions.** Check identical view format, one writer per XY for the entire invocation, in-bounds coordinates, nonaliasing output and input views including alternate handles, no intervening observers or barriers, sufficient scratch, explicit buffer availability, tracked ordering and a compatible consumer before enabling. Neither the synthetic heap addresses nor ownership follow from AIR structure alone. Always retain the unmodified entry as fallback.
+
+**Verified on M5 Pro.** [Extend the kernel argument metadata and function types](rt/scripts/family_air.py) with a read-write device pointer to uint4 at location 3. Leave argument buffers 0–2 unchanged. Both direct and MSC producers take this explicit pointer. Repack the original containers. The older descriptor 319 is left empty. All 28 original and modified libraries passed [strict reload with reflection](rt/raw/family/reflect.csv). Every changed PSO has a fourth used read-write binding, `ranges`. [Native bodies](rt/raw/family/native.csv) grew, including 48,042→49,720 bytes for 776d MSC and 54,622→56,060 for 87df direct.
+
+[Shared curve](rt/raw/family/abi-curve/scores.csv) and [private mix](rt/raw/family/abi-mix/scores.csv) execute a single grid on 776d and 8bbc. All 80 image checks passed. Both routes reproduced the prior heap-based records for each fixture byte for byte. **Preliminary.** Paired medians fell 19–45% versus the unmodified same route. Clock conditions varied sharply across runs. These tests support ABI viability, with no measured preference between the two scratch bindings.

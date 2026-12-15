@@ -1161,3 +1161,13 @@
 - **rt · An overlapping write makes the overflow mask observable** Verified 172,105 overlapping layer writes per volume. Original and masked one-slot variants match on both routes. Removing only mask writes causes exactly 1,094,478 and 388,140 wrong bytes in volumes 284 and 283 respectively on each path. Six-slot lists and voxel, cursor and selection variants agree exactly. This is an intentionally modified shader for correctness only.
 
 - **rt · Paired single-dispatch test across eight input and list combinations** Verified 400 more image comparisons, with 8 panels × 5 builds × 10 measured command times. All voxel records match across routes. Preliminary 15/16 paired medians favor the split. 8bbc short MSC regressed 3.7%, random-order 776d high improved 71% on both. Unchanged shader plus empty second pass ranged from −8 to +37%.
+
+- **rt · All seven store pairs match, three MSC signatures move the heap** Verified by offline inspection. All 14 AIR modules contain the paired loops. 87df, 8a7b and bc6c use MSC heap argument %7 instead of %6. Applying the older two-program rewrite blindly would select the root argument. No such mismatched module was dispatched.
+
+- **rt · Store and exit checks reject 322 local mutations** Verified offline on the 14 originals and 14 renamed inputs. Rejected 23 edits per module, including branch, channel, threshold, extra effect, alias use and loop budget changes. Some mutations are deliberately malformed. Admission remains conditional on unique XY, nonaliasing bindings, bounds and dispatch order.
+
+- **rt · Build a heap-independent pair of producer variants for every Gather** Verified assembly and container reconstruction for 7 MSC and 7 direct AIR inputs, with original binding locations 0–2 and no heap slot for temporary data. Compilation alone does not establish that a pipeline accepts the new ABI.
+
+- **rt · Metal reflects the new range argument after strict archive reload** Verified M5 Pro. 14 originals have bindings 0–2. All 14 transformed PSOs show an additional used read-write buffer named ranges at index 3. All 28 strict lookups succeed at width 32 with zero static threadgroup memory. No dispatch in this probe.
+
+- **rt · Dedicated buffer ABI reproduces saved images and range bytes** Verified 80 exact image checks on 776d curve and 8bbc mix, including the old saved results. The four new lists match the prior heap records and reconstructed intervals. Preliminary paired reductions 19–45%. The curve command took over 1 ms here and far less in the old run, so do not compare absolute timings between runs.
