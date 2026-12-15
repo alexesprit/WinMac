@@ -1876,3 +1876,15 @@ From `research/` after the memory, bank and expansion studies, use `bash agx/scr
 ## Full compute census and unannotated EarlyCSE
 
 `bash air/scripts/corpus_audit.sh` checks the complete [matched study](CORPUS.md), including 770 input manifests, 197 strict comparisons, controls and 720 Resolve results. See [prerequisites](CORPUS.md#reproduce) before using `run`. The small saved-evidence joins are `python3 air/scripts/corpus_review.py audit` and `python3 air/scripts/corpus_transfer.py audit`.
+
+## Library selection, sampler relocations and linked values
+
+From `research/`, run `bash agx/scripts/library_audit.sh audit`. This checks the [retained evidence](agx/raw/library/full-audit.log) without replay or a new capture. For partial checks append group names in the order below. The `samples` group also verifies the selection tables. On a clean local tree with device access use `run` after the [feasibility controls and TT suite](#offline-native-cohort-and-strict-hits) and the [770-library reconstruction](CORPUS.md#reproduce). Requires the same pinned AGX decoder, `agx/artifacts/probe`, `msc/artifacts/archive-panel` and Metal toolchain. Keep `MTL_CAPTURE_ENABLED` confined to the trace script.
+
+```bash
+bash agx/scripts/library_audit.sh audit selection samples
+bash agx/scripts/library_audit.sh audit census atomic literal relocation
+bash agx/scripts/library_audit.sh audit identifiers traces
+```
+
+[Driver](agx/scripts/library_audit.sh) · [Selection](LIBRARY.md) · [Samplers](SAMPLERS.md) · [Linked values](POSTLINK.md) · [Raw](agx/raw/library/) · [Local objects](agx/artifacts/library/). The commands record per-process arguments, output digests, source and archive hashes. The census includes compile-only game-derived controls and never dispatches those inputs. Keep the entire output tree local.

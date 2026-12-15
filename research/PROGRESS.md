@@ -5424,3 +5424,183 @@ Next — After the corpus audit, test library versus archive priority on the ear
 bash air/scripts/corpus_audit.sh > air/raw/corpus/audit.log. All original data and fresh results rechecked. CORPUS.md and the index link the evidence.
 
 Next — Switch to agx. Test archive-as-library semantics from PR 210 against the existing rsum, rmin and rmax donors and isolate external sampler relocations.
+
+### 2026-12-15 19:21:50 · agx · Runtime archive contains two MTLB variants for this function
+python3 agx/scripts/library_path.py run build. Reuse tt_identity and probe.m, all nine known 74-byte reduction mains. Classify the runtime, metal-tt packaged and thin archives, including the exact BC wrapper bytes.
+
+Next — Use library_path.py run first to compare URL and data, implicit, strict and newly recorded pipelines. Fresh process per test.
+
+### 2026-12-15 19:22:21 · agx · Opening the runtime archive as a library runs the sum
+python3 agx/scripts/library_path.py run first. 60 fresh processes cross newLibraryWithURL and newLibraryWithData, no attached archive, strict option and reserialization, with original plus two compiler-generated one-byte donors. Fixed an initial variable collision in the build inventory.
+
+Next — Attach matching and mismatched descriptor archives. Cross conflicting native selections in the same descriptor with the original and changed archives as library inputs.
+
+### 2026-12-15 19:23:11 · agx · Archive matching beats the embedded library body
+python3 agx/scripts/library_priority.py run controls pairs. Test single and conflicting binaryArchives with sum AIR in the separately opened library. Use the original, packaged or thin matching native source, plus an original min archive with a different key as a negative.
+
+Next — Reload the 24 reserialized bodies in independent processes as library and as explicit archive. Inspect which AIR wrappers and relocation records persist. Then isolate sampler symbols.
+
+### 2026-12-15 19:23:53 · agx · Reserialization carries the matching compute object unchanged
+python3 agx/scripts/library_reopen.py run. Parse all 24 newly saved archives, compare the complete inner Mach-O to the first matching source and reopen every distinct file by URL and as data in fresh processes.
+
+Next — Investigate external sampler relocations on synthetic input textures. Require exact CPU controls and agreement with compiler-defined donors.
+
+### 2026-12-15 19:25:21 · agx · Short MSL constant samplers have no text relocations
+python3 agx/scripts/sampler_probe.py run build and run one two. Runtime MSL safe mode, one or two samplers over an RGBA16Float texture. Four address policies, two filters, 64 lanes, two data patterns, full output and guard verification on archive creation and strict reload.
+
+Next — Test matched __GPU_LD_MD vs stats donors. Inspect AIR access modes for MSL vs MSC and determine how to generate the latter class on a minimal synthetic program.
+
+### 2026-12-15 19:26:38 · agx · Loader metadata controls constant sampling with fixed native text
+python3 agx/scripts/sampler_loader.py run loader stats. In standalone synthetic archives transfer the entire compiler-emitted __GPU_LD_MD of an equal-size donor. Keep text, root metadata, embedded AIR and source fixed. Use __GPU_STATS_MD as a negative control.
+
+Next — Compare constant sampler addressing under direct texture binding vs 24-byte heap entries, explicit sampling vs .read. Test which variant creates the WinMac relocation family.
+
+### 2026-12-15 19:27:50 · agx · Address and filter do not explain the sampler relocation gap
+python3 agx/scripts/sampler_class.py run test. Test direct texture, constant and device 24-byte tables, fixed and varying indices. Compare explicit sampler policies, pixel or normalized coordinates, and read access on read or sample textures.
+
+Next — Compare AIR version metadata, build a minimal read with the old intrinsic and identical tested ABI. Find a supported current-vs-old route.
+
+### 2026-12-15 19:28:55 · agx · An offline target switch reproduces the old texture intrinsic
+python3 agx/scripts/sampler_versions.py run host build. Use installed metal directly on PATH, xcrun metal wrapper failed to discover it. Compare Metal 3.2 targets macOS 15 and 26 plus Metal 4.0 at 26 for direct and two indirect layouts.
+
+Next — Execute all profiles on the same host and compare sampler placement. If this is insufficient test the older AIR argument mode and heap flags.
+
+### 2026-12-15 19:29:37 · agx · AIR read signature change alone leaves native code unchanged
+python3 agx/scripts/sampler_versions.py run test. Test 36 offline libraries with the same texture host. Reinspect 44 original MSC archives for candidate interactions.
+
+Next — Add a real sampler state as direct input or argument-buffer ID with simultaneous read or constexpr sampler access. Keep all results observable.
+
+### 2026-12-15 19:30:54 · agx · A heap sampler reproduces the WinMac text relocation
+python3 agx/scripts/sampler_mix.py run host pilot. Runtime sampler input uses a direct Metal slot, fixed table field or lane-indexed table field with the same 24-byte layout. Keep both texture operations and every output live. Three independent texture bindings crossed with read, normalized and pixel sample operations.
+
+Next — Keep two constant sampler states live alongside one table sampler. Isolate the Mach-O relocation index using a compiler-emitted reference donor. Verify record effects under strict reloads.
+
+### 2026-12-15 19:32:04 · agx · Two live sampler constants yield exactly two external references
+python3 agx/scripts/sampler_pair.py run. Compile both orders and two reuse controls for three sampler pairs, two texture layouts and two dynamic sampler bindings. Inspect main, prefix, metadata and relocation records.
+
+Next — Transfer only the two record indices from the opposite-order donor. Separately transfer loader metadata, then both. Validate with fresh strict reloads for both texture patterns.
+
+### 2026-12-15 19:34:40 · agx · Sampler selection follows external relocation indices
+python3 agx/scripts/sampler_reloc.py run. Transfer only the two 8-bit symbol references from opposite-order synthetic donors, only the loader metadata or both. Fresh strict dispatch against two CPU patterns per arm. Raw in agx/raw/library/sampler/relocation*.
+
+Next — Change only one valid reference per synthetic archive to test site and reuse relationships. Compare with native WinMac references.
+
+### 2026-12-15 19:35:42 · agx · Single-symbol substitutions verify sampler reuse
+python3 agx/scripts/sampler_single.py run. Read sampler state from each AIR constant at the actual call, predict the external name by setting bit 63 and replace a single index byte with the other live symbol in our two- or three-read test. Compare full GPU output including unused guards. See agx/raw/library/sampler/one-ref.csv.
+
+Next — Cross-check mixed sampler hypothesis against WinMac compute archives and AIR. Use established PSO harness and exact library hashes.
+
+### 2026-12-15 19:37:18 · agx · Freeze mixed sampler prediction on 770 MSC inputs
+python3 agx/scripts/sampler_census.py run plan dims. Hash-match existing archives. For each MSC entry predict the read-sampler external symbol if ordinary texture reads and runtime samples, compare samples or gathers coexist. Exclude buffer reads. Record DXIL shape for missing archival controls.
+
+Next — Run python3 agx/scripts/sampler_census.py run native once, then compare symbol records with fixed predictions.
+
+### 2026-12-15 19:39:23 · agx · One mixed sampler counterexample suggests texture atomics
+python3 agx/scripts/sampler_readback.py run second reuse. Inspect 252 existing hashes. First rule misses 2cc4c197ee29e291 with gathers plus two atomic texture OR calls and no reads. Add atomic texture calls to the prediction while 515 new strict PSOs are still being built. Save both in agx/raw/library/census/second.csv before opening any new results.
+
+Next — Keep the original native session running. Compile a separate tiny texture-atomic control and test its CPU output. Score the saved predictions on new once native finishes.
+
+### 2026-12-15 19:43:04 · agx · 515 additional strict archives reveal 18 texture-buffer exceptions
+python3 agx/scripts/sampler_census.py run native then python3 agx/scripts/sampler_readback.py run new. All 515 distinct missing libraries compiled, no dispatch or refusal. A score file name collided with new.csv, the integrity check prevented replacement. The corrected writer uses new-scores.csv.
+
+Next — Run independent atomic and buffer controls. Then compare constant encoding at actual marked sites. Keep these controls separate from compile-only corpus.
+
+### 2026-12-15 19:43:34 · agx · Standalone texture atomics reproduce the sampler symbol
+python3 agx/scripts/sampler_atomic.py run build test. Sweep slot, fixed heap and indexed sampler with regular sample or gather. Add R32Uint texture read, write, atomic fetch OR/add/min/max, atomic load/store or no operation. Check original and strict reload against CPU previous value and texture readback on two inputs.
+
+Next — Use a buffer texture paired against a raw buffer and a write-only view. Run the planned wide literal calibration to compare with relocation windows.
+
+### 2026-12-15 19:44:01 · agx · Wide constants share the relocation prefix pattern
+python3 agx/scripts/literal_probe.py run. Reuse the 64-thread feasibility harness for uint constants, paired stores and three arithmetic uses. Check both write and strict reload against all CPU words and guards.
+
+Next — Run a 32-bit basis sweep on one store, then make held-out whole-body predictions for two other templates. Also validate buffer-texture controls separately.
+
+### 2026-12-15 19:44:46 · agx · All 32 immediate bits map independently
+python3 agx/scripts/literal_basis.py run. Toggle one bit of 0x24861357 at a time in the single uint store, measure the XOR of each whole main, check outputs at archive creation and strict reload. Save agx/raw/library/literal/mapping.csv.
+
+Next — Freeze this map for blind predictions on other constants and layouts. Verify the buffer read controls now.
+
+### 2026-12-15 19:45:16 · agx · Buffer texture reads account for all remaining exceptions
+python3 agx/scripts/sampler_buffer.py run build test. Compare R32Uint buffer texture reads and writes with direct device uint pointer accesses to the same layout. Bind only one view. Validate 64 uint memory values and 64 companion sample or gather results plus untouched bytes, for two inputs and fresh reload.
+
+Next — Predict fresh large constants in three store templates and execute selected replacements. Assess literal positions in the 4,016 external windows.
+
+### 2026-12-15 19:46:12 · agx · Held-out G17S wide constant predictions and execution
+python3 agx/scripts/literal_codec.py run predict then python3 agx/scripts/literal_codec.py run held verify. Freeze 36 whole-main and result digests before compiling 12 unseen values in three contexts. Replace only mapped bits in the seed synthetic main after exact donor match, then strict reload.
+
+Next — Test how the provisional literal bits at actual external sites interact with the separate record indices. Restrict to valid live states in synthetic controls.
+
+### 2026-12-15 19:47:13 · agx · The apparent immediates enumerate live constant samplers
+python3 agx/scripts/sampler_active.py run. Extend the pair kernels to four, five, seven or eight distinct live samplers and three source orders alongside a runtime sampler. Record actual external symbols and apparent literals for every relocation.
+
+Next — Use exact matched compiler words from the same fixed form and another live value. Change only that provisional field, only the external symbol or both.
+
+### 2026-12-15 19:48:19 · agx · External symbols override provisional constants in 342 crossed tests
+python3 agx/scripts/sampler_link.py run. Cross an exact 8-byte compiler donor from another live value at a matching fixed pattern with a separate index from the same synthetic object. One example per fixed pattern, source number and destination number. Two textures, one dynamic sampler result, guarded outputs, strict load in a new process.
+
+Next — Score public decoder lengths and joined evidence. Probe whether a safe shader can report its own relocated sampler value through an ordinary output, compared with Metal sampler identifiers.
+
+### 2026-12-15 19:48:55 · agx · Pinned decoder undercounts every tested large literal
+python3 agx/scripts/sampler_score.py run. Join both populations with the plans and re-read each site. Call isadb.decode_one at the anchored byte offset for every relocation and all 74 compiled wide literals. Check linked and integer controls.
+
+Next — Try a legal direct shader view of a sampler as a value with normal documented state IDs as a reference. Reuse linked controls if values are observable.
+
+### 2026-12-15 19:49:34 · agx · MSL rejects a scalar bitcast of a sampler
+python3 agx/scripts/sampler_values.py run. Keep two live compile-time states and one runtime sampler with actual sample uses. Try writing their representation to the output tail via as_type<ulong> under Metal 4.0, using a normal offline compile.
+
+Next — Test a typed sampler destination in an ordinary argument buffer. Observe only synthetic sampler identifiers and texture outputs.
+
+### 2026-12-15 19:50:03 · agx · Typed sampler output is expressible in Metal
+python3 agx/scripts/sampler_output.py run. Replace each rejected scalar cast by assignment to a sampler member of a device Report array at buffer 5. Compile with the same source and targets, extract accompanying AIR.
+
+Next — Bind a dedicated result buffer, retain all existing image checks and compare with live MTLSamplerState identifiers. Change allocation order before PSO creation.
+
+### 2026-12-15 19:51:22 · agx · The same archived shader emits different sampler identifiers
+python3 agx/scripts/sampler_ids.py run build test. Keep N independent samplers alive before loading an offline library and serializing or strictly reloading the identical PSO. Store 3 typed sampler values per input to a separate guarded argument buffer. Read two complete textures and compare with runtime IDs. See agx/raw/library/sampler/report.csv.
+
+Next — Separate changes before and after library, archive and PSO creation. Cross number-only and symbol-only substitutions with ID measurements across the 127 boundary.
+
+### 2026-12-15 19:52:14 · agx · Strict reload assigns observed IDs at PSO creation
+python3 agx/scripts/sampler_phases.py run build test. Move creation of 9 or 126 other live samplers across seven positions relative to library, function, archive, command queue, PSO and runtime sampler creation. Fresh strict reloads, two sampler binding modes.
+
+Next — Measure crossed index and provisional substitutions at the 127 boundary while storing IDs and pixels. Model only known words at validated offsets.
+
+### 2026-12-15 19:52:59 · agx · Predicted IDs and pixels across a split literal boundary
+python3 agx/scripts/sampler_cross_ids.py run. In both typed kernels, test unmodified state, paired provisional value flips, either single symbol, both symbols and both changes with eight live allocation counts. Validate typed observations, actual sample outputs, runtime reference and all guards.
+
+Next — Compare modeled bytes to ordinary synthetic literal donor bodies across this boundary. Retain the distinction from actual linked executable byte access. Audit and document.
+
+### 2026-12-15 19:53:57 · agx · Independent ordinary uint stores reach both fixed forms
+python3 agx/scripts/literal_model.py run. Generate 3 through 8 independent uint outputs in the feasibility host, vary one high constant, run 12 programs across write and strict reload, and scan their mains for exact per-component large values under the earlier map.
+
+Next — Apply each distinct modeled small value to a matching standalone uint store, verify all words, then compare runtime capture artifacts for two observed ID triples.
+
+### 2026-12-15 19:54:39 · agx · All 24 modeled small words execute in a plain store
+python3 agx/scripts/literal_component.py run. First substitute a unique large value in every one of 66 sites. Then apply all 24 distinct 8-byte words predicted from the sampler outputs at components 0 or 4 in the five-integer kernel, leaving every other bit unchanged.
+
+Next — Capture the two-ID synthetic dispatch in a fresh process after strict pipeline creation. Search for the complete candidate, the original archive and invariant fragments and positive controls. Do not search unrelated files.
+
+### 2026-12-15 19:55:48 · agx · Strict capture after pipeline creation succeeds
+python3 agx/scripts/sampler_trace.py run strict build 0. Enable Metal capture, keep required explicit archive hits, start recording only after strict PSO creation and binding resources, and save the complete standalone trace and outputs. No game data used.
+
+Next — Capture another live state count and an actual name swap. Check complete models and invariant fragments across all streams including positive controls.
+
+### 2026-12-15 19:56:05 · agx · Strict GPU traces record known symbol-swapped executions
+python3 agx/scripts/sampler_trace.py run strict 126 and python3 agx/scripts/sampler_trace.py run swap 0 126. Same library, controls loaded as explicit archives with capture after creation. Validate all outputs including runtime sampler.
+
+Next — Search all trace bytes, fully inflate all store streams, require original inputs as positive controls and distinguish linked-byte hypotheses from archived text.
+
+### 2026-12-15 19:56:46 · agx · No native 16-byte fragment found despite complete trace store coverage
+python3 agx/scripts/sampler_trace_scan.py run. Fully decompress the 380 consecutive zlib streams in all four standalone captures. Search the 40 raw files and inflated blocks for exact sources, images, sampler table, archive, original and modeled main, including all aligned 16-byte windows. See agx/raw/library/traces/blocks.csv and hits.csv.
+
+Next — Audit all preserved fixtures and checks. Document the native selection and sampler evidence. Then test direct sampler slots on actual MSC libraries with the existing offline replay.
+
+### 2026-12-15 19:58:05 · agx · Archive and relocation evidence audit passed
+bash agx/scripts/library_audit.sh audit. Regenerate expected inputs, compare original library hashes, full saved results and CPU reference checks, archived symbols, modeled word swaps and trace scans without dispatch. Audit log in agx/raw/library/full-audit.log.
+
+Next — Finish linking the reproduction notes, commit source-only checkpoint, then adapt an isolated lighting replay runner for a slot intervention.
+
+### 2026-12-15 19:59:07 · agx · Selection, sampler references, wide literals and trace boundary checkpoint
+Saved LIBRARY.md, SAMPLERS.md, POSTLINK.md, the grouped reproduction driver, per-file captures and score tables. The retained-data audit passed. Check git status before committing notes and experimental sources.
+
+Next — Switch to AIR and existing lighting replay. Prove fixed sampler offsets from AIR. Build reversible slot bindings as a private ABI experiment, preserve the original heap for controls, then measure using equivalent host sampler objects. No runtime edits.

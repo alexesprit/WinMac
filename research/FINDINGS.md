@@ -2169,3 +2169,75 @@
 - **air · Matched compute study saved and converter research refreshed** Source review. [PR 209](https://github.com/sahib453/WinMac/pull/209) changes post effects by choice. [PR 91](https://github.com/sahib453/WinMac/pull/91) prewarms translations. [PR 210](https://github.com/sahib453/WinMac/pull/210) feeds a serialized archive to the library loader for FSR Lite. No overlap with the constant table tests. No upstream action.
 
 - **air · Complete descriptor and pass audit verified** Verified saved outputs, hashes, 770 typed modules, 44-program controls, 720 replay entries, 40 crossovers and the order toggle. No deployment recommendation.
+
+- **agx · Runtime archive contains two MTLB variants for this function** Verified the runtime archive contains one 4924-byte library and a separate 4876-byte MTLB with the same 3552-byte AIR wrapper. The initial assumption of byte-identical containers was wrong. Packaged has one, thin has none. Sum, min and max controls change only byte 46 in main.
+
+- **agx · Opening the runtime archive as a library runs the sum** Verified all 18 device-container and six standalone library tests ran sum with exact guard holes. All eight new archive mains are sum. Packaged and thin inputs failed as libraries in 36/36 attempts. Strict option with no attached archive also succeeds for the flat library. This alone proves no explicit native hit.
+
+- **agx · Archive matching beats the embedded library body** Verified 108 singleton selections, all six explicit strict mismatches fail and all six permissive mismatches fall back to sum. The first matching archive wins all 72 pairs, including 24 reserializations with a verified selected native body. All output holes checked. A successful strict option alone without a list was not evidence of a native hit.
+
+- **agx · Reserialization carries the matching compute object unchanged** Verified 24/24 object matches including existing text and metadata, eight distinct archive digests, all with two copies of sum AIR. Sixteen library-only reloads yielded sum while 32 explicit reloads, including attaching the same file used for library creation, produced min or max as selected. This is not a readback of driver-linked GPU memory.
+
+- **agx · Short MSL constant samplers have no text relocations** Verified 80 output comparisons. Eight single and 12 double programs have distinct outputs within group, one main and prefix and one __GPU_METADATA per group. No text relocations. Loader and stats sections differ.
+
+- **agx · Loader metadata controls constant sampling with fixed native text** Verified all 92 loader swaps yield donor CPU values. All 19 stats swaps give source. Each program checks two distinct textures and all guards. No analogous effect claimed for arbitrary PSOs.
+
+- **agx · Address and filter do not explain the sampler relocation gap** Verified 40 programs, 160 CPU output comparisons. No text relocations. Source inspection found current MSL read calls use an air.get_read_sampler operand absent in the old MSC AIR function prototype.
+
+- **agx · An offline target switch reproduces the old texture intrinsic** Verified 36 compiled controls. Metal 3.2 at 15 uses AIR 2.7 without the explicit sampler on read. At 26 the same source language and Metal 4.0 use AIR 2.8 with the get_read_sampler call. This isolates source-language choice from deployment target.
+
+- **agx · AIR read signature change alone leaves native code unchanged** Verified 144 full comparisons, zero text relocations. In all 12 triples, main, prefix, root metadata, loader metadata and outputs are identical despite different object files. Preliminary pattern suggests coexistence with runtime-supplied samplers, since the smallest relocated programs also sample textures.
+
+- **agx · A heap sampler reproduces the WinMac text relocation** Verified 36 MSL programs and 144 CPU comparisons. No direct-slot program has a relocation. All 24 indirect cases have one, including the identical external name ending 807bff0000002000_0000000000000000 on all six implicit reads. Same-layout en vs rl have identical full text and differ in loader metadata and relocation symbol.
+
+- **agx · Two live sampler constants yield exactly two external references** Verified all 48 controls, 192 CPU comparisons. Every two- and three-use test has exactly two external references. All 12 order reversals preserve full text and root metadata, change loader metadata and reverse the referenced symbols.
+
+- **agx · Sampler selection follows external relocation indices** Verified experimentally on M5 Pro. For 24 ordered two-constant kernels swapping both indices yields donor pixels 24/24. Loader alone retains source pixels 24/24. Both yield donor pixels 24/24. Shader code untouched. This establishes selection via the records without exposing linked instruction bytes.
+
+- **agx · Single-symbol substitutions verify sampler reuse** Verified experimentally. 96/96 strict loads match both predicted CPU images byte for byte. 72 affect one constant read group and 24 affect two. Runtime sampler group intact in every case. Symbol mapping verified for six normalized sampler states. Site PCs anchor the relocation, not a full instruction decoder.
+
+- **agx · Freeze mixed sampler prediction on 770 MSC inputs** Verified 505/770 programs load runtime sampler pointers, exactly the 505 with sample, compare or gather calls. Preliminary prediction 423 positives and 347 negatives. Reuse 249 distinct archived libraries covering 252 inputs. 515 new distinct shapes and libraries to compile without dispatch.
+
+- **agx · One mixed sampler counterexample suggests texture atomics** Verified 251/252 baseline classifications and 1,637 matching external records in the reused set. Preliminary revised fit 252/252. Three new entries flip prediction. Some sites start 0c 80, which the local public heuristic can frame as a small immediate.
+
+- **agx · 515 additional strict archives reveal 18 texture-buffer exceptions** Verified. Fixed original rule 497/518 on the new inputs. Including texture atomics gives 500/518, including all three flipped cases. Remaining 18/18 include buffer texture reads. Retrospective mixed rule with those included fits 770/770, across 764 distinct libraries. 4,016 relocations in 445 entries, all to the same read-sampler symbol. No timing inference.
+
+- **agx · Standalone texture atomics reproduce the sampler symbol** Verified all 54 programs and 216 complete comparisons. All 28 indirect sampler cases with a read or any of six atomic forms have one matching external. All 18 direct-slot controls and eight indirect plain-write or empty controls have zero. Even atomic store matches, unlike plain write.
+
+- **agx · Wide constants share the relocation prefix pattern** Verified 24 programs, 48 strict process comparisons. Two large literals change six scattered bytes within one 8-byte window on three store patterns. The large values do not occur as ordinary consecutive little-endian uints. XOR, add and select controls instead have identical full text across large literals. Preliminary candidate mov encoding resembles relocation sites.
+
+- **agx · All 32 immediate bits map independently** Verified experimentally 32/32 input bits change exactly one distinct bit. Input 0..6 → 8..14, 7..10 → 33..36, 11..12 → 42..43, 13..24 → 48..59, 25..31 → 25..31 relative to main+16, little endian. No general field semantics inferred yet.
+
+- **agx · Buffer texture reads account for all remaining exceptions** Verified all 24 kernels and 96 output comparisons. Only four buffer texture reads paired with a fixed or indexed indirect sampler have one target symbol. Other 20 including direct samplers, raw device access, and writes have none. This independently tests the retrospective extension.
+
+- **agx · Held-out G17S wide constant predictions and execution** Verified 36/36 predictions match entire main bytes. All 72 original process comparisons and 36 strict substitution runs match CPU data including every guard word. The 8-byte templates beginning 0c xx or 1c xx extend beyond the public two-byte heuristic. No inference from byte consumption alone.
+
+- **agx · The apparent immediates enumerate live constant samplers** Verified 48 additional programs and 192 CPU comparisons. The 288 new windows contain each value from zero through N minus one exactly once per program, in reverse call order. With 96 existing pair windows, 15 exact fixed encodings offer at least two different compiler-emitted values. This does not prove what is linked.
+
+- **agx · External symbols override provisional constants in 342 crossed tests** Verified all 114 number-only substitutions retain the source. All 114 symbol-only and 114 paired changes select the other live state at exactly the expected reads. Each test matched both independent CPU patterns including guard bytes. This shows which data controls execution but does not expose the linked bytes.
+
+- **agx · Pinned decoder undercounts every tested large literal** Verified experimentally 74/74 true large literals decode under our field map. isadb dd0b8520 returns 70 two-byte mov_imm and four four-byte get_sr. On 4,016 relocation sites it returns 4,016 two-byte moves. Our extension sees 4,012 provisional zeros and four ones. The association of those four with texture atomics alone is preliminary. No proof that all such windows are one full instruction on other targets.
+
+- **agx · MSL rejects a scalar bitcast of a sampler** Verified negative. Both slot and table variants reject the sampler to ulong cast. The compiler diagnostics are saved in agx/raw/library/sampler/value-*.build. Neither test was dispatched.
+
+- **agx · Typed sampler output is expressible in Metal** Verified offline both compile. The runtime table and constant states feed real AIR stores of sampler objects in the heap variant. No inference about the linked representation before execution.
+
+- **agx · The same archived shader emits different sampler identifiers** Verified all 12 controls and both input patterns. Dynamic ID equals gpuResourceID throughout. At strict reload N=0,1,5,17,65 the constant, runtime, constant triples are N+[3,4,2], in both slot and heap versions. Original archive creation yields [2,4,1]. CPU-created matching filter/address descriptors return different IDs for constants. Both objects now have two relocations, including the slot variant. This is linked value evidence, not executable readback.
+
+- **agx · Strict reload assigns observed IDs at PSO creation** Verified all 28 trials. Allocating through the point just before newComputePipelineState moves the constants to N+3 and N+2. Moving the allocation immediately after keeps those IDs at 3 and 2. The runtime value equals its documented ID in every trial. Texture samples and output guards always exact. This brackets the observed allocation, not the physical timing of a driver text write.
+
+- **agx · Predicted IDs and pixels across a split literal boundary** Verified 96/96 triple predictions and 192 full texture checks. High boundary cases change IDs from 127 to 128 and beyond. Symbol changes control both identity and pixels. Changes to provisional fields alone do not. The 192 predicted windows in field-model.csv are unverified byte hypotheses derived from observations.
+
+- **agx · Independent ordinary uint stores reach both fixed forms** Verified CPU outputs and guards in 24 independent checks. 66 matching candidates over eight fixed patterns, including both 0x2800c and 0x2805c needed for the typed sampler value model. These positions need a functional component check.
+
+- **agx · All 24 modeled small words execute in a plain store** Verified 90 independent strict substitutions. Exact component change in all lanes at all 66 sites and all 24 small values, with other outputs untouched. This verifies the predicted words have the required meaning in an ordinary store. Their presence in driver-linked memory remains unknown.
+
+- **agx · Strict capture after pipeline creation succeeds** Verified both 64-lane images and typed IDs [3,4,2]. All 12,920 store bytes are partitioned into 32 complete zlib chunks. The exact 6,160-byte input metallib is present. No whole native body is present in those chunks. This differs from starting capture before PSO creation in the previous study.
+
+- **agx · Strict GPU traces record known symbol-swapped executions** Verified normal IDs [3,4,2] to [129,130,128] and symbol-swapped IDs [2,4,3] to [128,130,129], correct sampled values in both input patterns. The four traces each have ten files. Reusing the source library does not establish the executed object.
+
+- **agx · No native 16-byte fragment found despite complete trace store coverage** Verified negative. Exact original library, both byte-complete test images and the live sampler table found in every trace. No archive, native main, modeled main or even aligned 16-byte fragment of either. 26/32 and 152/158 expanded chunk digests match across the paired traces. Other encodings or tools remain untested. Runtime-linked values established independently.
+
+- **agx · Archive and relocation evidence audit passed** Verified all steps complete. LIBRARY.md and SAMPLERS.md document provenance, sampler selection and model fitting limits. No speed estimate follows from this audit.
+
+- **agx · Selection, sampler references, wide literals and trace boundary checkpoint** Verified experimental results and limits are linked in INDEX.md. Direct slots eliminated the external reference in our mixed controls. Their effect on actual MSC performance remains unknown.

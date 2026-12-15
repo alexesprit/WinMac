@@ -35,6 +35,8 @@
 
 ## Targets and specialization
 
+**Verified follow-up.** [Library and archive selection](../LIBRARY.md), [4,016 sampler references](../SAMPLERS.md) and [runtime IDs and wide literals](../POSTLINK.md) extend the feasibility controls.
+
 **Expanded comparison.** [Offline controls](../OFFLINE-ARCHIVES.md) cover the full Resolve and Gather sets. The first 123 pairs below give a poor estimate of device agreement on large Resolve shaders. The new tests also demonstrate a first-loaded-body effect in synthetic strict archive lookups.
 
 **Verified.** [cross.py](scripts/cross.py) targets applegpu_g17g and applegpu_g17s with the same input and pipeline script, checks the Mach-O subtypes 339 and 355 and hashes the main. [All 123 pairs](raw/cross.csv) match across offline targets. The M5 Pro runtime matches 122. A Resolve shader has 66 differences over offsets 53538–53623, both lengths 288,446. The relocation is at relative offset 0x1a (0x231a in the object, main at 0x2300). Dropping the required thread dimensions did not change the runtime result. [link.py](scripts/link.py) compared the saved translation and packaging stages with the embedded AIR slice, original library and alternate SDK version. All six successful comparisons preserved the main and the external sampler relocations. Two 15.0 minimum-target attempts exited with signal 5 and no diagnostic. They are disabled by default.
