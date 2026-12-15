@@ -3104,3 +3104,8 @@ Next — Dispatch both archived classifiers, preserve per-repeat list order and 
 python3 rt/scripts/class_device.py build then run. Reopen the strict archives for both compiler routes. Four measured trials plus warmup for all 15 fixtures. Guard both sides of five buffers. Compare full 32-bit keys unordered in each class, all padding and unused capacity. Preserve rt/raw/classification/producer/{device,order}.csv and 600 output blobs.
 
 Next — Link classifier and consumers with nonzero bases. Compare GPU-generated order against GPU sorting, copy controls and split output. Check the high half of both streams.
+
+### 2026-12-15 10:50:40 · rt · Direct sharing of a GPU-produced list validates 840 Gather surfaces
+python3 rt/scripts/class_link.py build then run. Bind the classifier output texture and GPU address directly in the consumer heap with W, H and the true class base. Freeze the GPU permutation for 12 paired rotations after warmup. Reuse the sparse image and range-record oracles. See rt/raw/classification/link/results.csv and rt/raw/family/link-*.
+
+Next — Time fresh classifier and count-driven indirect consumer in the same command buffer. Check for a crossover and whether sorting or split holds up. Preserve compact reproduction instructions.

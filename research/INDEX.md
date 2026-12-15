@@ -17,7 +17,7 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 10:47:25 · rt — 184630 classifier records match the CPU on M5 Pro
+- 2026-12-15 10:50:40 · rt — Direct sharing of a GPU-produced list validates 840 Gather surfaces
 - 2026-12-15 09:05:14 · msc — Source attribution complete, move to intact Gather
 - 2026-12-15 08:58:48 · agx — Signed selector milestone and compiler handoff
 - 2026-12-15 05:19:37 · air — All 124 Resolve widening controls preserve archived native bodies

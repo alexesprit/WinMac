@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 10:47:25 UTC
+# Resume from 2026-12-15 10:50:40 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — rt · 184630 classifier records match the CPU on M5 Pro
+Last checkpoint — rt · Direct sharing of a GPU-produced list validates 840 Gather surfaces
 
-Next — Link classifier and consumers with nonzero bases. Compare GPU-generated order against GPU sorting, copy controls and split output. Check the high half of both streams.
+Next — Time fresh classifier and count-driven indirect consumer in the same command buffer. Check for a crossover and whether sorting or split holds up. Preserve compact reproduction instructions.
