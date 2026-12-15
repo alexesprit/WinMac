@@ -2595,3 +2595,43 @@
 - **air · Balancing all ordered pairs leaves different outcomes on adjacent programs** Verified all 6,400 further surface comparisons. Preliminary direct late vs empty −5.19% on 87df and +9.67% on 8a7b, four of four each sign. Against stock duplicate spread remains material. No justification for broad specialization.
 
 - **air · Timing evidence audited before returning to the FP16 path** Verified 24 timing schedules and gates. Correctness supports a specialization mechanism. CPU and GPU evidence does not support a general rollout.
+
+- **msc · Residual FP16 trace pilot locates a raw path through sign extension** Verified rooted DXIL identical to replay/artifacts/demand.dxil. All 16 retained repairs reach arithmetic shift right and raw integer alternatives. AIR shows output fadd of two half widenings. PR 45 narrowing and tests match previous blobs, module options and GPU glue differ.
+
+- **msc · Trace census of all remaining FP16 repairs** Verified 1,345 retained repairs across 126 programs, 1,317 active. First rejecting uses include 735 stores, 215 ORs, 81 left shifts, 44 arithmetic shifts. Call IDs are module-local, not intrinsic identities. This does not prove every retained fixup is necessary.
+
+- **air · Producer isolation libraries built on the retained synthetic MSC ABI** Verified fifteen repacked libraries and CPU oracle host build. Oracle converts half values with integer normalization, evaluates binary32 and computes signed quiet payload and RNE with integers. CPU oracle canonicalizes input and invalid-operation NaNs before explicit sign changes.
+
+- **air · Signed dependency separates arithmetic from two negative controls** Verified no arithmetic errors for add/subtract/multiply. Explicit fneg of the sum broke 4,587,136 native half words. Arbitrary raw f32 broke 4,194,304. All original repairs, FP32 observations and padding matched the independent oracle. Sign changes after arithmetic must stay guarded.
+
+- **air · Complete ordered half-add pair sweep passes on M5 Pro** Verified all 4,294,967,296 ordered pairs for plain f32 addition of two measured widenings. 263,987,198 canonical positive FP32 NaNs. No guarded, native, FP32 or padding mismatches. These are standalone expression results.
+
+- **air · All three producer sweeps complete with sign counterexamples retained** Verified 12,884,901,888 arithmetic inputs. Equal CPU and both raw half outputs and FP32 intermediate bits for every pair. FP32 NaNs 263,987,198 add and subtract, 263,987,204 multiply. Explicit fneg and arbitrary f32 remain negative controls. Scope is this AIR shape and device only.
+
+- **air · Four real MatMul inputs each have sixteen matching producer chains** Verified exactly 16 sites per case. Direct typed source loses a context suffix on a texture type. Disassemble the embedded LLVM 14 bitcode with residual_dump.py to reproduce it exactly. Outer packages may differ.
+
+- **air · Kept first replay path refusal** Verified the existing offline runner requires a fresh output path outside the checkout. No kernel results for this attempt.
+
+- **air · Whole matrix smoke and archive controls pass** Verified 39/39 full arrays and guards match stock. All four no-edit reassemblies preserve main, prefix, metadata and relocations. Edits reduce mains by 1,198 to 1,248 bytes, one also changes the prefix. No speed inference.
+
+- **air · All 15 adversarial matrix fixtures pass** Verified 195/195 stable arrays incl guards match stock. Eight fixtures cover every initial half pattern with zero multiplicands. Another seven exercise mixed words, long chain, signed zero, tiny, finite, infinity and NaN inputs. Stock is the exceptional reference.
+
+- **air · Forward run suggests a small effect on long matrices** Verified all 78 arrays match stock, the ordinary CPU oracle and guards. Preliminary at K=1536 only 0.60–1.21% lower than the no-edit control, comparable to its own variation.
+
+- **air · K32 shows the largest marginal improvement, both orders** Verified 78 more exact CPU and stock arrays. Preliminary 78 within-rotation pairs per shape. Compared to no-edit, demand/source/directgraph/typed save 4.22/8.02/7.88/8.71% at 8x32x8 and 2.60/2.64/5.36/4.02% at 64x128x128. Only 0.41–1.14% at K1536. Tests here are synthetic sizes on the largest shader.
+
+- **air · Producer match transfers across all three recorded layouts** Verified 16 sites in each of twelve programs. LLVM 14 reprinting optimized viewthrp changes its bitcode. Require an IR and native body comparison before attributing timing.
+
+- **air · Twelve matched libraries and no-edit controls prepared** Verified 192 sites in 12 libraries. All six direct writer no-edit IR round trips reproduce LLVM text. Three of twelve no-edit controls reproduce embedded bytes exactly.
+
+- **air · All twelve identity controls preserve native sections** Verified 252 arrays, 2,306,220 half words, zero stock or guard errors. All 577,080 CPU bit disagreements were NaN vs NaN. All 12 no-edit bodies, prefixes, metadata and relocations identical.
+
+- **air · Shape-weighted producer result on the original tagged compiler** Verified 952 arrays and 1,370,950 words agree with CPU and stock. Preliminary tagged weighted serial sum fell 4.10% vs identity across 2,592 recorded counts. 68/68 paired shape medians improved. Combined passes saved 1.51%. Absolute times drifted relative to earlier research.
+
+- **air · All four paths retain small benefits under reversed order** Verified 952 arrays and no identity changes. Preliminary reverse savings 2.03/2.69/2.51/1.84% on tag/source/graph/view. Corresponding identity shifts −0.04/−0.26/+0.38/+0.16%.
+
+- **air · Single commands amplify both the change and noise** Verified all 952 arrays. Preliminary improvements of 3.77, 4.37, 5.44 and 6.25% over reassembly with duplicate variation up to 1.77%. Absolute single-command times are much higher here than earlier runs.
+
+- **air · Unbatched reverse confirms transfer within the cohort** Verified 952 additional arrays, all no-edit archive comparisons and guards. Preliminary single-command reverse savings of 5.52%, 5.08%, 4.65%, 3.87%, all 68/68 paired directions. Duplicate shifts up to 1.86%.
+
+- **air · Residual study audited before the WinMac prototype** Verified the 12.88 billion ordered arithmetic inputs, both counterexamples, all four paired timing cohorts, unchanged native controls and 4,450 replay arrays.

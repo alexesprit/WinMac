@@ -6489,3 +6489,103 @@ Next — Audit timing assets, report the negative result and leave Gather key ti
 fc_time.py audit panel 87df 8a7b, fc_score.py audit, fc_balance.py audit panel 87df 8a7b. See SPECIALIZATION.md and air/raw/constant/metal4/timing-audit.log. No active experiments.
 
 Next — Check the rebased native FP16 PR and target unresolved observable values or contracts. Continue isolating all new artifacts and avoid expanding old outputs.
+
+### 2026-12-15 22:48:06 · msc · Residual FP16 trace pilot locates a raw path through sign extension
+Compare 2240-pr45-files.tsv to git rev-parse fae81fc:PATH. Reuse demand-match/target/release/examples/vote_emit with STUDY_DEMAND=1 STUDY_TRACE=1 STUDY_VOTES=2 RECORD_MODULES=... on f842. See msc/raw/residual/pilot.log and msc/artifacts/residual/sample.*.
+
+Next — Trace only remaining cases with exact returned-bitcode selection. Test whether arithmetic producers with canonicalized half inputs admit a stronger rule without losing NaN payloads on raw writes.
+
+### 2026-12-15 22:48:50 · msc · Trace census of all remaining FP16 repairs
+python3 msc/scripts/residual_trace.py run. Reuse private demand-match build, enable diagnostic keep traces, select only emitted modules by equality with returned DXIL. Save per-program module digests, source logs and msc/raw/residual/{rejections,pr45}.csv.
+
+Next — Use the full MatMul fadd of two half widenings as the first producer predicate. Test an actual MSC-library expression against a fresh integer oracle for every half pair. Preserve arbitrary f32 control failures.
+
+### 2026-12-15 22:50:53 · air · Producer isolation libraries built on the retained synthetic MSC ABI
+python3 air/scripts/residual_pair.py run build. Reuse the x4 round shader and bounded sweep host for add, subtract, multiply, negated sum and raw binary32. Separate repaired, bare and observed FP32 PSOs. air/raw/residual/{programs,host}.csv. Original BC exact, old listing omitted nocallback. Fixed Objective-C array types.
+
+Next — Pilot high half NaNs, arithmetic and arbitrary raw payload controls before a full pair sweep.
+
+### 2026-12-15 22:51:28 · air · Signed dependency separates arithmetic from two negative controls
+python3 air/scripts/residual_pair.py run 4. Repaired and raw half kernels plus observed FP32 in each command, 16,777,216 words per case. See air/raw/residual/summary-4-01234.csv and per-kernel frames, including first mismatches.
+
+Next — Check all 2^32 input pairs for each positive operation in bounded buffers. Then measure a controlled AIR edit on real raw-store sites before building any generic emitter candidate.
+
+### 2026-12-15 22:51:59 · air · Complete ordered half-add pair sweep passes on M5 Pro
+python3 air/scripts/residual_pair.py run 1024 add sub mul, first leg completed. See air/raw/residual/add-1024.csv, .json, .extract. The three PSOs run on the same inputs, streamed in 1,024 ranges of 4,194,304.
+
+Next — Finish other arithmetic and compare matching surviving add chains in two complete translated MatMul programs.
+
+### 2026-12-15 22:52:30 · air · All three producer sweeps complete with sign counterexamples retained
+python3 air/scripts/residual_pair.py run 1024 add sub mul. Reused input and guarded staging buffers across 3,072 chunks. See air/raw/residual/{full.log,summary-1024-012.csv} and each producer CSV.
+
+Next — Use existing guarded MatMul replay to evaluate selective AIR variants and identity reprints on complete programs. Preserve untouched reference images.
+
+### 2026-12-15 22:54:01 · air · Four real MatMul inputs each have sixteen matching producer chains
+python3 air/scripts/residual_matrix.py run build. See air/raw/residual/matrix/{chains,modules}.csv. Resolve signed test, payload, both widenings, plain add and same-source fptrunc. Keep original, reprinted and controlled alternatives on demand, source, direct graph and optimized AIR.
+
+Next — Run the existing PR 71 descendant guarded replay using fresh private copies and all 15 edge fixtures. Compare reference and round-trip native bodies before performance conclusions.
+
+### 2026-12-15 22:57:14 · air · Kept first replay path refusal
+air/scripts/residual_run.py run pilot exited 1 before dispatch. See air/raw/residual/matrix/pilot/layout-64-128-128/run.log. Switched to the original guarded.py temporary output convention and retained the failed attempt.
+
+Next — Try the smoke panel in private staging and copy the generated measurements into ignored raw storage.
+
+### 2026-12-15 22:57:31 · air · Whole matrix smoke and archive controls pass
+python3 air/scripts/residual_run.py run smoke. Reused guarded frame-replay on layout-64-128-128, edge-inf and edge-nan. See air/raw/residual/matrix/smoke/{words.csv,layout-64-128-128/native.csv}.
+
+Next — Check guards and stock equality over 15 adversarial inputs, then paired timing with reversed order.
+
+### 2026-12-15 22:57:58 · air · All 15 adversarial matrix fixtures pass
+python3 air/scripts/residual_run.py run edge. Generated arrays and timing logs in air/raw/residual/matrix/edge. Reused guarded_edge.make().
+
+Next — Measure six ordinary shapes with CPU expectations, then reverse library and case order.
+
+### 2026-12-15 22:58:30 · air · Forward run suggests a small effect on long matrices
+python3 air/scripts/residual_run.py run forward. See air/raw/residual/matrix/forward/effects.csv. Corrected the lower size bound from the directgraph row, 9,926 minus 8,728.
+
+Next — Reverse all 13 modes and six cases and score paired samples across orders.
+
+### 2026-12-15 22:58:49 · air · K32 shows the largest marginal improvement, both orders
+python3 air/scripts/residual_run.py run back then python3 air/scripts/residual_score.py run. See air/raw/residual/matrix/{back,comparisons.csv}.
+
+Next — Check actual observed dimensions, particularly K32 on the two smaller, distinct programs. Compare both original and no-edit. Run audits before changing direction.
+
+### 2026-12-15 22:59:48 · air · Producer match transfers across all three recorded layouts
+Checked shapes/h{0,1,2}-{tagged,srcsrv,ssaBR,viewthrp}.metallib via residual_matrix.rewriter. The optimized independent writer uses LLVM 14 and the MSC-style reassociated payload shape after cleanup. Apple verify rejects its missing module flags.
+
+Next — Reuse replay/scripts/shape_bench.py and shape_check.py against private copies. Preserve the 68-size table and CPU validation, compare two orders on disjoint bindings.
+
+### 2026-12-15 23:00:58 · air · Twelve matched libraries and no-edit controls prepared
+python3 air/scripts/residual_shapes.py run build. See air/raw/residual/shapes/{modules,chains}.csv. Audits through residual_score.py passed, see matrix-audit.log.
+
+Next — Check strict archive equivalence and adversarial outputs in the existing synthetic descriptor-heap runner.
+
+### 2026-12-15 23:01:18 · air · All twelve identity controls preserve native sections
+python3 air/scripts/residual_shapes.py run diag. See air/raw/residual/shapes/diag/{native.csv,checked.json}. Existing recorded-shape replay, three programs, 14 modes and one or three accumulations.
+
+Next — Test all 68 recorded dimensions in rotated blocks of 32 dispatches and both orders.
+
+### 2026-12-15 23:02:11 · air · Shape-weighted producer result on the original tagged compiler
+python3 air/scripts/residual_shapes.py run forward and python3 air/scripts/residual_weights.py run forward. 14 rotations of all 14 paths on 68 recorded dimensions. Logs in air/raw/residual/shapes/forward and forward-effects.csv.
+
+Next — Reverse the order and check the relative effect, then measure one dispatch per command.
+
+### 2026-12-15 23:03:00 · air · All four paths retain small benefits under reversed order
+python3 air/scripts/residual_shapes.py run back and python3 air/scripts/residual_weights.py run forward back. See air/raw/residual/shapes/forward-back-effects.csv.
+
+Next — Remove serial batching to test single-dispatch transfer. Inspect isolation before enabling an experimental private pre-DXIL rule.
+
+### 2026-12-15 23:03:55 · air · Single commands amplify both the change and noise
+python3 air/scripts/residual_shapes.py run one and python3 air/scripts/residual_weights.py run one. Same phases and data, one dispatch per command.
+
+Next — Reverse the order again. Compare within each cohort only and keep the small effect in context.
+
+### 2026-12-15 23:04:27 · air · Unbatched reverse confirms transfer within the cohort
+python3 air/scripts/residual_shapes.py run oneback and python3 air/scripts/residual_weights.py run one oneback. See air/raw/residual/shapes/one-oneback-effects.csv.
+
+Next — Audit raw data and commit this milestone. The measured standalone benefit warrants testing a narrow opt-in producer condition before DXIL.
+
+### 2026-12-15 23:05:32 · air · Residual study audited before the WinMac prototype
+bash air/scripts/residual_audit.sh with Apple LLVM 32023.922.4. See RESIDUAL.md and air/raw/residual/audit.log.
+
+Next — Switch to msc. Implement a narrow tagged pre-DXIL decision in a private compiler with rejected forms retained. Check emitted byte identity with the gate off and run returned-module tests.
