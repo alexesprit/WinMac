@@ -1117,3 +1117,37 @@
 - **rt · MSL store-only replay reproduces the expensive schedules** Verified all 28 physical images against the previous MSC outputs, identical archived MSL body f747a917351b. Preliminary ordinary 39/40 µs, strided permutation 1,045/1,181 and cooperative 1,688/2,103. Dense destination order 27/26 µs, excluding work to produce it. The expensive schedules occur without the translated arithmetic.
 
 - **rt · MSL inversion separates direction of stores from lane population** Verified every physical image against the stock reference for both axis orders. Preliminary MSL alone on mode 3, row 39→70 µs, cooperative 1,719→157, dense 24→997. Heavy full program ordinary writes had the opposite preference to isolated row. No universal advantage from a physical axis change. The fast dense XYZ case motivates testing a second pass.
+
+- **rt · Twelve two-pass producer variants assemble and keep the original slow path** Verified assembly for both routes and programs with all, even-X and first-X eligibility. A separate PSO consumes the list. The original entry resource layout still needs a host-provided temporary descriptor. This is a qualified fixture intervention.
+
+- **rt · Dense second pass wins the first complete synthetic test** Verified 50 surfaces and full records plus sentinel bytes. PSOs for stock and empty-clear match the original. Preliminary MSC mode 0 baseline 182.6 µs, empty second pass 173.5, 42 columns 218.4, alternating columns 365.6 and all 3,570 columns 67.9 µs. Evidence supports evaluating the complete split beyond this fixture.
+
+- **rt · Timing gain survives direct AIR, private volumes and a second complete shader** Verified 200 additional complete images and exact intermediates. Preliminary mode 3 row MSC 358→189 µs and direct 351→188. Private sibling 382→226 and 352→220. Mode 0 reversed 144→65. Morton and scattered order also improved with full deferral. Both inputs use 3,570 zero-start writes. No actual-frame claim.
+
+- **rt · All six synthetic modes improve with complete zero-start deferral** Verified 160 further surfaces and all intermediate lists. Preliminary MSC mode 1 207→138, mode 2 310→170, mode 4 304→142, mode 5 188→150 µs. The shared dependence on table 24 bytes 592/596 being zero is a major limitation. The existing fixture deliberately left them at zero.
+
+- **rt · Two short probes expose an earlier interval and nonzero starts** Verified 16 host fixtures, 32 groups each. All touch 5,780 voxels per output. Some now reach the earlier loop and begin the second at 15,16 or 17. The zero-start path would often fall back. This host-only screen uses one row of groups.
+
+- **rt · The first loop can issue almost all writes** Verified host screen. Full emits 5,855 of 5,916 writes in the earlier loop. High spans seven different starts, mix has only 391 earlier writes. No overlapping voxels in the small screen. A general late-only split needs a fallback when there is little tail work.
+
+- **rt · Thirteen full synthetic grids contain one to five runs per owner** Verified host counts for all 13 grids, no overlap or cross-lane alias, exactly 0 through 67 once in order per column. Earlier loop writes range from 0 to 207,624 per volume. The 33-group screen overestimated how much early work dominates on full. Repeat counts are fixture-specific.
+
+- **rt · Single-dispatch tail path is ready for variable starts** Verified four new producer assemblies and a compiled writer. The command driver now supports one complete shader invocation plus the optional clear and post-pass. The original 41 build runs, 410 images and 328 timing observations pass defer_suite.py audit.
+
+- **rt · Variable tails are correct in a single-command replay** Verified all 50 images, 194,917 deferred voxels, 47,843 earlier writes, zero deviations from CPU bounds or cutoff. Preliminary MSC 251 µs vs 194, direct-tail 211. Empty second pass 246. Prior zero-only version 200 defers just 39,168 voxels. This result requires a wider panel.
+
+- **rt · Tail-only cost depends on the interval distribution** Verified 480 additional images, records exactly match host expectations even with nonzero starts. Sibling host interval counts agree. Preliminary paired MSC tail deltas range from −27.7% to +5.6% with large clock variation on short commands. t-full only −2.8% with 35,136 of 242,760 writes moved, t-mid2 slower. Earlier ranges now merit a separate treatment.
+
+- **rt · Both volume loops can emit bounded lists in AIR** Verified eight new producer library assemblies and a Metal consumer. The checked bindings require one thread per writable column, valid XY, independent output volumes, no intervening reads and scratch at descriptor 319. On-device results pending.
+
+- **rt · All intervals and the one-slot fallback execute correctly** Verified 80 additional images. Six slots preserve all writes. With one, 3,570 records cover 100,530 layers, remaining layers and exact bitsets agree with the original. Preliminary high MSC 338→347 µs, paired median −3%, direct 357→325. One-slot GPU time varies by route. No general advantage demonstrated yet.
+
+- **rt · The initial range list loses its benefit when writes split repeatedly** Verified 280 more surfaces, no span mismatches. Preliminary six-slot MSC −24.9% on the single-range case, +45.6% on short and +17.9% on b4, slower for all the other multi-range cases too. Reject this implementation as a general optimization.
+
+- **rt · The second encoder is the main source of the multi-range regression** Verified all 150 images. A strict no-overlap check failed. Saved measurements show tiny timestamp overlaps, maximum 0.089 µs per invocation after warmup. Keep command duration as the performance metric and subtract the overlap when computing the union. Preliminary second-encoder medians 46 µs base, 311 short, 122 high, 143 full and 281 b4. Short producer took 198 vs stock 314, so optimize the consumer first.
+
+- **rt · Five alternatives compiled for identical producer records** Verified all five MSL libraries assembled and prior checks still pass. Each plan has its own native archive and dispatch height. No result inferred from compilation.
+
+- **rt · One thread per voxel recovers the writer cost without changing the producer** Verified 350 images and exact producer body and records. Preliminary short second pass 282→44 µs, b4 269→37, full 193→66. Paired total vs unmodified MSC −30%, −54%, −4%, −36%, −12% respectively. Four- and seventeen-layer variants often regress. The base run was unusually slow overall, so do not compare absolute times between panels.
+
+- **rt · All 32 variable-depth cases are recoverable** Verified 139 build runs and 1,390 image checks, 1,330 timed samples, 50 rows with per-encoder times. See rt/raw/depth/panel-scores.csv and panel-stages.csv. The earlier zero-start suite is separate.

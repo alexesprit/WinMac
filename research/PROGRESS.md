@@ -2794,3 +2794,88 @@ Next — Test the same native writer with physical X/Z changes. Distinguish dens
 Use the same MSL main with a uniform switch between XYZ and ZYX, modes 3 private and 0 shared in reverse order. python3 rt/scripts/store_bench.py audit layout layout-rev.
 
 Next — Try a guarded emission of records to a temporary buffer and a dense end pass. Include clearing, a dependency, both dispatches, archive capture and full 10-image comparison. Preserve original single-pass fallback.
+
+### 2026-12-15 09:25:12 · rt · Twelve two-pass producer variants assemble and keep the original slow path
+Replace the edge before the final 68-layer loop in private AIR, require bounded XY, zero start and nonnegative cutoff, store a 48-byte record through slot 319. python3 rt/scripts/defer_volume.py build and audit.
+
+Next — Bind eight distinct 178,176-byte arrays with guards. Time and verify complete outputs and intermediate records on all, partial and nearly rejected cases.
+
+### 2026-12-15 09:26:35 · rt · Dense second pass wins the first complete synthetic test
+Add eight guarded temporary arrays at heap record 319. Use one clear, first encoder, tracked dependency and MSL writes to unchanged 86×43×72 textures per measured command. python3 rt/scripts/defer_run.py run pilot 776d 0 0 row 8 msc msc-clear msc-first msc-half msc-emit
+
+Next — Try both compilers and programs on divergent modes, shuffled inputs and private storage. Compare performance only after exact validation.
+
+### 2026-12-15 09:27:02 · rt · Timing gain survives direct AIR, private volumes and a second complete shader
+Run and audit five panels via python3 rt/scripts/defer_run.py audit heavy sibling reverse dense stride. Time a zero fill and both compute encoders together. Compare final images and all eight producer lists with original outputs.
+
+Next — Evaluate the other validated modes. Find nonzero and sparse depth ranges by tracing the preceding store loop and controlling input tables. Establish how many graphs have this shape.
+
+### 2026-12-15 09:27:43 · rt · All six synthetic modes improve with complete zero-start deferral
+Complete the remaining four profiles with both routes, one row list, alternating build order and both volume storage modes. python3 rt/scripts/defer_run.py audit mode1 mode2 mode4 mode5.
+
+Next — Set nonzero depths through the original table. Record all real store intervals from the host interpreter before authorizing any modified synthetic dispatch.
+
+### 2026-12-15 09:28:55 · rt · Two short probes expose an earlier interval and nonzero starts
+Trace the pair of loops in the independent interpreter. Leave the shader unchanged. Vary distance, scale and slope at raw table 24 bytes 576,592,596. python3 rt/scripts/depth_profile.py build then run 776d 32.
+
+Next — Check 1,024 groups at additional small distances to push more work into the first loop. Preserve negative cases and constrain the new tests to checked ranges.
+
+### 2026-12-15 09:29:16 · rt · The first loop can issue almost all writes
+python3 rt/scripts/depth_profile.py run 776d 33 high high2 full mix mid2 units short2 tiny. Sweep distance below one within scale log bounds. Track start, end, cutoff, pixel owner and overlap separately.
+
+Next — Run the full grids and check interval counts and overlap. Test tail-only first, then an ordered multi-interval strategy if indicated.
+
+### 2026-12-15 09:29:43 · rt · Thirteen full synthetic grids contain one to five runs per owner
+python3 rt/scripts/depth_profile.py run 776d 1024 base short b1 b4 curve high high2 full mix mid2 units short2 tiny. Group the observed records by column and expand every half-open interval in issue order.
+
+Next — Check the modified original table on the device and measure split costs using single dispatches. Preserve ordered intervals with explicit fallback for overflow or invalid bounds.
+
+### 2026-12-15 09:31:09 · rt · Single-dispatch tail path is ready for variable starts
+Use depth_tail.py build. Check all observed intervals in order before dispatch. Reserve zero for an empty record and use start+1 for nonempty. Keep the previously tested original fallback for out-of-domain starts.
+
+Next — Cross-check stock vs split at nonzero starts and recover actual device intervals independently from recorded stores.
+
+### 2026-12-15 09:32:13 · rt · Variable tails are correct in a single-command replay
+python3 rt/scripts/depth_replay.py run head 776d short tail 0 row 1 12 msc msc-clear msc-emit msc-tail direct-tail. Use one group grid per pass. Compare all original surfaces and re-evaluate every emitted record against stock.
+
+Next — Check short and long tails and repeat a subset on the sibling program. Select next intervention using the end-to-end costs.
+
+### 2026-12-15 09:32:54 · rt · Tail-only cost depends on the interval distribution
+12 one-dispatch trials per build for t-base t-b1 t-b4 t-curve t-high t-high2 t-full t-mix t-mid2 t-units t-short2 t-tiny via depth_replay.py. Run depth_profile.py run 8bbc 1024 base short high full mix curve before sibling dispatch.
+
+Next — Test bounded interval lists for both loops using the same profiles. Isolate overflow cost. Verify a subset with eight-dispatch timing.
+
+### 2026-12-15 09:36:33 · rt · Both volume loops can emit bounded lists in AIR
+Compile spans.metal and use python3 rt/scripts/depth_spans.py build span6 span1. Add an ordered header per column and two uint4 records per range. If full or invalid, block further appends and preserve later in-place stores via a 68-bit write mask.
+
+Next — Evaluate a profile with 172,105 earlier writes. Validate emitted colors, ranges, masks, sentinels and complete images including an intentional one-slot overflow.
+
+### 2026-12-15 09:36:52 · rt · All intervals and the one-slot fallback execute correctly
+python3 rt/scripts/depth_replay.py audit coverage overflow. On the high profile verify all 13,128 records and 242,760 voxels or limit to one event per column. Include a stock-with-empty-list control.
+
+Next — Vary the interval pattern, separate producer and consumer timing, and replace per-range counter round trips with SSA state if the producer is expensive.
+
+### 2026-12-15 09:37:30 · rt · The initial range list loses its benefit when writes split repeatedly
+python3 rt/scripts/depth_replay.py audit span-base span-short span-full span-mix span-b4 span-mid2 span-tiny. Use matching independent sets, unmodified and two-pass MSC and direct libraries on seven fixtures.
+
+Next — Instrument the two compute encoders with timestamp counters and retain enclosing durations. Isolate producer state traffic and post-pass scheduling.
+
+### 2026-12-15 09:39:03 · rt · The second encoder is the main source of the multi-range regression
+Record counter pairs for both compute encoders with identical producer/post binaries. python3 rt/scripts/span_time.py build span6. Audit clock-base clock-short clock-high clock-full clock-b4 via depth_replay.py and span_time.py.
+
+Next — Test a layer-synchronous walk and parallel layer blocks against the same native producer and records. Keep an order-safe path for overlapping ranges.
+
+### 2026-12-15 09:40:31 · rt · Five alternatives compiled for identical producer records
+python3 rt/scripts/layer_build.py metal host. Keep the six-slot producer, vary the second grid between one voxel per thread, 4 or 17 depths, six simultaneous selection operands or an ordered cursor with reverse lookup on disorder.
+
+Next — Compare producer bytes, exact records and output bytes in a single ordered trial panel with command clocks and per-stage timestamps.
+
+### 2026-12-15 09:41:14 · rt · One thread per voxel recovers the writer cost without changing the producer
+Run the five layer-{short,b4,full,base,high} panels and audit via depth_replay.py and span_time.py. Match producer SHA and whole raw records across every consumer. Change only post pipeline and grid height.
+
+Next — Keep the voxel consumer fixed. Test device counter loads vs SSA indexing, scratch footprint and overflow. Require full active single-invocation controls before expanding to a generic rewrite.
+
+### 2026-12-15 09:41:56 · rt · All 32 variable-depth cases are recoverable
+Generate panel-scores.csv and panel-stages.csv with python3 rt/scripts/depth_suite.py index. Verify matching local libraries, inputs, previous GPU outputs, per-encoder counters, CPU intervals, first-order timing and record fingerprints.
+
+Next — Commit the bounded split and negative controls with reproduction commands. Then compare alternate producer strategies against the stable voxel consumer.

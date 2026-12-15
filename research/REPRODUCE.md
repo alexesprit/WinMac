@@ -1328,3 +1328,32 @@ python3 rt/scripts/store_bench.py audit pilot second layout layout-rev
 ```
 
 The run arguments are tag, whole-program input profile, private texture flag, physical depth, number of trials and ordered schedule list. See `rt/raw/store` for timings and writer ownership and `rt/artifacts/store` for inputs, AIR, PSOs and physical readbacks.
+
+## Two-pass Gather
+
+Requires the original complete Gather fixtures, volume-store and MSL experiments above. Run from the research directory with the same Metal toolchain PATH. The retained checks do no device work.
+
+```sh
+python3 rt/scripts/defer_volume.py audit
+python3 rt/scripts/defer_suite.py audit
+python3 rt/scripts/depth_tail.py audit
+python3 rt/scripts/depth_spans.py audit span1 span6
+python3 rt/scripts/depth_suite.py audit
+```
+
+For a fresh local run, build the isolated hosts in order and use unique run tags. The case drivers skip directories already containing saved results. If interrupted, read the last run log and preserve the incomplete directory before retrying.
+
+```sh
+python3 rt/scripts/defer_volume.py build
+python3 rt/scripts/defer_host.py
+python3 rt/scripts/defer_suite.py run
+python3 rt/scripts/depth_suite.py cpu
+python3 rt/scripts/depth_tail.py build
+python3 rt/scripts/depth_spans.py metal
+python3 rt/scripts/depth_spans.py build span6 span1
+python3 rt/scripts/span_time.py build span6
+python3 rt/scripts/layer_build.py metal host
+python3 rt/scripts/depth_suite.py run
+```
+
+[Initial cases](rt/scripts/defer_suite.py) and [depth cases](rt/scripts/depth_cases.txt) contain the exact argument lists. For one new depth panel pass a row with a fresh tag to `python3 rt/scripts/depth_replay.py run`, followed by `python3 rt/scripts/span_time.py run TAG` for a counter build. Each row identifies tag, program, depth profile, plan, private volume flag, order, independent grids per command, sample count and builds in rotation order. The plan suffix `t` adds timestamps and `layers` additionally selects alternative MSL writers. The data under `rt/{artifacts,raw}/defer` and `rt/{artifacts,raw}/depth` include headers and colors, native code for both stages, PSO hashes, clocks, layouts, final views, executable digests and invocation metadata.
