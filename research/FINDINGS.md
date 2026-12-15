@@ -1675,3 +1675,39 @@
 - **msc · Exact GPU words at 71 sibling sites** Verified all 320 comparisons, 10080 exact per-lane exit words at 26 sites plus 10400 seeded positions through all four variants. Including single-exit tests this covers 12000 events across 71 sites. Restricted to the observed diagnostic builds and these synthetic values.
 
 - **msc · Exit checks complete before returning to AGX** Verified 480 intact and 1200 diagnostic comparisons on the new fixtures. No mismatch on 12000 selected exit events. Duplicate groups require independent input equivalence. Real resource distributions and execution of unobserved arms remain open.
+
+- **agx · Narrow private-array calibration** Verified 116 device runs, 64 results and full guards each. All ushort read and write bodies change in one window per access. Preliminary bit positions are retained from uint plus one low bit. Byte accesses have three body sizes, including a unique index zero case.
+
+- **agx · Frozen narrow displacement predictions** Verified exact reconstruction for 56 ushort controls and both byte forms in 58 nonzero cases. Excluded two byte-zero cases with a different instruction sequence. Ushort uses k+2 at leading positions 24 for stores and 8 for reads, then previous uint fields. Byte form tests a separate base and k, with length change predicted at 256.
+
+- **agx · Every held-out array body matched the prediction** Verified complete predicted mains and CPU results in 104 ushort and 102 uchar shader builds. Byte displacement expands at 256. In a separate inspection the 320-value ushort scalar pressure test has 71 preliminary eight-byte reads and 30 long stores. Short stores and a missing final read still need investigation.
+
+- **agx · Isolated narrow field substitutions reach real execution** Verified 206/206 donor and host outputs with no changed guards. 196 test cases changed 64 words, ten changed 63. Narrow truncation allows coincident values. Preliminary scalar inspection suggests a compact store explains the 42 missing long-form hits in live-ushort-320.
+
+- **agx · Short and long calibration pairs all live slots** Verified ordered offsets and 160 slot pairs with no gaps or collisions. Candidate forms include 90 long writes, 70 short writes, 151 long reads and 9 short reads. Initial single-template search missed early short prefetches, several register variants and compact writes. Operand effects need a device test.
+
+- **agx · Half-slot paired substitution pilot completed** Verified each single exchange changes all 64 lane hashes to the host-predicted input permutation. Each two-sided exchange restores all 64 hashes. Every guard passes. Two compact and two long write contexts tested with long reads.
+
+- **agx · Recorded four misses from the first live transfer** Verified no hits on 14 zero-frame controls, complete coverage on 10 of 14 earlier ushort misses. Counts 255, 261, 268 and 317 each lack a single recognized long read. The missed bytes end in 06 ac 02 or 03 a5 02. Both agree with the known position field and possible low-bit permutation of two other fields.
+
+- **agx · Extended pressure series from 236 to 512 inputs** Verified all GPU outputs and guards, all frame predictions and stores. First scan misses only reads in 11/41 positives and has no excesses. For indices at least 256 the suffix gate accidentally tested address bit 49 as a register bit. Additional suffix examples follow the permutation suggested by the prior four failures.
+
+- **agx · Fixed 16-bit contexts for independent validation** Verified exact reads and writes at 4488 slots across training cases with 63 distinct stripped contexts. This includes all 14 earlier held pressure misses, now in the calibration set. The exact-context recognizer accepts no operand bits beyond the calibrated displacement.
+
+- **agx · High-half pressure contradicts the predicted representation** Verified all GPU outputs. Frozen 16-bit patterns and per-slot predictions match all 50 new low-half cases and 28 direct ushort loads. All 28 upper-half cases have unexpectedly large frames and fail the narrow-model prediction. The broad unguarded scan produces 4392 excess candidates on that set, the exact scan zero. At 248 upper-half values f14=512 bytes vs zero lower-half. Signature is consistent with full-width spills.
+
+- **agx · Compact reads supply the predicted live values** Verified 6/6 predictions. Each changed 64 words as expected. Covers indices through 126. The earlier location of the short read does not change the observed operand mapping.
+
+- **agx · Cross-width slot field sweep verified** Verified 24 paired triplets with all 64 lanes permuted as predicted for either side and restored on both. Changed 7 displacement bits across compact forms and 9 across long forms, 50 distinct contexts overall. Separate initial read of embedded AIR shows lshr at each upper-half load before the barrier, despite the larger private frame.
+
+- **agx · Different late representations for two proven 16-bit expressions** Verified the upper-half shift occurs before the barrier for every load in all 28 cases. All frames fit the uint rule and have paired candidate uint slots. All 50 low-half masks and 28 ushort zero extensions occur after the barrier. All these cases fit the ushort rule. Source range and early location do not identify native width.
+
+- **agx · Confirmed upper-half operand permutation at 248 and 320 values** Verified slots 19 and 61 at 248, slots 10 and 52 at 320. A single-side exchange changes all 64 high-half hashes and a paired exchange restores them. This supports uint-form traffic. Lower bits are not observable through this test.
+
+- **agx · Upper-half width evidence across all 28 live sets** Verified 84 strict GPU executions. Every program shows the same high-half observable permutation on both sides and cancellation across the pair. Every guard intact. The full-width representation of unobserved low bits is still unverified.
+
+- **agx · Reject single narrow hits on retained objects** Verified zero accepted slot pairs on 1905 distinct retained mains. 358 mains have single hits, including 16 zero-frame negatives. In the 262 original objects one w4 pattern occurs at related offsets in four zero-frame variants. No general narrow traffic claim. All 20 known positive controls paired. Scanner agrees with the direct test on all 186 pressure controls.
+
+- **agx · Audit of narrow execution and failure cases passed** Verified all hashes and outputs for 206 isolated array substitutions and 174 live permutations. The latter include 90 ushort and 84 upper-half tests. Aggregate audit reproduces the negative real-program transfer.
+
+- **agx · Checkpoint before testing equivalent upper-half expressions in AIR** Verified local triangular checks across source, AIR and native slot effects. Unfinished questions concern identical-input timing, safe transformations of resource loads, and the number of actual WinMac upper-half high-pressure cases.

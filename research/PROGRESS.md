@@ -4189,3 +4189,93 @@ Next — Recheck all files with prefix_exit_audit.sh and document isolation limi
 bash msc/scripts/prefix_exit_audit.sh checked prior host failures, device traces, archives and all reference files. See EXIT-VALUES.md and msc/raw/coeff/transfer/exit-audit.log.
 
 Next — Return to AGX. The uint recognizer in PRESSURE.md missed all 14 ushort pressure controls. Determine whether packed live values leave identifiable private traffic before choosing any practical narrowing experiment.
+
+### 2026-12-15 14:53:21 · agx · Narrow private-array calibration
+python3 agx/scripts/subword.py run half byte. Reused private.access and the strict extraction host with 1024 elements. agx/raw/meta/subword/{probes.log,half.csv,byte.csv} and per-key artifacts under agx/{raw,artifacts}/meta.
+
+Next — Inspect byte index boundaries, freeze address predictions before fresh controls, substitute only isolated compiler-emitted windows. Compare automatic spills separately.
+
+### 2026-12-15 14:53:59 · agx · Frozen narrow displacement predictions
+python3 agx/scripts/subword_fields.py freeze. agx/raw/meta/subword/forecast.csv includes 206 future complete-body hashes with boundaries 254–259, before compilation.
+
+Next — Compare every held body, require matching metadata for donor replacements and test the address field on each live value.
+
+### 2026-12-15 14:54:41 · agx · Every held-out array body matched the prediction
+python3 agx/scripts/subword.py run held then python3 agx/scripts/subword_fields.py audit. agx/raw/meta/subword/held.log and held.csv.
+
+Next — Verify address effects with isolated donor changes. Check short encodings on separate automatic spills.
+
+### 2026-12-15 14:55:36 · agx · Isolated narrow field substitutions reach real execution
+python3 agx/scripts/subword_swap.py run. Changed exactly one four- or eight-byte donor window, requiring equal prefix, metadata and no relocations. Original function in fresh strict runner. agx/raw/meta/subword/swaps.csv.
+
+Next — Decode the short form independently and try paired read/write permutations in the automatic spill family.
+
+### 2026-12-15 14:57:31 · agx · Short and long calibration pairs all live slots
+python3 agx/scripts/subword_live.py run. Align spill reads with each of the repeated hash multiplies in 7 pressure controls. agx/raw/meta/subword/live-train.csv.
+
+Next — Swap only equal-context windows between distinct initialized slots and compare CPU permutations and cancellation.
+
+### 2026-12-15 14:58:11 · agx · Half-slot paired substitution pilot completed
+python3 agx/scripts/subword_pairs.py run pilot at 320 inputs. Exchange equal-context write or read fields, then both, in four pairs of initialized slots. agx/raw/meta/subword/pilot-pairs.csv.
+
+Next — Validate against fourteen prior misses and new pressure levels. Find compiler-emitted compact read contexts for a separate execution test.
+
+### 2026-12-15 14:59:01 · agx · Recorded four misses from the first live transfer
+python3 agx/scripts/subword_check.py run prior. agx/raw/meta/subword/first-prior.csv. Inspect the unpaired slots against the local hash recurrence.
+
+Next — Predict read suffix from b5 low bits. Test fresh sizes covering the 128-slot threshold and qualify exact context swaps.
+
+### 2026-12-15 14:59:21 · agx · Extended pressure series from 236 to 512 inputs
+python3 agx/scripts/subword_check.py run fresh. agx/raw/meta/subword/{fresh.csv,first-fresh.csv,fresh.log}. First model fixed before the 45 new compiles.
+
+Next — Clear all slot bits before testing the suffix. Record a second independent validation batch, then isolate short read effects.
+
+### 2026-12-15 14:59:58 · agx · Fixed 16-bit contexts for independent validation
+python3 agx/scripts/subword_template.py run. Clear address positions first. Bit 49 carries slot bit 8. The neighboring suffix follows a three-bit permutation. agx/raw/meta/subword/{contexts.csv,second-prior.csv,second-fresh.csv}.
+
+Next — Try held lengths and a second width source. Validate the compact read with donor lookup across different pressure levels.
+
+### 2026-12-15 15:01:32 · agx · High-half pressure contradicts the predicted representation
+python3 agx/scripts/subword_hold.py freeze then run low high short. 106 new inputs with full host and guard checks. agx/raw/meta/subword/{predictions.csv,hold.log,exact-*.csv,broad-*.csv}.
+
+Next — Complete the compact donor replay. Test the uint detector on every upper-half shader and inspect embedded AIR for deferred shifts before designing a matched timed control.
+
+### 2026-12-15 15:01:54 · agx · Compact reads supply the predicted live values
+python3 agx/scripts/subword_cross.py run pilot. agx/raw/meta/subword/cross-pilot.csv. Exchange six pairs of initialized slots between a 4-byte early load and an 8-byte late one. Retain all other bytes by requiring the desired field in the same compiler-emitted context of another control.
+
+Next — Extend address-bit coverage and inspect the large high-half counterexample.
+
+### 2026-12-15 15:03:02 · agx · Cross-width slot field sweep verified
+python3 agx/scripts/subword_span.py plan then run, agx/raw/meta/subword/{coverage.csv,span.log,cross-extended.csv}. Greedy selection from existing donor encodings, covering different read and write contexts.
+
+Next — Extend the AIR and width attribution to all independent controls. Scan retained objects using the exact patterns and check negative controls before any transfer claim.
+
+### 2026-12-15 15:03:55 · agx · Different late representations for two proven 16-bit expressions
+python3 agx/scripts/subword_ir.py run with Apple PATH. Verify every volatile load address, mask, shift, barrier and reverse chain in 106 exact archived IR slices. agx/raw/meta/subword/holding.csv.
+
+Next — Test upper-half operand mapping on the device, audit exact-context matches in the retained programs, and time equivalent lowerings.
+
+### 2026-12-15 15:04:28 · agx · Confirmed upper-half operand permutation at 248 and 320 values
+python3 agx/scripts/subword_upper.py run pilot. Require two known uint contexts with unique paired addresses and untouched metadata. agx/raw/meta/subword/upper-pilot.csv.
+
+Next — Run the other 26 cases and screen retained main bodies for the distinct narrow pattern set.
+
+### 2026-12-15 15:04:58 · agx · Upper-half width evidence across all 28 live sets
+python3 agx/scripts/subword_upper.py run rest. agx/raw/meta/subword/upper-rest.csv and upper-pilot.csv. The two logs cover each size exactly once.
+
+Next — Run the exact-context test on the earlier synthetic controls and originals. Measure whether these shifts actually occur in the retained AIR.
+
+### 2026-12-15 15:05:48 · agx · Reject single narrow hits on retained objects
+python3 agx/scripts/subword_scan.py run check controls originals retained. agx/raw/meta/subword/transfer-*.csv and transfer.log. Scanned 1735 controls, 262 original objects and frozen set of 4703 objects.
+
+Next — Audit and document the narrow fields and transfer failure. Check real IR use of upper-half operations and matched controls on M5 before considering any generalization.
+
+### 2026-12-15 15:06:50 · agx · Audit of narrow execution and failure cases passed
+bash agx/scripts/subword_audit.sh with Apple Metal tools on PATH. agx/raw/meta/subword/audit.log, SUBWORD.md.
+
+Next — Preserve the milestone. Move to matched AIR and execution tests for the upper-half width effect, then quantify actual WinMac applicability.
+
+### 2026-12-15 15:07:31 · agx · Checkpoint before testing equivalent upper-half expressions in AIR
+The native milestone is in SUBWORD.md with bash agx/scripts/subword_audit.sh. All previous known cases pass the new audits. The isolated narrow detector has no validated real shader matches.
+
+Next — Use air/scripts and the ordered pressure timer in a private harness. Start with archiving 320-value AIR variants. Treat all immutable and volatile reads separately.

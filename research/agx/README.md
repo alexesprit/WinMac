@@ -85,3 +85,7 @@
 [Unary field study](../UNARY.md) extends the signed-operand probe to 186 controls, 168 synthetic donor-checked substitutions and six more PSOs, followed by compile-only AIR attribution in both full RT shader families.
 
 [Signed operand tests](../MODIFIERS.md) extend this to 372 strict substitutions, including independent sign and magnitude masks. The separate static selector evaluation documents shared and replicated native sites.
+
+## Narrow forms
+
+[Private byte and ushort fields](../SUBWORD.md) covers exact predictions, execution-tested short and long forms, a width counterexample and the negative search for matched narrow slots in retained shaders.

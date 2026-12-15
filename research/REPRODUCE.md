@@ -1799,3 +1799,9 @@ bash "$j/prefix_exit_audit.sh"
 ```
 
 The generated compilers live under `msc/artifacts/coeff/transfer`. Keep `msc/raw/coeff/transfer` with them. Per-program files record the exact arguments, slot tables, resources and library hashes. A new workload needs its own validated store and proof that group replication preserves the event history.
+
+## Narrow private storage
+
+[Results](SUBWORD.md) · [Audit](agx/raw/meta/subword/audit.log). Start after [private storage](#private-storage-and-load-order). Run `bash agx/scripts/subword_audit.sh` from `research/` with Apple Metal tools on PATH for local verification. Point the same script at `run` as its single argument for a fresh series on the original compiler and hardware. The script lists every command in dependency order. It intentionally protects earlier forecast files from replacement. Use a separate copy for new forecasts. It reuses the existing host for all 64-lane checks. The calibration and reserved indices are in [subword.py](agx/scripts/subword.py), reserved lengths and source variants in [subword_hold.py](agx/scripts/subword_hold.py).
+
+Per-kernel `.metal`, `.bin`, `.archive`, `.obj` and AIR are in `agx/artifacts/meta/`. The corresponding `.log`, `.out` and manifests are in `agx/raw/meta/`. Forecasts, donor positions, failures, summary tables and logs are in `agx/raw/meta/subword/`. Only controlled synthetic shader bodies receive substitutions. Scans of the retained set read existing local data.
