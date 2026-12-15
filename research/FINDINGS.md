@@ -1487,3 +1487,45 @@
 - **air · Held-out record types, data and count distributions** Verified 7,864,320 matched words with active profiles and no observed GPU difference. Preliminary over 180 active direction, mask and order pairs, 168 reductions. Uneven median −16.6% union and −24.8% lane. Fixed count five regresses up to 3.70% and 2.23% even with favorable medians. No in-game distribution assumed.
 
 - **air · Reproduced selector study and checkpoint for source coverage** Verified audits. Within-order inactive case 4 is within 1% but absolute GPU time differs by about 4× between orders. Timing conclusions use paired trials. SSA pressure measurement counts names and cannot by itself localize register costs.
+
+- **rt · The intact replay can expose coefficient-selection errors** Verified. Zero earlier walks reached any selector. 166 reached the gate to b1131. The flag enables b1131. Count 3 or 4 with a zero fourth coefficient produces 64 or 96 visits to b1134 and different final typed colors in slot 292. One, zero and flag-off controls skip the inner loop, count nine takes the default row. No game resources needed.
+
+- **rt · Selector chains precede both GPU backends** Verified 187 signatures in 58 Resolve programs, 6.767 ms of rounded historical program times. Matching case signatures in order at each stage, zero Gather hits. 34 sites retain one in-loop raw load through MSC, zero direct. Eleven MSC peak-name blocks match these signatures. This is neither an eligibility proof nor a runtime frequency estimate.
+
+- **rt · Complete typed host pilots** Verified 13 profiles, 26 one-group walks. The repeat case makes the ninth count reuse row zero and its color differs from count eight. Reducing step-three coefficient also changes output. An initial assertion rejected normal partially active blocks in divergent tests. It now checks nonuniform operations separately and retains the zero-partial check for coherent inputs.
+
+- **rt · All group-level reference checks pass at 8,192 lanes** Verified 26 walks. The uneven profile reaches 548,864 inner steps with 221,184 fallbacks. The uniform long profile reaches 1,769,472 steps and 1,310,720 fallbacks. No other matching block executes on these layouts. Three smaller counts share visible outputs by design and are covered by visit proofs.
+
+- **rt · Conditional full-program AIR variants assembled on both frontends** Verified two repacks reproduce the prior controls bit for bit. The MSC count-only form, three schedules per frontend and two deliberately incorrect libraries assembled. Compilation does not show runtime equivalence.
+
+- **rt · Full 9a6e probe and count-hoisting null result** Verified 22 accepted pipeline and case combinations match both typed buffers and the unused texture. Both intentional wrong-row controls alter all 32 active color words. MSC count-only and both repacks reproduce the corresponding baseline archived main exactly. All six schedules change native output.
+
+- **rt · First whole-program selector timings show substantial dilution** Verified all active GPU words and native hashes. Preliminary MSC middle 115.50 to 115.23 µs at count 8, 116.70 to 115.17 µs uneven, 132.42 to 118.00 µs long. Full predication 117.10 µs long but 109.06 versus 107.78 µs on the bypass. Similar long result direct. Single-site gain is small without many fallback visits.
+
+- **rt · Full selector panel and mask interaction candidate** Verified all 260 timed program/layout/order combinations match CPU and guard outputs, no reported timing overlap. Preliminary count-eight spread across 24 records improves about 4.05% MSC and 4.7% direct with predication. Explicit peeling costs about 5.06% and 4.58%. Count five middle split regresses about 1% on MSC. Repacked control shifts can approach 1.5%.
+
+- **rt · Independent traversal and coefficient schedules combine correctly** Verified 12 strict pipelines match both CPU traversals at all outputs, and the six shared controls have the same native bodies as the prior pilot.
+
+- **rt · Conditional structural screen and applicability** Verified structurally 123 of 187 loops in 48 programs pass on each frontend. Six coincide with an MSC peak-name block. The 64 with cases 2–7 remain ineligible including five MSC peaks. Only 9a6e has been executed with these changes. Immutable resources are a caller precondition.
+
+- **rt · Non-additive whole-shader gains with local ownership** Verified 312 more CPU-matched pipeline and order combinations. Preliminary spread MSC times 142.56 baseline, 136.98 predication alone, 109.00 local only, 109.42 both. Long stress 132.98 local to 117.43 combined. The practical spread gain is overwhelmingly attributable to ownership, so skip blanket specialization.
+
+- **rt · Selector timing and native audit** Verified 572 timed combinations across 13 profiles, 19 distinct library labels including controls. All variants keep f0 at 126. f14 changes 1616 to 1600 bytes for MSC middle, unchanged for MSC pred and direct. Preliminary excluding long, median additional gain of predication over local ownership is 0.41% MSC and 1.20% direct. No reliable spill causation.
+
+- **rt · Equality site uses a different fallback and can run with the later site** Verified on CPU. Count eight and nine at half row-one weight change the final color. The early profile also reaches b1134 on half the visits. Constant 28 exceeded the prior per-block CPU cap at 257 and is rejected without GPU work. The earlier equality exit cannot reuse the monotone predicate as written.
+
+- **rt · Shared flag activates two distinct selector exits** Verified 26 one-group reference walks across 13 admitted labels. Early and late visit totals for count eight are 672 and 336. For uneven they are 804 and 488. Full stock and paired-ownership outputs match. Count 28 stays outside this fixture.
+
+- **rt · Equality guard counterexamples and full-reference coverage** Verified. Applying the range-loop schedule to equality without retaining the exit loses counts 2,3,5,6,7 in the middle schedule and 2 through 7 in full predication. Retained-exit model agrees for all 2,048 traces. All mutations refused. No intentionally unbounded library was dispatched.
+
+- **rt · Full nested reference panel** Verified all 26 walks at 8,192 lanes, including the two different fallback choices, with exact ownership and output checks. Uneven reaches 205,824 early and 124,928 late steps. These layouts also execute the prior nested selection and divergent dimension tests.
+
+- **rt · Equality-safe dual-loop pilot** Verified all 16 strict pipeline variants match the divergent fixture on both typed outputs and texture. Rebuilt late-only libraries are byte-identical to their previous controls. Raw results under rt/raw/coeff/early.
+
+- **rt · Small full-program boundary suite completed** Verified all 208 one-group pipeline cases, including count 2 and 3 where non-monotonic exits matter. No typed or guard discrepancies. The long case remains excluded.
+
+- **rt · Joint two-site effect survives the faster ownership path** Verified 416 additional 8,192-lane comparisons including strict archive hits, output guards and texture. Preliminary uneven MSC 221.51 → 202.99 µs for schedules, 179.02 → 171.58 on faster ownership, −4.27% incremental. Direct 211.93 → 198.72, 174.02 → 167.21, −3.81%. At eight, −2.09% and −2.50% incremental. At two, close to neutral. No real count distribution or frame-time claim.
+
+- **rt · Extended selector screen** Verified both frontends can produce conditional edits in memory for all 187 sites each. This does not establish legality on arbitrary buffers, real reachability, pipeline creation or performance beyond the measured programs.
+
+- **rt · Checkpoint before independent WinMac SSA specialization** Verified full reanalysis passes for both input families, including structural guard refusal, sticky exits, CPU and GPU outputs and counter checks. Conditional candidate counts are independent of real activation. No production change advised.

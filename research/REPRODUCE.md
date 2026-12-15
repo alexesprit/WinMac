@@ -1678,3 +1678,35 @@ bash air/scripts/rows_audit.sh
 ```
 
 The raw subdirectories have input tables, masks, CPU and GPU outputs, per-trial times, hashes and archive objects. Files ending in `-counts.csv` include the bypassed zero-count decisions. Earlier `-hist.csv` files count at the second branch and can be ignored. The probe includes intentionally wrong libraries. Keep every generated input, library and native artifact local.
+
+## Intact coefficient loops
+
+[Results](COEFFICIENTS.md) · [Audit](rt/scripts/coeff_audit.sh). Reuse the 131-program corpus, [typed Resolve setup](#typed-resolve-and-heterogeneous-masks), [nested selection study](#nested-first-lane-reads) and Apple PATH above. Audit the retained state with `bash rt/scripts/coeff_audit.sh`. The old checkers refresh derived CSV files. CPU executables are pinned by digest. No game access or GPU needed for the audit.
+
+In a fresh copy with empty `rt/{artifacts,raw}/coeff` directories, after the earlier studies, use these commands. The CPU runs with alternate ownership are part of device admission. For the one-group equality experiment the negative `long` host case is logged and deliberately omitted downstream.
+
+```bash
+s=rt/scripts
+python3 "$s/coeff_scan.py" run
+python3 "$s/coeff_screen.py" run
+python3 "$s/coeff_screen.py" run eq
+python3 "$s/coeff_tests.py" run
+python3 "$s/coeff_cases.py" run
+for n in 1 256; do python3 "$s/coeff_fixture.py" run "$n"; done
+python3 "$s/coeff_compile.py" run
+python3 "$s/coeff_device.py" gpu eight mixed
+python3 "$s/coeff_time.py" build
+python3 "$s/coeff_time.py" gpu
+python3 "$s/coeff_join.py" build run
+python3 "$s/coeff_join.py" check gpu
+python3 "$s/coeff_join.py" gpu
+python3 "$s/coeff_results.py" run
+python3 "$s/coeff_early.py" run 1
+for n in 1 256; do python3 "$s/coeff_both.py" run "$n"; done
+python3 "$s/coeff_two_sites.py" build run
+for n in 1 256; do python3 "$s/coeff_two_sites.py" gpu "$n"; done
+python3 "$s/coeff_rollup.py" run
+bash "$s/coeff_audit.sh"
+```
+
+The archive-reload checks require the pilots first. For additional experiments use fresh labels. `paired.csv` is ordered by measurement group and direction. `vs_parent` for a local schedule is its marginal percentage against local ownership alone. For the simultaneous study `early/combined.csv` has a `vs_owner` column with the corresponding comparison. All original snapshots, manifests, raw ticks and hashes remain in the run directories.

@@ -3719,3 +3719,108 @@ Next — Audit the complete slice results and document the limited inference. Be
 bash air/scripts/rows_audit.sh with Apple PATH. Rechecked all alternate libraries, extracted native hashes, outputs and CPU counters. MSC memory audit and both pilot and all liveness audits passed. See SELECTORS.md, REPRODUCE.md and air/raw/rows/audit.log.
 
 Next — Switch to source and intact-program analysis. Map all occurrences of this selector in MSC and direct outputs. Establish which are CPU-reachable with the current full Resolve fixtures before changing any full program.
+
+### 2026-12-15 13:25:52 · rt · The intact replay can expose coefficient-selection errors
+python3 rt/scripts/coeff_cases.py run. Join 182 retained typed CPU walks against the five direct AIR selector blocks, then feed the existing complete interpreter slot 73 word 6 bit 24 and word 15 high byte per 512-byte synthetic record. rt/raw/coeff/{previous.csv,probe-*}.
+
+Next — Establish all-site counts and exact provenance. Add an isolated guarded transform for the selected loop and cross-check CPU owners and GPU references before timing.
+
+### 2026-12-15 13:27:47 · rt · Selector chains precede both GPU backends
+python3 rt/scripts/coeff_scan.py run. Check four complete chains with synchronized cases 1–7 or 2–7 in a self-loop with an induction phi, at WinMac SSA, DXIL, MSC AIR and direct AIR. rt/raw/coeff/sites.csv.
+
+Next — Build guarded AIR forms on the full typed-output site only. Require an affine unit index, monotone exit, fixed safety bound, no effectful operations, single local state result and independent count. Compare size, pressure, CPU correctness and stage time.
+
+### 2026-12-15 13:29:23 · rt · Complete typed host pilots
+python3 rt/scripts/coeff_fixture.py run 1. Reuse the two prior host walks, check 131 handles, exact per-lane ownership masks, visit counts, unmodified texture, independent address set and both typed outputs. rt/raw/coeff/host-*-1-*.
+
+Next — Prepare 256 groups for timing while building the guarded loop pass. No dispatch until the per-profile CPU proofs pass.
+
+### 2026-12-15 13:29:58 · rt · All group-level reference checks pass at 8,192 lanes
+python3 rt/scripts/coeff_fixture.py run 256. Two complete WinMac SSA walks per input, known typed-store addresses and hit counts with unchanged texture and ownership model. rt/raw/coeff/host-*-256-*.
+
+Next — Check a single-site specialization versus count hoisting, repack controls and original MSC/direct libraries. Run a one-group device comparison before timings.
+
+### 2026-12-15 13:31:33 · rt · Conditional full-program AIR variants assembled on both frontends
+python3 rt/scripts/coeff_compile.py run with Apple PATH. coeff_pass.py checks induction, cap, monotone exit, single result, pure calls and invariant count address. Limit the experiment to the CPU-hit site and immutable bindings. rt/artifacts/coeff.
+
+Next — Compare all thirteen original and variant pipelines against CPU on the sensitive one-group case with strict archive hits. Test a mixed ownership layout before scaling.
+
+### 2026-12-15 13:32:38 · rt · Full 9a6e probe and count-hoisting null result
+python3 rt/scripts/coeff_device.py gpu eight mixed. Reuse typed_device.run7 on 32 lanes with strict archive hits and the established binding model. rt/raw/coeff/pilot-{eight,mixed}.
+
+Next — Reuse the existing strict archive reload helper and stage-counter timer on larger cases, two orders per frontend with hashes and per-trial timing. Check code size and metadata for pressure changes.
+
+### 2026-12-15 13:33:23 · rt · First whole-program selector timings show substantial dilution
+python3 rt/scripts/coeff_time.py build then python3 rt/scripts/coeff_time.py gpu eight uneven long off. Reuse typed timer and sibling_reload.inc to hit saved strict libraries. Eight 8-dispatch samples plus warm-up per order. rt/raw/coeff/time-*.
+
+Next — Finish the other nine layouts. Separate legal count range evidence from synthetic stress, and quantify baseline order noise and static metadata differences.
+
+### 2026-12-15 13:34:03 · rt · Full selector panel and mask interaction candidate
+python3 rt/scripts/coeff_time.py gpu short single five mixed spread sparse repeat fallback positive. Stored stage counter trials for 13 total layouts, both frontends and both program orders. Compare active work by host visit count.
+
+Next — Check interactions with the earlier correct ownership transform. Test the same schedules against already optimized traversals and distinguish setup changes from the marginal value of this pass.
+
+### 2026-12-15 13:34:57 · rt · Independent traversal and coefficient schedules combine correctly
+python3 rt/scripts/coeff_join.py build run and python3 rt/scripts/coeff_join.py check gpu. Reuse the exact lane and direct own AIR controls in a factorial comparison. Validate first in a one-group 24-record spread. rt/raw/coeff/pilot-join.
+
+Next — Run the same 13 workloads in both orders, pair against local ownership as well as the original traversal and preserve per-order stage deltas.
+
+### 2026-12-15 13:35:48 · rt · Conditional structural screen and applicability
+python3 rt/scripts/coeff_screen.py run. Apply the full monotone-exit guard and produce a candidate in memory on both AIR paths. Check the measured peak overlap by stage. rt/raw/coeff/eligible.csv.
+
+Next — Inspect the rejected equality exit and compare its source bounds with the monotone form. Check earlier path coverage before attempting another transformation.
+
+### 2026-12-15 13:35:48 · rt · Non-additive whole-shader gains with local ownership
+python3 rt/scripts/coeff_join.py gpu. Full two-by-three matrix for each frontend and all profiles, reversed order, seven non-warmup samples of eight dispatches each. rt/raw/coeff/joint-*.
+
+Next — Record pairwise statistics including within-order effects and archive metadata. Inspect the separate earlier selector for evidence on realistic count bounds.
+
+### 2026-12-15 13:36:43 · rt · Selector timing and native audit
+python3 rt/scripts/coeff_results.py run then audit. Pair per trial and order against each actual parent, join CPU visit counts, duplicate controls, GPU output hashes, private-frame metadata and candidate counts. See rt/raw/coeff/{paired,summary,metadata,host}.csv.
+
+Next — Add refusal and semantic equivalence tests. Inspect the equality-terminated earlier site under a different CPU profile. Keep the 64 rejected sites separate.
+
+### 2026-12-15 13:37:59 · rt · Equality site uses a different fallback and can run with the later site
+python3 rt/scripts/coeff_early.py run 1. Keep lit-shift metadata, use bit 24 with high selector bits 3, vary count and row intensity. See rt/raw/coeff/early. Earlier b498 chooses row one by default and only tests rows 2 through 7.
+
+Next — Check the two simultaneous loops against independent analytical counts and the original nested-control assertions. Derive sticky done-state logic and reject changing equality into a range test without proof.
+
+### 2026-12-15 13:38:36 · rt · Shared flag activates two distinct selector exits
+python3 rt/scripts/coeff_both.py run 1. Validate 154 descriptors and the prior nested mask visits, selection partitions, mip accesses, sentinels and output bytes. Check step predictions from 24 records at the earlier loop and the later count sum over the last twelve.
+
+Next — Validate full group size and implement equality-safe specialization. Compare early only, late only, both, and the existing nested ownership variant. Keep the original cap.
+
+### 2026-12-15 13:39:31 · rt · Equality guard counterexamples and full-reference coverage
+python3 rt/scripts/coeff_tests.py run. Compare 2,048 control sequences including all count bytes, four schedules and both exit predicates. Mutate 34 structural inputs. See rt/raw/coeff/{exits,refused}.csv. Reuse the retained exit bit until the next actual branch on equality loops.
+
+Next — Compile early-only and combined forms, verify the retained-exit boundary cases, and benchmark with the previous traversal optimization.
+
+### 2026-12-15 13:39:43 · rt · Full nested reference panel
+python3 rt/scripts/coeff_both.py run 256. Keep the earlier visitation cap. Reference files at rt/raw/coeff/early/*-256-{stock,both}.
+
+Next — Use the existing water device and warm-panel6 strict counter harness with matching eight-library panels. Keep the synthetic record selector and resource layout unchanged.
+
+### 2026-12-15 13:41:48 · rt · Equality-safe dual-loop pilot
+python3 rt/scripts/coeff_two_sites.py build run then python3 rt/scripts/coeff_two_sites.py gpu 1 uneven. Original and nested local-owner, early-only, late-only and both schedules per backend. Use the retained full-program 154-handle device.
+
+Next — Reload the exact archives on the remaining accepted boundary cases at one group. Time full-size accepted cases with both orders after passing.
+
+### 2026-12-15 13:42:20 · rt · Small full-program boundary suite completed
+python3 rt/scripts/coeff_two_sites.py gpu 1. Strict archive reload per program with old nested replay functions and manifest checks. rt/raw/coeff/early/summary-*-1.csv.
+
+Next — Collect pending 256-group stage counters and inspect bypass cases, interaction and aggregate checks.
+
+### 2026-12-15 13:42:56 · rt · Joint two-site effect survives the faster ownership path
+python3 rt/scripts/coeff_two_sites.py gpu 256 and python3 rt/scripts/coeff_rollup.py run. See rt/raw/coeff/early/{combined,visits,native}.csv with every counter and host reference beside the summaries. 13 inputs times 16 pipelines times two orders.
+
+Next — Check extended guard coverage and guard mutations. This evidence justifies an isolated earlier compiler implementation, initially on the two exercised sites with both serializers.
+
+### 2026-12-15 13:43:28 · rt · Extended selector screen
+python3 rt/scripts/coeff_screen.py run eq. Require equality rather than a range test on first-case-two forms, a loop-independent upper byte and sticky completion across predicated steps. Use the same graph and caller controls. rt/raw/coeff/eligible-eq.csv.
+
+Next — Audit the accumulated probes, schedules and first-byte-preserving repack controls before switching to WinMac implementation.
+
+### 2026-12-15 13:44:28 · rt · Checkpoint before independent WinMac SSA specialization
+bash rt/scripts/coeff_audit.sh. See COEFFICIENTS.md, rt/raw/coeff/audit.log and REPRODUCE.md. All controls and transformed outputs retained locally.
+
+Next — Switch to WinMac and MSC. Build a disposable copy based on the existing private compiler with live symbolic export. Implement a reversible graph transform for the proven loops. Preserve source order, phis and byte controls. Compare dual-frontend PSOs against AIR edits on the same inputs.
