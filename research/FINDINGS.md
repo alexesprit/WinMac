@@ -2095,3 +2095,15 @@
 - **air · Width checks localized by paired edits instead of whole-file scanning** Verified 10 isolated pairs and 190 matched spans. All 1,580 candidate windows agree with expected widths, including one to eight repeated 4+1 sequences. This is local evidence only. The simple direct-input stride rule does not transfer to these indirect loop inputs.
 
 - **air · Localized row-read study audited end to end** Verified byte-for-byte output and archive audit. This result explains the earlier vectorization null result on the active loop.
+
+- **air · Equivalent metadata edits cover 198 backedges** Verified 80 AIR round trips with only hint metadata changed, including two retained 8c99 controls. Preliminary native scan finds exactly five spans with widths (4,1) repeated four times in 38 mains and four in the two 0d0e builds. Byte 1 takes four distinct base values across the family.
+
+- **air · All 198 backedge signatures respond to the same hint** Verified 40/40 explicit factor-four controls match original main, metadata, prefix and relocations. Disabling changes widths to one pair across all 198 previously selected spans with the same candidate bases. Median main change −2354 bytes. Localized spans alone shrink 3483 bytes while the remainder grows 1010 bytes in median. Base field varies even for the same resource name across shaders.
+
+- **air · Equivalent expansion control in both orders** Verified 240 output checks. Median timing contrast −0.066% stock and −0.049% prefix. Median absolute within-code differences 0.178% and 0.210%. The same programs still show a 5.6–6.7% prefix signal versus stock.
+
+- **air · Active row transfer with disabled expansion** Verified 240 output checks. Preliminary changes −1.095% stock, winning 33/40, and −0.349% prefix, winning 26/40. Program 503c improves by 2.3% before the prefix but regresses 1.93% after it, with field 14 down 32 on both. No field-only rule.
+
+- **air · No blanket loop hint after the two zero-visit controls** Verified all 960 outputs across four panels. On inactive inputs stock changes are −0.71 and +0.28%, prefix +0.026 and +0.029%. Only eight of twenty stock and seven guarded inputs improve on average in all three scenarios. A workload-independent win is unproven.
+
+- **air · Expansion audit completed** Verified all checks in order including the retained original archive controls. Keep the default loop policy for this family.

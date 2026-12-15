@@ -18,7 +18,7 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 18:36:58 · air — Localized row-read study audited end to end
+- 2026-12-15 18:43:42 · air — Expansion audit completed
 - 2026-12-15 18:26:30 · agx — Five candidate backward spans in intact 8c99
 - 2026-12-15 18:11:55 · rt — Indirect placement audit passed and recent PRs reviewed
 - 2026-12-15 16:32:24 · direct — AIR writer isolation milestone before the wider transfer test

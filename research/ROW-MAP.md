@@ -43,3 +43,22 @@ All [16 additional outputs](air/raw/loop/mark/components-gpu.csv) match. The tag
 **Verified.** [Change only the backedge metadata](air/scripts/mark_shapes.py) on all five loops. Disabling unrolling and asking for factors two, four and eight produce respectively one, two, four and eight copies of the 4 + 1 sequence per span. Both factor-four binaries reproduce the corresponding unedited main, prefix, metadata and relocations. Main sizes for the intact variants are 291,156, 292,028, 293,504 and 297,970 bytes. [40 observer](air/raw/loop/mark/hints-probe/gpu.csv) and [72 intact](air/raw/loop/mark/hints-intact/gpu.csv) checks passed.
 
 **Preliminary.** The median of 12 [paired comparisons](air/raw/loop/mark/hints-intact/changes.csv), six inputs and two orders, was −1.41% without unrolling, −0.49% at two and −0.25% at eight relative to four. Disabled won all 12. The zero-visit case also improved by 1.45% and 1.25%. This cannot be attributed solely to work inside the marked loop. Each panel uses 11 rotations after trial zero and 256 groups.
+
+## Transfer to 20 Resolve programs
+
+**Verified.** The [family matcher](air/scripts/expand_build.py) selects only this five-load pattern, including the common index, three fused operations and the 16,384 iteration cap. There are 99 sites on both stock and guarded versions. The two 0d0e programs each have four sites, all others five. Each of 40 [explicit four-way controls](air/raw/loop/expand/native-once-quad.csv) reproduces the original main, prefix, metadata and relocation records. We reused both earlier stock 8c99 variants.
+
+Among the backward spans, the four repeated 4 + 1 pairs select the expected number of sites in all 40 programs before looking at the edits. At the same ordinals in the disabled binaries, [all 198](air/raw/loop/expand/spans.csv) change to a single 4 + 1 pair. The masked byte 1 stays fixed within each comparison but varies between programs. For example, even `%res_heap.32.unpack` occurs with several values. There is no source name to native binding rule here.
+
+The [archived size changes](air/raw/loop/expand/difference.csv) range from −4,380 to −404 bytes, median −2,354. The identified spans shrink by a median 3,483 bytes while their complement grows by a median 1,010. Medians need not add. F0 stays fixed. F14 changes by −48 to +64, with no useful direction rule. On 503c, it fell by 32 both times while [active input timing](air/raw/loop/expand/programs.csv) improved by 2.30% on stock and regressed by 1.93% on the guarded version, averaging the two orders.
+
+**Verified correctness and preliminary timing.** All 960 comparisons against the earlier CPU references passed, including untouched output regions. Each row gives two separate changes relative to the matching original, with the number of programs faster in both orders. There are 20 programs × 2 orders × 11 paired observations after trial zero per contrast. [Results](air/raw/loop/expand/summary.csv) retain within-run ratios, medians and reversals.
+
+| Change | Stock | With prefix |
+|---|---:|---:|
+| Same native code, active rows | −0.066% · 6 | −0.049% · 7 |
+| Disable, active rows | −1.10% · 15 | −0.35% · 11 |
+| Disable, mixed with no visits | −0.71% · 12 | +0.026% · 8 |
+| Disable, late with no visits | +0.28% · 8 | +0.029% · 8 |
+
+The same-code median absolute differences are 0.178% and 0.210%. Only eight stock and seven guarded programs improve on all three inputs using the mean of each pair of orders. Keep the default expansion. The prefix deserves priority for these programs.

@@ -5239,3 +5239,33 @@ Next — Save the single-program milestone. A family-wide matcher should require
 bash air/scripts/mark_audit.sh completed. See ROW-MAP.md and air/raw/loop/mark/audit.log. The ten pairs, 190 spans, 60 changed-address checks and 112 equivalent-hint checks are retained with their separate references.
 
 Next — Extend loop hints to stock and guarded code across the twenty Resolve inputs. Keep active and inactive timings separate.
+
+### 2026-12-15 18:38:37 · air · Equivalent metadata edits cover 198 backedges
+Run python3 air/scripts/expand_build.py run plan then run once quad. The matcher requires five aligned loads, common offset source, three FMA calls and the loop guard. Check air/raw/loop/expand/plan.csv, once-ir.csv and quad-ir.csv.
+
+Next — Capture the 78 new libraries. Reuse original and factor-four PSOs. Check matched span changes, group by base and decide whether the result holds for all programs.
+
+### 2026-12-15 18:41:18 · air · All 198 backedge signatures respond to the same hint
+Run python3 air/scripts/expand_native.py run native once quad then run compare and python3 air/scripts/expand_summary.py run native. Reuse retained first stock pair. See air/raw/loop/expand/spans.csv, difference.csv and native-once-quad.csv.
+
+Next — Establish same-code control with expand_device.py run quad lit.fade.4, then compare actual disabled runs with the original in both library orders.
+
+### 2026-12-15 18:41:39 · air · Equivalent expansion control in both orders
+python3 air/scripts/expand_device.py run quad lit.fade.4. Replay active original and reassembled factor-four controls for both stock and guarded code. See air/raw/loop/expand/quad/lit.fade.4-pairs.csv and quad.log.
+
+Next — Collect the once panel on all three inputs, compare directions and individual programs. Retain equal-code controls separately.
+
+### 2026-12-15 18:42:18 · air · Active row transfer with disabled expansion
+The first case of python3 air/scripts/expand_device.py run once lit.fade.4 lit-uneven late-uneven is complete. See air/raw/loop/expand/once/lit.fade.4-pairs.csv.
+
+Next — Finish both controls with inactive rows. Recheck whether a policy is justified.
+
+### 2026-12-15 18:43:09 · air · No blanket loop hint after the two zero-visit controls
+Run python3 air/scripts/expand_device.py run once lit.fade.4 lit-uneven late-uneven, then python3 air/scripts/expand_summary.py run effects. See air/raw/loop/expand/summary.csv, programs.csv and per-input directories.
+
+Next — Check the saved-data audit. Preserve controls and identified boundaries. Then isolate the base field with the existing variable-slot host.
+
+### 2026-12-15 18:43:42 · air · Expansion audit completed
+bash air/scripts/expand_audit.sh. Saved audit.log in air/raw/loop/expand and updated ROW-MAP.md. No modification to WinMac or the earlier replay helpers.
+
+Next — Switch to AGX. Test whether the byte-1 descriptor is a Metal binding number or a position allocated by the backend. Reuse mem_bind and its bound offsets, then revisit the 198 matched spans.
