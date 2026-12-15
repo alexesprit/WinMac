@@ -2,7 +2,7 @@
 
 **Recommendation.** The strongest new result is a [use analysis in the WinMac emitter](#moving-the-proof-to-winmac). On M5 Pro the translated half-to-float operation loses NaN payloads. The prototype retains repairs for raw uses and removes 192 of 208 on MatMul. The resulting archived main is identical to the successful AIR experiment. At 64 × 1536 × 128 the tagged compiler measured **189 µs**, signed selection **1,033 µs** and unmodified WinMac about **3,783 µs** in paired offline comparisons. These are workload numbers. Keep the existing path for unsupported contexts. The [Wave64 work](#2-wave64-vote-scratch) is independent.
 
-[Commands and input provenance](REPRODUCE.md) · [Backend architecture](ARCHITECTURE.md) · [Native evidence](agx/README.md) · [Raw replay index](replay/raw/summary.csv) · [Chronology](PROGRESS.md)
+[Commands and input provenance](REPRODUCE.md) · [Stock AIR and MatMul](AIR-MATMUL.md) · [Backend architecture](ARCHITECTURE.md) · [Native evidence](agx/README.md) · [Raw replay index](replay/raw/summary.csv) · [Chronology](PROGRESS.md)
 
 **Evidence labels.** Verified means an executed test or artifact check. Source identifies a code path by inspection. Preliminary means short paired measurements on this device. Hypothesis means a mechanism, generalization or proposal that still needs a test. All times below are **median GPU microseconds**. No game execution or FPS estimate. The post-link bytes of arbitrary game pipelines remain unknown.
 

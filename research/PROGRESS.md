@@ -479,3 +479,43 @@ Next — Test explicit nonzero LOD, additional channels and masks before closing
 python3 msc/scripts/inner_lod.py build convert and python3 msc/scripts/inner_lod_run.py build. Run inner-lod1 base inner branch then inner-lod2 branch inner base. python3 scripts/mips.py recomputed normalized addressing and interpolation. See TEXTURES.md.
 
 Next — Switch to AIR. Build the best MatMul path directly from the unmodified MSC library, compare with the instrumented DXIL route and repeat an equivalent four-way replay.
+
+### 2026-12-15 00:53:41 · air · Post-process MatMul from the original MSC library alone
+From research with the Metal toolchain bin on PATH use air/scripts/py air/scripts/stock_demand.py replay/artifacts/current replay/artifacts/stock-exact. Use strict as last argument for stock-demand. Run four-way with STUDY_DIRECT as in replay/raw/{stockFour,stockEdge,stockRev,stockStrict}/manifest.json. Preserve decision logs and extracted main in air/raw/stock-native.log.
+
+Next — Test the complete graph matcher on other GFX10 programs and negative mutations. Keep unsupported layouts unchanged.
+
+### 2026-12-15 00:54:39 · air · Matcher transferred beyond MatMul
+From research run stock_demand.py on the nine unmodified full-program MSC libraries for arithmetic and probe_{serial,mac,short,long,pack,escape,feedback,expose}. CHECK_VARIANTS=stock python3 direct/scripts/full_run.py stock-graph 5 arithmetic probe_{serial,mac,short,long,pack,escape,feedback,expose}. See air/raw/stock-graph*.log.
+
+Next — Accept integer-origin inputs only via an explicit, equivalent bitcast pair. Reject RTZ and altered rounding graphs. Compare a complete synthetic panel.
+
+### 2026-12-15 00:57:04 · air · RNE integer leaf and isolated fence ablation
+Run stock_test.py --scan, then stock_demand.py with integer for 8 raw-input programs, CHECK_VARIANTS=intstock python3 direct/scripts/full_run.py stock-integer 5 rne round mixed split probe_{escape,feedback,expose,pack}. python3 air/scripts/fences.py replay/artifacts/stock-exact. Replay manifests stockRead and stockAll.
+
+Next — Archive representative stock-only rewrites and two combined cases. Then test known-format simplification without altering fences.
+
+### 2026-12-15 00:57:56 · air · Cross-program AIR matching and combined texture controls
+Run python3 air/scripts/stock_test.py --scan then air/scripts/py air/scripts/stock_panel.py build and python3 air/scripts/stock_panel.py archive. See air/raw/stock-{census,panel}.csv and air/artifacts/stock-panel.
+
+Next — Measure the remaining format dispatch and RTZ clamps on known RGBA16Float MatMul allocations.
+
+### 2026-12-15 01:00:15 · air · Known RGBA16Float on synchronized MatMul
+Do redundant format branches or RTZ clamps explain the remaining gap? python3 air/scripts/formats.py >air/raw/formats.log, run.py manifests fmtControl/Tags/Half/Both/Real/Edge in replay/raw with STUDY_DIRECT. agx/scripts/extract replay/artifacts/fmt-*.metallib.archive >air/raw/fmt-native.log.
+
+Next — Compare texture half4 and raw half4 reads over every half encoding. Keep numeric and raw-bit observations separate.
+
+### 2026-12-15 01:01:36 · air · Every RGBA16Float encoding, read versus raw storage
+Will a raw half load preserve visible bits? bash air/scripts/texels.sh >air/raw/texels.log, two synthetic policies at macOS 15, four permutations of all 65536 values, float/half reads, load, RTZ and store, output air/raw/texels-{fast,safe}.bin.
+
+Next — Exercise bounded descriptor loads and half texture reads retaining explicit widening. Treat any missing bound or allocation proof as ineligible.
+
+### 2026-12-15 01:03:04 · air · Typed read and bounded load alternatives in real MSC AIR
+Try half texture or range-checked pointer while widening as before. python3 air/scripts/views.py and python3 air/scripts/fences.py replay/artifacts/fmt-combined. Replay manifests viewHalf, viewBound, boundEdge, viewRead, viewHalfRead, viewBoundRead, boundAll. agx/scripts/extract replay/artifacts/{fmt-combined-read,view-half,view-bounded,view-half-relaxed,view-bounded-relaxed}.metallib.archive >air/raw/view-native.log. The duplicate label viewEdge stopped before execution. Its original per-case log, JSON and outputs are intact. Use boundEdge here.
+
+Next — Integrate the raw output verifier, save reproduction recipes and commit the stock AIR milestone.
+
+### 2026-12-15 01:04:59 · air · Stock AIR and resource milestone audited
+python3 scripts/verify.py >air/raw/stock-audit.log. See AIR-MATMUL.md and the new commands in REPRODUCE.md.
+
+Next — Resume Wave64 vote testing, prioritizing scratch lifetime across loops and divergent branches. Keep the aligned resource experiments isolated and defer general binding specialization.

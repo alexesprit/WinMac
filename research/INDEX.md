@@ -1,5 +1,5 @@
 # M5 Pro compiler study
-[Report](REPORT.md) · [Commands](REPRODUCE.md) · [Architecture](ARCHITECTURE.md) · [Wave32](WAVE32.md) · [Texture loops](TEXTURES.md)
+[Report](REPORT.md) · [Commands](REPRODUCE.md) · [Stock AIR and MatMul](AIR-MATMUL.md) · [Architecture](ARCHITECTURE.md) · [Wave32](WAVE32.md) · [Texture loops](TEXTURES.md)
 
 [Chronology](PROGRESS.md) · [Evidence](FINDINGS.md) · [Handoff](RESUME.md)
 
@@ -207,3 +207,19 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-15 00:48:36 · msc — Final guarded panel and audited texture experiments
 
 - 2026-12-15 00:51:06 · msc — Explicit LOD and four-channel checks
+
+- 2026-12-15 00:53:41 · air — Post-process MatMul from the original MSC library alone
+
+- 2026-12-15 00:54:39 · air — Matcher transferred beyond MatMul
+
+- 2026-12-15 00:57:04 · air — RNE integer leaf and isolated fence ablation
+
+- 2026-12-15 00:57:56 · air — Cross-program AIR matching and combined texture controls
+
+- 2026-12-15 01:00:15 · air — Known RGBA16Float on synchronized MatMul
+
+- 2026-12-15 01:01:36 · air — Every RGBA16Float encoding, read versus raw storage
+
+- 2026-12-15 01:03:04 · air — Typed read and bounded load alternatives in real MSC AIR
+
+- 2026-12-15 01:04:59 · air — Stock AIR and resource milestone audited

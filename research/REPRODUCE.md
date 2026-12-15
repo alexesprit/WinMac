@@ -324,3 +324,45 @@ python3 msc/scripts/inner_lod_run.py mip-repeat base inner branch
 python3 msc/scripts/inner_lod_run.py mip-reverse branch inner base
 python3 scripts/mips.py
 ```
+
+## Stock MSC AIR and typed resources
+
+From the research directory, after MatMul reconstruction, vector AIR generation, full GFX10 controls and the two archive panels. Put the component tools on PATH. Use a fresh replay label for each invocation. Each retained manifest under `replay/raw/` records the actual arguments, input SHA-256 and runner SHA-256.
+
+```bash
+bin=(/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-*/Metal.xctoolchain/usr/bin)
+export PATH="${bin[0]}:$PATH"  # Bash
+export STUDY_DIRECT="$PWD/direct/artifacts/gemm.metallib"
+p=replay/artifacts
+air/scripts/py air/scripts/stock_demand.py $p/current $p/stock-demand strict
+air/scripts/py air/scripts/stock_demand.py $p/current $p/stock-exact
+python3 air/scripts/stock_test.py --scan
+air/scripts/py air/scripts/stock_panel.py build
+python3 air/scripts/stock_panel.py archive
+cases=(layout-64-128-128 wide-64-520-128 wide-64-1536-128 layout-128-256-64 layout-8-32-8 wide-80-264-72)
+python3 replay/scripts/run.py freshFour current stock-exact 72 "${cases[@]}"
+python3 replay/scripts/run.py freshEdge current stock-exact 4 layout-edge-{initial,multiply,add,random,zero}
+python3 air/scripts/fences.py $p/stock-exact
+python3 air/scripts/formats.py
+bash air/scripts/texels.sh
+python3 air/scripts/views.py
+python3 air/scripts/fences.py $p/fmt-combined
+python3 replay/scripts/run.py freshFormats stock-exact fmt-combined 64 "${cases[@]}"
+python3 replay/scripts/run.py freshBound fmt-combined view-bounded 64 "${cases[@]}"
+agx/scripts/extract $p/{current,stock-exact,fmt-combined,view-bounded}.metallib.archive
+floats=(arithmetic probe_{serial,mac,short,long,pack,escape,feedback,expose})
+integers=(rne round mixed split probe_{escape,feedback,expose,pack})
+for n in "${floats[@]}"; do
+  a=direct/artifacts/full/$n
+  air/scripts/py air/scripts/stock_demand.py "$a" "$a.stock"
+done
+for n in "${integers[@]}"; do
+  a=direct/artifacts/full/$n
+  air/scripts/py air/scripts/stock_demand.py "$a" "$a.intstock" integer
+done
+CHECK_VARIANTS=stock python3 direct/scripts/full_run.py new-graph 5 "${floats[@]}"
+CHECK_VARIANTS=intstock python3 direct/scripts/full_run.py new-integer 5 "${integers[@]}"
+python3 scripts/verify.py
+```
+
+The [stock audit](scripts/stock_audit.py) checks retained original runs and artifacts. The replay audit also checks fresh manifest directories. Use the [resource table](AIR-MATMUL.md#isolating-resource-costs) to select pairs, e.g. `fmt-combined-read` and `view-bounded-relaxed`. Only run these resource variants with the designated aligned, non-aliasing MatMul fixtures.

@@ -264,3 +264,6 @@ if __name__=='__main__':
     audit()
     from mips import mip_test
     mip_test()
+
+    from stock_audit import audit as stock_audit
+    stock_audit()
