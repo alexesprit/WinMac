@@ -1646,3 +1646,35 @@ sh "$j/meta_audit.sh"
 ```
 
 `meta.py` derives an isolated probe from the feasibility host. The timing scripts reuse `rt/src/whole_time.inc`. The first retained scan pins the artifact list in `agx/raw/meta/cohort.txt`. Add new comparisons in separate manifests. Read `fields(path)` on paired `.obj` and `.bin` files. The order is `f0 f1 f3 f14 f28 f31 f41 side2`. Use `spill_view.scan(body)` for conservative candidate tuples of offset, direction, slot, tested context and last-use flag. No runtime patches.
+
+## Resolve coefficients
+
+[Interpretation and caveats](SELECTORS.md). Reuse the [isolated loop](SLICE.md), its host executable, the retained 131-program corpus and the replay sidecars. Run from `research/` in Bash. The audit regenerates compiler outputs in memory, rebuilds only the instrumented CPU helper, and compares retained files.
+
+```bash
+bins=(/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-*/Metal.xctoolchain/usr/bin)
+export PATH="${bins[0]}:$PATH"
+python3 msc/scripts/memory_ir.py audit
+python3 msc/scripts/live_ir.py audit pilot
+python3 msc/scripts/live_ir.py audit all
+bash air/scripts/rows_audit.sh
+```
+
+In a new local run first use `run` in place of `audit` on the three MSC commands in order. Then use the following commands. The GPU harness refuses existing label directories. Prior results have these names. Preserve them and use a separate research copy with fresh `air/raw/rows` and `air/artifacts/rows` for regeneration.
+
+```bash
+python3 air/scripts/rows_model.py run
+python3 air/scripts/rows_build.py run
+python3 air/scripts/rows_run.py probe 16
+python3 air/scripts/rows_run.py sweep 4 16 64
+python3 air/scripts/rows_check.py run
+python3 air/scripts/rows_tail.py build run
+python3 air/scripts/rows_tail.py gpu edge single all8 r9 r64
+python3 air/scripts/rows_hist.py run
+python3 air/scripts/rows_windows.py build run
+python3 air/scripts/rows_windows.py gpu single all8 r9 r64
+python3 air/scripts/rows_hold.py gpu
+bash air/scripts/rows_audit.sh
+```
+
+The raw subdirectories have input tables, masks, CPU and GPU outputs, per-trial times, hashes and archive objects. Files ending in `-counts.csv` include the bypassed zero-count decisions. Earlier `-hist.csv` files count at the second branch and can be ignored. The probe includes intentionally wrong libraries. Keep every generated input, library and native artifact local.

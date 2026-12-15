@@ -2,7 +2,7 @@
 
 [Graph exporter](direct/scripts/rt_graph.py) · [Selector](direct/scripts/rt_air.py) · [Stages](direct/raw/rt/stages.csv) · [Device probes](direct/src/rt_fixture.rs) · [Commands](REPRODUCE.md#full-rt-graphs-and-binding-tests)
 
-**Verified scope.** For seven CS_Gather_Classified and 124 CS_RaytracingResolve containers, WinMac's late symbolic graph can go directly to a Metal library and strict M5 Pro pipeline without serializing DXIL or running MSC. Retain DXIL/MSC as the reference. A [subsequent experiment](WHOLE-GATHER.md) ran two complete Gather programs with synthetic inputs. The other 129 programs have not been dispatched. Input textures, buffer contents, resource bounds, sampler states and launch parameters are missing. A separate test of the binding model is executable.
+**Verified scope.** For seven CS_Gather_Classified and 124 CS_RaytracingResolve containers, WinMac's late symbolic graph can go directly to a Metal library and strict M5 Pro pipeline without serializing DXIL or running MSC. Retain DXIL/MSC as the reference. A [subsequent experiment](WHOLE-GATHER.md) ran two complete Gather programs with synthetic inputs. Later work reached [all seven Gather programs](SPARSE.md) and [22 Resolve programs](RESOLVE-PANEL.md) on controlled synthetic fixtures. The corresponding in-game texture, buffer, sampler and launch data were unavailable. A separate test of the binding model is executable.
 
 ## Where to split
 

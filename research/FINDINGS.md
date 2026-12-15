@@ -1457,3 +1457,33 @@
 - **agx · Compiler stage evidence from 112 AIR modules** Verified every module preserves the intended number of loads and XORs. All up-front variants retain the full read set before first consumption. Removing volatile preserves 21/28 mains and changes exactly the seven ascending cases. The observed reduction of private storage therefore occurs downstream of the measured AIR.
 
 - **agx · Pressure milestone and audit** Verified audit exit zero. 2,688 ordered GPU buffers and timestamps on four pressure comparison panels. Forty-one failed simple half-width predictions in the training set and the duplicate-slot negative control are documented. All held-out field predictions passed.
+
+- **msc · Volatile scheduling effect has no direct counterpart in the retained IR** Verified no volatile tokens in any of 399 functions. The writer sets volatile bits to zero. Resolve has 110 atomic sites and 8,728 read plus 10,922 sample/gather sites on each route. Direct AIR has 160,519 ordinary loads vs 175,351 MSC. No general load reorder motivated. Resource and atomic semantics need independent proof.
+
+- **msc · First pressure peaks in SSA** Verified static. MSC Gather 776d has 301 names at its maximum, one proven small and 104 loads. Resolve 9a6e has 289, 13 small and 121 loads. HairOnly has 207, 21 small. Direct AIR has 295 and 318 names on those first two programs. These are SSA counts without uniformity, coalescing or native register allocation.
+
+- **msc · Liveness coverage and table-driven arithmetic opportunity** Verified 265 static scans. Peak live SSA names in Resolve have median 286 MSC and 309 direct. Only 9 and 8 respectively met a small integer proof at the peak. In the reference peak 28 device words feed a loop of four parallel selections. A similar loop is already in the checked slice. Hypothesis that loaded table rows can be consumed on demand or selected with one shared index.
+
+- **msc · Checkpoint before the Resolve selector experiment** Source evidence. The selected inner loop uses an incrementing index starting at one. Four synchronized chains select one of seven sets of coefficients or a fallback. The 8-bit count, 16,384 safety limit and carried accumulator must be preserved. The numeric values of the existing replay fixtures permit a direct comparison.
+
+- **air · Checked eight-row lookup model in the retained Resolve slice** Verified. Each of 7,936 word addresses matches byte 160 + 32*row + 4*channel in its 512-byte record. Columns arrive in a permuted order. Only the four row-zero words feed the preheader. Indices above seven take row zero. Confined to synthetic bindings.
+
+- **air · Three alternate libraries with preserved scalar operation order** Verified compiler acceptance. Scalar and vector versions go from 76 loads to 52 and 49. Peeling has 83 and adds six KiB of library. These counts give no timing inference.
+
+- **air · M5 Pro strict probe catches incorrect row choices** Verified. All six alternatives match both baselines exactly on 12 masks, max scaled CPU error 2.39e-6 across 636,303 nested iterations. Wrong row-zero control differs on nine masks per traversal. Scalar and vector forms give identical native bodies. f0 proxy goes 77 to 66 or 63 for peeling, f14 stays zero.
+
+- **air · Lookup and guarded peeling timings** Verified 9,437,184 output words across both orders including IDs, controls and both baselines, max scaled CPU error below 2.39e-6. Preliminary median of paired changes over masks 0–8 and two orders. Peeling at counts 0–63 reduces union 30.5% and lane 39.1%, all 36 directional wins. At 0–15 union regresses up to 7.57%, lane up to 6.10%. Selecting load addresses costs up to 21.63% for union despite reduced footprint.
+
+- **air · Selector boundary control and three additional schedules** Verified 245,760 words including IDs and baselines, independent CPU max scaled error below 2.39e-6. A single trial per mask is a smoke test. Synthetic count distribution and immutable data are explicit preconditions.
+
+- **air · Predicating a finite prefix and letting Apple peel a bounded loop** Verified 15,728,640 matched words including controls and IDs. Split tail and explicit peeling have byte-identical archived bodies for both traversals. Preliminary over masks 0–8. Predication wins all 36 order and traversal pairs for 0–8, fixed 8 and 0–63 separately. Medians −6.2%/−11.2%, −15.3%/−17.0%, −41.3%/−47.2%. Fixed count 2 reverses the trade by +1.7%/+3.1%.
+
+- **air · Host histograms explain count coverage and quantify fallback work** Verified 843,112 count decisions per 4,096-lane sweep. All counts 0–8 reached in r9, no fallback, 2,835,701 steps. For r64, 47 counts reached, 19,998,888 of 25,352,412 steps used the fallback. The edge table reaches both 254 and 255, count 1 covered by the other trials only.
+
+- **air · Retained exit placement and stable middle split** Verified additional 15,728,640 exact output words. Preliminary keeping only step-three exit wins all 144 comparisons over masks 0–8 and both orders across four patterns, medians −5.9/−8.4%, −13.5/−16.3%, −7.1/−12.1%, −39.1/−46.8% (union/lane). This is in-sample schedule selection, smallest observed gain 0.55%. One-step exit occasionally regressed on r9.
+
+- **air · Held-out bypass control** Verified 1,572,864 matched words. Preliminary 0.0% and −0.3% medians on the inactive path. The larger native body has little visible impact when every lane skips the inner loop.
+
+- **air · Held-out record types, data and count distributions** Verified 7,864,320 matched words with active profiles and no observed GPU difference. Preliminary over 180 active direction, mask and order pairs, 168 reductions. Uneven median −16.6% union and −24.8% lane. Fixed count five regresses up to 3.70% and 2.23% even with favorable medians. No in-game distribution assumed.
+
+- **air · Reproduced selector study and checkpoint for source coverage** Verified audits. Within-order inactive case 4 is within 1% but absolute GPU time differs by about 4× between orders. Timing conclusions use paired trials. SSA pressure measurement counts names and cannot by itself localize register costs.

@@ -282,3 +282,7 @@
 **Verified numerical result.** [Four further Gather profiles](EXP.md) match exactly among the three GPU builds on both programs. The host diverges in one texture. An independently measured exp2 table at three sites reduces significant host discrepancies from 30,679 to one. Neither dropping fast flags nor changing to the precise MSL intrinsic changed the standalone device outputs.
 
 **Verified.** A [second unary detector and sign study](MODIFIERS.md) recognized 1,681 of 1,691 differential sites in 39 separately held hashes. Independent changes to one AIR call can affect up to six selector positions. Identical call operands can also share one. In 372 synthetic archive executions, signed operands and absolute values reproduced whole donor outputs. No dynamic benefit is established by this mapping.
+
+### Follow-up on live ranges and loop structure
+
+**Verified.** [SSA liveness and Resolve selector probes](SELECTORS.md) found a repeated four-column lookup. Apple generated identical main bytes for a bounded selection loop plus fallback and for explicit seven-step peeling. A third-step early exit with other prefix steps predicated reproduced the original GPU outputs in new held-out cases, including the default tail. **Preliminary.** On a synthetic 21-block region, median reductions for new uneven counts were 16.6% on union masks and 24.8% on per-lane traversal. Fixed count five showed regressions up to 3.7% on the primary masks. These are local effects with unknown real count distributions.

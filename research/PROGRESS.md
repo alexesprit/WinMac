@@ -3644,3 +3644,78 @@ Next — Consolidate a GPU-free audit and a reproducible native pressure report.
 sh agx/scripts/meta_audit.sh. Full retained verification, including load address sequence reconstructed from all 112 AIR modules. See PRESSURE.md and agx/raw/meta/audit.log.
 
 Next — Move to MSC/DXIL analysis. Count volatile and resource operations on the retained programs. Prioritize provably narrow values crossing high-pressure regions. Keep the existing emitter and replay implementation untouched.
+
+### 2026-12-15 13:07:52 · msc · Volatile scheduling effect has no direct counterpart in the retained IR
+python3 msc/scripts/memory_ir.py run. Three stages for 131 hot programs, DXIL and MSC for current matrix and both lighting captures. Count load flags, address spaces, atomics and resource calls. See msc/raw/lifetime/{memory,intrinsics}.csv and crates/winmac-shader/src/emit/bitcode.rs:1763.
+
+Next — Compute phi-edge-aware liveness and observable width candidates on the retained AIR. Measure the pressure overlap and narrow only proven values in an isolated variant.
+
+### 2026-12-15 13:09:38 · msc · First pressure peaks in SSA
+python3 msc/scripts/live_ir.py run pilot. Reuse the RT graph parser, assign phi inputs to their incoming predecessors, iterate live sets to convergence and verify the backward local walk. Count simple 16-bit integer range facts and peak SSA name classes. See msc/raw/lifetime/peaks-pilot.csv.
+
+Next — Extend the census. Inspect the 21 integer ranges in HairOnly and provenance of long-lived loads. Restrict changes to pure complete-width reconstructions, verify actual device behavior.
+
+### 2026-12-15 13:11:16 · msc · Liveness coverage and table-driven arithmetic opportunity
+python3 msc/scripts/live_ir.py run all. Reuses pilot rows. msc/raw/lifetime/peaks-all.csv. Inspect the peak graph in 9a6e and compare the existing 21-block independent CPU/GPU slice.
+
+Next — Confirm shared shape, independent address proofs and full input reuse. Use a controlled slice before any compiler change.
+
+### 2026-12-15 13:11:45 · msc · Checkpoint before the Resolve selector experiment
+Inspect the 9a6e loop via rt/scripts/slice_memory.py and slice_build.py and compare the peak to the independently exercised 21-block loop. Preserve its CPU oracle, all mask and geometry controls and existing baseline. No writes to original study libraries.
+
+Next — Move to an isolated AIR PoC. First prove which source loads correspond to each row on the independent synthetic bounds. Compare selected addresses and finite loop peeling with untouched replay.
+
+### 2026-12-15 13:14:53 · air · Checked eight-row lookup model in the retained Resolve slice
+python3 air/scripts/rows_model.py run. Match four independent selector chains by data flow, enumerate all 16,384 indices for each, and re-evaluate the addresses for every legal record. air/raw/rows/layout.csv.
+
+Next — Build read-on-demand, peel-seven, wrong-fallback and original strict pipelines. Probe mismatches before timing.
+
+### 2026-12-15 13:15:42 · air · Three alternate libraries with preserved scalar operation order
+python3 air/scripts/rows_build.py run with the Apple toolchain on PATH. Reuse the union and lane slices unchanged as controls. Compile scalar address selection, a single vector load, seven guarded specialized iterations plus default tail and intentional all-default errors. metal-opt dce,verify. air/artifacts/rows.
+
+Next — Run the strict GPU probe with both traversal baselines and check sensitivity of the negative controls.
+
+### 2026-12-15 13:16:24 · air · M5 Pro strict probe catches incorrect row choices
+python3 air/scripts/rows_run.py probe 16. Preserve strict archives and 512-thread mask runner inputs, outputs, trial, CPU and extraction files at air/raw/rows/probe16-probe. Compare full payloads and native bodies.
+
+Next — Increase to 4,096 lanes with both program orders, three count domains and repeated timings. Check CPU traces and paired latency against each parent.
+
+### 2026-12-15 13:17:29 · air · Lookup and guarded peeling timings
+python3 air/scripts/rows_run.py sweep 4 16 64 and python3 air/scripts/rows_check.py run. Six independent orders, 4,096 lanes, synthetic mixed record types, all 12 masks. air/raw/rows/sweep*-{times,native,cpu}.csv.
+
+Next — Test a split tail and factor reuse to isolate the gain. Audit constant counts, fallback and early exits. Profile recurrence in full programs before extending an exact variant.
+
+### 2026-12-15 13:18:56 · air · Selector boundary control and three additional schedules
+python3 air/scripts/rows_tail.py build run then python3 air/scripts/rows_tail.py gpu edge. Separate the fallback tail without peeling, peel with predicated updates, or precompute eight pure factors. Table includes counts 0, 1, 2, 7, 8, 9, 254 and 255. air/raw/rows/tail-edge*.
+
+Next — Compare all four schedules on the same short, exact-boundary and longer synthetic count patterns with both program orders. Check actual count coverage where the nested block executes.
+
+### 2026-12-15 13:19:32 · air · Predicating a finite prefix and letting Apple peel a bounded loop
+python3 air/scripts/rows_tail.py gpu single all8 r9 r64. Compare 10 strict pipelines across both orders and 12 masks. Check AGX body SHA per order at air/raw/rows/tail-*-native.csv.
+
+Next — Instrument CPU entry and inner visits for exact counts. Try one early-exit then predicate the other six iterations. Keep a direct check against both original libraries.
+
+### 2026-12-15 13:20:13 · air · Host histograms explain count coverage and quantify fallback work
+python3 air/scripts/rows_hist.py run. Add counters before the zero-count branch and at each retained step, verify every saved CPU byte and join loop hits from the unmodified host. See air/raw/rows/*-counts.csv. First preheader-only counts are preserved separately as *-hist.csv.
+
+Next — Measure one early exit with identical schedules elsewhere and test an allocation-economical hybrid. Retain the unspecialized baseline.
+
+### 2026-12-15 13:21:06 · air · Retained exit placement and stable middle split
+python3 air/scripts/rows_windows.py build run then python3 air/scripts/rows_windows.py gpu single all8 r9 r64. Reuse all table, input and CPU bytes from the previous comparison. Retain exits at 1, at 1 and 4 or at 3. air/raw/rows/windows-*.
+
+Next — Freeze the middle split. Test on held-out low/boundary/uneven counts, include full and sparse controls. Measure recurrence and execution in intact Resolve programs.
+
+### 2026-12-15 13:21:44 · air · Held-out bypass control
+python3 air/scripts/rows_hold.py gpu inactive. CPU counters record all 843,112 decisions and zero inner steps. Resolved a missing CSV import in the final assertion and audited without re-running the GPU.
+
+Next — Continue held-out tiny, mid, past, rare and uneven cases with exactly the same third-step exit.
+
+### 2026-12-15 13:22:21 · air · Held-out record types, data and count distributions
+python3 air/scripts/rows_hold.py gpu tiny mid past rare uneven. Keep only exit three before the default tail. Replace record arm assignment, coefficients and counts independently. Recheck host histograms. air/raw/rows/hold-*.
+
+Next — Audit the complete slice results and document the limited inference. Before porting, map actual repeated chains from source to both AIR outputs. Check the CPU path on the intact programs.
+
+### 2026-12-15 13:23:53 · air · Reproduced selector study and checkpoint for source coverage
+bash air/scripts/rows_audit.sh with Apple PATH. Rechecked all alternate libraries, extracted native hashes, outputs and CPU counters. MSC memory audit and both pilot and all liveness audits passed. See SELECTORS.md, REPRODUCE.md and air/raw/rows/audit.log.
+
+Next — Switch to source and intact-program analysis. Map all occurrences of this selector in MSC and direct outputs. Establish which are CPU-reachable with the current full Resolve fixtures before changing any full program.
