@@ -1011,3 +1011,31 @@
 - **rt · Reversed nested replay also matches** Verified 84 more changes and controls pass snapshot, ordering, input and native checks. Intact libraries from the live compiler.
 
 - **rt · Nested panel verification and directional benefit** Verified all saved controls and timed rows against their intended models. Preliminary per-program median reductions under lit-shift MSC 10.87/10.98%, direct 10.94/10.91%. Lit-plus about 10% both. Shared -0.83 to +0.46%. Existing hardware controls so far exercise word zero.
+
+- **rt · Trace the record selector beyond word zero** Source. Flag i selects reading word i+1. The address calculation uses (32 * word + bit - 8) * 512. Word 7 bit 31 should select record 247 within the 128 KiB slot 73 allocation. Prior slot 89 case checks only word zero.
+
+- **rt · Nine multiword host pilots** Verified host 9a6e. Last path reaches word 7 bit 31 with byte offset 126464. All-word, empty-gap, zero-flag, partial and skew controls complete. No bad or nonuniform accesses. Earlier headers lacked OP_trace.
+
+- **rt · Independent CPU check for nonzero words and partial exits** Verified on focus. All 27 CPU rows agree with expected membership, range and bounded hardware inputs. With all words populated, bit header participation goes from 2048 to 256 lane visits for identical 256 body visits. On partial group exit naive still changes 8 words.
+
+- **rt · All seven programs admit every mask position test** Verified 189 CPU rows for 63 inputs. Every guarded host result equals stock. Wrong control stays on CPU for this extension.
+
+- **rt · All-word and gapped workloads ready at larger scale** Verified 8 CPU rows. On eight, both policies visit b516 65536 times in lane units. Stock header count is 524288. Local is 65536. Shared control has identical header and body counts.
+
+- **rt · All 252 one-group GPU results match the multiword model** Verified including first word empty, final bit, gaps, 12 lanes skipping the loop entirely, and present-but-empty secondary words. No CPU disagreement or guard change.
+
+- **rt · About 22 percent faster with eight populated words** Verified all snapshots and native bodies. Preliminary eight-word disjoint MSC 238.45/238.13 to 185.37/185.05 µs, direct 234.47/234.13 to 182.81/182.91. Shared slightly regresses. On skew, modeled lane visits fall 320→56 while total elapsed changes under 1%. This weakens lane count as a time predictor.
+
+- **rt · Freeze two cost predictions before further device trials** Hypothesis. 0.92943 µs per sum of word-level steps removed, compared with 0.91275 µs per average lane step. Three ownership redistributions of the same 64 records hold total visits fixed. Forecasts are 44.61/29.74/0 vs 51.11/51.11/51.11 µs saved.
+
+- **rt · Eight prediction controls pass device output checks** Verified 32 device rows. Untouched measurement plan. A missing CPU record correctly blocked an unintended additional shader before any GPU work.
+
+- **rt · Frozen fixture hashes and model visits matched at 8192 lanes** Verified. CPU paths agree for all 16 rows. Every chunk case uses exactly 64 group steps and 256 useful visits per wave in the reference. All three cut the same count of lane visits.
+
+- **rt · Ownership permutation distinguishes two cost models** Verified outputs, 64 timed rows. Preliminary observed savings 45.259 / 30.652 / 0.415 µs on chunk2, 4 and 8 despite identical lane visit counts. Mean absolute prediction errors 2.596 µs for word maxima and 11.976 for lane counts. Mirror and two have large order spreads.
+
+- **rt · Third timing panel detects a large change in GPU conditions** Verified outputs, preliminary unstable timing. Stock chunk2 jumped from about 235–240 to 878 µs. Mirror savings ranged from 4.58 to 18.68 µs. First two orders of chunk8 were near zero but third lost about 13 and 41 µs. Preserve this as a failed absolute-cost transfer.
+
+- **rt · Independent clocks confirm the timing change** Verified calibration and whole-command change, third chunk2 407.01 ms vs 132.36 ms. Preliminary auxiliary observation 40 then 68 percent device utilization after the tests, no thermal warning recorded. Other GPU activity is plausible but attribution remains unverified. Per-route mean absolute model error by order 6.83, 1.96, 96.88 µs.
+
+- **rt · Multiword milestone and switch to native analysis** Verified 252+32 and 32+96 GPU rows with unchanged control outputs. Conditional model success and negative replication recorded. No runtime change.

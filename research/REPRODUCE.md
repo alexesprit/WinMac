@@ -1200,3 +1200,39 @@ sh "$s/nested_verify.sh"
 ```
 
 `rt/artifacts/nested` holds disposable compiler, runner and library products. `rt/raw/nested` holds all logs, gate decisions, models, executable hashes, timing intervals, native outputs and snapshots. The manual device folder names start with `device-`, compiler panels with `series-`. The latter always contain only correct variants. The grouping in `host-series-256.csv` includes the CPU-only negative control for each program.
+
+## Additional word and branch controls
+
+Use the existing [nested experiment](#nested-first-lane-reads) and its strict compiler archives. Extend the trace arrays for eight uints per cell in a separate host. New logs and fixtures go in `rt/raw/words` and host executables in `rt/artifacts/words`.
+
+```sh
+s=rt/scripts
+python3 "$s/word_cases.py" build pilot
+python3 "$s/word_check.py" run 1 all
+python3 "$s/word_check.py" run 256 focus
+for order in check a b
+do
+    python3 "$s/word_replay.py" run "$order"
+done
+python3 "$s/word_replay.py" summary
+```
+
+To recheck the saved files, skip the first command after defining `s` and replace `run` with `audit` for both scripts. This larger control only dispatches stock and the paired compiler change. The incorrect reference stays on the CPU.
+
+Use the larger profiles to freeze the cost estimate before creating eight independent fixtures. The second check of `plan` reads and compares the saved predictions. The logged hash of this trial is `a6b192566f38053b47819e3c530374f4b85027d7023260ab6f26428b8c1dd7c8`.
+
+```sh
+s=rt/scripts/word_forecast.py
+python3 "$s" plan
+python3 "$s" cpu run 1
+python3 "$s" cpu run 256
+for order in check a b
+do
+    python3 "$s" run "$order"
+done
+python3 "$s" summary
+```
+
+To verify these files without using the GPU, replace `run` with `audit`. Each profile stores its input hash in `rt/raw/words/forecast/predictions.csv`. The two predicted times in that file are savings in µs at the test dispatch size.
+
+The third order and independent clock audit use `python3 rt/scripts/word_repeat.py run` followed by `python3 rt/scripts/word_clock.py`. Preserve the original two runs for comparison even when device conditions change. For a full saved-data check of the additional word experiments use `sh rt/scripts/word_audit.sh`. This never starts Metal.

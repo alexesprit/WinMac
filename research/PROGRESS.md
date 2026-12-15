@@ -2529,3 +2529,73 @@ Next — Recompute paired deltas from saved rows. Record dependence on ownership
 sh rt/scripts/nested_verify.sh. Cross-check raw negative cases, stage counts, archive hashes, input and output files and 2016 timestamp intervals in the new compiler series.
 
 Next — Document. Test the word-index assumption on one or more nonzero words, including an empty gap, before widening claims.
+
+### 2026-12-15 08:33:32 · rt · Trace the record selector beyond word zero
+Inspect b468 through b488 of the original live graph and typed input recipe. Slot 89 uses eight uints per cell, first seven flags in word 0 and 24 high bits for direct records.
+
+Next — Extend only the local trace arrays to eight positions per lane. Test empty words, bounded shifts, branch membership and the last possible record.
+
+### 2026-12-15 08:34:46 · rt · Nine multiword host pilots
+python3 rt/scripts/word_cases.py build and pilot. Use the nested interpreter headers before the earlier Resolve ops header. Add per-word counters and record-specific packed data. Reuse the same live graphs and compiler builds.
+
+Next — Independently reconstruct every active mask, operand and offset. Check handle ranges when secondary typed loads enter.
+
+### 2026-12-15 08:35:29 · rt · Independent CPU check for nonzero words and partial exits
+python3 rt/scripts/word_check.py audit 1 focus. Derive active sets from table flags, per-lane rank and bit. For each word recompute first owner, source operand, offset and membership independently. Check later texture partitions too.
+
+Next — Exercise the same nine controls on all seven typed programs. Keep the known incorrect implementation host-only in this panel.
+
+### 2026-12-15 08:35:47 · rt · All seven programs admit every mask position test
+python3 rt/scripts/word_check.py run 1 all. Require valid reads, eight-word visits, first lane equality before transformation, bit-correct payloads and representative addresses.
+
+Next — Use the exact prior PSOs for all one-group cases. Measure the high-iteration, gap, skew and shared variants at 8192 lanes on 9a6e.
+
+### 2026-12-15 08:36:08 · rt · All-word and gapped workloads ready at larger scale
+python3 rt/scripts/word_check.py run 256 focus. 8192 lanes, four inputs, all host positions and downstream checks.
+
+Next — Run one group with every admitted program. Submit only previously verified exact libraries and archives for timing.
+
+### 2026-12-15 08:36:52 · rt · All 252 one-group GPU results match the multiword model
+python3 rt/scripts/word_replay.py run check. Load frozen stock and changed archives for both routes across seven shaders and nine cases.
+
+Next — Time four profiles in both orders. Recompute per-interval effects.
+
+### 2026-12-15 08:37:33 · rt · About 22 percent faster with eight populated words
+python3 rt/scripts/word_replay.py run a and b then summary. 32 timed variants, 384 stage intervals at 8192 lanes. Compare stock against previously checked paired compiler bodies.
+
+Next — Test held-out word patterns against a prediction frozen from these four training cases, using per-word union count minus maximum owner count. Compare against lane-visit estimate.
+
+### 2026-12-15 08:38:30 · rt · Freeze two cost predictions before further device trials
+python3 rt/scripts/word_forecast.py plan. Prior 4 inputs fit two zero-intercept estimates pooled over routes and orders. Lock predictions.csv before dispatch, SHA-256 a6b192566f38053b47819e3c530374f4b85027d7023260ab6f26428b8c1dd7c8.
+
+Next — Check all eight input hashes and CPU models. Test unmodified compiler products on the held-out trials.
+
+### 2026-12-15 08:39:12 · rt · Eight prediction controls pass device output checks
+python3 rt/scripts/word_forecast.py cpu run 1 and run check. Fix the imported sweep scope after its eight intended panels tried to locate a ninth CPU record. Re-read with audit check, no further submission.
+
+Next — Verify large host cases and both orders against the frozen costs.
+
+### 2026-12-15 08:39:18 · rt · Frozen fixture hashes and model visits matched at 8192 lanes
+python3 rt/scripts/word_forecast.py cpu run 256. Check every saved config digest against the predeclared inputs.
+
+Next — Measure two orders and compare paired time differences against both fixed predictions.
+
+### 2026-12-15 08:39:58 · rt · Ownership permutation distinguishes two cost models
+python3 rt/scripts/word_forecast.py run a then b and summary. Compare medians of four paired differences per unseen input. Keep raw intervals.
+
+Next — Retain unmodified results. Check a fresh order at fixed profile set with the same archives once, without refitting. Record spread.
+
+### 2026-12-15 08:40:43 · rt · Third timing panel detects a large change in GPU conditions
+python3 rt/scripts/word_repeat.py run. Different order of profiles and libraries, all inputs, archives and output checks unchanged.
+
+Next — Check timestamp calibration and within-panel ranges. Retain all orders and pause further timing if the machine is contended. Return to compiler artifact analysis.
+
+### 2026-12-15 08:41:30 · rt · Independent clocks confirm the timing change
+python3 rt/scripts/word_clock.py recomputes all 1152 held-out interval durations, verifies sample calibration against Mach and CPU time, and compares the span with command-buffer time. Read only pmset -g therm and aggregate AGXAccelerator statistics after submission.
+
+Next — Preserve the timing failure with the two earlier orders. Close the checkpoint and focus on native code analysis without timed GPU load.
+
+### 2026-12-15 08:42:28 · rt · Multiword milestone and switch to native analysis
+Read WORDS.md and NESTED.md. sh rt/scripts/word_audit.sh plus python3 rt/scripts/word_clock.py pass using retained artifacts. Keep all orders.
+
+Next — Switch to AGX. Use the previous 914 unrecognized selector regions to improve recognition and operand framing. Freeze before independent compile-only testing. Retain original recognizer and earlier held-out result.
