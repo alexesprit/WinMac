@@ -109,6 +109,36 @@ cases. The unknown shape and true overlap controls chose parent MSC.
 All eight GPU outputs matched the corresponding parent outputs bit for
 bit. Apple Metal's LLVM verifier passed before pipeline creation.
 
+## Hardware RT ABBA results
+
+The stock MSC runs averaged **31.19 FPS** and **31.09 GPU ms/frame**.
+The all-nine MSC profile averaged **33.65 FPS** and **28.70 GPU ms/frame**.
+That is **+7.9% FPS** and **−7.7% GPU time per frame**, including the
+runtime guard.
+
+| Run | FPS | GPU ms/frame | Route s | Guarded completion counter delta | Shader cache misses | Pending-pipeline skips |
+|---|---:|---:|---:|---:|---:|---:|
+| A1 | 31.36 | 31.03 | 76.93 | 0 | 4 | 11 |
+| O1 | 33.80 | 28.65 | 74.52 | 2,304 | 8 | 14 |
+| O2 | 33.51 | 28.75 | 74.46 | 2,688 | 7 | 421 |
+| A2 | 31.02 | 31.15 | 79.19 | 0 | 0 | 0 |
+
+All four scored drives used hardware RT, verified by Metal
+acceleration-structure builds. They had zero GPU errors and zero Direct AIR
+completions. Each path stayed within 1.32 m of the reference corridor.
+The game ran at 1920×1080 with balanced MetalFX temporal scaling, a 60 Hz
+target and frame generation off. Both profiles ran one warm-up before
+scoring. Each run contributes equally to the means.
+
+Removing reporting intervals with pending-pipeline skips as a sensitivity
+check gives **31.19 vs. 33.82 FPS** (**+8.4%**). The full-route result
+remains the primary measurement. Live shader compilation and traffic
+varied, so the result is directional. The three new passes ran together
+on the guarded 16×16 MatMul shader. This run measures the combined profile.
+
+The complete logs, route traces, and machine-readable sequence are in
+`/private/tmp/winmac-nine-guard.K8Euz8/range-abba`.
+
 ## Reproduction
 
 Generate the base and variant from the same options copied from the capture.
@@ -143,7 +173,8 @@ shasum -a 256 "$work/base.dxil" "$work/variant.dxil"
 sh tools/macos/metal-bridge.sh target/metal-range-guard "$(command -v x86_64-w64-mingw32-gcc)"
 ```
 
-Set `WINMAC_SHARED_OPTS_DXIL` to the private variant path and use
+Set `WINMAC_SHARED_OPTS_DXIL` to the private variant path and
+`WINMAC_SHARED_OPTS_RANGE_AIR` to the generated guard library. Use
 `compiler-profile.sh direct-air` with `WINMAC_DIRECT_AIR=0`. The benchmark
 runner calls this combination O, requires the scored window to show
 successful guarded MSC work, and reports the difference between sampled
