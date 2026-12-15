@@ -1364,3 +1364,73 @@ Next — Audit the saved experiment and proceed to direct backend reuse for LDS 
 python3 rt/scripts/gather_audit.py. Reconstruct scores, repeated native bodies, CPU expectations, format and address controls. See GATHER.md and REPRODUCE.md.
 
 Next — Switch to direct. Reuse the existing WinMac control programs for true shared accesses and the explicit barrier, retain the reference for all unsupported semantics.
+
+### 2026-12-15 04:08:38 · direct · Symbolic module escape before DXIL
+Hypothesis — the existing live control-flow plan can be reused. python3 direct/scripts/module_build.py install controls matrices builds a private study-lds copy, asserts against the bitcode writer and returns a text payload via the existing result slot. First attempt assumed one lowering. Three attempts appeared in direct/raw/module-attempts.log, so each payload now follows the actual selected candidate.
+
+Next — Translate this bounded set of operations to independent AIR. Separate inline b0 plus trailing SRV from indirect b0.
+
+### 2026-12-15 04:11:02 · direct · Direct AIR emitted for both host layouts
+Test a single backend over all live graphs. air/scripts/py direct/scripts/ssa.py controls matrices >direct/raw/module-pack.log. LLVM verify and independent packaging, indirect root b0 on controls and inline b0 with trailing t255 on matrix replay.
+
+Next — Run python3 direct/scripts/ssa_test.py device first and only proceed to the larger replay after matching controls.
+
+### 2026-12-15 04:11:24 · direct · First shared-memory GPU matches without MSC
+python3 direct/scripts/ssa_test.py device. Used the retained indirect-root probe, exact PSO geometry, ten address patterns per program and strict archive hits. Also air/scripts/py direct/scripts/ssa.py clean >direct/raw/module-clean.log for separate standard-LLVM controls.
+
+Next — Try the full captured matrix programs and their matched hand and MSC references with diagnostic shapes and independent outputs.
+
+### 2026-12-15 04:12:03 · direct · Retained matrix shaders execute via the symbolic backend
+Pilot ssaPilot. shape_bench.run on diag(), 15 variants, split=True, 7 trials of 32, modes 0/1/5, chains 1 and 3. shape_check.audit checked saved CPU and device arrays and archive hashes.
+
+Next — Extend to 68 layouts and reverse the variant order. Test nonzero K segments and harder exceptional patterns with PR58. Keep direct tiled references distinct from translated code.
+
+### 2026-12-15 04:13:00 · direct · 68 layouts show no material MSC bypass gain
+shape_bench.run ssaFull and ssaReverse. 8 variants × 68, independent views, 7 rotated trials × 32. Weighted medians in replay/raw/shapes/{ssaFull,ssaReverse}/weighted.csv. Equal high-level lowering including flags.
+
+Next — Audit PR58 segment and edge comparisons started as ssaLong and ssaEdge. Lab test view specialization independently before generalizing.
+
+### 2026-12-15 04:14:10 · direct · K segments, exceptions and matched archived regions
+python3 direct/scripts/ssa_runs.py long and python3 direct/scripts/ssa_audit.py. Guarded PR58 variant including all six K segments, half input/output sentinels, 5 placeholder edge cases. Count all DXIL call names vs live graphs, 6 selected AIR call classes, archive hashes, established branch and sync windows.
+
+Next — Test tagged texture formats on direct SSA, add a rejection suite before wider coverage. Then screen the retained HairOnly inputs.
+
+### 2026-12-15 04:15:54 · direct · Controlled typed-view ablations
+air/scripts/py direct/scripts/ssa_views.py make viewDiag viewRev. Guard contract of half views, cleared high two flag bits, no aliasing and fixed groups. Ablations t flag, h widened-half grid, r scalar output, p bounded SRV pointer, f no product fence only on this known workload.
+
+Next — Run the full profile, segments and stress before pitching a proof. Check high-bit failure and unknown op rejection. Investigate product dependence for the direct experiment.
+
+### 2026-12-15 04:16:53 · direct · View specialization confirms a product-fence lead
+air/scripts/py direct/scripts/ssa_views.py viewFull viewLong and compare via direct/scripts/ssa_audit.py. Test width is a binding precondition. Product-fence ablation kept out of PR58 controls.
+
+Next — Implement a data-independent CPU slice over all branch conditions, resource indices and typed addresses. Demand an exact read-before-write pair and unique owner at every written address. Reject unknown bindings and mutations.
+
+### 2026-12-15 04:17:40 · direct · Split the output proof from data-dependent input loops
+Screened SSA dependency closure for typed handles, addresses and every branch over h*-both.ssa. Whole-program static dependency on R16 reaches 18 texture reads. Restricting coordinates to writable views still reaches 12 via earlier conditional branches.
+
+Next — Find the common dominator, prove a closed acyclic suffix, and evaluate its integer address slice with identical incoming phi values. Validate both success and forced collisions.
+
+### 2026-12-15 04:18:56 · direct · Exclusive output on the retained dispatch set
+air/scripts/py direct/scripts/owners.py. Find common dominator of every read-write typed effect, reject cycles in its suffix or an unordered pair. Evaluate the integer slice over every potential invocation starting there. Only equal phi alternatives, group, lane and immutable constants accepted.
+
+Next — Test collision, taint, binding and size mutations. Connect accepted dispatch keys to a prechecked variant and run the fallback as well.
+
+### 2026-12-15 04:20:27 · direct · Reject unsafe graphs, find context-dependent library hashes
+air/scripts/py direct/scripts/owners_test.py negatives build. Added graph mutations, collisions and invalid binding checks. Build attempted exact regeneration of each original experimental library separately.
+
+Next — Regenerate with independent LLVM contexts, compare canonical AIR and strict archive bodies, and bind the selector to fresh hashes.
+
+### 2026-12-15 04:20:59 · direct · Isolated repeat builds agree
+air/scripts/py direct/scripts/owners_test.py build. Each program uses an independent LLVM context. Compare original generated source, then normalized cleaned LLVM and two separately generated byte strings in a fresh context.
+
+Next — Run owner_dispatch.py device check. Reopen the strict archives and compare with the original experiment.
+
+### 2026-12-15 04:21:21 · direct · GPU selector backed by finite ownership evidence
+air/scripts/py direct/scripts/owner_dispatch.py device check view. Guard the six allocations, format and metadata, root, PSO, grid and actual parameter words against exact tested keys. Compare against current and tagged fallback on every case.
+
+Next — Save a report separating conditional specialization from backend choice. Next investigate the more complex lighting program, keeping the owner proof specific to these valid inputs.
+
+### 2026-12-15 04:22:38 · direct · Live graph and guarded direct backend saved
+See SSA-AIR.md for commands, matched profiles, a negative shared-context result and device-backed specialization. Checked report links and git exclusions. All generated payloads, selectors and hashes stay in ignored locations.
+
+Next — Continue direct analysis on HairOnly. Screen actual resource bindings, unsupported effects, math, wave and texture operation sets. Keep existing matched lighting variants as the fallback.

@@ -735,3 +735,28 @@ python3 rt/scripts/gather_audit.py
 ```
 
 The last command recomputes the comparisons for nine runs and checks the sample and format controls from disk. Expected numeric failures are verified separately. [Findings](GATHER.md#sampled-formats-and-locality).
+
+## Direct translation of retained compute graphs
+
+Run from this directory after the range and reader study, including the mixed GFX10 fixtures, the PR58 scoped adapter, shape bench and shape guard build. [Evidence and layouts](SSA-AIR.md). The preserved compiler is a copy of the private study-lds tree. The offline build only needs its local dependencies. Keep the first three packing invocations separate in the order shown to preserve the original shared-context type names. Fresh runs use unused output labels or a separate working copy. Existing runs can be checked without dispatch or overwriting libraries using the final block.
+
+```sh
+python3 direct/scripts/module_build.py install controls matrices
+air/scripts/py direct/scripts/ssa.py controls matrices
+air/scripts/py direct/scripts/ssa.py clean
+air/scripts/py direct/scripts/ssa_views.py make
+python3 direct/scripts/ssa_test.py device
+python3 direct/scripts/ssa_runs.py pilot full long
+air/scripts/py direct/scripts/ssa_views.py viewDiag viewRev viewFull viewLong
+air/scripts/py direct/scripts/owners_test.py negatives build
+air/scripts/py direct/scripts/owner_dispatch.py device check
+```
+
+```sh
+python3 direct/scripts/ssa_audit.py
+air/scripts/py direct/scripts/owners.py
+air/scripts/py direct/scripts/owners_test.py negatives
+air/scripts/py direct/scripts/owner_dispatch.py check view
+```
+
+The graph, source copy, synthetic results, build-time selector, AIR and libraries are in `direct/artifacts/module` and `replay/artifacts/shapes`. The trusted runner binds immutable CPU-created records and uses synthetic input values. Selector checks assume the same compiler-produced graph and the same local runner. Never pass a graph or archive from an untrusted source to these experimental tools.

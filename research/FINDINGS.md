@@ -545,3 +545,31 @@
 - **rt · Six layouts over identical texture footprints** Verified all 84 arrays equal. Preliminary simple group scramble helps row and 4×4×2 patterns, does little or regresses 8×4 (12.20→12.44 µs forward), and helps little on preshuffled rows. Within-group scattering consistently harms these workloads. Large drift and an outlier in the reverse series preclude averaging across runs. No generic schedule proposed.
 
 - **rt · Gather scheduling and texture audit saved** Verified 273 GPU arrays from nine runs and 13 implementations, with negative controls accounted for. Sample format changes and group scrambling are not general improvements.
+
+- **direct · Symbolic module escape before DXIL** Verified — four GFX10 controls and twelve native container variants exported before DXIL. 75–180 live blocks on the three matrix families, 48 fewer comparisons under the bounds proof. No device test yet. Logs direct/raw/module-*.log and direct/artifacts/module/*.ssa.
+
+- **direct · Direct AIR emitted for both host layouts** Verified — 16 AIR libraries packaged from the selected graphs, no MSC or serialized DXIL inputs. Includes load masks, heap records, typed read modes, conditional LDS stores, 9 and 11 synchronization and FP16 legacy expansion. LLVM acceptance alone gives no GPU conclusion.
+
+- **direct · First shared-memory GPU matches without MSC** Verified — direct/raw/module-controls.csv. 30,720 words and 40 sentinels match the CPU and prior MSC, all four mains differ. Bounds 64 threads 474→356 bytes, 128 threads 416→354. No performance inference. Twelve cleaned matrix libraries also LLVM verified.
+
+- **direct · Retained matrix shaders execute via the symbolic backend** Verified — 45 PSOs, 270 device arrays and 2,470,950 halves exact vs current. Only CPU NaN bits differ under stress. No MSC/direct graph archive pair byte-identical. Preliminary weighted three-shape sums 6.536/6.559 ms tagged MSC/direct, 4.794/4.765 with both optimizations. The bypass works, with no substantial gain yet.
+
+- **direct · 68 layouts show no material MSC bypass gain** Verified — 1,088 arrays, 1,566,800 halves exact CPU and GPU, guards clean. Preliminary — over recorded frequencies tagged MSC 32.472/31.996 vs direct 32.552/32.108 ms. With SRV + bounds 22.003/21.501 vs 21.743/21.603. Cleanup 22.093/21.521. No stable win, hand-designed 14.827/14.652. This is synthetic total work, not frame time.
+
+- **direct · K segments, exceptions and matched archived regions** Verified — direct/raw/ssaLong.csv, ssaEdge.csv, module-region.csv. Four GPU paths bitwise equal in all 11 cases. Six full CPU matches. Five placeholder CPU reports fail as expected, preserved. All 12 SSA/DXIL call inventories agree. 36 different archived mains. Preliminary 143.229/143.625 µs matched MSC/direct backend at K1536, 119.75/119.708 hand MSL/AIR.
+
+- **direct · Controlled typed-view ablations** Verified — 720 device arrays matched, including NaN payloads vs current. Preliminary — five-shape 640-dispatch sum ssaBRC 6.196/6.187 ms, thr 5.859/5.840, thrp 5.567/5.573, thrpf 4.935/4.936. Product fences still cost about 1.8 µs on R16. No general proof of removal yet.
+
+- **direct · View specialization confirms a product-fence lead** Verified — all 612 buffers matched current over 68 layouts. All peer outputs match in six PR58 and five stress runs (expected CPU failure in five). Preliminary ssaBRC 21.583 ms → formatted 20.403 → bounded 19.390 → diagnostic no product fence 16.420. MSL 17.583, tiled AIR 14.708. K1536 142.125→129.042 with bounded reads and retained fences.
+
+- **direct · Split the output proof from data-dependent input loops** Source and inspected graph — all 4/16/4 read-write pairs are in same-block ordered pairs in an acyclic suffix. A conservative analysis may assume every invocation enters it. Unknown live-ins and accesses outside the contract must reject.
+
+- **direct · Exclusive output on the retained dispatch set** Verified — direct/raw/module-owners.csv. All 68 slot-39 cases cover the full expected interval without a duplicate, 10,000 + 4,965 + 13,240 address instances. The 13/37/13 block suffix is independent of the earlier data-dependent branches. Requires immutable parameters, distinct views, and serial segments. No inter-dispatch guarantee.
+
+- **direct · Reject unsafe graphs, find context-dependent library hashes** Verified — direct/raw/owner-negatives.csv has 51/51 refusals. Initial selector stopped on nonidentical regenerated library hash (owner-context-failure.log). Pre-clean AIR was identical. Shared LLVM contexts added suffixes .5, .12, .19 to opaque texture type names.
+
+- **direct · Isolated repeat builds agree** Verified — three cleaned modules match after normalizing the numbered type alone. Six paired encodes give three repeatable library hashes. Dispatch-key include, host source, executable, graph and candidate hashes in direct/artifacts/module/selector.json.
+
+- **direct · GPU selector backed by finite ownership evidence** Verified — 77 accepted and 66 fallback decisions, 429 output arrays bit-identical to current. 1,573 independent rejection probes on local CPU copies. All three normalized-context libraries reproduce the original whole archive mains. Logs direct/raw/owner-guard, owner-dispatch.csv. No on-device corruption, runtime guard or cache costs measured.
+
+- **direct · Live graph and guarded direct backend saved** Verified — retained direct MatMul and finite ownership proof reproducible. Source and laboratory prototype only. No production changes.
