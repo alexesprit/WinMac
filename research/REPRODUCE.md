@@ -639,3 +639,24 @@ python3 replay/scripts/shape_table.py
 ```
 
 Each replay/raw/shapes subfolder retains the plan, library and archive hashes, load log, measurements and an outputs.bin with the GPU and CPU halves in validation-row order. The time of a validation row (trial −1) is never used. See [recorded dimensions](SHAPES.md).
+
+### Typed reader experiment
+
+Start from the [matrix contracts](SHAPES.md), previous scope-build compiler, scope-census hashes and the unchanged study harness. The following are local, disposable builds and controlled replays. Use a fresh run label for repeated measurements.
+
+```bash
+python3 air/scripts/shape_sync.py build fence fence-rev
+python3 msc/scripts/readers.py install prepare convert check
+python3 msc/scripts/reader_test.py build srv srv-rev native
+python3 msc/scripts/reader_census.py
+python3 msc/scripts/reader_panel.py compile archive review
+python3 replay/scripts/shape_guard.py build run check
+# Saved results only
+python3 replay/scripts/shape_check.py fence fence-rev srv srv-rev
+python3 msc/scripts/readers.py check
+python3 msc/scripts/reader_test.py native
+python3 msc/scripts/reader_panel.py review
+python3 replay/scripts/shape_guard.py check
+```
+
+The corpus scan resumes completed rows. Keep its output separate from other builds. See [qualification and limitations](READERS.md).

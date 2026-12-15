@@ -449,3 +449,17 @@
 - **direct · Matched direct heap results on every retained shape** Verified 544 more checks with 783,400 output halves and no guard or host differences. Count-weighted sum across all 24 samples in ms shared/separate 346.93/344.85 stock, 10.00/9.91 heap pointer, 14.67/14.58 heap texture and 92.92/93.57 texture with a fence per read. Timing preliminary. The bindings match the three captured layouts, with additional assumptions about formats, K, N and disjoint regions.
 
 - **replay · Reproducible per-layout and frequency-weighted comparison** Verified 1,958,500 half values over the complete sweeps, no differences. Archive sizes and candidate spans saved in replay/raw/shapes/regions.csv. The three-column path contains 72 texture reads with a fence each. A further opportunity beyond the proven arithmetic change.
+
+- **air · Separate input fences and output fences in translated AIR** Verified 336 whole-buffer checks and guards against stock. Preliminary R16 M115 tagged 15.10/15.09 µs, without input fences 10.08/10.13, without C fences 13.28/13.21 and without any 8.37/8.36. M53 forward suffered a common slowdown including the identity control. Removing input fences had smaller gains on RGBA. These tests alone do not authorize unguarded deletion.
+
+- **msc · Qualify read-only typed handles before DXIL** Verified disabled profile reproduces all tagged DXIL files. The three SRV variants pass DXC and MSC. Two resource annotations change 4106→10 per shader. Read and write call counts stay fixed. Texture fences drop from 12/72/12 to 4/16/4. MSC also changes the final input-read argument 3→0. This differs from fence deletion alone.
+
+- **msc · Input-only SRVs reproduce the measured benefit before MSC** Verified 432 additional controls, matching stock including NaNs. Changing 3 to 0 leaves all three mains identical. DXIL SRV and switchover by AIR match the entire R16 main and differ at eight positions on each vector case. Preliminary M53 R16 14.92→10.04 and 14.80→10.01 µs. The 16×16 case at M200 is 15.88→14.86 and 15.88→14.84. Conditional on descriptor validity and disjointness.
+
+- **msc · Reach of the narrow typed-load proof** Verified 13/770 final DXIL changes. 734 layouts refused, 16 eligible, 20 rejected for other reasons. Matrix ID0 is in the panel. IDs 1 and 2 are additional fixtures. No changes on 124 Resolve or seven Gather inputs. Static reach only.
+
+- **msc · Archive each changed non-matrix pair** Verified 12 more strict pipeline pairs, no dispatch. Width, group memory and 126 read/74 write call counts unchanged. Input fences fall 126→19. All 12 mains changed, aggregate 60,486→56,616 bytes. No timing or numerical evidence for those 12.
+
+- **replay · Reject unsafe texture and allocation combinations at binding time** Verified 189 GPU outputs and guards. The SRV option was selected 27 times, the tagged UAV fallback 36 times including 9 actual overlap cases. Rejected 297 synthetic record corruptions without dispatching them. Conservative fallback rejects even safe ranges within one allocation. Limited to this controlled runner.
+
+- **msc · Typed SRV milestone recorded** Verified the aggregate case with a narrow compile-time proof and a separate conservative binding test. Full shader measurements require valid synthetic replay bindings. No runtime change.

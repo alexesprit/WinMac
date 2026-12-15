@@ -1124,3 +1124,38 @@ Next — Finish the dimension and ABI report. Then switch to AIR experiments on 
 python3 replay/scripts/shape_check.py pilot six full split binding heapall heapsplit and python3 replay/scripts/shape_table.py. Cross-check outputs, frequency weights and every module before saving SHAPES.md.
 
 Next — Switch to AIR. Test read-only handle fences on the two new 8×8 layouts with separate and shared-range controls, then split out LDS effects.
+
+### 2026-12-15 03:16:27 · air · Separate input fences and output fences in translated AIR
+python3 air/scripts/shape_sync.py build then fence fence-rev. No other edits. Strict native identity for all three id controls. Compare the same six dimensions with 11 rotated trials × 40, chained and exceptional controls. See replay/raw/shapes/fence{,-rev}/medians.csv.
+
+Next — Switch to WinMac. Qualify the two typed read-only operands through existing checked table provenance, try actual DXIL SRV annotations and measure the MSC result with the original heaps.
+
+### 2026-12-15 03:17:43 · msc · Qualify read-only typed handles before DXIL
+python3 msc/scripts/readers.py install prepare then convert check. Private compiler reuses the checked single-table graph and excludes every written slot and unsupported memory effect. Classify only typed, noncoherent loads with immutable and disjoint input bindings. Preserve the original root and runtime.
+
+Next — Check the access argument separately, compare SRV against original and AIR ablations in hardware, census the returned modules on other hashes.
+
+### 2026-12-15 03:18:43 · msc · Input-only SRVs reproduce the measured benefit before MSC
+python3 msc/scripts/reader_test.py build then srv srv-rev native. Change just the final AIR input read flag 3 to 0 on the no-input-fence copy and compare the resulting mains. Source qualification in readers.inc. Timings in replay/raw/shapes/srv{,-rev}/medians.csv.
+
+Next — Finish the 770-program proof census and measure the next limiter without broadening alias assumptions. Design negative guard controls for partial views and compute legality.
+
+### 2026-12-15 03:19:19 · msc · Reach of the narrow typed-load proof
+python3 msc/scripts/reader_census.py. Compare each returned module with the saved scope-off SHA and recompile both arms where different. Save changed pairs to msc/artifacts/reader-panel/.
+
+Next — Compile the other 12 changed pairs without dispatch and check MSC fence accounting, archive identity, width and TG allocation.
+
+### 2026-12-15 03:20:13 · msc · Archive each changed non-matrix pair
+python3 msc/scripts/reader_panel.py compile archive review. PR58 converter and strict pipeline lookup on all 24 rooted inputs. See msc/raw/reader-stats.csv and reader-panel.log.
+
+Next — Switch to replay controls. Require a valid, nonaliasing set of actual descriptors and retain the old shader if coverage is missing. Add negative checks to the three-layout harness.
+
+### 2026-12-15 03:21:28 · replay · Reject unsafe texture and allocation combinations at binding time
+python3 replay/scripts/shape_guard.py build then run check. In copies of the native-abc harness, check root offsets 0/1248/131072, all six allocations, descriptor content and true single-group overlap. Inject invalid CPU records only. Results in replay/raw/shapes/guard/decisions.csv.
+
+Next — Document typed reader qualification and guard results as a milestone. Then inspect 8×8 LDS barriers for a layout-independent rule and measure marginal value on SRV.
+
+### 2026-12-15 03:22:21 · msc · Typed SRV milestone recorded
+Rechecked reader_test native, readers check, binding guard output and strict archive accounting. Report in READERS.md and reproducible commands in REPRODUCE.md.
+
+Next — Move to the smaller 8×8 split-wave LDS barriers. First identify which WinMac lowering inserted them. Prove domains of writes and reads before testing a controlled reduction on a copy.

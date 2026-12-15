@@ -228,3 +228,7 @@
 ### Follow-up on actual matrix dimensions
 
 **Verified.** [All 68 recorded shapes](SHAPES.md) ran across three different group and resource contracts, including R16 with N=3. Direct AIR can consume the same indirect heap and perform actual texture reads and writes. The complete dimension sweeps checked 1,958,500 half outputs against CPU and translated stock. **Preliminary.** Weighting by 2,592 recorded dispatch counts across 24 samples gives serial totals of 345–353 ms for current WinMac, 107–110 for earlier signed narrowing, 32–33 for the use analysis in either compiler stage, 14.6–14.7 for specialized direct AIR using the original texture handles and 17.6–17.9 for the earlier handwritten Metal. These are synthetic totals. No game timing or forecast follows.
+
+### Follow-up on typed resource reads
+
+**Verified.** An [experimental WinMac reader proof](READERS.md) preserves C as a UAV while requesting SRVs for the two read-only descriptors. On the three-column shader MSC drops 56 of 72 input/output texture fences. Its archive exactly matches the controlled AIR deletion. [Binding tests](replay/raw/shapes/guard/decisions.csv) covered positive decisions, fallback, true overlaps and 297 invalid CPU records. **Preliminary.** On top of the half-use result the R16 M53 median falls from 14.92/14.80 to 10.04/10.01 µs. Prioritize trusted resource qualification over unconditional removal of memory dependencies. The initial proof reaches 13 of 770 inputs in the compute panel, no Resolve or Gather.
