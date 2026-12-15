@@ -24,6 +24,10 @@ impl Module {
             TypeDef::Ptr(t, s) => format!("p{s}_{}", self.study_ty(*t)),
             TypeDef::Array(n, t) => format!("a{n}_{}", self.study_ty(*t)),
             TypeDef::Struct(Some(s), _) => s.clone(),
+            TypeDef::Struct(None, fields) => format!(
+                "{{{}}}",
+                fields.iter().map(|t| self.study_ty(*t)).collect::<Vec<_>>().join(",")
+            ),
             _ => panic!("unsupported type {:?}", self.types[ty.0 as usize]),
         }
     }
@@ -91,7 +95,8 @@ impl Module {
                         }
                         s
                     }
-                    _ => panic!("unsupported effect {:?}", inst.op),
+                    Op::AtomicRmw(op, p, v) => format!("atomic {op:?} {} {}", val(*p), val(*v)),
+                    Op::CmpXchg(p, c, n) => format!("cmpxchg {} {} {}", val(*p), val(*c), val(*n)),
                 };
                 writeln!(out, "v{i} {} {text}", self.study_ty(inst.ty)).unwrap();
             }
