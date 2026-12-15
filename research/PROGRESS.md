@@ -474,3 +474,8 @@ Next — Compile the remaining archive panel and audit data and negative cases. 
 python3 msc/scripts/inner_final.py convert archive report, python3 msc/scripts/inner_escapes.py and python3 scripts/verify.py. Guarded AIR CFG audit, first-trial raw bytes, medians, paired ratios and guard counts. See TEXTURES.md, msc/raw/inner-{final.csv,paired.csv,escapes.csv}.
 
 Next — Test explicit nonzero LOD, additional channels and masks before closing this direction. Keep the provisional study isolated. Follow with a direct-from-stock AIR pass on MatMul.
+
+### 2026-12-15 00:51:06 · msc · Explicit LOD and four-channel checks
+python3 msc/scripts/inner_lod.py build convert and python3 msc/scripts/inner_lod_run.py build. Run inner-lod1 base inner branch then inner-lod2 branch inner base. python3 scripts/mips.py recomputed normalized addressing and interpolation. See TEXTURES.md.
+
+Next — Switch to AIR. Build the best MatMul path directly from the unmodified MSC library, compare with the instrumented DXIL route and repeat an equivalent four-way replay.

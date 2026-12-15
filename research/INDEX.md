@@ -205,3 +205,5 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-15 00:45:01 · msc — WinMac and AIR guarded variants converge on the same native main
 
 - 2026-12-15 00:48:36 · msc — Final guarded panel and audited texture experiments
+
+- 2026-12-15 00:51:06 · msc — Explicit LOD and four-channel checks

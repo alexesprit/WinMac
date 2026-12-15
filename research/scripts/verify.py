@@ -262,3 +262,5 @@ if __name__=='__main__':
     wave32()
     from texture_audit import audit
     audit()
+    from mips import mip_test
+    mip_test()

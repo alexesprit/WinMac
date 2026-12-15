@@ -314,3 +314,13 @@ python3 scripts/texture_audit.py
 ```
 
 [Interpretation and raw results](TEXTURES.md). The audit reads the original labels. New runs require fresh labels. In the HLSL study the name branch denotes the deliberately divergent diagnostic. In the GFX10 study it denotes the final WinMac guarded version. Both are synthetic.
+
+For explicit mip levels, run after the guarded compiler installation.
+
+```bash
+python3 msc/scripts/inner_lod.py build convert
+python3 msc/scripts/inner_lod_run.py build
+python3 msc/scripts/inner_lod_run.py mip-repeat base inner branch
+python3 msc/scripts/inner_lod_run.py mip-reverse branch inner base
+python3 scripts/mips.py
+```
