@@ -1805,3 +1805,33 @@ The generated compilers live under `msc/artifacts/coeff/transfer`. Keep `msc/raw
 [Results](SUBWORD.md) · [Audit](agx/raw/meta/subword/audit.log). Start after [private storage](#private-storage-and-load-order). Run `bash agx/scripts/subword_audit.sh` from `research/` with Apple Metal tools on PATH for local verification. Point the same script at `run` as its single argument for a fresh series on the original compiler and hardware. The script lists every command in dependency order. It intentionally protects earlier forecast files from replacement. Use a separate copy for new forecasts. It reuses the existing host for all 64-lane checks. The calibration and reserved indices are in [subword.py](agx/scripts/subword.py), reserved lengths and source variants in [subword_hold.py](agx/scripts/subword_hold.py).
 
 Per-kernel `.metal`, `.bin`, `.archive`, `.obj` and AIR are in `agx/artifacts/meta/`. The corresponding `.log`, `.out` and manifests are in `agx/raw/meta/`. Forecasts, donor positions, failures, summary tables and logs are in `agx/raw/meta/subword/`. Only controlled synthetic shader bodies receive substitutions. Scans of the retained set read existing local data.
+
+## Upper-half AIR
+
+[Report](UPPER.md) · [Synthetic audit](air/raw/upper/audit.log) · [Intact audit](air/raw/upper/intact-audit.log). From `research/` use the Apple compiler PATH. Run the last two commands for verification of the saved study. A new series starts after the [narrow controls](#narrow-private-storage), original replay tool, RT series, coefficient transfer and earlier whole Gather fixtures. It uses the existing `archive-panel`, ordered timing sources and six/eight-sampler typed replay hosts. The library driver reads parent runtime archives through the original AGX scripts. Asset paths stay inside ignored `air/{artifacts,raw}/upper` and the synthetic `agx/{artifacts,raw}/meta`.
+
+```bash
+j=air/scripts
+sizes=(32 64 96 124 128 144 192 224 248 256 320 416 512)
+python3 "$j/upper_parents.py" run
+python3 "$j/upper_air.py" run "${sizes[@]}"
+python3 "$j/upper_device.py" run "${sizes[@]}"
+python3 "$j/upper_time.py" run 512 320
+python3 "$j/upper_large.py" run 2048 vol,plain,free 320
+python3 "$j/upper_large.py" run 2048 vol,plain,free 32 512 64 416 96 256 124 248 128 224 144 192
+python3 "$j/upper_large.py" run 1536 free,plain 248 96 128 192 416 64 320 224 144 124 512 256 32
+python3 "$j/upper_results.py" run
+python3 "$j/upper_census.py" run
+python3 "$j/upper_transfer.py" run
+python3 "$j/upper_native.py" run
+python3 "$j/upper_hair.py" run sole-0 sole-1 all-0 all-1
+python3 "$j/upper_resolve.py" run all
+python3 "$j/upper_gather.py" run 3 2 4 5
+python3 "$j/upper_reached.py" run
+python3 "$j/upper_pair.py" run all
+python3 "$j/upper_rollup.py" run
+bash "$j/upper_audit.sh"
+bash "$j/upper_intact_audit.sh"
+```
+
+For focused checks, pass `pilot` and `rest` in sequence in place of `all` in the Resolve and duplicate scripts. The per-run arguments and binary digests live beside the raw measurements. Preserve both the original one-section writer failure in `build.log` and the rejected direct control in `intact-build.log`. They explain why the commands invoke different writers.

@@ -4279,3 +4279,118 @@ Next — Preserve the milestone. Move to matched AIR and execution tests for the
 The native milestone is in SUBWORD.md with bash agx/scripts/subword_audit.sh. All previous known cases pass the new audits. The isolated narrow detector has no validated real shader matches.
 
 Next — Use air/scripts and the ordered pressure timer in a private harness. Start with archiving 320-value AIR variants. Treat all immutable and volatile reads separately.
+
+### 2026-12-15 15:09:11 · air · Runtime Metal archive has four trailing sections
+python3 air/scripts/upper_air.py run 320. air/raw/upper/build.log. Unwrapped archive AIR and used the previous simple verify writer as a first probe.
+
+Next — Reuse the older ballot.py four-section writer locally. Verify offsets and hashes before dispatch.
+
+### 2026-12-15 15:09:36 · air · Built the first 23 upper-half comparison libraries
+python3 air/scripts/upper_air.py run 320. Reused ballot.flat, all four trailing tables and the earlier compiler-tool wrapper. air/raw/upper/second.log and {vol,plain,free}-320-build.csv.
+
+Next — Dispatch and strict-reload the 23 builds. Compare frame sizes, native equality and whole CPU output.
+
+### 2026-12-15 15:10:34 · air · Vector extraction matches a narrower read on immutable data
+python3 air/scripts/upper_device.py run 320. archive write and fresh strict reload against the same CPU model. air/raw/upper/{device.log,vol-320-device.csv,plain-320-device.csv,free-320-device.csv}.
+
+Next — Use ordered stage samples on the same input. Compare shift and extract in both positions. Include repeated identical mains in different library forms as controls.
+
+### 2026-12-15 15:11:06 · air · Extended high-half parents to smaller live sets
+python3 air/scripts/upper_parents.py run. Reuse the same Metal generator for 32 through 192 values. air/raw/upper/parents.csv.
+
+Next — Lower and recheck all variants on those seven and five additional larger sizes. Run the original 320 comparison first in both timing orders.
+
+### 2026-12-15 15:11:48 · air · Timing pilot and extended library sweep
+python3 air/scripts/upper_air.py run 32 64 96 124 128 144 192 224 248 256 416 512. python3 air/scripts/upper_time.py run 512 320. air/raw/upper/{extended-build.log,timer320.log,*-320-512-*-times.csv}.
+
+Next — Complete all strict device checks. Compare ordered samples by throughput and collect a separate batch with repeated dispatches to reduce sensitivity to idle time.
+
+### 2026-12-15 15:13:01 · air · 299 libraries and 131072-lane matched pilot
+python3 air/scripts/upper_device.py run 32 64 96 124 128 144 192 224 248 256 416 512 then python3 air/scripts/upper_large.py run 2048 vol,plain,free 320. air/raw/upper/{series.log,large320.log}.
+
+Next — Compare both copies of each native main at all lengths, keeping the repeated-code placebo and individual orders explicit.
+
+### 2026-12-15 15:13:43 · air · Strong size dependence in the first timing series
+python3 air/scripts/upper_large.py run 2048 vol,plain,free 32 512 64 416 96 256 124 248 128 224 144 192. Include the prior 320 pilot. air/raw/upper/large.log. Evaluate the median per-rotation geometric mean ratio of the two vector vs two shift copies.
+
+Next — Repeat with 1536 groups in a different size order. Preserve all large/small results. Analyze the actual translated IR for sole upper-half uses and measure a relevant shape if available.
+
+### 2026-12-15 15:14:43 · air · Second grid supports a conditional width benefit
+python3 air/scripts/upper_large.py run 1536 free,plain 248 96 128 192 416 64 320 224 144 124 512 256 32 then python3 air/scripts/upper_results.py run. air/raw/upper/{repeat.log,structure.csv,effects.csv,effects-grouped.csv}.
+
+Next — Quantify actual device-load uses on both RT AIR routes and the lighting replays, especially low/high reuse and local live ranges. No automatic transformation without equivalent results.
+
+### 2026-12-15 15:16:20 · air · Real upper-half exposure is much lower
+python3 air/scripts/upper_census.py run. air/raw/upper/{census.csv,sites.csv,census-fixed.log}. Corrected a diagnostic assertion that incorrectly removed phi values defined in predecessor blocks, see census.log.
+
+Next — Measure a bounded AIR spelling change on the largest and replayable programs. Require unedited reserialization, compare native evidence, replay only materially different paths before recommending any expansion.
+
+### 2026-12-15 15:17:24 · air · Direct typed AIR fails the Apple verifier
+python3 air/scripts/upper_transfer.py run. air/raw/upper/intact-build.log. Selected HairOnly, Gather 776d, Resolve 9a6e, 2302 and d432. Four variants on original heaps. Use controls unchanged, single-use, split and all matching loads.
+
+Next — Retain the original direct LLVM writer for both reserialization and edits. Check original and reserialized native identity on both paths.
+
+### 2026-12-15 15:18:10 · air · Bounded intact panel built with native writers
+python3 air/scripts/upper_transfer.py run. The system Python with llvmlite lacks math.exp2 in an unrelated scanner import. Run just the direct writer under air/scripts/py via upper_writer.py. air/raw/upper/intact-build2.log.
+
+Next — Archive all 32 in isolated files, compare body hashes, frame and allocation fields and identify live pilot choices.
+
+### 2026-12-15 15:19:31 · air · Original native matches for all nine unmodified controls
+python3 air/scripts/upper_native.py run using msc/artifacts/archive-panel and the original required group size. air/raw/upper/intact/native.csv.
+
+Next — Use the existing replay harness on HairOnly, stock, sole and all. Use earlier typed fixtures for matched Resolve executions. Do not infer speed from changed native bytes.
+
+### 2026-12-15 15:20:44 · air · First HairOnly transfer complete and upper audit clean
+bash air/scripts/upper_audit.sh and python3 air/scripts/upper_hair.py run sole-0. Reused replay/scripts/run.py on six PR68/71 cases. air/raw/upper/{audit.log,intact/hair-sole-0.csv}.
+
+Next — Run alternate order and all-uses tag. Prepare four-library intact Resolve panel on the earlier proven configurations.
+
+### 2026-12-15 15:22:05 · air · Matched all 24 HairOnly images in both orders
+python3 air/scripts/upper_hair.py run sole-1 all-0 all-1. air/raw/upper/intact/hair-*.csv, six fixtures times two variants in both orders, 160 samples per arm.
+
+Next — Run the existing typed four-library host on two proven Resolve programs. D432 lacks this ABI fixture.
+
+### 2026-12-15 15:22:27 · air · Intact Resolve 9a6e replays agree
+python3 air/scripts/upper_resolve.py run pilot. Same earlier proof of the uneven control. Four strict archives per route, one and 256 groups, rotating order. air/raw/upper/resolve-pilot.log.
+
+Next — Run the remaining five 9a6e and five 2302 scenarios. Include dormant and active paths. Keep the per-order observations.
+
+### 2026-12-15 15:23:26 · air · Resolve transfer remains small and frontend-dependent
+python3 air/scripts/upper_resolve.py run rest. air/raw/upper/{resolve-rest.log,intact/*-{msc,direct}/*effects.csv}. Eleven controls covering paths in 9a6e and 2302.
+
+Next — Check 776d Gather on previously admitted full inputs, audit all saved files and report the limits. Independent prospective test of small MSC benefit against duplicate controls may be useful.
+
+### 2026-12-15 15:24:29 · air · Gather 776d profile 3 exact vs retained GPU
+python3 air/scripts/upper_gather.py run 3. Reuse prior CPU files and serial host on four same-ABI libraries. air/raw/upper/{gather-pilot.log,intact/gather-3.csv}.
+
+Next — Run profiles 2, 4 and 5. For Resolve use original block visits to distinguish executed and dormant upper-half occurrences.
+
+### 2026-12-15 15:25:19 · air · Four Gather profiles and 320 matched texture checks
+python3 air/scripts/upper_gather.py run 2 4 5. Reuse intact CPU and GPU references with exact current host/data provenance. air/raw/upper/intact/gather-*.csv.
+
+Next — Trace the executed WinMac shifts through direct SSA keys and existing CPU visits, then use duplicated native bodies as controls for the small Resolve effect.
+
+### 2026-12-15 15:26:11 · air · Dynamic exposure from intact host graphs
+python3 air/scripts/upper_reached.py run. Verify original LShr operation and constant 16 for each retained direct value, then join CPU blocks. air/raw/upper/intact/{reached.csv,by-occurrence.csv}.
+
+Next — Pair existing compiler artifacts with duplicate slots and original library controls. Avoid extrapolating the uncalibrated small benefit.
+
+### 2026-12-15 15:26:49 · air · Small Resolve gain survives a duplicated-library pilot
+python3 air/scripts/upper_pair.py run pilot. Original MSC, all, copy, all in the existing four-slot driver, then reverse. air/raw/upper/pair-pilot.log.
+
+Next — Extend to both compiler routes, both program hashes, an additional control apiece and sole/all. Compare pooled medians to the clone differences.
+
+### 2026-12-15 15:27:39 · air · Duplicated-library Resolve validation complete
+python3 air/scripts/upper_pair.py run rest then python3 air/scripts/upper_rollup.py run. air/raw/upper/intact/{resolve-summary.csv,double-summary.csv}.
+
+Next — Complete the intact-file audit, document the selected-size caveat and synthetic controls, then start an independent backend investigation.
+
+### 2026-12-15 15:28:35 · air · Intact upper-half audit passes
+bash air/scripts/upper_intact_audit.sh, air/raw/upper/intact-audit.log. Companion synthetic audit in air/raw/upper/audit.log. UPPER.md records setup and crossover.
+
+Next — Finish study notes and commands. Before switching, save the local milestone and prioritize direct LLVM writer compatibility blockers.
+
+### 2026-12-15 15:29:25 · air · Upper-half milestone before direct LLVM work
+All commands and limits are in UPPER.md and REPRODUCE.md. The synthetic and intact audits passed. air/raw/upper and air/artifacts/upper preserve all outputs.
+
+Next — Switch to direct. Inspect the saved LLVM 23 build, earlier nested-pointer assertion and opaque texture mismatch. Test a reversible writer fix or legal input normalization and require device execution.

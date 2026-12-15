@@ -1711,3 +1711,49 @@
 - **agx · Audit of narrow execution and failure cases passed** Verified all hashes and outputs for 206 isolated array substitutions and 174 live permutations. The latter include 90 ushort and 84 upper-half tests. Aggregate audit reproduces the negative real-program transfer.
 
 - **agx · Checkpoint before testing equivalent upper-half expressions in AIR** Verified local triangular checks across source, AIR and native slot effects. Unfinished questions concern identical-input timing, safe transformations of resource loads, and the number of actual WinMac upper-half high-pressure cases.
+
+- **air · Runtime Metal archive has four trailing sections** Verified negative. The MSC single-trailer guard rejects these runtime-compiled libraries. HSRP and HDYN precede RLST by 27 bytes and SLST follows it. No malformed library sent to a device.
+
+- **air · Built the first 23 upper-half comparison libraries** Verified AST-free AIR text edits with the existing typed Apple tool and all four offsets, section contents, kernel metadata, load counts, volatile flags and barriers. The library with 16-bit loads exists only for the two immutable controls. Plain and free stock are intentionally equivalent to their repack controls.
+
+- **air · Vector extraction matches a narrower read on immutable data** Verified all 46 runs and guards. All seven volatile expressions retain 800 private bytes. On immutable inputs stock and split have zero private bytes and f0=69. Replacing shift with bitcast to two i16 lanes, extracting lane 1 and zero-extending yields f0=37 and identical main to explicit 16-bit access, with and without the fence. The new AIR still says i32 load. No timing conclusion yet.
+
+- **air · Extended high-half parents to smaller live sets** Verified seven GPU references, guards and archived AIR addressing. The high-half frame is zero through 124 values, then 32 at 128, 96 at 144 and 288 at 192. This tests the transition separately from the large inputs.
+
+- **air · Timing pilot and extended library sweep** Verified 276 additional libraries. The pilot checks 288 timed outputs with guards and zero overlapping encoder intervals. Preliminary plain cast measured 16.58 to 14.25 us forward, 65.00 to 65.58 reverse. Volatile and no-fence results were within a few percent. The frequency or scheduling shift prevents a general speed claim.
+
+- **air · 299 libraries and 131072-lane matched pilot** Verified all 598 strict archive runs and guards across 13 lengths. Every immutable set has precisely two native mains. The vector and explicit 16-bit read agree, as do shifted and split versions. Volatile frames never change. Preliminary no-fence cast gains 5.20 and 4.55 percent at 131072 lanes. With a barrier an identical-main control also improved 4.17 percent in one order.
+
+- **air · Strong size dependence in the first timing series** Verified zero overlaps, all CPU and guard checks in 3744 large-grid encoder results. Preliminary all 24 immutable size/order/fence cases from 224 through 512 values improved, often 3–8 percent. Smaller lengths are mixed. First AIR lookup found frequent direct shift/load pairs in Resolve. This needs a single-use screen.
+
+- **air · Second grid supports a conditional width benefit** Verified 136 panels of 48 samples, no overlaps, all 6,528 encoder results checked. Preliminary 224–512 median vector change −4.90 percent on 2048 groups and −2.70 percent on 1536, favored in 24/24 and 21/24. At 32–192 values medians +0.38 and +0.49. Identical-code controls move around one percent. Exploratory split chosen on the first grid.
+
+- **air · Real upper-half exposure is much lower** Verified 265 functions. MSC and direct Resolve expose 1163 and 1172 device-load shifts with no other use of the original operand. Max concurrent SSA names in this group is five either route. Matching Gather max is one, HairOnly one, MatMul has no direct device-load instance. At most 17 simultaneous names across all such categories with multiple uses. This does not predict backend allocation.
+
+- **air · Direct typed AIR fails the Apple verifier** Verified MSC HairOnly and Gather assembly. Apple metal-opt -passes=verify rejected the unedited direct 776d input with missing air.max_device_buffers. This is a tool compatibility limit. It says nothing about execution of those modules through the original writer.
+
+- **air · Bounded intact panel built with native writers** Verified 32 libraries across nine shader/route combinations. Includes 9 unmodified reserialized controls. Direct reserialization can change bitcode order. Require unchanged native mains before attributing differences.
+
+- **air · Original native matches for all nine unmodified controls** Verified all nine reserialized controls exactly reproduce the original main and allocation fields. 22 of 23 edits alter native bytes. No f0 reduction. A few frames change by ±16. Split-only HairOnly reproduces stock. Output and timing checks still required for the others.
+
+- **air · First HairOnly transfer complete and upper audit clean** Verified all saved synthetic outputs, sample order and metadata, all native controls, and all six lighting payloads vs earlier stock. At 160 samples five changes were below one percent. Corner regressed by 10.01 percent. Reversal required.
+
+- **air · Matched all 24 HairOnly images in both orders** Verified all 24 candidate and control outputs against earlier stock and extracted archive hashes. Full sole −0.78 then +1.26 percent, all −0.73 then +0.91. Corner outliers reverse. Both multi all comparisons regress, +1.98 and +5.46 percent. No useful consistent gain.
+
+- **air · Intact Resolve 9a6e replays agree** Verified all 24 dispatch comparisons on three surfaces. Paired median changes were −1.16 to +0.41 percent MSC and +0.65 to +2.07 percent direct. Early signs are weak and differ by route.
+
+- **air · Resolve transfer remains small and frontend-dependent** Verified all 264 strict GPU comparisons on three host surfaces, including the 24 pilots. Preliminary all-site median −1.04 percent MSC and +0.37 direct on 9a6e, −0.59 MSC and +0.86 direct on 2302. All 12 MSC 9a6e orders improved but the direct comparison did not. No broad recommendation.
+
+- **air · Gather 776d profile 3 exact vs retained GPU** Verified all 80 texture comparisons vs earlier MSC bytes, all in-GPU timing copies and no overlapping samples. The known host mismatch remains in six textures with 10602 significant component differences per output set. Preliminary MSC −11.08 percent forward and +1.84 reverse, direct +0.95 and +4.96. No stable improvement on this profile.
+
+- **air · Four Gather profiles and 320 matched texture checks** Verified all 320 texture comparisons against earlier stock, including untouched regions. CPU known numerical differences remain. All eight direct timings regressed, +0.95 to +9.62 percent. Three of four MSC profiles reverse sign when applications change order. No scheduling claim from the tiny main-size changes.
+
+- **air · Dynamic exposure from intact host graphs** Verified 266 source identities. On uneven 9a6e, 5 of 10 sole sites reached for 40960 lane events and 71 of 91 split sites for 1105920. On 2302 lit-uneven 9 of 14 sole sites. All four Gather shifts execute on all tested profiles. Six block names change in each optimized Resolve, so report original source visits separately from AIR motion. These are not measured AGX issue counts.
+
+- **air · Small Resolve gain survives a duplicated-library pilot** Verified exact agreement for all twelve comparisons. Preliminary −1.28 and −0.81 percent on 9a6e uneven. Within-identity changes are between −0.27 and +0.46 percent. A small conditional timing effect remains plausible.
+
+- **air · Duplicated-library Resolve validation complete** Verified 192 further strict comparisons. Preliminary 9a6e MSC pooled −1.04 percent all and −0.89 sole in four orders each. 2302 MSC sole −0.76 in all four orders. Direct all +0.65 and +0.96. Duplicate controls are often within 0.1 to 0.5 percent. The evidence supports a small MSC-specific effect, insufficient for a broad policy.
+
+- **air · Intact upper-half audit passes** Verified saved replay payloads, input provenance, archive hits, per-trial measurements, both Resolve panel designs, all four Gather profiles and the mapped direct SSA visits. No changed compiler default.
+
+- **air · Upper-half milestone before direct LLVM work** Verified pointwise output agreement on these controls and identified a measurable but small route dependence. No compiler or runtime default was changed. Resource-complete real inputs and physical load widths remain open.

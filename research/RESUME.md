@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 15:07:31 UTC
+# Resume from 2026-12-15 15:29:25 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — agx · Checkpoint before testing equivalent upper-half expressions in AIR
+Last checkpoint — air · Upper-half milestone before direct LLVM work
 
-Next — Use air/scripts and the ordered pressure timer in a private harness. Start with archiving 320-value AIR variants. Treat all immutable and volatile reads separately.
+Next — Switch to direct. Inspect the saved LLVM 23 build, earlier nested-pointer assertion and opaque texture mismatch. Test a reversible writer fix or legal input normalization and require device execution.
