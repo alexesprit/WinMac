@@ -3050,7 +3050,17 @@ Run python3 rt/scripts/class_graph.py run or audit. Use first-seen compute recor
 
 Next — Add atomic serialization in an isolated exporter copy. Test both backend recognizers on the 25 extra Gather programs and trace plausible writers without assuming them to be the producer.
 
-### 2026-12-15 10:31:47 · RT · Atomic effects recovered in ten producer candidates
+### 2026-12-15 10:31:47 · rt · Atomic effects recovered in ten producer candidates
 Would recording RMW and CAS SSA restore all helper graphs? python3 rt/scripts/class_atomic.py build run then audit. Copy previous compiler to rt/artifacts/classification/compiler and preserve failures in rt/raw/classification. Logs and hashes in atomic/.
 
 Next — Match actual packed list bits and index structure, including programs sharing the Gather name suffix. Test unrelated atomic candidates as negative controls.
+
+### 2026-12-15 10:34:16 · rt · Live-plan inventory covers 2666 of 2682 compute registrations
+Would name matching miss other list producers? python3 rt/scripts/compute_census.py run. Reuse 248 graphs, join existing compiler-next/census.csv and compile the 2434 remaining local containers with saved hot options. See rt/raw/classification/{registered.csv,registered/}.
+
+Next — Recover two anonymous CAS results without retrying the other graphs. Match packed output fields and compare against costs from the six retained windows.
+
+### 2026-12-15 10:35:29 · rt · All 1490 writer graphs and all 635 timed compute hashes recovered
+python3 rt/scripts/compute_more.py build run then audit. Isolated second adapter for anonymous tuple types. Use launcher descriptor_as_data on its one specific failure. Join profile cost from the 531-frame retained cost.txt. See rt/raw/classification/graphs-all.csv.
+
+Next — Identify packed XY producer candidates among live typed and raw stores, including all relevant measured and unmeasured entries.

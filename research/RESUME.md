@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 10:31:47 UTC
+# Resume from 2026-12-15 10:35:29 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — RT · Atomic effects recovered in ten producer candidates
+Last checkpoint — rt · All 1490 writer graphs and all 635 timed compute hashes recovered
 
-Next — Match actual packed list bits and index structure, including programs sharing the Gather name suffix. Test unrelated atomic candidates as negative controls.
+Next — Identify packed XY producer candidates among live typed and raw stores, including all relevant measured and unmeasured entries.

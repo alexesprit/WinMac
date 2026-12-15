@@ -1220,4 +1220,8 @@
 
 - **rt · Static coverage expands from seven timed to 32 registered Gather variants** Verified local inventory. 2,682 first-seen compute IDs all have containers. Of the 124 name-selected programs, all 32 Gather and 82 other graphs exported. Ten helpers hit an unsupported AtomicRmw in the study serializer. Every Gather program uses 8×4 groups, 12 static texture stores and either two or six buffer reads. Only the original seven have timing attribution here.
 
-- **RT · Atomic effects recovered in ten producer candidates** Verified static export of 10/10 former panics, with 13 LDS Add, 3 Or and two dx.op.atom declarations/calls in live graphs. Two controls have identical SSA, root and layout hashes. No atomic execution or CAS behavior inferred.
+- **rt · Atomic effects recovered in ten producer candidates** Verified static export of 10/10 former panics, with 13 LDS Add, 3 Or and two dx.op.atom declarations/calls in live graphs. Two controls have identical SSA, root and layout hashes. No atomic execution or CAS behavior inferred.
+
+- **rt · Live-plan inventory covers 2666 of 2682 compute registrations** Verified static graphs for 1488 of 1490 programs with AMD buffer stores. Both missing writers hit an unnamed struct in the export adapter. Others include WinMac lane mask join rejections. A registry entry alone gives no proof of runtime execution.
+
+- **rt · All 1490 writer graphs and all 635 timed compute hashes recovered** Verified static coverage 2669/2682. Two formerly blocked writers emit CAS and eight raw stores each. A control with local atomics retains byte-identical SSA, layout and root. All 635 timed keys present with total historical 35.6343 ms/frame as summed from that file. The 13 remaining trace programs reject lane-mask joins. No claim of exact runtime flag parity or shader performance.
