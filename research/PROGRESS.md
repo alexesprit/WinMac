@@ -3119,3 +3119,8 @@ Next — Measure the fixed cost with paired direct/indirect and shared command c
 sh rt/scripts/class_audit.sh rechecks 13 recorded studies and the independent solver cases without GPU execution. See CLASSIFICATION.md, REPRODUCE.md and rt/raw/classification/audit.log.
 
 Next — Use fresh known-count versus indirect commands with shared and distinct encoders, tracking command time separately from encoder time.
+
+### 2026-12-15 10:56:25 · rt · Matched indirect controls reject a 240 us explanation
+python3 rt/scripts/class_dispatch.py build then run. Six configurations on the same PSO object, CPU count, preset indirect, or GPU count each with separate encoders or one encoder plus a memory barrier. 8 checked profiles. See rt/raw/classification/dispatch/results.csv.
+
+Next — Amortize one classification across all seven tracked consumers. Compare sorted large buckets only with unconditional reorder and dense write deferral.

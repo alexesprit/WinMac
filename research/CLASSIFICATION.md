@@ -50,3 +50,7 @@
 | 19 mixed | C → C | 80 | 392 | +2% | +2% | +17% |
 
 All 48 full-grid pairs favored each optimization. The copy control and variation in absolute times make the smaller effects hard to interpret. The original route has different clock and activity conditions between panels. The standalone producer measured little compared with the largest consumers. All tests have the checked synthetic depth distribution, 32 × 32 maximum grid and unique owners from the prior study. Neither dispatch order nor the value of sorting in a live workload has been observed.
+
+### Fixed versus indirect control
+
+**Verified negative.** [Class dispatch controls](rt/scripts/class_dispatch.py) use one shared consumer PSO per job. Set the known count on the CPU, supply it in a preset indirect buffer or use the classifier counter. Repeat all three using one encoder with a memory barrier. All 624 commands and 480 final surface checks passed. On the two-entry fixture, split encoders measured 243.04, 244.44 and 242.92 µs for the consumer. On the 18-entry fixture they measured 61.71, 61.79 and 61.75. The initially surprising 240 µs interval occurs with a known count too. [The comparisons](rt/raw/classification/dispatch/results.csv) give no consistent advantage to changing the dispatch interface. Absolute GPU times vary, and the source of that variation is unresolved.

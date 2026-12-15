@@ -7,3 +7,4 @@ do
     echo "Checking $study"
     python3 "rt/scripts/$study.py" audit
 done
+python3 rt/scripts/class_dispatch.py audit
