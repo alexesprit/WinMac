@@ -49,7 +49,7 @@ def probes():
         body+='out[8*i]=r^(u&3u); out[8*i+1]=uint(ulong(simd_active_threads_mask()));'
         yield 'join_'+k,body,reference
 def analysis():
-    
+
 
     with (base/'raw/mask-diff.csv').open('w') as f:
         w=csv.writer(f);w.writerow('base target width target_width delta'.split())

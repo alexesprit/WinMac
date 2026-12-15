@@ -1078,3 +1078,38 @@ python3 "$s/ssa_zero.py" run
 ```
 
 The last compiler build installs a diagnostic only in the experiment copy. Re-running ssa_build.py build restores the isolated version without instrumentation. The [diagnostic](rt/src/ssa_observe.rs) deliberately assumes one inspected graph layout. The [optimizer](rt/src/ssa_study.rs) uses dynamic selection.
+
+## Texture width
+
+[Findings](WIDTH.md) · [Audit on this machine](rt/scripts/water_audit.sh) · [Stored measurements](rt/raw/water/)
+
+From `research/`, `sh rt/scripts/water_audit.sh` rechecks CPU traces, negative controls, library and native hashes, saved snapshots, clock rows and synthetic tests. It rebuilds summary tables. The retained commands and hashes point to the local workspace. For a fresh run prepare the mask pass and typed fixtures above, the inner texture runner in `msc/artifacts/inner/run.m`, the Metal toolchain on PATH and an empty pair of `rt/{artifacts,raw}/water` directories. Use a new copy to preserve previous results. All GPU work is standalone.
+
+```bash
+s=rt/scripts
+python3 "$s/water_build.py" prepare build host
+python3 "$s/water_cpu.py"
+python3 "$s/water_cases.py" run 1
+python3 "$s/water_cases.py" run 256
+python3 "$s/water_survey.py" run
+python3 "$s/water_air.py"
+python3 "$s/water_device.py" pilot run
+python3 "$s/water_runs.py" control run
+python3 "$s/water_runs.py" run
+python3 "$s/water_final.py" report
+python3 "$s/water_emit.py" build base check patch inspect width width-local
+python3 "$s/water_synth.py" prepare test kernels all live
+python3 "$s/water_rerun.py" counter
+python3 "$s/water_series.py" emit
+python3 "$s/water_rerun.py" run
+air/scripts/py "$s/water_series.py" direct
+python3 "$s/water_series.py" msc
+python3 "$s/water_archive.py" ir direct msc audit
+python3 "$s/water_final.py" run
+python3 "$s/water_synth.py" msc
+air/scripts/py "$s/water_backend.py"
+python3 "$s/water_paths.py" host post metal pilot run larger big
+sh "$s/water_audit.sh"
+```
+
+The private Rust copy includes the stronger retry check. To reproduce the earlier **compile-only** failure on a disposable copy, drop the `self.inner_retry` line from `rt/src/water_proof.inc` before the patch build and run `water_synth.py prepare test`. Expect the retry mutation assertion to fail. Stop that variant there. The original failing log and test are `rt/raw/water/retry-open.log` and `rt/artifacts/water/open-retry.rs`. The model command needs no GPU. Never run the malformed synthetic retry on device.

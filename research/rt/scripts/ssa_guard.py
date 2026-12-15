@@ -196,4 +196,3 @@ if __name__=='__main__':
             g=GraphSSA(identify(prefix))
             for k in g.orsites():print(k,decision(g,k))
     else:examine(rows)
-

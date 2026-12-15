@@ -2199,3 +2199,118 @@ Next — Stock jobs in progress. In parallel on CPU only, try a slot 275 and 297
 python3 rt/scripts/ssa_zero.py audit, SSA-MASK.md and reproduction commands. Recheck retained digests, archive main hashes and CPU guards for all uninstrumented controls.
 
 Next — Move to the two remaining uniform-descriptor loops on the intact 9a6e path. Three CPU-only probes late-a,b,c retained under typed.
+
+### 2026-12-15 07:24:34 · rt · Reached both residual resource-selection loops on CPU
+Typed host trials late-a,b,c use synthetic view 275 bit 14 and negative buffer 297 word 17. The first trial only entered b1191 with one lane. Set structured entry 52 flag 65536 and supply a valid 1D descriptor to reach b1342 and b1344 in late-b,c. See rt/raw/resolve/typed/late-*/cpu.*.
+
+Next — Vary texture identity, width, max mip and per-lane choice in synthetic bindings. Check host access bounds and whether observed output depends on query results.
+
+### 2026-12-15 07:26:32 · rt · Late CPU trace separates descriptor choice and mask ownership
+python3 rt/scripts/water_build.py prepare build host and python3 rt/scripts/water_cpu.py. New isolated runner under rt/{raw,artifacts}/water. Set view 275 record by index mod 8 or index shifted by 7 and mod 8. Use distinct width and level counts.
+
+Next — Construct explicit subscript dependence on texture width. Check whether the second mip query has an observable consumer before applying any change.
+
+### 2026-12-15 07:27:13 · rt · Width-dependent addresses in a live mask workload
+PYTHONPATH=rt/scripts from water_cpu import probe,buf. index-word and index-word12 set buffer 84 offset 0 to 7 and 12. index-half varied structured field 112. Same width series 512+256*i, levels 1+i%4 and nonconstant texels.
+
+Next — Use a repeated structured-record sequence and periodic descriptor mapping to control distinct choices. Validate output, bounds and late queries at 256 groups.
+
+### 2026-12-15 07:28:15 · rt · Four independent host executions for 14 dimension fixtures
+python3 rt/scripts/water_cases.py run 1 checks both predicate traversal policies crossed with first-lane or direct dimension lookup. Check active masks, subscript order, handles and all written data. One-group results under rt/raw/water/host-* and admit-1.csv.
+
+Next — Larger CPU admission under way. Add a controlled post-MSC AIR change on the dimension path, plus the equivalent in direct AIR and a wrong-uniformity control.
+
+### 2026-12-15 07:29:28 · rt · Complete host panel and resource AIR controls
+python3 rt/scripts/water_cases.py run 256 and python3 rt/scripts/water_air.py. Metadata repacked with existing typed AIR round trip. Full host table rt/raw/water/admit-256.csv.
+
+Next — One-group GPU pilot with unchanged and round-trip controls. Restrict wrong-width diagnostic to u32 with the smallest image first.
+
+### 2026-12-15 07:30:30 · rt · Validation failure before pilot dispatch
+python3 rt/scripts/water_device.py pilot run. All 16 strict PSOs created. Metal texture validation rejected a descriptor before any dispatch. Failure logged under rt/raw/water/pilot and original tester under rt/artifacts/water/depth-failure.
+
+Next — Rebuild only the isolated device and timer host with explicit levels. Reuse all host proofs and libraries.
+
+### 2026-12-15 07:30:37 · rt · Paired dimension queries in every retained Resolve graph
+python3 rt/scripts/water_survey.py run. Inspect address ancestry and field extraction on 428 live getDimensions calls. See rt/raw/water/shapes.csv.
+
+Next — Validate the actual pilot and measure separately. Use the larger coverage to prioritize the proof if timing warrants.
+
+### 2026-12-15 07:31:41 · rt · Pilot verified width sensitivity and dead mip loop
+python3 rt/scripts/water_device.py pilot run using corrected host, then water_runs.verify and negative. Inspect rt/raw/water/pilot2/results.csv. Uniform-width negative uses u32 only with the smallest texture first. Related host control binds every width as 512.
+
+Next — Run ordered stage measurements on all four distinct correct mains in each compiler. Compare one to 32 textures and independently vary earlier owner masks.
+
+### 2026-12-15 07:33:12 · rt · One and 32 descriptor measurements
+python3 rt/scripts/water_runs.py run in progress. See rt/raw/water/measure-u{1,32}-{msc,direct}-a. Four distinct strict pipelines, ordered timestamps and eight independent outputs per interval.
+
+Next — Check reverse orders. Trace rejection at the resource proof in a new isolated compiler based on ssa-mask.
+
+### 2026-12-15 07:35:23 · rt · Field extraction, not an explicit size instruction
+python3 rt/scripts/water_emit.py build base and then build check. Both traces preserve original SSA and DXIL. Read 9a6eb0b35e956927-check.log around blocks 870 and 872 plus descriptor_data in emit/lower.rs.
+
+Next — Test default resource proof with the vector extraction counted as the access. Keep the scalar path unchanged.
+
+### 2026-12-15 07:36:13 · rt · Existing proof accepts descriptor-data width extraction
+python3 rt/scripts/water_emit.py patch inspect then width width-local. Compare live ssa, layout and DXIL in rt/artifacts/water. The only additional defined pattern is v_alignbit extracting two words with an associated 1D read on the same address.
+
+Next — Apply the isolated candidate to all 131 graphs, recording refusals. Compare actual libraries and GPU results against the prior AIR changes.
+
+### 2026-12-15 07:36:59 · rt · Width timings and wrong-uniformity control complete
+python3 rt/scripts/water_runs.py run then control run. All 44 ordered panels in rt/raw/water/time.csv. Both compiler routes and reverse orders for eight cases. Wrong case limited to defined accesses with narrowest texture first.
+
+Next — Cross-check the actual compiler outputs and include negative proof perturbations.
+
+### 2026-12-15 07:36:59 · msc · Resource extension hits every paired query program
+python3 rt/scripts/water_series.py emit. Compare emitted graphs, layouts, roots and flags. See rt/raw/water/emit.csv.
+
+Next — Compile 125 variations via direct and MSC, compare 250 new archives. Exercise controls in the existing checker.
+
+### 2026-12-15 07:38:18 · msc · Every proposed DXIL index is marked nonuniform
+air/scripts/py rt/scripts/water_series.py direct and python3 rt/scripts/water_series.py msc. python3 rt/scripts/water_archive.py ir compares against original DXIL disassembly and both AIR graphs. Table in rt/raw/water/calls.csv.
+
+Next — Run positive and negative tests on isolated compiler. Strict archive collection running under rt/raw/water/archive.log.
+
+### 2026-12-15 07:40:30 · msc · Counterexample in the inherited retry proof
+python3 rt/scripts/water_synth.py prepare test. Check synthetic changed s_andn2_wrexec_b32 s21,s23 instead of s21,s21. The checker accepted it. See rt/raw/water/retry-open.log, rt/artifacts/water/open-retry.rs. Never dispatch this control.
+
+Next — Require the existing experimental inner_retry recurrence proof, recompile all 124 and compare to saved products. No runtime modification.
+
+### 2026-12-15 07:41:30 · msc · Strengthened retry condition and minimal GFX10 corpus
+Require the prior inner_retry SSA recurrence check in the private extension. python3 rt/scripts/water_emit.py patch then python3 rt/scripts/water_synth.py prepare test kernels all. python3 rt/scripts/water_rerun.py counter reproduces the alternating masks.
+
+Next — Recompile all affected programs against saved bytes and execute the 6 synthetic tests on 32 textures. Strict archive and recurrence jobs still active.
+
+### 2026-12-15 07:42:12 · msc · All compiler products survive the new guard
+python3 rt/scripts/water_rerun.py run regenerated 132 products, including seven negatives and the combined candidate. python3 rt/scripts/water_archive.py direct msc then audit checked all 250 strict archives.
+
+Next — Re-run 5 key distributions with actual generated compiler libraries. Then execute synthetic shader controls and compare alternate paths.
+
+### 2026-12-15 07:43:10 · rt · Actual compiler libraries match all device controls
+python3 rt/scripts/water_final.py run then report. Rechecked generator outputs against the pilot library hashes and admitted host references. Tables compiler.csv and deltas.csv.
+
+Next — Continue synthetic controls across equivalent generation routes, including direct compiler export. Test broad-program transfer beyond the focus case after this milestone.
+
+### 2026-12-15 07:46:36 · rt · Six routes on the same synthetic GFX10 inputs
+python3 rt/scripts/water_synth.py live msc, air/scripts/py rt/scripts/water_backend.py, python3 rt/scripts/water_paths.py host post metal pilot. Test joint tag and width across 32 textures and the same indirect resource ABI.
+
+Next — Run two orders, six texture counts and larger dispatches, then compare archives and elapsed times.
+
+### 2026-12-15 07:47:11 · rt · One dispatch per interval is frequency sensitive
+python3 rt/scripts/water_paths.py run. Single-dispatch 65536 lanes, six routes by six image counts and two rotating orders.
+
+Next — Time batches of independent groups in a larger dispatch to separate timing overhead, then check AGX control flow.
+
+### 2026-12-15 07:47:58 · rt · Larger independent groups isolate a real width cost
+python3 rt/scripts/water_paths.py larger big, or review to re-audit. 32768 groups of 32, separate outputs. Same six paths and two orders.
+
+Next — Compare the existing displacement recognizer across each archive and the broad screen. Keep candidate edges distinct from decoded execution.
+
+### 2026-12-15 07:49:23 · agx · One fewer backward distance in all 248 Resolve pairs
+python3 rt/scripts/water_edges.py. Read only. Apply the existing signed-distance screen to four repeats of each six-way test and each original / width main.
+
+Next — Finalize the width milestone and investigate coverage on distinct complete programs. No control-flow patching.
+
+### 2026-12-15 07:51:39 · rt · Width investigation audited and documented
+sh rt/scripts/water_audit.sh and WIDTH.md, REPRODUCE.md#texture-width. Recomputed all CPU admissions, stage, output, clock and edge checks.
+
+Next — Port the admission runner to another intact Resolve graph, starting from the other 70-read candidates. Keep all executable tests behind CPU checks.

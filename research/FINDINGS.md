@@ -879,3 +879,49 @@
 - **msc · All partial participation diagnostics agree** Verified 10 × 6 instrumented rows with zero ownership and intersection errors. Distinct masks as predicted, including zero lane 0 and all zero cells. Awaiting independent uninstrumented output control.
 
 - **msc · Full zero-cell device control and compiler milestone** Verified 60/60 additional uninstrumented runs and 60/60 instrumented runs. Partial participation including missing lane 0 and a completely empty wave preserved. No change to the runtime.
+
+- **rt · Reached both residual resource-selection loops on CPU** Verified on CPU for the latter two probes. All 32 lanes enter both loops, and the original mask branch executes. Both direct and MSC use texture_2d for the 1D views. The previous TEXTURES study addressed nested sampling. These loops query width and mip count using the same repeated operand.
+
+- **rt · Late CPU trace separates descriptor choice and mask ownership** Verified on a 32-lane host group. Typed index is x*128+y, so unshifted records have one choice and shifted have eight. The two loops each require eight rounds in the latter case. Subscripts all zero in this first probe, although distinct colors affect final output.
+
+- **rt · Width-dependent addresses in a live mask workload** Verified on CPU. With 12 every lane clamps to width-256 for eight width choices. Slot 52 field 112 alone had no effect. The second result is shifted by 16 and masked at bits 12–15, yielding zero. Two AIR level and null calls survive in direct IR.
+
+- **rt · Four independent host executions for 14 dimension fixtures** Verified 56 simulations, all exact. 32 choices require 528 visits per loop in the original, 32 with per-lane addressing. Width-only control changes 30/32 outputs in slot 292. Mip-only control changes zero. Tests include partial participation in both loops and a separate earlier mask.
+
+- **rt · Complete host panel and resource AIR controls** Verified host reference for all 56 large inputs and 12 assembled experiment libraries. Original and both serial and parallel address predictions agree for every store and guard. Suppressing only one broadcast leaves 16, removing both 15 and combining with local 14. No device conclusion yet.
+
+- **rt · Validation failure before pilot dispatch** Verified negative. The harness assigned mip count to image depth as a temporary field. This requested an invalid 2D texture depth of two. Keep mip count separate and recheck upload.
+
+- **rt · Paired dimension queries in every retained Resolve graph** Verified static evidence. 248 calls are paired width and level-count queries with the same descriptor selector in 124 different Resolve programs. Four other retry sites request fields 0,1,3 on another resource type. These counts alone do not prove safe substitution.
+
+- **rt · Pilot verified width sensitivity and dead mip loop** Verified 14/14 correct builds match. Two wrong-uniform builds disagree at exactly 29/32 words. Both routes give stock native bytes for repack and mip-only changes and identical native bytes between width-only and both. The width change saves 180 B via MSC and 226 B via direct. No timing claim.
+
+- **rt · One and 32 descriptor measurements** Preliminary. At 32 choices MSC stock, width, local and combined measured 131.14,122.83,116.57,108.88 µs. Direct measured 132.51,124.50,118.56,110.79. With one texture width alone saved less than 1 µs. No output mismatches.
+
+- **rt · Field extraction, not an explicit size instruction** Verified compiler trace. Width uses v_readfirstlane, compare, x8 scalar load, v_alignbit, mask retry and branch. The second loop uses scalar bit extraction at bit 12 instead. Source evidence shows descriptor_data builds dword 3 from 0xFAC, type at 28 and last level at 16, clearing exactly bits 12 to 15. This does not prove that real RDNA2 data always has a zero base mip.
+
+- **rt · Existing proof accepts descriptor-data width extraction** Verified 9a6e. The original WinMac resource::waterfall checker accepts the existing compare, membership and retry if v_alignbit is the access. Inspection preserves all bytes. Active mode drops first from 17 to 16 and marks the descriptor nonuniform. Combined with mask change leaves 15. No changes to the runtime.
+
+- **rt · Width timings and wrong-uniformity control complete** Verified 176 clock rows and 1584 ordered intervals exact. Wrong width output agrees with the CPU forced-512 reference, 7424 mismatches to stock in 8192 lanes. Preliminary reverse MSC at 32 choices 130.69→122.78→108.44 µs for stock, width and combined. With 1 choice stock 123.12→123.08. Other choices lie between.
+
+- **msc · Resource extension hits every paired query program** Verified one fewer first-lane call and one more nonuniform index on each of 124 Resolve programs. All 7 Gather controls remain byte-identical. Mask and width together also compiled for the focus program. Air and archive comparisons pending.
+
+- **msc · Every proposed DXIL index is marked nonuniform** Verified 375 stage comparisons across 125 variants, one additional nonuniform resource handle and one fewer first-lane call per width site, with expected additional mask counts in the combined variant. All other named intrinsic counts unchanged.
+
+- **msc · Counterexample in the inherited retry proof** Verified negative. Selection alone can pass with a retry that reintroduces served lanes. Original lane mask and initial todo match on entry, but the original mask persists on the back edge. Two different indices can alternate until the step cap. Restrict this extension beyond the existing proof.
+
+- **msc · Strengthened retry condition and minimal GFX10 corpus** Verified one positive, 11 rejected mutations, 36 passing resource tests. Six synthetic programs compiled from identical GFX10 inputs in both modes. On the modeled bad retry, more than one group of indices alternates between the first two sets instead of draining. See retry-model.log.
+
+- **msc · All compiler products survive the new guard** Verified all 132 DXIL, SSA, layout and root sets byte-identical before and after guard tightening. All 124 width-only mains changed on both routes. MSC delta −708…+334 median −226 bytes, direct −1358…+918 median −210. Focus width and combined edits match all four manual mains.
+
+- **rt · Actual compiler libraries match all device controls** Verified 20/20 complete program checks through MSC and direct. Cases covered 1 and 32 choices, earlier zero cells, reordered indices and a uniform width table. All four alternatives give exactly 7680 changed words of 8192 on width control, zero changed for mip-only. Preliminary combined speed gain at 32 choices was 16.39–17.16%.
+
+- **rt · Six routes on the same synthetic GFX10 inputs** Verified on device, 32/32 and all guards exact for stock and patched MSC, edited AIR, two direct paths and MSL. See rt/raw/water/synth-pilot. Timing of this single group has high fixed overhead.
+
+- **rt · One dispatch per interval is frequency sensitive** Verified all 1152 samples passed joint output and 64 guard checks. AIR post and WinMac width mains equal for all counts. Preliminary timing at 32 choices stock/post 23.69/7.38 vs 105.71/30.83 µs in reverse. Absolute drift and outliers at 16 limit interpretation. rt/raw/water/synth.csv.
+
+- **rt · Larger independent groups isolate a real width cost** Verified all 1152 further dispatches exact. Preliminary stock 292.65/292.54 µs at 32 choices, width 68.25/68.63, post 68.33/68.50, direct stock 291.0/291.25, direct width 68.46/68.46, metal 68.27/68.25. At one choice no consistent gain. Absolute drift still visible for 1 and 4. rt/raw/water/large.csv.
+
+- **agx · One fewer backward distance in all 248 Resolve pairs** Verified candidates. Stock synthetic mains contain one backward distance, 336–342 bytes, all other routes none. For 124 Resolve programs on both backends, exactly one fewer each. Previous spans identical in 112 MSC and 107 direct pairs. A fitted last-site screen has 338–350 byte spans, no transfer guarantee. See rt/raw/water/*edges*.csv.
+
+- **rt · Width investigation audited and documented** Verified saved artifacts and all tests passed. Strong synthetic index dependence. Unknown real input distribution. Runs are archived locally under rt/raw/water and rt/artifacts/water.
