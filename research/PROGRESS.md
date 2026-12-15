@@ -2599,3 +2599,103 @@ Next — Preserve the timing failure with the two earlier orders. Close the chec
 Read WORDS.md and NESTED.md. sh rt/scripts/word_audit.sh plus python3 rt/scripts/word_clock.py pass using retained artifacts. Keep all orders.
 
 Next — Switch to AGX. Use the previous 914 unrecognized selector regions to improve recognition and operand framing. Freeze before independent compile-only testing. Retain original recognizer and earlier held-out result.
+
+### 2026-12-15 08:43:41 · agx · Expanded exp and log training set recovered
+Read holdout.csv under agx/artifacts/elementary/sites, including all 262 paired MSC and direct archive comparisons from the previous attribution study. Inventory independent .metallib.archive.bin files under msc/artifacts.
+
+Next — Fit a revised static region recognizer, verify no training misses or extra matches, hash before executing held-out tests.
+
+### 2026-12-15 08:44:23 · agx · Expanded selector detector frozen on all prior RT observations
+python3 agx/scripts/exp_fit.py. Compare selector positions and direction against prior differential offsets and hashes plus synthetic layouts. Lock exp_window.py at d29679a36a2891596a896c3304264bd6d9a97ef58f7e9855a3b02af693f9e689.
+
+Next — Inventory independent panels without touching this fit. Count potential controls, check original bytes before joint log/exp swaps. Avoid timing.
+
+### 2026-12-15 08:44:49 · agx · Independent archive and AIR inventory confirmed
+python3 agx/scripts/exp_corpus.py. Prefer one available reference configuration per previously unseen hash, derive geometry from DXIL, require library, original AIR, and native archives.
+
+Next — Compile controls and joint log/exp swaps. Separate mismatched or perturbed controls before scoring.
+
+### 2026-12-15 08:45:46 · agx · An independent program has more selectors than targeted AIR calls
+Inspect 1c4b in the new exp_score.py offline run. Inspect 0452 misses. Both controls recompile to their original bodies.
+
+Next — Complete offline differential comparisons, check baseline mismatches via runtime PSO archives and use individual log↔exp controls for 1c4b.
+
+### 2026-12-15 08:46:45 · agx · One AIR call reaches four native offsets
+python3 agx/scripts/exp_one.py run 1c4b fd46 with the Metal toolchain on PATH. Compile individual sign-independent log/exp changes only after a matching control.
+
+Next — Inspect enclosing AIR loops, the four matching native regions and independent pairs. Test any further joint surplus cases.
+
+### 2026-12-15 08:47:23 · agx · A second program maps one exp call to six selectors
+python3 agx/scripts/exp_one.py run ff6f. Verify that all individual edits change only jointly attributed selector bytes and no target is counted twice.
+
+Next — Recover natural loops in the input AIR, test unroll control metadata where evidence supports it, and check paired perturbations for fd46.
+
+### 2026-12-15 08:47:57 · agx · Shared operands resolve the seven-to-five case
+python3 agx/scripts/exp_group.py run fd46. Try all six pairs of calls whose single edits changed length. python3 agx/scripts/exp_score.py offline run now complete.
+
+Next — Recompile those ten with runtime archive creation and no dispatch. Inspect the last two positive-count mismatches and all copied selector regions.
+
+### 2026-12-15 08:48:36 · agx · Two further controls show a single log lowering twice
+python3 agx/scripts/exp_one.py run 17af 5567. Verify all singletons jointly cover the seven AIR sites and nine selector changes.
+
+Next — Compute CFG dominators and loops from every named LLVM label. Check conditions controlling duplication and exact target sets, including a negative control.
+
+### 2026-12-15 08:49:37 · agx · Runtime PSOs recover ten mismatched controls and reveal two unstable edits
+python3 agx/scripts/exp_score.py runtime run on only unmatched baselines followed by python3 agx/scripts/exp_cfg.py. Require each named predecessor set and compute dominators, natural loops, explicit cycle reachability.
+
+Next — Use masked branch controls at a four-predecessor upstream join. Check joint perturbation on each smaller masked body, and narrow the unstable pair of larger programs.
+
+### 2026-12-15 08:50:36 · agx · Upstream edge interventions change noncyclic duplication
+python3 agx/scripts/exp_fanin.py run. Force true, false or unchanged predicates along the source path to AIR b6660 on 1c4b. Recompile both forms of value 6941 on every variant.
+
+Next — Test terminal exp triples as an explanation for two unscorable full-module swaps, then isolate other groups if necessary.
+
+### 2026-12-15 08:51:33 · agx · Ninety-nine percent selector recall and a full negative set
+python3 agx/scripts/exp_score.py offline audit and runtime audit. python3 agx/scripts/exp_metrics.py. Compare exact archive digests and per-window novelty against frozen training windows.
+
+Next — Inspect isolated prefix swaps for the excluded hashes. Extend to independent synthetic and compute controls if feasible.
+
+### 2026-12-15 08:51:44 · agx · Terminal exp triples are independent of the length failures
+python3 agx/scripts/exp_chunks.py run tail prefix. On 4a55,6a19 hold the final three calls fixed or swap only them.
+
+Next — Partition by source op and by contiguous call groups to find an independent stable subset.
+
+### 2026-12-15 08:52:43 · agx · Instability persists across large subsets, missed exp calls have a sign input
+python3 agx/scripts/exp_chunks.py run exp2 log2 r1-96 notr1-96. python3 agx/scripts/exp_one.py run 0452 cbf9 73ac. Inspect the adjacent AIR definitions and one-to-one evidence.
+
+Next — Test the constant separately and in the complement. Test removing fneg without touching the unary op. Use independent positive, negative, abs and negative-abs compiler donors for validation.
+
+### 2026-12-15 08:53:20 · agx · Zero-input log is independently unstable
+python3 agx/scripts/exp_chunks.py run r29-29 notr29-29. Change the single zero-argument log or all other operands in both outliers.
+
+Next — Keep the full-module exclusion. Focus on operand signs and distributed independent evidence where unchanged controls exist.
+
+### 2026-12-15 08:53:53 · agx · Six compiled sign interventions change one bit each
+python3 agx/scripts/exp_sign.py run. Bypass the defining fneg only for the chosen exp input and compare with its exact-baseline main.
+
+Next — Test the apparent 0x40 field on signed synthetic inputs, including complementary absolute-value and negative-absolute cases and active components.
+
+### 2026-12-15 08:55:08 · agx · Sign and magnitude pilot separates three encodings
+python3 agx/scripts/sign_controls.py run pilot and audit pilot. Execute 28 unary cases with two raw dyadic datasets, sign-correct domains and strict archive reloads. Compare all 512 words.
+
+Next — Freeze predictor. Test other component indices, several output offsets and independent four-channel mixtures. Only execute synthetic substitutions that exactly reproduce a compiled donor.
+
+### 2026-12-15 08:55:41 · agx · Freeze 194 additional signed predictions
+python3 agx/scripts/sign_test.py prepare pilot other mix. Hash full proposed native bodies for 72 scalar and 122 mixed candidates from unmodified controls. Use plan pilot for exact match without execution.
+
+Next — Run other and mix donors, compare frozen whole bodies then execute only exact changed donor predictions against both signed datasets.
+
+### 2026-12-15 08:56:36 · agx · Frozen signed controls predict all supported donors
+python3 agx/scripts/sign_controls.py run other mix then python3 agx/scripts/sign_test.py plan other mix. Also extend exp_one.py to 87bf,9f01 and rerun exp_sign.py.
+
+Next — Execute 186 changed compiler-donor matches on two datasets. Inspect if WinMac GFX10 directly generated the ten negative operands.
+
+### 2026-12-15 08:57:19 · agx · Signed modifiers verified by 372 strict edited archive executions
+python3 agx/scripts/sign_test.py run pilot other mix. Re-read all controls and edits with sign_controls.py audit and sign_test.py audit. Every edit is in a synthetic library, tagged entry, two signed input datasets.
+
+Next — Switch to msc in a private compiler copy. Determine whether ten fneg sources can be identified as GFX10 operand modifiers and confirmed through full rebuild. Then finish sign attribution documentation.
+
+### 2026-12-15 08:58:48 · agx · Signed selector milestone and compiler handoff
+sh agx/scripts/exp_verify.sh. See MODIFIERS.md and REPRODUCE.md. Preserve the earlier masks, the new frozen score, and the unresolved length failures.
+
+Next — Switch to msc. Inspect source GFX10 operands of 0452, 87bf, 9f01, cbf9 and 73ac via a local extension of the earlier sign mapper. Keep inputs unmodified.

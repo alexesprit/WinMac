@@ -1039,3 +1039,43 @@
 - **rt · Independent clocks confirm the timing change** Verified calibration and whole-command change, third chunk2 407.01 ms vs 132.36 ms. Preliminary auxiliary observation 40 then 68 percent device utilization after the tests, no thermal warning recorded. Other GPU activity is plausible but attribution remains unverified. Per-route mean absolute model error by order 6.83, 1.96, 96.88 µs.
 
 - **rt · Multiword milestone and switch to native analysis** Verified 252+32 and 32+96 GPU rows with unchanged control outputs. Conditional model success and negative replication recorded. No runtime change.
+
+- **agx · Expanded exp and log training set recovered** Verified 24214 joint selector observations including six training controls, 6126 distinct ten-byte contexts. The prior recognizer missed new byte-5 values and additional upper fields in bytes 1, 2, 8 and 9. 124 non-RT hash candidates with original IR and archived bodies exist in the local MSC panels.
+
+- **agx · Expanded selector detector frozen on all prior RT observations** Verified in-sample. 24214/24214 vs 23300 before. No extra positions in fit. Includes 914 previous misses and does not establish unknown instruction framing.
+
+- **agx · Independent archive and AIR inventory confirmed** Verified 41 positive modules with 2084 calls and 83 modules without targeted AIR calls or detector matches. Original scanner predicts 1955 positions. Revised predicts 2061. Neither denominator is differential ground truth yet.
+
+- **agx · An independent program has more selectors than targeted AIR calls** Verified preliminary artifact result. 1c4b seven marked AIR operations to ten differential sites, all ten predicted. Two 0452 misses end with 5000. Need per-call probes to distinguish a copied operation from unrelated data.
+
+- **agx · One AIR call reaches four native offsets** Verified static perturbation. 1c4b AIR value 6941 at line 7681 flips exactly four native selectors at offsets 33890, 35578, 37828, 39668. Each of the other six flips one. In fd46, 7→5 joint edits, four single edits shift length and require grouped controls.
+
+- **agx · A second program maps one exp call to six selectors** Verified. 11 AIR operations cover 19 unique selector offsets. One exp has six under observed backward arcs, another has four outside such arcs. In 1c4b, the earlier 3 comparison selects an output case. Need actual CFG cycles before interpreting copies.
+
+- **agx · Shared operands resolve the seven-to-five case** Verified fd46. Same-source log pairs 3 and 7, 4 and 6 flip one selector each, at 1890 and 1930. All four cross-pair edits change length by -210 bytes. All five positions accounted for. Of the 41 candidate hashes, 31 have exact offline controls and clean joint swaps. Ten controls differ.
+
+- **agx · Two further controls show a single log lowering twice** Verified. 17af value 8336 and 5567 value 8552 each affect two addresses, both inside candidate backward spans. 1c4b value 6941 has no enclosing numeric label backedge in an initial source scan. Treat all branch attribution as tentative.
+
+- **agx · Runtime PSOs recover ten mismatched controls and reveal two unstable edits** Verified 39 clean aggregate swaps total, 4a55 and 6a19 controls agree but edits change length by -1402 and +1258. 1c4b block 6834 and ff6f block 9168 have no path to themselves at AIR level and each yields four selector changes. ff6f value 9049 is inside two loops.
+
+- **agx · Upstream edge interventions change noncyclic duplication** Verified 11 clean single-site contrasts. Forcing each of the first three incoming paths separately reduced four log selectors to one. Forcing the last left two. A nominal three-way join can still yield four copies. This rejects a simple predecessor count or source-loop interpretation. No dispatch or speed inference.
+
+- **agx · Ninety-nine percent selector recall and a full negative set** Verified 1681/1691 changed positions with correct op, zero unmatched predictions at 39 exact-control hashes. Earlier detector 1589. Of 311 sites with unseen contexts, 301 detected. 83 other programs containing 1014898 main bytes produced no detections. All 10 misses are exp2 with suffix 50, 51 or 52 followed by 00. Two unstable controls excluded.
+
+- **agx · Terminal exp triples are independent of the length failures** Verified opposing hypotheses. Final three alone each give exactly three clean selector flips. Prefix swaps retain -1402 and +1258 byte differences and three missing aggregate predictions. The last three calls cannot explain those losses.
+
+- **agx · Instability persists across large subsets, missed exp calls have a sign input** Verified 8 additional changes disturb native length. Both included programs contain a constant log2(0) at ordinal 29. All six missed exp selectors in the three individual controls map to immediate fneg inputs. Hypothesis that byte 8 encodes the sign or source treatment.
+
+- **agx · Zero-input log is independently unstable** Verified. The sole constant swap triggers a different length by itself. The complement still moves by -1402 and +1258 respectively. There are at least two sensitivities and splitting does not certify whole-body offsets.
+
+- **agx · Six compiled sign interventions change one bit each** Verified 0452, cbf9, 73ac. Every switch alters only byte +2 relative to the established A5 selector. Values 50,51,52 become 10,11,12. No size or other byte changes. No game-derived dispatch.
+
+- **agx · Sign and magnitude pilot separates three encodings** Verified 56 outputs. Relative to the selector, exp/log negation toggled +2 mask 40 and abs toggled +3 mask 80. Rsqrt used -1 mask 08 and +3 mask 40. Fast reciprocal abs used +3 mask 80, while negation grew saved/vector forms by 10/40 bytes.
+
+- **agx · Freeze 194 additional signed predictions** Verified 16 changed pilot bodies predicted. Eight controls unchanged. Forecast file hashes 221454a546e00c2da0063390b1e19580cfddca80b326d1fcbb8ddef115fda267 and 94cf433ab87f2ef16ae8600dcbf76d614b5a8c3c1653e29a1eaaaf2630410c34 for other and mix. No negative reciprocal edits submitted.
+
+- **agx · Frozen signed controls predict all supported donors** Verified independent 72/72 other and 122/122 mix predictions including 24 unchanged controls. Across all 272 donors, 54 negative reciprocal cases excluded before testing. All ten missed game-derived exp selectors have individual fneg toggles at +2 xor 40.
+
+- **agx · Signed modifiers verified by 372 strict edited archive executions** Verified 186 modified bodies match full independent donors and CPU results with unchanged guard words on both datasets. 32 unchanged controls, 54 exclusions. Exp/log +2 xor 40 and +3 xor 80, rsqrt -1 xor 08 and +3 xor 40, reciprocal abs +3 xor 80 within the layouts.
+
+- **agx · Signed selector milestone and compiler handoff** Verified audit of the saved dispatches, all prior and new controls, negative results and selected AIR CFGs. Earlier notes called the separate cohort non-RT. It is disjoint by hash, not necessarily by family.

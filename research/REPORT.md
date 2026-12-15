@@ -262,3 +262,5 @@
 **Verified on synthetic inputs.** [Complete Gather programs](WHOLE-GATHER.md) 776d and 8bbc now run with generated resources. Original, early-CSE and direct builds agree across ten textures on the first two fixtures. No full-capture inputs or consistent speed advantage.
 
 **Verified numerical result.** [Four further Gather profiles](EXP.md) match exactly among the three GPU builds on both programs. The host diverges in one texture. An independently measured exp2 table at three sites reduces significant host discrepancies from 30,679 to one. Neither dropping fast flags nor changing to the precise MSL intrinsic changed the standalone device outputs.
+
+**Verified.** A [second unary detector and sign study](MODIFIERS.md) recognized 1,681 of 1,691 differential sites in 39 separately held hashes. Independent changes to one AIR call can affect up to six selector positions. Identical call operands can also share one. In 372 synthetic archive executions, signed operands and absolute values reproduced whole donor outputs. No dynamic benefit is established by this mapping.

@@ -1236,3 +1236,37 @@ python3 "$s" summary
 To verify these files without using the GPU, replace `run` with `audit`. Each profile stores its input hash in `rt/raw/words/forecast/predictions.csv`. The two predicted times in that file are savings in µs at the test dispatch size.
 
 The third order and independent clock audit use `python3 rt/scripts/word_repeat.py run` followed by `python3 rt/scripts/word_clock.py`. Preserve the original two runs for comparison even when device conditions change. For a full saved-data check of the additional word experiments use `sh rt/scripts/word_audit.sh`. This never starts Metal.
+
+## Selector transfer and signed operands
+
+[Results](MODIFIERS.md) · [Earlier corpus](#unary-fields) · [Saved-data audit](agx/scripts/exp_verify.sh)
+
+Requires the unary attribution artifacts, the other compiler panels, Metal tools on PATH, and the prior strict probe and archive extractor. Work from `research/`. None of the game-derived libraries produced here is dispatched. The joint swaps are controls for the compiler. This sequence fits only on the earlier retained hashes and locks the predictor before scoring the independent panel.
+
+```sh
+s=agx/scripts
+python3 "$s/exp_fit.py"
+python3 "$s/exp_corpus.py"
+python3 "$s/exp_score.py" offline run
+python3 "$s/exp_score.py" runtime run
+python3 "$s/exp_metrics.py"
+python3 "$s/exp_one.py" run 1c4b fd46 ff6f 17af 5567 0452 cbf9 73ac 87bf 9f01
+python3 "$s/exp_cfg.py"
+python3 "$s/exp_group.py" run fd46
+python3 "$s/exp_fanin.py" run
+python3 "$s/exp_chunks.py" run tail prefix exp2 log2 r1-96 notr1-96 r29-29 notr29-29
+python3 "$s/exp_sign.py" run
+```
+
+The following part only dispatches synthetic code. Freeze the complete predicted main hashes before testing the other and mixed kernels. Modified synthetic archives are used only if the entire main equals an independently compiled donor.
+
+```sh
+python3 "$s/sign_controls.py" run pilot
+python3 "$s/sign_test.py" prepare pilot other mix
+python3 "$s/sign_controls.py" run other mix
+python3 "$s/sign_test.py" plan pilot other mix
+python3 "$s/sign_test.py" run pilot other mix
+sh "$s/exp_verify.sh"
+```
+
+For retained files use only the final shell command. Logs and tables under `agx/raw/elementary2` and `agx/raw/modifier` correspond to artifacts under identically named directories in `agx/artifacts`. Each hash folder has site rows, original and edited bodies, and individual or paired mappings where tested.

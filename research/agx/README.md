@@ -73,3 +73,5 @@
 ## Exponentials and reciprocal forms
 
 [Unary field study](../UNARY.md) extends the signed-operand probe to 186 controls, 168 synthetic donor-checked substitutions and six more PSOs, followed by compile-only AIR attribution in both full RT shader families.
+
+[Signed operand tests](../MODIFIERS.md) extend this to 372 strict substitutions, including independent sign and magnitude masks. The separate static selector evaluation documents shared and replicated native sites.
