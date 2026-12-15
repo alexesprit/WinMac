@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the verified dockside route with stock MSC and optimized Direct AIR."""
+"""Run the verified dockside route with MSC and Direct AIR compiler profiles."""
 import argparse
 import datetime as dt
 import hashlib
@@ -19,7 +19,7 @@ ROUTE = Path(__file__).with_name("routes") / "dockside-stanier.txt"
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 SUMMARY = re.compile(r"\b(frame|gpu_ms|gpu_errors|skipped|drawable)=([\d.x]+)")
 ARTIFACTS = ("bin/xinput1_4.dll", "mods/ViceHook.dll", "mods/Seat.asi")
-PROFILES = {"A": "baseline", "D": "direct-air"}
+PROFILES = {"A": "baseline", "B": "baseline", "D": "direct-air"}
 spec = importlib.util.spec_from_file_location("console_route", Path(__file__).with_name("console-route.py"))
 console_route = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(console_route)
@@ -93,7 +93,8 @@ def environment(args, run, variant):
            and k not in ("RAYS", "BRIDGE_DIR", "CARGO_TARGET_DIR")}
     install = args.install
     wine = install / "runtime/wine-cx/bin/wine"
-    cache = args.stock_cache if variant == "A" else args.opt_cache
+    cache = args.opt_cache if variant == "D" else args.stock_cache
+    manifest = {"A": "", "B": args.stock_manifest, "D": args.optimized_manifest}[variant]
     msc = wine.parent.parent / "lib/external/D3DMetal.framework/Versions/A/Resources/libmetalirconverter.dylib"
     env.update(WINE=str(wine), WINEPREFIX=str(args.out / "prefix"), BRIDGE_DIR="metal",
                WINMAC_CONFIG=win(install / "config.toml"), WINMAC_GAME_DIR=win(args.game.parent),
@@ -108,7 +109,7 @@ def environment(args, run, variant):
                WINMAC_HOST_PADS="0", WINMAC_MOUSE_PAD="0", WINEDLLOVERRIDES="xinput1_4=n,b",
                WINMAC_SEAT_GATE=win(run / "seat.now"), WINMAC_WORKLOAD_STATS="1",
                WINMAC_DIRECT_AIR="0" if variant == "A" else "experimental",
-               WINMAC_DIRECT_AIR_DIR=str(args.optimized_manifest))
+               WINMAC_DIRECT_AIR_DIR=str(manifest))
     return env
 
 
@@ -228,8 +229,8 @@ def trial(args, label, variant, recorded, references):
                     air[1] += int(match[2])
                 if "shader translated" in line and "cached=false" in line:
                     misses += 1
-        if not any(air) and variant=="D":
-            raise ValueError("No Direct AIR completions observed within the D route")
+        if not any(air) and variant != "A":
+            raise ValueError(f"No Direct AIR completions observed within the {variant} route")
         if any(air) and variant=="A":
             raise ValueError("Direct AIR unexpectedly executed in A")
         result.update(valid=True, route_seconds=(end-begin)/1e9, distance_m=length, off_reference_m=deviation,
@@ -259,8 +260,10 @@ def trial(args, label, variant, recorded, references):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("out", "prior", "mods", "winmac", "bridge", "game", "stock-cache", "opt-cache", "optimized-manifest"):
+    for name in ("out", "prior", "mods", "winmac", "bridge", "game", "stock-cache"):
         parser.add_argument("--"+name, type=lambda x: Path(x).resolve(), required=True)
+    for name in ("stock-manifest", "opt-cache", "optimized-manifest"):
+        parser.add_argument("--"+name, type=lambda x: Path(x).resolve())
     parser.add_argument("--install", type=Path, default=Path.home()/"WinMac")
     parser.add_argument("--cooldown", type=float, default=30)
     parser.add_argument("--start-timeout", type=float, default=420)
@@ -269,10 +272,16 @@ def main():
     if args.out.is_relative_to(REPO):
         parser.error("use private output outside the checkout")
     if len(args.runs) != len(set(args.runs)) or any(
-        not re.fullmatch(r"(?:warm-(?:[0-9]+-)?[AD]|[AD][0-9]+(?:-[a-z0-9]+)?)", label)
+        not re.fullmatch(r"(?:warm-(?:[0-9]+-)?[ABD]|[ABD][0-9]+(?:-[a-z0-9]+)?)", label)
         for label in args.runs
     ):
-        parser.error("each run must have a unique label, such as warm-A, warm-2-D, A1, or D2-retry")
+        parser.error("each run must have a unique label, such as warm-A, warm-2-B, A1, or B2-retry")
+    variants = [label[-1] if label.startswith("warm-") else label[0] for label in args.runs]
+    if "B" in variants and (not args.stock_manifest or not (args.stock_manifest/"manifest-v1.json").is_file()):
+        parser.error("B requires --stock-manifest pointing to the stock manifest directory")
+    if "D" in variants and (not args.opt_cache or not args.optimized_manifest
+                            or not (args.optimized_manifest/"manifest-v1.json").is_file()):
+        parser.error("D requires --opt-cache and --optimized-manifest")
     args.out.mkdir(parents=True, exist_ok=True)
     if not (args.out/"tools").exists():
         stage_launcher(args)
@@ -285,8 +294,7 @@ def main():
         path = (args.prior/label/"route.jsonl").read_text().splitlines()
         references.append([start, *(tuple(row["pos"]) for row in map(json.loads,path) if row["event"]=="position"), finish])
     results=[]
-    for index,label in enumerate(args.runs):
-        variant = label[-1] if label.startswith("warm-") else label[0]
+    for index, (label, variant) in enumerate(zip(args.runs, variants)):
         if index:
             time.sleep(args.cooldown)
         result = trial(args, label, variant, recorded, references)

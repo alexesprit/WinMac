@@ -1,4 +1,4 @@
-# Dockside ADDA benchmark
+# Dockside compiler and backend benchmarks
 
 The runner uses the route from `reproducable-benchmark` (`93601e7`)
 and the ViceHook console driver from `baby-integration` (`8a195f0`).
@@ -34,11 +34,24 @@ python3 -B tools/macos/ai-drive/bench-adda.py \
 
 A uses stock MSC. D uses the six optimizations from the `direct-air`
 compiler profile and permits the full optimized experimental manifest.
-Each uses its own shader cache and the same hardware ray tracing,
+The default sequence runs one warm-up per variant, then A1, D1, D2, A2.
+For the stock backend comparison, B uses the same compiler profile and
+stock cache as A and selects from the 133-entry stock Direct AIR manifest.
+Pass the stock manifest directory and select the ABBA sequence.
+
+```bash
+out=$(mktemp -d /private/tmp/winmac-direct-air-abba.XXXXXX)
+python3 -B tools/macos/ai-drive/bench-adda.py \
+  --out "$out" --prior "$dockside_run" --mods "$seating_test" \
+  --winmac "$runtime_exe" --bridge "$metal_bridge" --game "$game_exe" \
+  --stock-cache "$stock_cache" --stock-manifest "$stock_air_seed" \
+  --runs warm-A warm-B A1 B1 B2 A2
+```
+
+All configurations use the same hardware ray tracing,
 1920×1080 drawable, balanced MetalFX temporal upscaling, and 60 Hz game
 clock. Frame generation and display synchronization are disabled. The
-default sequence runs one warm-up per variant, then A1, D1, D2, A2 with a
-30-second cooldown after each exit.
+runner waits 30 seconds after each exit before starting the next run.
 
 The runner keeps `game.log`, `route.jsonl`, `settings.json`, and
 `result.json` under each run. `sequence.json` records the completed sequence
@@ -46,6 +59,6 @@ so far. FPS is calculated from presented frame deltas over complete Metal
 summary intervals within the route. GPU time per frame is weighted by the
 number of frames in each interval. Direct AIR completion counters are
 attributed to their reporting windows. Indirect slots can include slots
-that the GPU did not execute. A successful D run must observe completed
+that the GPU did not execute. A successful B or D run must observe completed
 Direct AIR work. A successful A run must report no Direct AIR completions.
 GPU errors, lost drivers, and failed route checks invalidate the run.
