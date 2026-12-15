@@ -6339,3 +6339,123 @@ Next — Complete selective release and test a sample from every class, includin
 Sequential extra.py release many reports staging, then verify_ledger.py and test_restore.py under air/raw/storage. All 235,352 entries accounted for. Nine representative files restored byte-exactly. See STORAGE.md and final-{du.tsv,df.txt}. Generated outputs, logs and the store remain ignored.
 
 Next — Resume the optional function-constant archive audit with Apple LLVM 32023.922.4 pinned, then compare warm strict requests. Use scripts/derived.py window for saved panel checks.
+
+### 2026-12-15 22:24:08 · air · Pinned AIR assembly reproduces the specialization set
+export PATH using MetalToolchain-v27.2 bin. python3 air/scripts/fc_archive.py audit 87df 8a7b > air/raw/constant/pinned.log. Checked byte reconstruction and strict archive records after cleanup.
+
+Next — Request the same keys from retained and reopened libraries, then deliberately cross archives and request unused upper bits.
+
+### 2026-12-15 22:24:39 · air · Key identity and function requests measured on four Gather libraries
+python3 air/scripts/fc_reuse.py run 87df 8a7b. See air/raw/constant/*/reuse.csv, reuse-errors.log, *-reuse.csv. Four rounds of ordinary and specialized requests with preloaded archives followed by a 5x5 cross and four high-bit aliases per library. No dispatch.
+
+Next — Test if a stored function or a pipeline descriptor can avoid initial specialization work in another process. Establish version sensitivity separately.
+
+### 2026-12-15 22:26:06 · air · Full saved Gather audit in bounded space
+python3 air/scripts/fc_saved.py 87df 8a7b. First run lacked model CPU refs. Added those to the temporary window. See air/raw/constant/recovery2.log. No new dispatch.
+
+Next — Try Metal 4 archive reads from a specialized descriptor. SDK MTLBinaryArchive.addFunction is for visible or intersection functions, so do not infer a compute entry is supported there.
+
+### 2026-12-15 22:26:57 · air · Metal 4 opens the older archives but misses synthetic specialization
+xcrun clang -mmacosx-version-min=26.0 -Wall -Wextra -O2 -fobjc-arc air/src/fc_four.m -framework Metal -framework Foundation -o air/artifacts/constant/four. Run four read on the init.metallib donor and old init/case archives. See air/raw/constant/probe4.{csv,log}.
+
+Next — Create matched archives with an MTL4Compiler and pipeline dataset serializer and try a second process with the identical descriptor.
+
+### 2026-12-15 22:27:46 · air · Metal 4 script captured, subsequent binary flush returned false
+fc_four.m write init.metallib. See air/raw/constant/make4.log and make42.log, air/artifacts/constant/{probe4,probe42}/build/case-1.archive.script. Retried with absolute URL and explicit NSError after method. Same symptom.
+
+Next — Isolate script-only and binary-only capture and run metal-tt on saved descriptor where feasible.
+
+### 2026-12-15 22:28:09 · air · Split serializers enable cross-process Metal 4 hits
+fc_four.m binary on init.metallib, then read via newArchiveWithURL from a new process. Script-only pass separately. See air/raw/constant/{make43,read43,script43}.csv and air/artifacts/constant/probe43/{build,read,scripts}.
+
+Next — Test combined configuration without prior script serialization, inspect offline script compatibility and transfer to translated libraries.
+
+### 2026-12-15 22:28:42 · air · Cumulative script builds a single five-state Metal 4 archive
+Copy probe43/scripts/case3.archive.script to metal4/init.mtl4-json. metal-tt -target air64-apple-macosx26.6 -arch applegpu_g17s -pack-metallibs -pack-scripts -disable-disk-cache -verbose air/artifacts/constant/metal4/init.mtl4-json air/artifacts/constant/init.metallib -o air/artifacts/constant/metal4/offline0.archive. Save air/raw/constant/metal4/offline0.log.
+
+Next — Validate against the 5 synthetic outputs and a high-bit key. Test both capture flags without script export.
+
+### 2026-12-15 22:29:16 · air · Offline Metal 4 descriptor archive executes all included synthetic keys
+four4 read with keys -1,0,1,2,3,4,5 and one metal4/offline0.archive. Compare exact output and canaries to init/case*.out. four4 dual sets both serializer flags and performs only the binary flush. See air/raw/constant/metal4/{test,dual}.{csv,log}.
+
+Next — Transfer binary-only and descriptor-only captures to Gather. Compare offline and device archives in fresh processes including first use and missing keys.
+
+### 2026-12-15 22:30:11 · air · Binary-only success reproduced with the dual-flag test executable
+python3 air/scripts/fc_metal4.py run binary init. See air/raw/constant/metal4/init-binary.csv and host.csv. Same four4 executable and init library as failed dual configuration.
+
+Next — Capture translated programs and test 5x5 device lookups before offline pack transfer.
+
+### 2026-12-15 22:30:33 · air · All 20 standalone Metal 4 Gather captures succeeded
+python3 air/scripts/fc_metal4.py run binary 87df 8a7b. See air/raw/constant/metal4/*-binary.csv, per-run commands and input digests. Same function keys, shapes and libraries as the previous API.
+
+Next — Check diagonal, mismatches and native images, then test script serialization.
+
+### 2026-12-15 22:30:47 · air · Matching Metal 4 archives load without a separate function request
+python3 air/scripts/fc_metal4.py run load 87df 8a7b then run script 87df 8a7b. agx/scripts/extract over 20 independent archives. See air/raw/constant/metal4/{load,script}-panel.log, native4-extract.log, per-command JSON and CSVs.
+
+Next — Translate all cumulative scripts with metal-tt, then test each offline archive on the device against matching and excluded values.
+
+### 2026-12-15 22:31:33 · air · Offline packs for 20 translated functions hit exactly the intended keys
+python3 air/scripts/fc_metal4.py run offline 87df 8a7b then run deploy 87df 8a7b. See air/raw/constant/metal4/{offline,deploy}-panel.log and per-program assets. Compared pg.sections per key against v3 and searched complete __TEXT in packs.
+
+Next — Replay actual dispatch in the existing guarded harness. Include a missing-key pack to test dynamic fallback and use in-memory hashes to constrain disk use.
+
+### 2026-12-15 22:33:28 · air · Full and sparse specialization packs prepared for replay
+python3 air/scripts/fc_pack.py run 87df 8a7b then fc_launch.py run build. Used the emitted Metal 4 descriptor script with path substitutions only to package instrumented libraries. See air/raw/constant/metal4/{templates.log,*-files.csv,grid/hosts.csv}.
+
+Next — Dispatch every layout against both packs in two shader programs. Require a real archive miss and the live-binding guard for the fallback cases.
+
+### 2026-12-15 22:33:54 · air · Guarded diagnostic replay exposes cold specialization costs
+python3 air/scripts/fc_launch.py run trace 87df 8a7b. All 16 trace runs passed, including absent valid keys in reduced packs. See air/raw/constant/metal4/grid/*-1-verify.csv and per-case run.log.
+
+Next — Test ordinary dispatch, and isolate cache dependence by compiling unseen keys offline without first creating device PSOs. Compare cross-process lookup costs under reversed order.
+
+### 2026-12-15 22:34:18 · air · Ordinary and diagnostic full-grid launches agree on both paths
+python3 air/scripts/fc_launch.py run plain 87df 8a7b. See air/raw/constant/metal4/grid/*-0-verify.csv. Same dispatch, root tables, and 1,024 groups as original matched grid. Reused per-backend setup and selector.
+
+Next — Use matched high-bit aliases unknown to earlier Metal 4 loads. Compare previously hit, previously missed, and previously unseen requests with a fresh process per leg.
+
+### 2026-12-15 22:35:38 · air · Separate key economics and replay decisions audited
+python3 air/scripts/fc_summary.py run 87df 8a7b. See air/raw/constant/metal4/{pilot,host-us,native}.csv. Compares fixed and specialized functions and archive components, checks canaries, literal outputs, and every gate classification.
+
+Next — Test whether initial cost follows function identity even against an archive that lacks that identity. No disk cache flushing.
+
+### 2026-12-15 22:35:44 · air · Unseen key panel compiled before device access
+python3 air/scripts/fc_cold.py run prepare 30144 87df 8a7b. Two fresh key sets per library with a shared fallback. Only upper bits changed in a typed unsigned integer descriptor. See cold-build.log and *novel* commands, assets and programs in the two metal4 directories.
+
+Next — Run device 30144 once. A new trial requires a new seed, because lookup itself can change later measurements.
+
+### 2026-12-15 22:36:24 · air · A Metal 4 archive hit does not remove first specialization cost
+python3 air/scripts/fc_cold.py run device 30144 87df 8a7b. See air/raw/constant/metal4/cold30144.csv, cold-run.log. Four processes per library. Compare 32 keys not previously requested, including eight deliberate misses followed by successful lookup in a different process.
+
+Next — Compare AIR assembly by the two installed tool versions. Check both native identity and strict reuse in case version strings alone invalidate the expensive work.
+
+### 2026-12-15 22:37:01 · air · Two verify-only writers isolate a two-byte version change
+python3 air/scripts/fc_versions.py run prepare 87df 8a7b. Compare the two local Apple LLVM metal-opt executables. Re-read six bitstreams under both versions. See air/raw/constant/versions/{tools,verify}.csv.
+
+Next — Before creating a pipeline from the changed libraries, probe reuse against the old v4 packs. Then archive the new versions and compare native components.
+
+### 2026-12-15 22:37:35 · air · A two-byte AIR writer change breaks old archive reuse
+python3 air/scripts/fc_compat.py run 87df 8a7b. New libraries and old matching Metal 4 archives were tested before creating new ones. See air/raw/constant/versions/compat.csv and metal4/*compat.log.
+
+Next — Compare independently compiled components under the same device driver. Test direct API strict reuse and a deliberately varied metadata field if useful.
+
+### 2026-12-15 22:38:01 · air · All twenty old and new MSC GPU components agree
+python3 air/scripts/fc_versions.py run capture 87df 8a7b. Twenty strict new pipelines. See air/raw/constant/versions/components.csv.
+
+Next — Identify the differing object bytes and finish the specialization recovery audit. Keep native versus key identity distinct.
+
+### 2026-12-15 22:38:38 · air · Only opaque statistics bytes distinguish corresponding objects
+python3 air/scripts/fc_stats.py run 87df 8a7b. Compare parsed sections and replace old statistics by new in memory only. See air/raw/constant/versions/stats.csv.
+
+Next — Run the combined audit in bounded space, check the recovery guide and commit. Evaluate actual performance economics compared with early keys.
+
+### 2026-12-15 22:39:42 · air · Combined specialization audit passed
+bash air/scripts/fc_audit.sh > air/raw/constant/audit.log. Composed old and new API checks, bounded storage windows, Metal 4 device and offline packs, lookup history, compiler version drift and replay correctness.
+
+Next — Finalize the reproduction commands and perform a local source-only commit. Refresh upstream before new timing work.
+
+### 2026-12-15 22:40:25 · air · Specialization report and handoff before upstream check
+SPECIALIZATION.md links the donor, controls, guarded Metal 4 replay, first-exposure panel and version experiment. air/raw/constant/audit.log is the latest complete audit. git diff --check passed.
+
+Next — Refresh published work. Compare existing dynamic, early and late variants on matched timed Gather fixtures, with production-sized output checks and bounded disk use.

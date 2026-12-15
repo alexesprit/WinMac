@@ -2535,3 +2535,51 @@
 - **audit · Additional generated outputs verified** Verified an additional 11,627,618,176 bytes of regenerable files fit in 660,340,736 incremental bytes.
 
 - **audit · Worktree cleanup complete with verified recovery** Verified the study shrank from 193.7 to 37.3 GiB. APFS free space increased from 26.5 to 124.9 GiB during cleanup. No edits to other worktrees, runtime, captures or originals.
+
+- **air · Pinned AIR assembly reproduces the specialization set** Verified the retained Apple LLVM 32023.922.4 reproduces all eight libraries and 40 recorded native components. Default tool resolution now differs. This test did not rerun the GPU.
+
+- **air · Key identity and function requests measured on four Gather libraries** Verified 160/160 paired fixed and keyed strict lookups. Across 100 cross tests only the 20 diagonal entries hit. All 16 semantically redundant high-bit keys missed. Preliminary first keyed requests take tens of milliseconds, repeated requests tens of microseconds even on reopen. Avoid redundant keys.
+
+- **air · Full saved Gather audit in bounded space** Verified all 16 runs, 1,600 surfaces, CPU traces and selected archives after recovery. All 18 restoration windows closed with zero changed or missing files.
+
+- **air · Metal 4 opens the older archives but misses synthetic specialization** Verified five matching and four mismatching lookups opened files but failed Code 5 specialized function not found. A readable container does not guarantee a compatible lookup path.
+
+- **air · Metal 4 script captured, subsequent binary flush returned false** Verified an omitted-key Compute PSO was created and the shader descriptor was written. serializeAsArchiveAndFlushToURL returned NO with no error. Whether prior script capture drained the data is unresolved.
+
+- **air · Split serializers enable cross-process Metal 4 hits** Verified 15 successful synthetic PSOs with zero bad words or canary errors. Binary-only archive lookup succeeded for 5/5 matching, failed 4/4 mismatched including key 2 vs 0 (same low bit). Script-only set is cumulative.
+
+- **air · Cumulative script builds a single five-state Metal 4 archive** Verified script descriptors include integer constant index 42 and omitted value. Generated 53,312 bytes. Runtime acceptance outstanding.
+
+- **air · Offline Metal 4 descriptor archive executes all included synthetic keys** Verified five present hits and two absent-key misses. Combined flag configuration failed even without requesting script export, so prior script serialization is unnecessary for the failure.
+
+- **air · Binary-only success reproduced with the dual-flag test executable** Verified all 5 device exports and synthetic guard checks with binary flag alone. No explanation of the combined flag failure inferred.
+
+- **air · All 20 standalone Metal 4 Gather captures succeeded** Verified 5/5 creations on each ordinary MSC and direct program. Preliminary median non-first driver calls 140–199 ms. Serializer flush is excluded from these call times.
+
+- **air · Matching Metal 4 archives load without a separate function request** Verified 20/20 matching and 0/80 mismatched. The first matching call in four fresh processes measured 616 to 992 microseconds, excluding archive open and library start. Script capture lists exact shape, omitted value and UInt key 42.
+
+- **air · Offline packs for 20 translated functions hit exactly the intended keys** Verified 20/20 included lookups, 0/8 excluded. All 20 single-state device main, prefix, metadata and relocation sets match v3. All texts occur in offline packs, with duplicates. Preliminary first call 668–739 microseconds excluding file open. No assertion of actual GPU results for these four packs yet.
+
+- **air · Full and sparse specialization packs prepared for replay** Verified all 16 archive texts contain the expected counts of complete device __TEXT sections, including repeated bodies for distinct keys. Partial packs contain only the omitted case and keys 0,1. The standalone four-host set hashes outputs in memory.
+
+- **air · Guarded diagnostic replay exposes cold specialization costs** Verified 1,600 surfaces and 10,485,760 CPU records in these 160 measured cases. Preliminary first trace archive lookups include ~120 ms calls despite a hit. Earlier sub-ms results followed Metal 4 device compilation, making driver cache state a confounder.
+
+- **air · Ordinary and diagnostic full-grid launches agree on both paths** Verified another 1,600 output hashes. Across ordinary and trace, 320 measured launches include 48 keyed hits, 64 fallback controls and 208 dynamic selections. This includes 16 eligible-but-omitted keyed requests that safely chose the dynamic state.
+
+- **air · Separate key economics and replay decisions audited** Verified 64 dynamic controls, 192 format mismatches, 48 specialized hits and 16 eligible archive misses. Four one-library cases take 20–21% of their respective five libraries. Full offline archives cost more than all five unarchived libraries. Some native texts repeat 2 or 4 times in the packs.
+
+- **air · Unseen key panel compiled before device access** Verified eight packs with preserved complete __TEXT counts and high keys 30144–30151. The first process will probe two absent keys before the next uses them correctly alongside two untouched keys. No Metal access for this preparation.
+
+- **air · A Metal 4 archive hit does not remove first specialization cost** Verified 108 lookup outcomes. Preliminary first exposure medians 103.23 ms hit and 96.79 ms miss. Prior hit to hit median 102.4 microseconds. Even prior misses cut subsequent hit costs. Exact cache implementation and persistence remain unverified.
+
+- **air · Two verify-only writers isolate a two-byte version change** Verified two differing bitcode bytes per module. Both readers emit exactly the same text for each pair. In the four MSC cases replacing only the 32023.922.4 writer string by 32023.928.1 explains the entire change. Synthetic inputs also retain the original producer ID.
+
+- **air · A two-byte AIR writer change breaks old archive reuse** Verified 0/25 previously present states and 0/10 omitted states hit. All files opened. The wrapper HASH and UUID where present are regenerated, so this does not prove which exact field determines lookup.
+
+- **air · All twenty old and new MSC GPU components agree** Verified identical archived main, preamble, GPU metadata and symbolic relocation records in all 20 comparisons with the original MSC writer. None of the enclosing objects was byte-identical. Same installed runtime compiler for both.
+
+- **air · Only opaque statistics bytes distinguish corresponding objects** Verified all 20 complete Mach-O objects become identical by exchanging only the 96-byte __GPU_STATS_MD section. Differences confined to positions 24–26 and 72–74. No timing or counter interpretation assumed.
+
+- **air · Combined specialization audit passed** Verified all recorded specialization results. Audit rechecks local files and raw reports and triggers no new GPU or game work. See SPECIALIZATION.md.
+
+- **air · Specialization report and handoff before upstream check** Verified and documented the different CPU-side lookup histories. No GPU throughput conclusion from these tests.

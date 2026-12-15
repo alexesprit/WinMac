@@ -2,6 +2,8 @@
 
 Some prior runs have [compacted generated files](STORAGE.md). Use the recovery guide before auditing saved data. Raw timing logs and verification tables remain in place.
 
+For [Metal 4 archive lookup and function constants](SPECIALIZATION.md#reproduce), use `bash air/scripts/fc_audit.sh` from the study directory.
+
 For [mixed-format dispatch and fallback](MIXED.md#reproduce), run `bash msc/scripts/mix_audit.sh audit` after the Gather checks. For the independent APFS checksum ledgers use `python3 msc/scripts/view_clones.py placement audit` and `python3 msc/scripts/view_clones.py gather audit`.
 
 For [Gather format selection](GATHER-KEY.md#reproduce), use `bash msc/scripts/sign_gather_audit.sh audit` after the compiler-side format and placement panels.
