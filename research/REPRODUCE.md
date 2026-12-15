@@ -1611,3 +1611,38 @@ sh "$j/nt_audit.sh"
 ```
 
 `tt_prepare.py` uses `metal-tt` for packaging, `metal-source` for exporting, `metal-nt` for thin files, and `agx/src/tt_hit.mm` to test strict lookup. Only the `run` steps in the TT group need Metal execution. The native body substitutions are exclusively synthetic. Keep the paired Resolve measurements separate from the fresh-process checks. Local files include absolute paths to the original libraries.
+
+## Private storage and load order
+
+[Pressure results](PRESSURE.md) · [Audit log](agx/raw/meta/audit.log). Existing data can be checked without new compilation or GPU work with `sh agx/scripts/meta_audit.sh`. Fresh runs need the AGX feasibility copy, corpus, operands, both RT cohorts, earlier local replay variants, and installed Apple compiler directory on PATH. All native substitutions here are on synthetic controls. Run from `research/` on the same compiler and device. The frozen patterns, prediction digests and failure checks deliberately stop on drift.
+
+```bash
+j=agx/scripts
+python3 "$j/meta.py" build
+for group in arrays-small pressure-small arrays pressure; do python3 "$j/meta_trials.py" run "$group"; done
+python3 "$j/meta_validation.py" predict
+python3 "$j/meta_validation.py" run
+for group in sample powers; do python3 "$j/private.py" run "$group"; done
+python3 "$j/private_fields.py" predict
+python3 "$j/private.py" run test
+python3 "$j/private_swap.py" run
+for group in pilot round; do python3 "$j/spills.py" run "$group"; done
+python3 "$j/reuse.py" run pilot
+for group in pilot more; do python3 "$j/keep.py" run "$group"; done
+for group in controls originals retained; do python3 "$j/spill_view.py" "$group" run; done
+
+# First timing design kept for its overlapping-encoder counterexample.
+python3 "$j/meta_clock.py" build
+python3 "$j/meta_clock.py" compile normal
+python3 "$j/meta_clock.py" run normal 512
+python3 "$j/meta_ordered.py" build
+for group in normal pure free narrow; do
+    python3 "$j/meta_pure.py" compile "$group"
+    python3 "$j/meta_pure.py" run "$group" 512
+done
+python3 "$j/meta_pure.py" profile run
+python3 "$j/meta_check.py" run
+sh "$j/meta_audit.sh"
+```
+
+`meta.py` derives an isolated probe from the feasibility host. The timing scripts reuse `rt/src/whole_time.inc`. The first retained scan pins the artifact list in `agx/raw/meta/cohort.txt`. Add new comparisons in separate manifests. Read `fields(path)` on paired `.obj` and `.bin` files. The order is `f0 f1 f3 f14 f28 f31 f41 side2`. Use `spill_view.scan(body)` for conservative candidate tuples of offset, direction, slot, tested context and last-use flag. No runtime patches.

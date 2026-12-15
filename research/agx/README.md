@@ -64,6 +64,10 @@
 
 **Verified.** [Wider arrays](scripts/tg_wide.py) force the high displacement bits to matter. For instance the start of a write at index 0 was `1f00 0300 0305 1020`. At 64 it became `1f00 0300 0305 10a0 0100 0000 0001`, with six new bytes before the unchanged suffix. In the extended forms add `(byte[13] & 63) << 6` to the low displacement. Bit 63 by itself cannot distinguish reads and writes. The read form was extended even at index zero. With 20 training controls the [predictor](scripts/wide_decode.py) reconstructed full bodies for 60 additional trials including mixed indices through 4,095. [43](raw/wide64-swaps.csv) plus [31](raw/wide16-swaps.csv) same-length substitutions reproduced compiler donors, CPU answers and guard words. Cases spanning the size change used compiler output directly. Scope is constant uint indexing, the tested layouts and live values. These windows constrain framing locally. Dynamic addresses and operand registers remain open.
 
+## Private storage
+
+[Offset, spill and last-use fields](../PRESSURE.md) gives GPU substitutions, control groups, cautious archive interpretation, and the load-order timing counterexample.
+
 ## Synchronization controls
 
 **Verified.** See [scope tests, native evidence, and unroll controls](../SYNC.md). [330 additional inputs](raw/sync-cross.csv) agreed across offline G17g, offline G17S, and local runtime archive main sections. This covers synchronization, addressing, loop controls and MatMul variants. No new evidence for exact in-memory post-link bytes or performance on G17g.

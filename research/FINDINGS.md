@@ -1409,3 +1409,51 @@
 - **agx · Metadata table hypotheses** Preliminary. Root inner table field 28 tracks 256, 1024 and 2048 known shared bytes. Fields 14 and 41 agree on 1616 for 9a6e and 1680 for runtime d013, zero on small kernels. Field 0 reaches 126 on large shaders. No assignments of spill or register meaning yet. Public profiler estimates liveness via its own decode.
 
 - **agx · Native cohort and archive control audit** Verified all saved audit commands exited successfully without launching new compiler or GPU work. The report now distinguishes the initial small comparison from the full cohort and isolated device checks.
+
+- **agx · Known shared sizes separate two metadata quantities** Verified 24/24 exact GPU buffers. All 12 shared cases have f28 equal to source bytes rounded to 4, side2 one quarter that, and Metal reporting bytes rounded to 16. All private cases have zeros there. Large private arrays raise f14=f41 in steps of 16, 128 uint →528. Small uint arrays keep zeros and grow f0. Preliminary private-memory interpretation.
+
+- **agx · Array-free live values reproduce private field growth** Verified 10/10 exact GPU outputs. 32 and 64 live uint give f0=34 and 66. 128 and 160 reach 126 with f14=f41 of 32 and 160. The ushort forms stop at 69 and 85 with zero private fields. Evidence for a compiler allocation metric and spill storage, no hardware counter yet. AGX2.xml stack 35/b5 bytes absent on the 128-private control.
+
+- **agx · Private array and array-free thresholds** Verified 211 new exact GPU outputs. Across all 33 shared arrays f28=align4(bytes) and API length=align16(bytes). Nonzero private fields fit the +4 model across element widths. 16 to 17 uint and 32 to 36 ushort switch from zero to nonzero. All 52 live uint controls fit the f0 model, moving to nonzero f14 at 125. 41 half-width cases miss the same simple model. f14=f41 in all.
+
+- **agx · Held-out private and allocation field predictions** Verified 164/164 additional output arrays. All specified predictions matched over 409 cases. f0 was predicted only for 32-bit live scalars. Private arrays with >64 bytes or >1 byte element of uchar use align16(bytes+4) here. At 249 live ushort we see a nonzero frame. This supports storage and allocation interpretation under these layouts, not hardware occupancy or per-dispatch traffic.
+
+- **agx · Reject direct reuse of the published stack matcher** Verified negative. No 0x35 or 0xb5 at any tested even position in the sampled live uint 124–320 and 128 private program. 0x26 frequency rises with pressure but words can repeat without the expected offsets. No valid stack decode follows from this association.
+
+- **agx · Two constant private memory access forms found** Verified 24 full GPU buffers with f14=528. Reads at k=0..32 tested here change only byte 143 in a 172-byte main, adding 2k. k=63..127 use a longer form. Constant writes change only the eight-byte window at 178. Offset k+1 explains probe bit changes, consistent with the extra four private bytes. No independent donor confirmation yet.
+
+- **agx · Eleven private-slot displacement bits** Verified 54 checks. Read switches four to eight bytes between k=62 and 63. k+1 through 1024 maps to distinct bits in the extended read and store. 1,024-word write register context differs from 128, with the same layout shift. No assumption of other registers yet.
+
+- **agx · Private slot predictions matched all 128 new main sections** Verified 128 new complete GPU arrays and exact whole native bodies for uint reads and writes across two allocation sizes, both short and long reads. Covers all predicted values. This step validates the controlled layouts only.
+
+- **agx · Execution-verified private uint offset substitutions** Verified 128/128 strict archive substitutions reproduced the exact predicted CPU and donor array and changed every one of 64 lane results. All seven guards per lane unchanged. These are synthetic-only edits. No inference about execution of arbitrary matching bytes.
+
+- **agx · First automatic spill substitutions and a negative control** Verified changing either side alone matches exchanging scalar inputs 0 and 7 in all 64 hash outputs. Changing both restores all originals. Duplicating a previously read slot alone disagrees on all 64. Inverting the final multiply gives a zero contribution in the inspected lanes. Do not assume ordinary reusable stack loads from the exchange result.
+
+- **agx · Slot permutations across six pressure levels** Verified 78/78 additional exchanges match CPU and guards on 132–320 live uint programs. 73 change all 64 lane results, five coupled read/write exchanges restore the original. The separate duplicate control acts exactly like a zero last operand across all 64 lanes. Do not rely on repeated spill reads.
+
+- **agx · Compiler loads differ by one bit for repeated scalar uses** Verified 12/12 exact GPU outputs. For 144, 160, and 192 live uints and two same-order hashes, 20, 36 and 67 slot pairs have masked byte 4 of 22 then 26 hex. Other schedules use other layouts or move values. Preliminary last-use bit at bit 34 of these eight-byte reads.
+
+- **agx · One bit restores the missing scalar** Verified. The two duplicate archives differ by exactly bit 34 at the earlier read. With the bit cleared the duplicate gives the correct slot-1 value on all 64 lanes, versus an exact zero contribution with the bit set. Clearing it without a later duplicate preserved all outputs. No hardware implementation mechanism established.
+
+- **agx · Repeated-use transfer to more operand pairs** Verified 40/40 exact full buffers. The retain-only controls have no changes and every repeated read gives the predicted substituted scalar. The isolated last-use comparison has only one direct zero-after-final observation. Scope is this static uint layout.
+
+- **agx · Narrow scalar signatures on 1,735 synthetic objects** Verified 0 hits on 1,510 objects with zero private fields, no overlaps or offsets outside the reported frame. All 17 held-out pressure-positive uint programs matched, none of 14 pressure-positive ushort. Dynamic private arrays can also use other layouts. These are conservative candidates.
+
+- **agx · Original RT and direct libraries match the pressure hypothesis** Verified 188 nonzero frames out of 262 objects. Every one has f0=126 and f14=f41. Both routes show 87/124 Resolve and 7/7 Gather. Nonzero median Resolve fields 1600 and 1648 bytes. 187/188 have a candidate, zero of 74 zero-frame objects. One direct cdfefd at 16 bytes missed. No out-of-frame or overlapping candidates. Exact contexts much rarer, especially Gather.
+
+- **agx · Retained variants and false-positive controls** Verified 1905 distinct mains. Zero of 846 zero-frame objects had a candidate. 1054 of 1059 nonzero objects have one and 861 have at least one exact masked context. No out-of-bounds or overlapping matches. Every retained nonzero frame has f0=126, f14=f41. HairOnly 368→352 bytes with coloring while MatMul remains zero. Co-occurrence is evidence, not a per-instruction decoder accuracy rate.
+
+- **agx · Same volatile load set and hash, opposite direction** Verified all 672 full output and guard buffers. Merely emitting independent loads in first-use order (reverse) changes f0 from 126 to 68 at 124–320 live words, f14=0 vs up to 800. A first timing pass showed large gaps but 169 adjacent intervals overlap, invalidating independent latency estimates.
+
+- **agx · Independent load order changes pressure and GPU time** Verified 672/672 exact arrays, all ordered. 192 live volatile loads and the same barrier precede the first XOR in both inspected AIR inputs. Preliminary medians 320 words go 102.63/103.58→20.71/22.71 µs with first-use ordering, 256 go 59.29/64→17.21/17.67. At 64 words no clear benefit. Association with pressure, no causal isolation yet. Reordering volatile operations is not a generic optimization.
+
+- **agx · Ordinary immutable loads remove the large order effect** Verified all 672 arrays and ordered intervals. f14=0 for all 28 ordinary builds. Preliminary 320 ascending vs first-use medians 27.92 vs 23.58 µs and 17.29 vs 19.33 reversed. First-use is slower at 192 and 256 on both orders. Do not add a general load reorder.
+
+- **agx · Fence-free pure loads show the same negative result** Verified 672 full arrays with zero timestamp overlaps or private bytes. At 320 the paired first-use change was +1.36% and +1.47%. At 192 the sign flips. No evidence that rearranging ordinary reads helps.
+
+- **agx · Known narrow values reduce storage without changing load order** Verified 672 full arrays with zero overlaps. Volatile, 320-word case f14 falls from 800 to 144. Preliminary medians 106/109 to 40/34 µs. At 192, 288→0 bytes and 38/36→15/15 µs. This requires a proven value bound and does not allow narrowing general input.
+
+- **agx · Compiler stage evidence from 112 AIR modules** Verified every module preserves the intended number of loads and XORs. All up-front variants retain the full read set before first consumption. Removing volatile preserves 21/28 mains and changes exactly the seven ascending cases. The observed reduction of private storage therefore occurs downstream of the measured AIR.
+
+- **agx · Pressure milestone and audit** Verified audit exit zero. 2,688 ordered GPU buffers and timestamps on four pressure comparison panels. Forty-one failed simple half-width predictions in the training set and the duplicate-slot negative control are documented. All held-out field predictions passed.

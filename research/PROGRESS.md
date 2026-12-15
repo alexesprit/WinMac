@@ -3524,3 +3524,123 @@ Next — Document and commit the completed archive-control work. Then test indep
 sh agx/scripts/nt_audit.sh checks the retained command records, tables and outputs across both studies. See OFFLINE-ARCHIVES.md, REPRODUCE.md and agx/raw/cohort/nt-audit.log.
 
 Next — Build controlled GPU_METADATA field tests and test for private memory accesses and live-range pressure.
+
+### 2026-12-15 12:42:15 · agx · Known shared sizes separate two metadata quantities
+python3 agx/scripts/meta.py build then python3 agx/scripts/meta_trials.py run arrays-small. Generate 24 MSL kernels with random integer words, dynamic indexing and strict archive loads. Compare MTLComputePipelineState.staticThreadgroupMemoryLength and 512 output words. agx/raw/meta/arrays-small.csv.
+
+Next — Try scalar register pressure with no arrays, then independent held-out sizes, stack opcode probes and a counterexample search.
+
+### 2026-12-15 12:42:53 · agx · Array-free live values reproduce private field growth
+python3 agx/scripts/meta_trials.py run pressure-small. Load independent scalar values at 64-lane strides from volatile uint words. Synchronize, then use all scalars in reverse order in a noncommuting hash. Repeat with ushort truncation. agx/raw/meta/pressure-small.csv.
+
+Next — Add dense near-threshold and held-out scalar/array widths. Check allocation plateaus and private address semantics via controlled integer substitutions.
+
+### 2026-12-15 12:44:13 · agx · Private array and array-free thresholds
+python3 agx/scripts/meta_trials.py run arrays and run pressure. Add 117 array and 94 live-scalar tests, then tabulate all 245. Model f14=align16(source bytes+4) when a private array has a frame. f0=min(126, uint count+2) for the live-uint program.
+
+Next — Test unseen sizes around each threshold, vary scheduling and data width independently. Search for per-thread stack candidate encodings and validate predictions on non-training programs.
+
+### 2026-12-15 12:46:02 · agx · Held-out private and allocation field predictions
+Before dispatch, python3 agx/scripts/meta_validation.py predict saved 164 rows with SHA256 3eb1a64044c7ba5f0e0f538b1fab35052f383452e6c64cce85e7094d81ef3602. Then run and audit. Includes 33–35 ushort, 249–251 live ushort, non-power-of-two shared storage, and 28 new uint pressure counts. agx/raw/meta/{predicted,held,checks}.csv.
+
+Next — Look for stack load/store candidates with stable framing and independent validation. Check if f0 has the same units in other programs. Compare optimized and reference program metadata.
+
+### 2026-12-15 12:46:40 · agx · Reject direct reuse of the published stack matcher
+Inspect all even positions in live-uint-(120..320) and private uint controls after pressure appears. Compare first-byte gates for Mesa AGX2.xml stack_load and stack_store. Check candidate deltas across live counts.
+
+Next — Force private reads and writes at known constant offsets into a dynamically initialized array. Predict held-out bytes and use only whole compiler-confirmed substitutions.
+
+### 2026-12-15 12:47:40 · agx · Two constant private memory access forms found
+python3 agx/scripts/private.py run sample. Initialize 128 private uints with a dynamic rotation. Return one constant entry or replace one entry and hash the whole array. Vary k, compare complete mains. agx/raw/meta/idx-sample.csv.
+
+Next — Train the high bits and compact threshold at 1024 uint, test hold-outs before compiling, then load only exactly compiler-matched substitutions.
+
+### 2026-12-15 12:48:25 · agx · Eleven private-slot displacement bits
+python3 agx/scripts/private.py run powers. Two 1,024-word private arrays, one access varying by compiler build. Compare offset k+1 at 27 indices per mode. agx/raw/meta/idx-powers.csv.
+
+Next — Save the two bit maps, predict both full bodies for held-out indices before compilation and execute confirmed equal-length donor controls.
+
+### 2026-12-15 12:49:25 · agx · Private slot predictions matched all 128 new main sections
+python3 agx/scripts/private_fields.py predict wrote SHA256 57fce75b4e2fc7f720a375a19bbc36f55acc0022719b4dea973039eb4ac14825 before the test. python3 agx/scripts/private.py run test and python3 agx/scripts/private_fields.py audit. See agx/raw/meta/idx-{predictions,test}.csv.
+
+Next — Run separate-process synthetic archive substitutions using an equal-width reference. Check spill access patterns and marker specificity.
+
+### 2026-12-15 12:49:57 · agx · Execution-verified private uint offset substitutions
+python3 agx/scripts/private_swap.py run or audit. In each fresh process use k=0 for writes and short reads, k=63 for long reads. Replace only a four- or eight-byte window, require exact donor main and identical metadata and no relocations. See agx/raw/meta/idx-swaps.csv.
+
+Next — Test the offset bit maps on automatic scalar spills using written slots, equal register contexts and complete CPU hash references. Validate before scanning captured programs.
+
+### 2026-12-15 12:51:23 · agx · First automatic spill substitutions and a negative control
+python3 agx/scripts/spills.py run pilot. For 144 independently loaded uints, swap two already emitted 8-byte read windows for slots 0 and 7, exchange writes or do both. Test duplicating slot 1 in place of slot 0 separately. See agx/raw/meta/spill-pilot.csv.
+
+Next — Keep slots one-use and in bounds. Try independent single and double permutations on additional panels. Check the zero explanation on all outputs and determine which byte fields denote register selection.
+
+### 2026-12-15 12:52:20 · agx · Slot permutations across six pressure levels
+python3 agx/scripts/spills.py run round. Require paired written and read slots and two existing compiler windows identical outside slot bits. Exchange whole donors with no invented instruction. agx/raw/meta/spill-round.csv. Also invert the final uint multiply for the prior duplicate trial.
+
+Next — Cross-check offset range and visibility on programs with private frame field zero, independent arrays and the stored 72 pressure cases. Avoid counting arbitrary candidates as instructions.
+
+### 2026-12-15 12:53:59 · agx · Compiler loads differ by one bit for repeated scalar uses
+python3 agx/scripts/reuse.py run pilot. Volatile loads once, then two or three full dependent hashes in repeated or alternating order. Inspect known scalar read slots. See agx/raw/meta/reuse-pilot.csv.
+
+Next — Replace the earlier read with its compiler-emitted 22 variant before a duplicate. Check against both the original and zero prediction with complete arrays.
+
+### 2026-12-15 12:54:40 · agx · One bit restores the missing scalar
+python3 agx/scripts/keep.py run pilot. Replace the first slot-1 read by the exact earlier-use window from the two-use compiler body. Keep the original slot-0 instruction for one control. Separately repeat the original slot-1 final read there. Compare the latter archive directly to the failed duplicate image.
+
+Next — Check other positions and live sizes. Look for syntactic gates and safe upper bounds on the controlled patterns before transferring to real programs.
+
+### 2026-12-15 12:55:02 · agx · Repeated-use transfer to more operand pairs
+python3 agx/scripts/keep.py run more. Twenty pairs across the 144- and 160-value kernels. For each clear the bit via the two-use compiler donor, keep or substitute the later slot. agx/raw/meta/keep-more.csv.
+
+Next — Build conservative read/write signatures with the measured slot bits. Tabulate against independent zero-frame and pressure programs, including both frontends on all 131.
+
+### 2026-12-15 12:56:31 · agx · Narrow scalar signatures on 1,735 synthetic objects
+python3 agx/scripts/spill_view.py controls run. Calibrate AND/OR of slot-masked windows from 52 uint and four repeated-use programs. Require eight-byte windows at even offsets. Count separate exact tested contexts. Scan retained controls including all 72 earlier live group exchanges.
+
+Next — Apply unchanged masks to 262 reference programs then the unduplicated paths of retained variants. Report false positives, zero hits and frame conflicts.
+
+### 2026-12-15 12:56:53 · agx · Original RT and direct libraries match the pressure hypothesis
+python3 agx/scripts/spill_view.py originals run. Same bit masks across all 131 paired original and direct archive mains. agx/raw/meta/scan-originals.csv includes exact-context and wider candidate counts and per-program checks.
+
+Next — Finish retained variant sweep and correlate with earlier optimizations for counterexamples. Extend width and private-field validation.
+
+### 2026-12-15 12:57:13 · agx · Retained variants and false-positive controls
+python3 agx/scripts/spill_view.py retained run or audit. Freeze 4703 local archive paths in agx/raw/meta/cohort.txt. Deduplicate by main hash. Compare inferred frame size, shared memory words and visible in-frame slot windows independent of performance.
+
+Next — Identify a useful pressure experiment from actual programs. Check matched variants for counterexamples and measure the same controlled live integer workload across spill onset.
+
+### 2026-12-15 13:00:10 · agx · Same volatile load set and hash, opposite direction
+python3 agx/scripts/meta_clock.py build, compile normal and run normal 512. Reuse RT timestamp code, PCG data, 32,768 lanes, fresh buffers, 48 intervals, two orders, 64 to 320 values, four schedules. See agx/raw/meta/clock/normal*.csv.
+
+Next — Repeat with a shared working output and per-sample GPU snapshots between encoders. Check ordering and the volatile/AIR operation order before extrapolating.
+
+### 2026-12-15 13:01:00 · agx · Independent load order changes pressure and GPU time
+python3 agx/scripts/meta_ordered.py build, compile normal, run normal 512. Shared output cleared then copied out by separate GPU blits. Three warmups, discard first timed rotation, 11 measured rotations, two orders. agx/raw/meta/ordered/normal-512.csv.
+
+Next — Test nonvolatile distinct addresses, width controls, loop-free repeated inputs and equivalent AIR order edits on pure reads. Inspect retained real-program pressure patterns.
+
+### 2026-12-15 13:02:02 · agx · Ordinary immutable loads remove the large order effect
+python3 agx/scripts/meta_pure.py compile pure then run pure 512. Remove only volatile in the MSL generator, retain one barrier and identical PCG inputs. agx/raw/meta/ordered/pure-{inputs,512}.csv.
+
+Next — Test barrier-free and restricted-value controls. Inspect real DXIL and AIR for volatility, resource loads and scheduling barriers before deciding what transfers.
+
+### 2026-12-15 13:02:45 · agx · Fence-free pure loads show the same negative result
+python3 agx/scripts/meta_pure.py compile free then run free 512. Four schedules without the synthetic barrier. agx/raw/meta/ordered/free-512.csv.
+
+Next — Inspect the 16-bit restricted-domain panel and the ordering of embedded AIR.
+
+### 2026-12-15 13:02:45 · agx · Known narrow values reduce storage without changing load order
+python3 agx/scripts/meta_pure.py compile narrow then run narrow 512. Supply identical uint input words masked to 16 bits on the host. Compare full and ushort live values in a reverse hash. Four routes, unchanged 32-bit addresses and output, no reordering of the baseline loads.
+
+Next — Audit AIR order, resource attributes and read widths in WinMac. Look for bounded values carried across high-pressure regions.
+
+### 2026-12-15 13:03:23 · agx · Compiler stage evidence from 112 AIR modules
+python3 agx/scripts/meta_pure.py profile run. Use archive_ir.ir on the same captured PSOs. Count volatile loads, XORs and which instructions precede first use. agx/raw/meta/ordered/schedule-ir.csv.
+
+Next — Consolidate a GPU-free audit and a reproducible native pressure report. Then check which memory restriction or bounded values actually exist in WinMac.
+
+### 2026-12-15 13:05:49 · agx · Pressure milestone and audit
+sh agx/scripts/meta_audit.sh. Full retained verification, including load address sequence reconstructed from all 112 AIR modules. See PRESSURE.md and agx/raw/meta/audit.log.
+
+Next — Move to MSC/DXIL analysis. Count volatile and resource operations on the retained programs. Prioritize provably narrow values crossing high-pressure regions. Keep the existing emitter and replay implementation untouched.
