@@ -5269,3 +5269,78 @@ Next — Check the saved-data audit. Preserve controls and identified boundaries
 bash air/scripts/expand_audit.sh. Saved audit.log in air/raw/loop/expand and updated ROW-MAP.md. No modification to WinMac or the earlier replay helpers.
 
 Next — Switch to AGX. Test whether the byte-1 descriptor is a Metal binding number or a position allocated by the backend. Reuse mem_bind and its bound offsets, then revisit the 198 matched spans.
+
+### 2026-12-15 18:45:18 · agx · Sparse direct index and three live sources
+python3 agx/scripts/base_case.py run. Use the retained variable binding host with per-slot offsets and an unchanged output slot. Compare all seven slots and reversed declarations for five three-source layouts. Tables in agx/raw/memory/base-{direct,mixed,details}.csv.
+
+Next — Require complete donor equality. Test independent one-byte changes in the main and metadata, then predict both on new sparse layouts.
+
+### 2026-12-15 18:46:08 · agx · Separate metadata remapping from selecting a live base
+python3 agx/scripts/base_parse.py run. For one varying input at slots 2…29 use the field 4 entry. With three simultaneously live buffers change only byte 1 of the late read. See agx/raw/memory/base-remap.csv and base-select.csv.
+
+Next — Test sparse and live-rank predictions on unobserved layouts. Use existing indirect-buffer infrastructure to track the address across the constant program.
+
+### 2026-12-15 18:46:40 · agx · Predict sparse active bases before observing new kernels
+python3 agx/scripts/base_hold.py run plan. Saved agx/raw/memory/base-plan.csv with digest 6cbf6c1a29f36571987e9c89451bb27c6c6db668dc43887567ce5aabb3262c82. Change live buffer count and declaration order or add unused arguments.
+
+Next — Compile, check table predictions and locate late load and store. Test reloading with address selection alone on multi-input donors.
+
+### 2026-12-15 18:47:40 · agx · Live-rank rule passes the 61-layout holdout
+python3 agx/scripts/base_hold.py run compile review then python3 agx/scripts/base_verify.py run. Every layout uses a late dependent choice after a device barrier. Inspect agx/raw/memory/base-{observed,check,hold-swaps}.csv.
+
+Next — Use bank_heap synthetic pointer input for a second level of indirection. Compare constant and device tables with the same loaded source, then reconstruct the rank across layouts.
+
+### 2026-12-15 18:48:46 · agx · Constant table preload, device prefix and device main differ
+python3 agx/scripts/base_indirect.py run. Use the existing heap host and a pointer at byte 4096 to read the same 64 lanes while adding zero to five direct inputs. Compare agx/raw/memory/base-indirect.csv and via-*.bin.
+
+Next — Isolate the synchronization condition and test type 3 base displacement plus the indirect record against exact compiled donors.
+
+### 2026-12-15 18:49:46 · agx · Any tested intervening barrier displaces a device-table prefix read
+python3 agx/scripts/base_bar.py run build inspect test. Compare no barrier, workgroup mem_none, threadgroup, device and SIMD device scopes in four binding layouts. Use the existing via-d/c records for the overlap. See base-bar.csv and base-cross.csv.
+
+Next — Inspect the embedded AIR on each mode to distinguish frontend duplicate pointer reads from changes by the final compiler. Test reuse through a local SSA pointer.
+
+### 2026-12-15 18:50:43 · agx · Device table dereference duplicated before native compilation
+Extract each original archive by bank_air.original. Compare viaplain-d-0-0.ll to vianone, viatg, viadev and viasimd at the same layout. The device arguments retain nocapture readonly and air-buffer-no-alias.
+
+Next — Compare the local MSL pointer and a controlled AIR edit with both original programs using identical inputs.
+
+### 2026-12-15 18:51:15 · agx · Explicit pointer reuse removes a load without restoring prefix placement
+python3 agx/scripts/base_alias.py run. Compare 56 archived AIR libraries on four layouts. The saved table agx/raw/memory/base-alias.csv ties pointer counts to the output hashes, scope and native forms.
+
+Next — Switch to an isolated AIR descriptor experiment. Use the original heap host and the runtime container adapter. Test explicit SSA reuse, GVN with and without a valid invariant, and timing with separate outputs for every lane.
+
+### 2026-12-15 18:52:53 · air · An invariant enables ordinary GVN across a barrier
+python3 air/scripts/table_ir.py run passes build. Read AIR embedded in sixteen synthetic Metal archives and retain all 192 pass outputs and 80 controlled reconstructions under air/{raw,artifacts}/table. Review [invariant.load semantics](https://llvm.org/docs/LangRef.html#invariant-load-metadata).
+
+Next — Load and execute each rebuilt library twice using the heap probe. Test whether an invariant without an explicit pass changes the backend and time the surviving variants.
+
+### 2026-12-15 18:53:44 · air · Invariant alone changes the final compiler output
+python3 air/scripts/table_launch.py run. Reuse the library and heap host adapters, compare all 80 pipeline archives to their MSL controls. See air/raw/table/results.csv.
+
+Next — Create repeated read-only pointer access panels with one writer per lane. Use the existing broadcast counter host, strict archive lookup, reversed library order and a guarded CPU digest.
+
+### 2026-12-15 18:54:59 · air · Repeated descriptor reads do not reproduce identical mains
+python3 air/scripts/table_repeat.py run source ir load. Build 2, 8 or 24 unrolled reads, four fence types, immutable state and one writer per lane. Retain all 48 original or annotated PSOs, 96 outputs and native hashes under air/{artifacts,raw}/table/.
+
+Next — Use the previous ordered counter host and independently reversed panels. Report whether saved descriptor reads affect latency under each barrier type and validate with a broadened local width check.
+
+### 2026-12-15 18:55:55 · air · Repeated immutable-table loads have real GPU cost
+python3 air/scripts/table_clock.py run build, then run 4096 512. The timestamp host rotates four arms in each order for 12 trials at 64 lanes per group. First trial excluded. Full CPU output and 64 guard checks for each dispatch, timing.csv files under air/raw/table/times and raw summary in timing.log.
+
+Next — Validate the native window series. Search actual MSC and direct AIR for the same dataflow across barriers before considering a compiler recommendation.
+
+### 2026-12-15 18:58:24 · air · Broader width check works on repeated table kernels
+python3 air/scripts/table_native.py run. Scan aligned candidates in 48 retained mains allowing nonzero high bits of byte 2. Count pointer, indexed payload and direct payload candidates separately against known operations. Join both timing orders into effects.csv.
+
+Next — Compare actual Resolve operand positions to direct slots, then inventory AS1 and AS2 loads across MSC libraries.
+
+### 2026-12-15 18:59:05 · agx · Sparse slot model stops at real nested reads
+python3 agx/scripts/base_rt.py run. Join the 198 original loop spans against their own 40 metadata records. bash agx/scripts/base_audit.sh and bash air/scripts/table_audit.sh verified retained evidence.
+
+Next — Document bounded result and measure prevalence of barrier-crossing pointer reloads in WinMac.
+
+### 2026-12-15 19:00:16 · air · Reproduction scripts and bounded conclusions saved
+Read RESOURCE-BASE.md and INVARIANT.md. The paired audits complete with the saved artifacts. 61 blind predictions, 169 donor controls and four arms of ordered repeated loads.
+
+Next — Inventory real MSC outputs and barriers. Only consider invariant loads on provably stable fields.

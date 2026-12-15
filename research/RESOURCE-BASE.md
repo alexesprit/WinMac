@@ -1,0 +1,17 @@
+# Which buffer does an indexed read use?
+
+## Direct positions
+
+**Verified on M5 Pro.** In the short scalar and four-word fixtures, the second byte of the selected eight-byte window changes by four per live buffer in sorted slot order, including the output. A single input at any of 2, 3, 5, 12, 21, 29 has the same value 4 when the output occupies slot 1. Moving that input to 0 changes the value to 0. In the compute record of `__GPU_METADATA`, field 4 is a vector. [The local parser](agx/scripts/base_parse.py) reads tuples (kind, binding, position, flag). Here kind is 5, position is twice the rank, flag is one for the output. These are working names for observed values.
+
+* 28 direct and 30 mixed kernels. [20 changes of binding in metadata](agx/raw/memory/base-remap.csv) leave code alone. [60 changes of one main byte](agx/raw/memory/base-select.csv) hold metadata fixed and select another of three inputs kept live by earlier writes. The host binds offsets 256 × slot into one patterned allocation.
+* [61 predictions](agx/raw/memory/base-plan.csv) saved before compilation vary live input count, declarations, unused parameters and order. Plan SHA256 `6cbf6c1a29f36571987e9c89451bb27c6c6db668dc43887567ce5aabb3262c82`. All [predicted tails](agx/raw/memory/base-check.csv) agree. The [59 additional substitutions](agx/raw/memory/base-hold-swaps.csv) with a second input available select exactly its output.
+* 42 indirect fixtures, 34 fence controls and 16 explicit pointer holds. In the constant table cases with N other inputs, the type 3 setup record shifts direct positions by two words. The operand matches `2 × (field4.position + type3.destination)`. A type 5 record supplies two words at destination `2N+4` from slot 0 word 1024, containing a pointer to input +512 bytes. The corresponding operand matches twice this destination. [30 changes](agx/raw/memory/base-cross.csv) select between available pointers with fixed metadata.
+
+All 211 originals and 169 donor controls used two data patterns, whole-buffer expectations and strict archive reloads. Every changed program was matched to compiler output in the target region. [Case generator](agx/scripts/base_case.py) · [direct plus pointer controls](agx/scripts/base_bar.py) · [saved audit](agx/raw/memory/base-audit.log).
+
+## Limits
+
+**Verified negative.** In 40 actual Resolve libraries, the [198 localized spans](agx/raw/memory/base-rt.csv) have second bytes masked by `0xfc` of 0x8c (88), 0x84 (60), 0xa0 (30), 0x88 (20). No value matches the direct formula. For example, 8c99 stock has positions 0,2,8,10,12,4,6 for slots 42,43,0,1,2,46,47 and a type 3 destination of zero. Both AIR heap fields 32 and 34 appear with 0x8c across the list. This excludes reading off a heap slot directly. The [localization](ROW-MAP.md) comes from independently varying the displacement. It gives no general operand map. More complex pointer materialization and register allocation remain possibilities.
+
+**Verified control.** Without an intervening barrier, device and constant pointer tables can give identical mains with different prefix setup. With a barrier even `mem_none` separates them. See [immutable fields](INVARIANT.md). Run `bash agx/scripts/base_audit.sh` from `research/` after the memory, bank and expansion studies. Use `run` on a clean output tree for device generation. The prior-prediction guard deliberately rejects an existing holdout source.

@@ -2107,3 +2107,33 @@
 - **air · No blanket loop hint after the two zero-visit controls** Verified all 960 outputs across four panels. On inactive inputs stock changes are −0.71 and +0.28%, prefix +0.026 and +0.029%. Only eight of twenty stock and seven guarded inputs improve on average in all three scenarios. A workload-independent win is unproven.
 
 - **air · Expansion audit completed** Verified all checks in order including the retained original archive controls. Keep the default loop policy for this family.
+
+- **agx · Sparse direct index and three live sources** Verified 58 kernels twice. Slots 2, 3, 5, 12, 21, 29 all use 04 as the scalar read base. Slot zero uses 00. The slot numbers differ in a byte in the compute table field 4 vector. Among three active sources, byte 1 of the late read changes with the selected binding.
+
+- **agx · Separate metadata remapping from selecting a live base** Verified on two inputs each. Twenty one-byte metadata substitutions preserve text while moving a single binding, and sixty one-byte main substitutions change only the late read with metadata fixed. The byte equals twice entry field 2, four times the rank here. The 8c99 input table contains additional hidden bindings and no direct record for its nested slot 65.
+
+- **agx · Predict sparse active bases before observing new kernels** Hypothesis for direct uint buffers. Base byte is four times binding rank among live input and output slots. Predictions cover 61 cases at one to seven active inputs.
+
+- **agx · Live-rank rule passes the 61-layout holdout** Verified all 61 precompiled rank predictions, including untouched outputs and declarations not used. Fifty-nine single-byte follow-up substitutions select the next live buffer on both input patterns. The rule is conditional on these plain direct uint resources.
+
+- **agx · Constant table preload, device prefix and device main differ** Verified 42 new pairs. With no added inputs the outer constant and device versions share all main bytes but only device uses a constant-program pointer fetch. With the device-memory barrier present the device table instead has a first main read followed by a 0x98 data region. Constant cases have type 5 at word 1024 and the type 3 direct resource block shifted by two.
+
+- **agx · Any tested intervening barrier displaces a device-table prefix read** Verified 34 new programs and 30 direct/indirect selections twice. Without a barrier, device and constant share mains, and the device prefix reader reports two words at 1024. All tested intervening barriers move the device pointer path into two main regions. Even mem_none does so. Constant cases retain their preload throughout.
+
+- **agx · Device table dereference duplicated before native compilation** Verified in the minimal source. Original device AIR contains two loads of the same %ref around barriers including air.wg.barrier(0,1). Constant has one. The second load already exists before final GPU compilation. This does not establish redundancy without a stable resource guarantee.
+
+- **agx · Explicit pointer reuse removes a load without restoring prefix placement** Verified 16 new explicitly cached sources twice. Device AIR has one pointer read instead of two and the middle 14-byte descriptor window disappears in the minimal case. Both data reads still use 0x98 in all sixteen, with no constant-program fetch. No-barrier cases retain their prefix load.
+
+- **air · An invariant enables ordinary GVN across a barrier** Verified all 48 unannotated GVN and early-CSE variants keep both pointer loads. Marking the later or both loads invariant yields one load in all 96 optimized cases. The controls with only verification retain both. The explicit fold matches the local-pointer MSL body after normalizing local names. This guarantee is valid for our privately initialized, unchanging pointer field only.
+
+- **air · Invariant alone changes the final compiler output** Verified 160 complete output images. The annotation alone leaves two pointer loads in AIR yet on all 16 layouts yields the same main, metadata and prefix as explicit pointer reuse. Unannotated GVN matches the unedited device build. With no extra inputs the main shrinks 110→96 bytes. A speed claim requires timing.
+
+- **air · Repeated descriptor reads do not reproduce identical mains** Verified distinct native mains for cached and flag on all 12 new workloads despite equal sizes in the 24-read cases. A narrow exact 14-byte pattern counts 9 pointer candidates on the 24-read device case. Format and high operand bits vary. The narrow count is unreliable.
+
+- **air · Repeated immutable-table loads have real GPU cost** Verified 2,304 output comparisons. Preliminary flag changes at 4,096 groups −0.63%, −23.25%, −30.39% for 2/8/24 reads across four scopes and two orders. At 512 groups −2.32%, −14.23%, −17.95%. Constant addressing usually wins. This is an intentionally repeated synthetic access.
+
+- **air · Broader width check works on repeated table kernels** Verified 752 matching windows including output stores. Pointer candidate count changes from N to one in all 12 flagged cases. The exact 14-byte match was incomplete. All 12 long-form flagged mains differ from explicit caching despite matching metadata and counts. At 4,096 groups all eight panel medians improve for N=8 and N=24 for both controls.
+
+- **agx · Sparse slot model stops at real nested reads** Verified zero direct formula matches in the measured regions. Masked candidate values 140,132,160,136 occur in 88,60,30,20 spans. No mapping from this alone to the actual heap indices. Field 4 plus the type 3 offset works in the controlled cohort.
+
+- **air · Reproduction scripts and bounded conclusions saved** Verified the short pointer controls, negative transfer to nested slots and exact scope of the preliminary synthetic latency improvement. No runtime edits.
