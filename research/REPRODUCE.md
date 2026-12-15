@@ -907,3 +907,26 @@ python3 rt/scripts/whole_final.py active audit
 Only the search and the host, build and audit steps are CPU-only. The last command rechecks all original saved panels including the exponential comparisons. For an audit without rebuilding also use `python3 rt/scripts/whole_trace.py audit trace1` and `python3 rt/scripts/whole_weights.py audit`. Preserve e0, e1 and all other existing labels. New e-series device runs need a fresh suffix ending in 0 or 1. The executable is derived from the full GFX10 streaming runner, so prepare that first. Trace probes skip existing directories.
 
 For the original labels, `whole_device.run` took both hashes with modes 2 through 5, n=1024, reps=2 and labels active-HASH4-MODE. Use kinds for 776d and the reversed kinds for 8bbc. All 776d modes and 8bbc mode 3 additionally used reps=9 in both orders, labels serial-HASH4-MODE-ORDER. See [numerical caveats](EXP.md).
+
+## Unary fields
+
+Use the signed operand driver and the EXP section's retained synthetic e0 panel. These top-level drivers use Homebrew Python with math.exp2. Put the Apple MetalToolchain bin directory on PATH. Run from research/. The archive edits are confined to synthetic probes. For a verification pass use elementary_check, elementary_paths audit and the audit variants of the panel scripts.
+
+```sh
+PYTHONPATH=agx/scripts python3 -c 'from operands import build; build()'
+python3 agx/scripts/elementary.py pilot components held blind
+python3 agx/scripts/elementary_edits.py
+python3 agx/scripts/elementary_edits.py run
+python3 agx/scripts/elementary_cross.py
+python3 agx/scripts/elementary_check.py
+python3 agx/scripts/elementary_paths.py build run
+python3 agx/scripts/elementary_paths.py audit
+python3 agx/scripts/elementary_sites.py 776d,8bbc msc,direct
+python3 agx/scripts/elementary_codes.py 9a6e,776d,8bbc msc,direct build
+python3 agx/scripts/elementary_segments.py 9a6e direct,msc build
+python3 agx/scripts/elementary_pairs.py msc,direct build
+python3 agx/scripts/elementary_panel.py fit build
+python3 agx/scripts/elementary_panel.py held build
+```
+
+The 9a6e failure in elementary_codes is intentional. The next two commands test the recovery. For existing results, replace build with audit in the last five commands. Each source key is immutable for a run. The scripts resume from retained evidence in agx/artifacts/elementary and agx/raw/elementary. Use a fresh experimental folder when changing the source or compiler. Keep those directories local. Details in [UNARY.md](UNARY.md).

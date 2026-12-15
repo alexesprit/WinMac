@@ -727,3 +727,27 @@
 - **rt · Stress timing and independent audit** Verified. All stress outputs agree bitwise against the original MSC shader, including the alternate Gather hash. 162/232 blocks reached on host over six profiles. All 300 new timed intervals ordered. Preliminary 776d mode 3 medians MSC 311/332 vs direct 331/320 µs. Near equality within identical-body noise, no demonstrated direct-path win.
 
 - **rt · Gather sensitivity milestone** Verified alongside the source report. The six standalone math runs and ten serial stress panels do not show an optimization. The numerical intervention is useful for validating later experiments.
+
+- **agx · Unary regions for the full exponential control** Verified. 18 compiled forms agreed within 2e−6 scaled and at most two binary32 steps. Fast and precise log/exp pairs have identical mains. Four repeated ten-byte candidates differ only at byte 6 for log2 vs exp2. Square root, reciprocal and precise reciprocal square root produce other layouts. Fields remain unverified.
+
+- **agx · Operand pilot distinguishes live source from folded load** Verified measured data. The single-use bare kernels share the same apparent math window for each of four indices. Saving the vector exposes differences in proposed bytes 1 and 3. High component bit differs between exp/log and rsqrt. Operand interpretation must be restricted to the observed contexts.
+
+- **agx · Mixed exponential controls and reciprocal layout** Verified output, preliminary format. All 67 controls passed. Saved single-result offsets change byte 39, outside the math candidate. Four-lane exp2/log2 varies byte 6 in 10-byte-spaced candidates. Fast reciprocal gives A1 where approximate reciprocal sqrt gives A3. Division under safe flags has a much larger sequence.
+
+- **agx · Execute predicted reciprocal, exponential and operand substitutions** Verified 372 control outputs, predicted and executed 168/168 modifications. All differed from their corresponding source output and matched the independent donor bit for bit. Components 48, scalar ops 64, vector masks 32 and crossed ops 24. Restricted to these layouts. See agx/raw/elementary/{predicted,edits}.csv.
+
+- **agx · Controlled unary cross-target and audit** Verified all 186 G17g offline, G17S offline and M5 Pro archived main triples byte identical. All 168 edits independently replay-audited. Zero raw matches in 115 corpus and 1199 operands bodies. The four-op signature rejects all 40 single-high-bit flips and truncations. Individual signatures do occur in much larger shaders. Source identity is ambiguous when the load is folded.
+
+- **agx · Transport native edits across six synthetic PSOs** Verified 20/20 donor predictions on both offline targets. On M5 Pro six controls and 54 edits under the six original PSOs passed two 1024-word dispatches each, bit-exact to the signed-probe reference. Inputs finite positive with shifted descriptors. See agx/raw/elementary/{donors,paths}.csv and agx/artifacts/elementary/paths/. This establishes edited-region effects, not arbitrary post-link bytes.
+
+- **agx · Map three traced weight operations to native bytes in intact Gather** Verified offline baselines equal archived originals. All six one-site substitutions change only A5→A4 at MSC offsets 39470,39566,39494 or direct 40732,40808,40750. Both schedules put the third site before the second. agx/artifacts/elementary/sites/*/sites.csv. No mutated graph dispatched.
+
+- **agx · All unary differentials in two matched Gather pairs** Verified 4 matched baselines and 148/148 individual exp2/log2 selector-only changes. Four rsqrt→log2 changes affect selector and addressing field. Compile-only. Per-graph sites.csv under agx/artifacts/elementary/sites, log agx/raw/elementary/gather-sites.log.
+
+- **agx · Group attribution with independent checksums** Verified all four Gather maps equal all 148 individual substitutions. Resolve 9a6e MSC offline control differs from runtime at 66 bytes, consistent with prior cross check. Direct offline control exact. Full swap changes 162 selector bytes for 164 AIR calls, but the alternating mask changes length by 58, so rejected. See agx/raw/elementary/codes.log.
+
+- **agx · Bisected four interacting Resolve calls** Verified exact matched controls and 162 selector changes from the joint 164-site swap in both paths. Only branches leading to 44,48,127,128 split to anomalous leaves. Log2 indices 44,127 each perturb direct size by +58 bytes, MSC +40. Exp2 indices 48,128 by +6 and −4 respectively. IDs index only those two call types in AIR order. See segment logs.
+
+- **agx · 162 native sites for 164 Resolve AIR calls on each path** Verified all 28 masks, baseline and every full-body change on both paths. Each distant log2 pair and each exp2 pair changes just one selector, both pairs together change two. The two analogous chains in direct b542 and b1178 read the same pointer. Consistent with shared compiler output, exact merging stage and dynamic savings unknown. See agx/artifacts/elementary/sites/9a6e*/map.csv.
+
+- **agx · Freeze the six-program unary fit and start held-out panel** Verified 472/472 fit sites exact. Preliminary held-out 87df gives 39/43 and zero extras per path. The held run is continuing. Mismatched unmodified controls have no valid score.

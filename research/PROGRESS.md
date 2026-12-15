@@ -1819,3 +1819,63 @@ Next — Save findings and numerical reproduction. Switch to AGX validation on t
 Commands and interpretation in EXP.md, WHOLE-GATHER.md, REPRODUCE.md. The full profile reports, raw clock controls, stress runs, independent estimator and device archives remain local and ignored.
 
 Next — Switch to native AGX. Validate the putative four scalar exponential regions with opcode and operand tests in controlled synthetic kernels only. Revisit a full Resolve synthetic fixture after that.
+
+### 2026-12-15 05:48:12 · agx · Unary regions for the full exponential control
+python3 agx/scripts/elementary.py pilot. Use feasibility-derived signed-probe with synthetic float4 values, all four components and an independent scalar style with preserved inputs. Two 64-thread datasets per variant. agx/raw/elementary/pilot.csv.
+
+Next — Sweep live component positions and mixed-operation vectors, check against source before any substitution, verify predictions with strict cache hits.
+
+### 2026-12-15 05:48:46 · agx · Operand pilot distinguishes live source from folded load
+python3 agx/scripts/elementary.py components. Compare 63 additional scalar forms using one float4 component either retaining or dropping a copy of the input.
+
+Next — Generate vector masks and offset held-outs. Test selective log/exp operation changes and live component moves.
+
+### 2026-12-15 05:49:43 · agx · Mixed exponential controls and reciprocal layout
+python3 agx/scripts/elementary.py held. Add fast::divide(1,x), 48 held output placements and 14 mixed log2/exp2 masks. Capture archives and two exact 64-thread response buffers per kernel.
+
+Next — Predict full bodies from operand and operation changes. Verify with strict archive-only substitutions against new mixed operation and source-control compiles.
+
+### 2026-12-15 05:52:30 · agx · Execute predicted reciprocal, exponential and operand substitutions
+Hypothesis that exact saved-input and vector templates specify unary operation and component. python3 agx/scripts/elementary_edits.py then repeat with run. Require complete donor equality before executing under the original PSO.
+
+Next — Recheck edits, test against independent kernels and cross-stage PSOs. Locate differential sites in intact Gather.
+
+### 2026-12-15 05:53:36 · agx · Controlled unary cross-target and audit
+Reused cross.py with the exact embedded libraries. With Metal toolchain on PATH run python3 agx/scripts/elementary_cross.py then python3 agx/scripts/elementary_check.py.
+
+Next — Check transport through six GPU compiler paths and differential identification on whole shaders.
+
+### 2026-12-15 05:54:51 · agx · Transport native edits across six synthetic PSOs
+Reused EXP.md GFX10 and MSL archives and generated fresh direct and MSL donors. With Metal tools on PATH run python3 agx/scripts/elementary_paths.py build then run, audit.
+
+Next — Now test the native A4/A5 field on large intact IR with compile-only differentials.
+
+### 2026-12-15 05:56:00 · agx · Map three traced weight operations to native bytes in intact Gather
+With Metal tools on PATH run python3 agx/scripts/elementary_sites.py 776d msc,direct v15211 v15213 v15215 7932 7934 7936. Hypothesis that one AIR operation change maps to the same A5→A4 selector as synthetic. Compile only. metal-opt verify failed on direct minimal module flags so use metal-as and pack for direct.
+
+Next — Scale across both Gather hashes and representative Resolve, learn structural constraints and test on held-out files.
+
+### 2026-12-15 05:57:08 · agx · All unary differentials in two matched Gather pairs
+Run python3 agx/scripts/elementary_sites.py 776d,8bbc msc,direct with Metal toolchain on PATH. Compile one AIR call substitution at a time and compare the entire native main with the unedited archive.
+
+Next — Check simultaneous swaps against those independent maps. Evaluate larger Resolve graph and retain nonlocal changes as negatives.
+
+### 2026-12-15 05:57:49 · agx · Group attribution with independent checksums
+python3 agx/scripts/elementary_codes.py 9a6e,776d,8bbc msc,direct build uses bit planes plus all-sites and two hash controls. Require exact original baseline, selector-only edits, a site number in range, two independent signatures and the correct operation.
+
+Next — Collect clean segment changes to isolate nonlocal pairs. Use actual runtime pipeline archive for the unmatched MSC control.
+
+### 2026-12-15 05:59:26 · agx · Bisected four interacting Resolve calls
+python3 agx/scripts/elementary_segments.py 9a6e direct,msc build. Runtime archive for MSC, offline direct. Recursively split masks yielding nonlocal or wrong-count changes.
+
+Next — Pair the two similar log inputs and exponentials across distant blocks. Test whether 164 calls map to 162 selector sites.
+
+### 2026-12-15 06:00:24 · agx · 162 native sites for 164 Resolve AIR calls on each path
+python3 agx/scripts/elementary_pairs.py msc,direct build. Pair 44+127 and 48+128, keep other calls independent, then predict all and eight bit planes plus two checksums and three isolated pair controls.
+
+Next — Freeze a narrow recognizer from these 472 selector sites. Test against untouched shader hashes with all-sites compile-only controls.
+
+### 2026-12-15 06:02:06 · agx · Freeze the six-program unary fit and start held-out panel
+python3 agx/scripts/elementary_panel.py fit build then held build. SHA256 for the frozen scanner is in agx/raw/elementary/freeze.sha. New commands and evidence in UNARY.md.
+
+Next — Keep session 28141 running. Begin Resolve input feasibility census while it compiles, then collect all remaining matched controls and score separately.

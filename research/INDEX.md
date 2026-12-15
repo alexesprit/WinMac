@@ -6,7 +6,7 @@ All experiments are isolated here. No game launch or runtime edits. Scripts, aut
 
 | Direction | Current result | Evidence |
 |---|---|---|
-| Native AGX | Execution-checked fields in arithmetic, SIMD operations, divergence and threadgroup addressing. Exact post-link bytes of arbitrary pipelines remain unverified. | [Native report](agx/README.md) · [Cross-stage mapping](NATIVE-FMA.md) · [Branch fields](BRANCHES.md) · [Feasibility bundle](agx/artifacts/study/Report.md) · [Runs](agx/raw/) |
+| Native AGX | Execution-checked fields in arithmetic, SIMD operations, divergence and threadgroup addressing. Exact post-link bytes of arbitrary pipelines remain unverified. | [Native report](agx/README.md) · [Unary fields](UNARY.md) · [Cross-stage mapping](NATIVE-FMA.md) · [Branch fields](BRANCHES.md) · [Feasibility bundle](agx/artifacts/study/Report.md) · [Runs](agx/raw/) |
 | AIR | Typed MSC bitcode round trips to device execution. Targeted FP16, loop and barrier edits work. General cleanup gave mixed results. | [Widening control](WIDEN.md) · [MatMul](AIR-MATMUL.md) · [LDS proof](LDS.md) · [Loop and barrier tests](SYNC.md) · [Scripts](air/scripts/) |
 | Direct backend | Three full matrix and two lighting programs through WinMac SSA. Matched lowering gave similar MatMul times and a small HairOnly gain. | [Lighting](LIGHT-AIR.md) · [Direct SSA](SSA-AIR.md) · [Architecture and LLVM fork](ARCHITECTURE.md) · [Probes](direct/raw/) |
 | WinMac and MSC | Analyses for observable half bits, participation and guarded resource selection. The LDS range proof changes 41 archived mains in 770 inputs. Two-slot votes improved HairOnly by about 8% in offline replay. | [Ballot reuse](VOTES.md) · [Wave64](WAVE64.md) · [Wave32](WAVE32.md) · [Textures](TEXTURES.md) · [Typed readers](READERS.md) · [Bounds](LDS.md) · [Emitter coverage](msc/raw/demand-summary.txt) |
@@ -17,12 +17,12 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
+- 2026-12-15 06:02:06 · agx — Freeze the six-program unary fit and start held-out panel
 - 2026-12-15 05:46:39 · rt — Gather sensitivity milestone
 - 2026-12-15 05:19:37 · air — All 124 Resolve widening controls preserve archived native bodies
 - 2026-12-15 05:08:09 · direct — Full RT backend and quad probe milestone
 - 2026-12-15 04:47:54 · msc — Vote reuse milestone
 - 2026-12-15 03:21:28 · replay — Reject unsafe texture and allocation combinations at binding time
-- 2026-12-15 03:03:53 · agx — Cross-stage and distance analysis saved
 - 2026-12-14 23:14:08 · report — Performance and ABI comparison recorded
 - 2026-12-14 23:11:18 · inventory — Local decoder and input backups checked
 - 2026-12-14 23:09:14 · architecture — Frontend reuse boundary and upstream comparison
