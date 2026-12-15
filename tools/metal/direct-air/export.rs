@@ -23,6 +23,8 @@ fn main() {
     fs::write(stem.with_extension("root"), &serialized).unwrap();
     fs::write(stem.with_extension("layout"), format!("{:?}\n{}\n", root.params, root.samplers.len())).unwrap();
     fs::write(stem.with_extension("dxil"), with_root_signature(&shader.dxil, &serialized).unwrap()).unwrap();
+    let keyed = stem.with_extension(format!("{}.ssa", blake3::hash(&shader.dxil).to_hex()));
+    fs::rename(keyed, &stem).expect("no symbolic graph for the selected DXIL");
 }
 
 fn option_u32(value: &str) -> Option<Option<u32>> {

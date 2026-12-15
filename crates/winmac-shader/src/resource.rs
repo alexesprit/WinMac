@@ -141,6 +141,9 @@ pub struct Resources {
 /// all lanes.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Waterfall {
+    /// Explicit-LOD samples whose fetch must stay inside the lane guard.
+    pub(crate) guarded_images: Vec<Site>,
+    pub(crate) widths: Vec<Site>,
     /// The compares, true in every lane.
     pub compares: Vec<Site>,
     /// The `v_readfirstlane_b32` results they compare, each the lane's own
@@ -162,6 +165,22 @@ pub fn track(
     layout: &[RootParam],
     stage: HwStage,
     lanes: Option<&Structured>,
+) -> Result<Resources, ShaderError> {
+    track_with_waterfalls(p, layout, stage, lanes, WaterfallOptions::default())
+}
+
+#[derive(Clone, Copy, Default)]
+pub(crate) struct WaterfallOptions {
+    pub(crate) nested_images: bool,
+    pub(crate) width: bool,
+}
+
+pub(crate) fn track_with_waterfalls(
+    p: &Program,
+    layout: &[RootParam],
+    stage: HwStage,
+    lanes: Option<&Structured>,
+    options: WaterfallOptions,
 ) -> Result<Resources, ShaderError> {
     let t = Tracer::new(p, layout, stage, lanes)?;
     let mut out = Resources {
@@ -295,6 +314,26 @@ pub fn track(
             out.waterfall.compares.extend(proof.compares);
             out.waterfall.reads.extend(proof.reads);
             out.waterfall.loads.extend(loads);
+        } else if options.nested_images
+            && !p.wave64 && !p.thread_counts && stage == HwStage::Cs
+            && let Some((proof, image)) = t.nested_image(block, &accesses, &reads, &loads, &out)
+        {
+            out.waterfall.compares.extend(proof.compares);
+            out.waterfall.reads.extend(proof.reads);
+            out.waterfall.loads.push(image);
+            out.waterfall.guarded_images.push((block, accesses[0]));
+        }
+    }
+    if options.width && !p.wave64 && !p.thread_counts && stage == HwStage::Cs {
+        for (block, code) in p.blocks.iter().enumerate() {
+            if code.insts.len() == 6 && code.insts[3].name() == "v_alignbit_b32"
+                && let Ok(proof) = t.texture_width_loop(&out, block)
+            {
+                out.waterfall.compares.extend(proof.compares);
+                out.waterfall.reads.extend(proof.reads);
+                out.waterfall.loads.extend(proof.loads);
+                out.waterfall.widths.push((block, 2));
+            }
         }
     }
     Ok(out)
@@ -1970,6 +2009,281 @@ impl<'a> Tracer<'a> {
         false
     }
 
+    /// The outer sampler remains selected by its own loop. Only the
+    /// inner image index becomes lane-local. All other effects and the
+    /// initial and loop-carried EXEC must match the original waterfall.
+    fn nested_image(
+        &self, block: usize, accesses: &[usize], reads: &[Value],
+        loads: &[Site], out: &Resources,
+    ) -> Option<(Waterfall, Site)> {
+        let [access] = *accesses else { return None };
+        if reads.len() != 2 || loads.len() != 2 {
+            return None;
+        }
+        let body = &self.p.blocks[block];
+        let ops = &body.insts;
+        let names: Vec<_> = ops.iter().map(Inst::name).collect();
+        if !matches!(names.as_slice(),
+            ["v_readfirstlane_b32", "v_cmpx_eq_u32", "s_load_dwordx8",
+             "image_sample_l" | "image_sample_lz", "s_andn2_wrexec_b32", "s_cbranch_execnz"]
+            | ["v_readfirstlane_b32", "v_cmpx_eq_u32", "s_load_dwordx8", "s_load_dwordx4",
+               "image_sample_l" | "image_sample_lz", "s_andn2_wrexec_b32", "s_cbranch_execnz"]
+            | ["v_readfirstlane_b32", "v_cmpx_eq_u32", "s_load_dwordx4", "s_load_dwordx8",
+               "image_sample_l" | "image_sample_lz", "s_andn2_wrexec_b32", "s_cbranch_execnz"])
+            || access != ops.len() - 3
+        {
+            return None;
+        }
+        let local = ops[0].writes.first()?.1;
+        if !reads.contains(&local) {
+            return None;
+        }
+        let &other = reads.iter().find(|&&v| v != local)?;
+        let (parent, _) = self.defs[other.0 as usize]?;
+        if parent == block || !matches!(self.p.blocks[parent].exit, Exit::Jump(to) if to == block)
+            || body.preds.len() != 2 || !body.preds.contains(&block) || !body.preds.contains(&parent)
+        {
+            return None;
+        }
+        let descriptor = |role| {
+            let desc = out.descriptors.iter().find(|d| d.site == (block, access) && d.role == role)?;
+            let Source::Loaded { load, first: 0 } = desc.source else { return None };
+            let dynamic = out.scalar.iter().find(|s| s.0 == load)?.1.dynamic?;
+            let Term::Value(value) = self.origin(dynamic) else { return None };
+            Some((load, value))
+        };
+        let load = names.iter().position(|&name| name == "s_load_dwordx8")?;
+        let image = (block, load);
+        let (sampler, sampler_index) = descriptor(Role::Sampler)?;
+        if descriptor(Role::Resource) != Some((image, local)) || sampler_index != other
+            || names.iter().position(|&name| name == "s_load_dwordx4")
+                .is_some_and(|load| sampler != (block, load))
+        {
+            return None;
+        }
+        let no_escape = |v: Value, allowed: &[usize]| {
+            self.p.blocks.iter().enumerate().all(|(b, bb)| {
+                !bb.phis.iter().any(|phi| phi.args.contains(&v))
+                    && bb.insts.iter().enumerate().all(|(j, i)| {
+                        (b == block && allowed.contains(&j)) || !i.reads.iter().any(|r| r.1 == v)
+                    })
+            })
+        };
+        if !no_escape(local, &[1, load])
+            || ops[load].writes.iter().any(|&(_, v)| !no_escape(v, &[access]))
+            || (sampler.0 == block
+                && ops[sampler.1].writes.iter().any(|&(_, v)| !no_escape(v, &[access])))
+        {
+            return None;
+        }
+        // The result must not change an operand of an iteration it skips.
+        let Fields::Image { addr, dim: 1, tfe: false, lwe: false, .. } = &ops[access].fields else {
+            return None;
+        };
+        if ops[access].writes.iter().any(|&(dst, _)| {
+            !matches!(dst, Reg::V(_))
+                || ops[..access].iter().any(|i| i.read(dst).is_some())
+                || addr.iter().any(|a| match *a {
+                    Operand::Vector { reg, dwords } => (0..dwords).any(|k| Reg::V(reg + k) == dst),
+                    _ => true,
+                })
+        }) {
+            return None;
+        }
+        Some((self.waterfall_checked(block, accesses, &[local], true).ok()?, image))
+    }
+
+    fn texture_width_loop(&self, out: &Resources, b: usize) -> Result<Waterfall, &'static str> {
+        let block = &self.p.blocks[b];
+        let ops = &block.insts;
+        let names = ops.iter().map(Inst::name).collect::<Vec<_>>();
+        if names.as_slice()
+            != [
+                "v_readfirstlane_b32",
+                "v_cmpx_eq_u32",
+                "s_load_dwordx8",
+                "v_alignbit_b32",
+                "s_andn2_wrexec_b32",
+                "s_cbranch_execnz",
+            ]
+        {
+            return Err("sequence");
+        }
+        let local = ops[0].writes.first().ok_or("no index")?.1;
+        let source = self.first_lane_source(local).ok_or("unsupported first")?;
+        let site = (b, 2);
+        let addr = out
+            .scalar
+            .iter()
+            .find(|e| e.0 == site)
+            .ok_or("untracked load")?
+            .1;
+        if addr.dynamic != Some(local)
+            || !self.layout.get(addr.param).is_some_and(|param| {
+                matches!(param.root, RootType::Table | RootType::ResourceHeap)
+            })
+        {
+            return Err("address");
+        }
+        let Fields::Smem {
+            data:
+                Some(Operand::Scalar {
+                    code: base,
+                    dwords: 8,
+                }),
+            cache,
+            ..
+        } = ops[2].fields
+        else {
+            return Err("load");
+        };
+        if cache.glc || cache.slc || cache.dlc || base > 98 {
+            return Err("noncanonical memory");
+        }
+        let Fields::Valu(ref f) = ops[3].fields else {
+            return Err("op");
+        };
+        if f.neg != 0
+            || f.abs != 0
+            || f.sdwa.is_some()
+            || f.dpp.is_some()
+            || !matches!(f.src.as_slice(),[Operand::Scalar{code:x,dwords:1},Operand::Scalar{code:y,dwords:1},
+                Operand::Const(158)] if *x==base+2 && *y==base+1)
+        {
+            return Err("width operands");
+        }
+        // The previous destination is allowed only for the normal masked write.
+        let Some(Operand::Vector { reg, dwords: 1 }) = f.dst else {
+            return Err("destination");
+        };
+        if ops[..3].iter().any(|v| v.read(Reg::V(reg)).is_some()) {
+            return Err("index recurrence");
+        }
+        let private = |val: Value, ok: &[usize]| {
+            self.p.blocks.iter().enumerate().all(|(h, blk)| {
+                blk.phis.iter().all(|phi| !phi.args.contains(&val))
+                    && blk.insts.iter().enumerate().all(|(i, op)| {
+                        (h == b && ok.contains(&i)) || !op.reads.iter().any(|w| w.1 == val)
+                    })
+            })
+        };
+        if !private(local, &[1, 2]) || ops[2].writes.iter().any(|w| !private(w.1, &[3])) {
+            return Err("scalar escape");
+        }
+        if ops[2].writes.len() != 8
+            || !ops[2]
+                .writes
+                .iter()
+                .enumerate()
+                .all(|(i, w)| w.0 == Reg::S(base + i as u8))
+            || (1..=2).any(|j| ops[3].read(Reg::S(base + j)) != ops[2].write(Reg::S(base + j)))
+        {
+            return Err("load words");
+        }
+        // Require traceable use at the same address. Match the conditions in
+        // descriptor_data and reject ambiguity across texture kinds or roles.
+        let mut matched = 0;
+        for desc in &out.descriptors {
+            for src in desc.source.leaves() {
+                let Source::Loaded { load, first } = *src else {
+                    continue;
+                };
+                if load == site {
+                    return Err("descriptor escape");
+                }
+                let Some((_, other)) = out.scalar.iter().find(|x| x.0 == load) else {
+                    continue;
+                };
+                if addr.param != other.param
+                    || addr.offset != other.offset
+                    || other.dynamic.and_then(|v| self.first_lane_source(v)) != Some(source)
+                {
+                    continue;
+                }
+                let use_op = self.inst(desc.site);
+                if first != 0
+                    || desc.role != Role::Resource
+                    || use_op.name() != "image_load"
+                    || !matches!(use_op.fields, Fields::Image { dim: 0, .. })
+                {
+                    return Err("ambiguous kind");
+                }
+                matched += 1;
+            }
+        }
+        if matched == 0 {
+            return Err("no 1D consumer");
+        }
+        self.nested_image_retry(b, 3).ok_or("retry recurrence")?;
+        let mut proof = self.waterfall(b, &[3], &[local])?;
+        if proof.reads != [local] || proof.compares != [(b, 1)] {
+            return Err("unexpected proof");
+        }
+        proof.loads.push(site);
+        Ok(proof)
+    }
+
+    /// One special case of the retry test. Incoming EXEC and the saved
+    /// remaining mask are separate phis. Check both incoming edges by
+    /// identity of the data, independently of boolean simplification.
+    fn nested_image_retry(&self, b: usize, access: usize) -> Option<()> {
+        let block = &self.p.blocks[b];
+        let ops = &block.insts;
+        let retry = ops.get(access + 1)?;
+        let exit = ops.get(access + 2)?;
+        if block.preds.len() != 2
+            || ops.len() != access + 3
+            || retry.name() != "s_andn2_wrexec_b32"
+            || exit.name() != "s_cbranch_execnz"
+            || ops[0].name() != "v_readfirstlane_b32"
+            || ops[1].name() != "v_cmpx_eq_u32"
+        {
+            return None;
+        }
+        let Fields::Sop {
+            dst: Some(Operand::Scalar { code, dwords: 1 }),
+            src,
+            ..
+        } = &retry.fields
+        else {
+            return None;
+        };
+        if *code >= 106 || !matches!(src.as_slice(),[Operand::Scalar{code:r,dwords:1}] if r==code) {
+            return None;
+        }
+        let (exec, todo) = (Reg::S(EXEC), Reg::S(*code));
+        let get = |r| block.phis.iter().find(|phi| phi.reg == r);
+        let (ep, tp) = (get(exec)?, get(todo)?);
+        if ops[0].read(exec)? != ep.value
+            || ops[1].read(exec)? != ep.value
+            || retry.read(todo)? != tp.value
+            || retry.read(exec)? != ops[access].read(exec)?
+            || retry.read(exec)? != ops[1].write(exec)?
+            || exit.read(exec)? != retry.write(exec)?
+        {
+            return None;
+        }
+        let back = block.preds.iter().position(|&q| q == b)?;
+        let entry = 1 - back;
+        // s_andn2_wrexec_b32 sX,sX writes the same sX & ~EXEC
+        // into sX and EXEC on every back edge.
+        if ep.args[back] != retry.write(exec)? || tp.args[back] != retry.write(todo)? {
+            return None;
+        }
+        let init = self.defs[tp.args[entry].0 as usize]?;
+        if init.0 != block.preds[entry] {
+            return None;
+        }
+        let mv = self.inst(init);
+        if mv.name() != "s_mov_b32"
+            || mv.read(exec)? != ep.args[entry]
+            || mv.write(todo)? != tp.args[entry]
+        {
+            return None;
+        }
+        Some(())
+    }
+
     /// Prove a single-block waterfall at the descriptor access. In each
     /// iteration the access serves exactly the matching lanes, and the
     /// back edge keeps exactly the other lanes active. Otherwise, why not.
@@ -1984,6 +2298,16 @@ impl<'a> Tracer<'a> {
         b: usize,
         accesses: &[usize],
         reads: &[Value],
+    ) -> Result<Waterfall, &'static str> {
+        self.waterfall_checked(b, accesses, reads, false)
+    }
+
+    fn waterfall_checked(
+        &self,
+        b: usize,
+        accesses: &[usize],
+        reads: &[Value],
+        nested_image: bool,
     ) -> Result<Waterfall, &'static str> {
         const LOOP: &str = "a descriptor read from the first lane outside a waterfall loop";
         const SPLIT: &str = "a waterfall loop nested in another or split over blocks";
@@ -2116,7 +2440,9 @@ impl<'a> Tracer<'a> {
             || meet(&[reach, (retry, true), (selected, true)])
             || meet(&[reach, (remaining, true), (selected, false), (retry, false)])
         {
-            return Err(RETRY);
+            if !nested_image || self.nested_image_retry(b, access).is_none() {
+                return Err(RETRY);
+            }
         }
         Ok(out)
     }
@@ -2284,6 +2610,12 @@ pub(crate) fn inline(code: u8) -> Option<u32> {
         _ => None,
     }
 }
+
+#[cfg(test)]
+mod nested_image_tests;
+
+#[cfg(test)]
+mod texture_width_tests;
 
 #[cfg(test)]
 pub(crate) mod tests {

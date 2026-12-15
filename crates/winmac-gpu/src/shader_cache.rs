@@ -404,6 +404,78 @@ pub(crate) fn translation_build(options: winmac_shader::emit::Options) -> &'stat
     } else {
         key
     };
+    let key = if options.native_f16_rne {
+        let mut h = blake3::Hasher::new();
+        h.update(&key);
+        h.update(b"native_f16_rne v1");
+        *h.finalize().as_bytes()
+    } else {
+        key
+    };
+    let key = if options.elide_f16_nan_repair {
+        let mut h = blake3::Hasher::new();
+        h.update(&key);
+        h.update(b"elide_f16_nan_repair v1");
+        *h.finalize().as_bytes()
+    } else {
+        key
+    };
+    let key = if options.elide_lds_bounds {
+        let mut h = blake3::Hasher::new();
+        h.update(&key);
+        h.update(b"elide_lds_bounds v1");
+        *h.finalize().as_bytes()
+    } else {
+        key
+    };
+    let key = if options.color_wave64_scratch {
+        let mut h = blake3::Hasher::new();
+        h.update(&key);
+        h.update(b"color_wave64_scratch v1");
+        *h.finalize().as_bytes()
+    } else {
+        key
+    };
+    let key = if options.reuse_wave64_ballots {
+        let mut h = blake3::Hasher::new();
+        h.update(&key);
+        h.update(b"reuse_wave64_ballots v1");
+        *h.finalize().as_bytes()
+    } else {
+        key
+    };
+    let key = if options.guarded_texture_waterfall {
+        let mut h = blake3::Hasher::new();
+        h.update(&key);
+        h.update(b"guarded_texture_waterfall v1");
+        *h.finalize().as_bytes()
+    } else {
+        key
+    };
+    let key = if options.texture_width_waterfall {
+        let mut h = blake3::Hasher::new();
+        h.update(&key);
+        h.update(b"texture_width_waterfall v1");
+        *h.finalize().as_bytes()
+    } else {
+        key
+    };
+    let key = if options.local_mask_traversal {
+        let mut h = blake3::Hasher::new();
+        h.update(&key);
+        h.update(b"local_mask_traversal v1");
+        *h.finalize().as_bytes()
+    } else {
+        key
+    };
+    let key = if options.nested_first_lane_traversal {
+        let mut h = blake3::Hasher::new();
+        h.update(&key);
+        h.update(b"nested_first_lane_traversal v1");
+        *h.finalize().as_bytes()
+    } else {
+        key
+    };
     // And the four-dword loads (`WINMAC_SHADER_OPT=64`); off, nothing.
     let key = if options.wide_loads {
         let mut h = blake3::Hasher::new();
@@ -713,6 +785,26 @@ pub(crate) fn runtime_options() -> winmac_shader::emit::Options {
         halves_across: crate::mac_switches::across(),
         wide_loads: crate::mac_switches::wide_loads(),
         f16_host: crate::mac_switches::f16_host(),
+        nested_first_lane_traversal: crate::metal::on()
+            && std::env::var("WINMAC_NESTED_FIRST_LANE_TRAVERSAL").as_deref() == Ok("1")
+            && std::env::var("WINMAC_MASK_TRAVERSAL_CONTRACT").as_deref() == Ok("checked"),
+        local_mask_traversal: crate::metal::on()
+            && std::env::var("WINMAC_LOCAL_MASK_TRAVERSAL").as_deref() == Ok("1")
+            && std::env::var("WINMAC_MASK_TRAVERSAL_CONTRACT").as_deref() == Ok("checked"),
+        texture_width_waterfall: crate::metal::on()
+            && std::env::var("WINMAC_TEXTURE_WIDTH_WATERFALL").as_deref() == Ok("1"),
+        guarded_texture_waterfall: crate::metal::on()
+            && std::env::var("WINMAC_GUARDED_TEXTURE_WATERFALL").as_deref() == Ok("1"),
+        reuse_wave64_ballots: crate::metal::on()
+            && std::env::var("WINMAC_WAVE64_BALLOT_REUSE").as_deref() == Ok("1"),
+        color_wave64_scratch: crate::metal::on()
+            && std::env::var("WINMAC_WAVE64_SCRATCH_COLORING").as_deref() == Ok("1"),
+        elide_lds_bounds: crate::metal::on()
+            && std::env::var("WINMAC_LDS_BOUNDS_ELISION").as_deref() == Ok("1"),
+        elide_f16_nan_repair: crate::metal::on()
+            && std::env::var("WINMAC_F16_NAN_REPAIR_ELISION").as_deref() == Ok("1"),
+        native_f16_rne: crate::metal::on()
+            && std::env::var("WINMAC_NATIVE_F16_RNE").as_deref() == Ok("1"),
         typed_gap: crate::mac_switches::typed_gap(),
         quad_swap: crate::mac_switches::quad_swap(),
         bvh_miss: crate::mac_switches::bvh_miss(),

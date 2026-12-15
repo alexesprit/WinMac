@@ -47,12 +47,25 @@ def insert(path, anchor, code):
     path.write_text(text.replace(anchor, code + anchor))
 
 insert("bitcode.rs", "use std::collections::HashMap;", "mod study_export;\n")
-insert("shader.rs", "        // The flags of what lowering made", """        if let Some(path) = std::env::var_os("STUDY_SSA") {
-            assert!(self.mesh.is_none() && self.gs.is_none() && !self.pixel);
-            let graph = self.m.study_export(self.threads.unwrap(), self.lds_dwords, ud_size);
-            std::fs::write(path, graph).expect("write offline graph");
-        }
+insert("shader.rs", "        let bitcode = self.m.write_with_uses(uses);", """        let study = std::env::var_os("STUDY_SSA").and_then(|path| {
+            let threads = self.threads.filter(|_| self.mesh.is_none() && self.gs.is_none() && !self.pixel)?;
+            let graph = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                self.m.study_export(threads, self.lds_dwords, ud_size)
+            })).ok()?;
+            Some((std::path::PathBuf::from(path), graph))
+        });
 """)
+file = emit / "shader.rs"
+source = file.read_text()
+anchor = "        container::build(&parts)\n"
+assert source.count(anchor) == 1
+file.write_text(source.replace(anchor, """        let result = container::build(&parts);
+        if let Some((path, graph)) = study {
+            let keyed = path.with_extension(format!("{}.ssa", blake3::hash(&result).to_hex()));
+            std::fs::write(keyed, graph).expect("write offline graph");
+        }
+        result
+"""))
 PY
 export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
 cargo build --offline --release --manifest-path "$out/Cargo.toml" -p winmac-shader --example direct_air_export

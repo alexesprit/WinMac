@@ -41,6 +41,9 @@ int main(int argc, char **argv) {
         if (calls[6](&pipe) || !pipe.ok) { fprintf(stderr, "%s\n", pipe.err); return 2; }
         if (!strcmp(argv[4], "pso-only")) {
             printf("bridge created pipeline %llux%llux%llu\n", pipe.threads_x, pipe.threads_y, pipe.threads_z);
+            id<MTLComputePipelineState> state = (__bridge id)(void *)(uintptr_t)pipe.handle;
+            printf("bridge metadata width=%lu shared=%lu max_threads=%lu\n",
+                   state.threadExecutionWidth, state.staticThreadgroupMemoryLength, state.maxTotalThreadsPerThreadgroup);
             return 0;
         }
         if (strcmp(argv[4], "synthetic-uint") || pipe.threads_x != 64 || pipe.threads_y != 1 || pipe.threads_z != 1)

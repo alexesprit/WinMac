@@ -1966,3 +1966,5 @@ mod tests {
         assert!(removed > 4000, "{removed} instructions removed");
     }
 }
+
+mod lds;

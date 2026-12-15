@@ -123,7 +123,7 @@
 use super::*;
 
 /// D3D12's limit on a compute shader's thread-group shared memory, in bytes.
-const SHARED_BYTES: u32 = 32768;
+pub(super) const SHARED_BYTES: u32 = 32768;
 
 thread_local! {
     /// While [`wanted`] runs a lowering: the IR blocks where it asked for an
@@ -205,10 +205,11 @@ pub(super) struct State {
     /// when first asked.
     met: Option<Option<Vec<bool>>>,
     /// Bytes of group-shared memory the exchanges have taken.
-    bytes: u32,
+    pub(super) bytes: u32,
     /// Reusable per-host-wave slots for group-lockstep branch reductions
     /// (`emit::lockstep`), once made.
     lockstep_slots: Option<V>,
+    ballots: std::collections::BTreeMap<(usize, V), (V, V)>,
 }
 
 impl Lower<'_> {
@@ -351,12 +352,7 @@ impl Lower<'_> {
         }
         let c = self.cur;
         let bit = self.boolean(m, c).ok()?;
-        let i32t = self.s.t.i32;
-        let four = self.s.m.named_struct("dx.types.fouri32", vec![i32t; 4]);
-        let r = self.s.op(c, "waveActiveBallot", Attr::NoUnwind, four, 116, &[bit]);
-        self.s.flags |= flags::WAVE_OPS;
-        let low = self.s.m.extract(c, r, 0);
-        let (lo, hi) = self.exchanged_ballot(c, low);
+        let (lo, hi) = self.exact_ballot(c, bit);
         // The lowest set bit of the 64; lane 0 for none.
         let c = self.cur;
         let (zero, k32) = (self.s.m.i32(0), self.s.m.i32(32));
@@ -609,6 +605,31 @@ impl Lower<'_> {
         out
     }
 
+    /// Reuse a private ballot only at the same DXIL block and for the same
+    /// predicate. In a loop both the definition and uses execute anew each
+    /// iteration. Callers have already reserved scratch and proved participation.
+    pub(super) fn exact_ballot(&mut self, at: usize, bit: V) -> (V, V) {
+        let eligible = self.x.mac.reuse_wave64_ballots && self.halves
+            && !self.x.p.thread_counts
+            && self.s.threads.is_some_and(|t| t.iter().product::<u32>() == 64);
+        if eligible && let Some(&pair) = self.exchange.ballots.get(&(at, bit)) {
+            self.exchange_barrier(at);
+            if self.exchange_again(at) {
+                self.exchange_barrier(at);
+            }
+            return pair;
+        }
+        let four = self.s.m.named_struct("dx.types.fouri32", vec![self.s.t.i32; 4]);
+        let r = self.s.op(at, "waveActiveBallot", Attr::NoUnwind, four, 116, &[bit]);
+        self.s.flags |= flags::WAVE_OPS;
+        let low = self.s.m.extract(at, r, 0);
+        let pair = self.exchanged_ballot(at, low);
+        if eligible {
+            self.exchange.ballots.insert((at, bit), pair);
+        }
+        pair
+    }
+
     /// The console wave's ballot from a half's 32 bits `lo`
     /// ([`Lower::exchanged_halves`]): the mask's low and high dword.
     pub(super) fn exchanged_ballot(&mut self, at: usize, lo: V) -> (V, V) {
@@ -795,6 +816,9 @@ impl Lower<'_> {
         }
         // Finish all loads before the next lockstep branch or loop round stores.
         self.exchange_barrier(c);
+        if self.x.mac.color_wave64_scratch && !self.x.p.thread_counts {
+            self.s.m.tag_vote(c, own, slots);
+        }
         let rhs = self.s.m.i32(cmp_rhs);
         Ok(self.s.m.cmp(c, cmp_pred, combined, rhs))
     }

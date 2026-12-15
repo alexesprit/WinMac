@@ -19,6 +19,7 @@ impl Module {
         match &self.types[ty.0 as usize] {
             TypeDef::Void => "void".into(),
             TypeDef::Int(w) => format!("i{w}"),
+            TypeDef::Half => "half".into(),
             TypeDef::Float => "float".into(),
             TypeDef::Ptr(t, s) => format!("p{s}_{}", self.study_ty(*t)),
             TypeDef::Array(n, t) => format!("a{n}_{}", self.study_ty(*t)),

@@ -40,7 +40,7 @@ mkdir -p "$work/cache" "$work/metal-cache" "$work/tmp"
 winpath() { printf 'Z:'; printf '%s' "$1" | tr / '\\'; }
 run=$(mktemp -d "$work/$mode.XXXXXX")
 export TMPDIR="$work/tmp"
-export CARGO_TARGET_DIR="$repo/target" CARGO_NET_OFFLINE=true
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$repo/target}" CARGO_NET_OFFLINE=true
 export WINMAC_CONFIG="$(winpath "$runtime/config.toml")"
 export WINMAC_GAME_DIR="$(winpath "$(dirname "$exe")")"
 export WINMAC_CACHE_DIR="$(winpath "$work/cache")"

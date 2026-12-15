@@ -1975,6 +1975,26 @@ impl<'a> Lower<'a> {
             let masks = m.int_call_args(name, 4).into_iter().map(|x| x.map(|x| x as u32));
             offsets.into_iter().zip(masks).collect()
         };
+        if (self.x.mac.local_mask_traversal || self.x.mac.nested_first_lane_traversal)
+            && self.x.native.stage == HwStage::Cs
+            && self.x.host_wave32 && !self.x.native.wave64 && !self.x.p.thread_counts
+            && self.s.threads == Some([32, 1, 1]) && self.s.lds_dwords == 0
+        {
+            self.s.m.apply_mask_traversal(
+                self.x.mac.local_mask_traversal,
+                self.x.mac.nested_first_lane_traversal,
+            );
+        }
+        self.s.m.elide_half_repairs();
+        if let Some(threads) = self.s.threads
+            && self.x.native.stage == HwStage::Cs
+        {
+            self.s.m.elide_lds_bounds(threads, self.s.lds_dwords);
+        }
+        if self.x.mac.color_wave64_scratch {
+            let free = exchange::SHARED_BYTES.saturating_sub(self.s.lds_dwords * 4 + self.exchange.bytes);
+            self.s.m.color_votes(free, 2);
+        }
         Ok(Lowered {
             cmp_samplers,
             root_cbvs,
@@ -2586,6 +2606,7 @@ impl<'a> Lower<'a> {
                 let bit = bit?;
                 let xy = match across {
                     Some(_) => self.ballot_across_halves(bit, at)?,
+                    None if exact => self.exact_ballot(at, bit),
                     None => {
                         let i32t = self.s.t.i32;
                         let four = self.s.m.named_struct("dx.types.fouri32", vec![i32t; 4]);
@@ -2594,9 +2615,7 @@ impl<'a> Lower<'a> {
                             .op(at, "waveActiveBallot", Attr::NoUnwind, four, 116, &[bit]);
                         self.s.flags |= flags::WAVE_OPS;
                         let low_word = self.s.m.extract(at, r, 0);
-                        if exact {
-                            self.exchanged_ballot(at, low_word)
-                        } else if single_half && !self.x.halves_local.reads {
+                        if single_half && !self.x.halves_local.reads {
                             (low_word, self.s.m.i32(0))
                         } else {
                             let high_word = self.s.m.extract(at, r, 1);
@@ -3046,7 +3065,9 @@ impl<'a> Lower<'a> {
     // shortcut: rounding toward +-infinity, or a mode not known at this
     // point (paths that set it differently join), rounds to nearest even.
     fn narrow16(&mut self, f: V) -> V {
-        if self.f16_host() {
+        let native_rne = (self.x.mac.native_f16_rne || self.x.mac.elide_f16_nan_repair)
+            && self.mode16 == Some(0);
+        if !native_rne && self.f16_host() {
             return self.narrow16_host(f);
         }
         let rtz = self.mode16 == Some(3);
@@ -3059,6 +3080,39 @@ impl<'a> Lower<'a> {
         let sign = self.s.m.bin(c, Bin::And, t, m);
         let m = k(self, 0x7FFF_FFFF);
         let a = self.s.m.bin(c, Bin::And, x, m);
+        let r = if native_rne {
+            // Keep the producer at f32. Native conversion supplies the finite sign.
+            let half = self.s.m.half();
+            let i16t = self.s.m.int(16);
+            let h = self.s.m.cast(c, Cast::FpTrunc, f, half);
+            let bits = self.s.m.cast(c, Cast::Bitcast, h, i16t);
+            self.s.m.cast(c, Cast::ZExt, bits, self.s.t.i32)
+        } else {
+            self.half_magnitude(a, rtz, k13, k31)
+        };
+        let infinity = k(self, 0x7F80_0000);
+        let is_nan = self.s.m.cmp(c, pred::IUGT, a, infinity);
+        // Preserve the high payload bits and quiet the NaN, as on RDNA2.
+        let payload = self.s.m.bin(c, Bin::LShr, a, k13);
+        let (low10, quiet) = (k(self, 0x3FF), k(self, 0x7E00));
+        let payload = self.s.m.bin(c, Bin::And, payload, low10);
+        let nan = self.s.m.bin(c, Bin::Or, payload, quiet);
+        if native_rne {
+            let signed_nan = self.s.m.bin(c, Bin::Or, nan, sign);
+            let fixed = self.s.m.select(c, is_nan, signed_nan, r);
+            if self.x.mac.elide_f16_nan_repair {
+                self.s.m.track_half_repair(fixed, r);
+            }
+            fixed
+        } else {
+            let r = self.s.m.select(c, is_nan, nan, r);
+            self.s.m.bin(c, Bin::Or, r, sign)
+        }
+    }
+
+    fn half_magnitude(&mut self, a: V, rtz: bool, k13: V, k31: V) -> V {
+        let c = self.cur;
+        let k = |l: &mut Self, v: u32| l.s.m.i32(v);
         // Normal halves: the exponent rebased, the mantissa rounded.
         let bias = k(self, 0x3800_0000);
         let rebased = self.s.m.bin(c, Bin::Sub, a, bias);
@@ -3111,16 +3165,7 @@ impl<'a> Lower<'a> {
         };
         let min_normal = k(self, 0x3880_0000);
         let small = self.s.m.cmp(c, pred::IULT, a, min_normal);
-        let r = self.s.m.select(c, small, den, normal);
-        let is_nan = self.s.m.cmp(c, pred::IUGT, a, infinity);
-        // A NaN keeps the top of its payload, quieted (as the RX 6700 XT,
-        // RDNA2 like the console, converts).
-        let payload = self.s.m.bin(c, Bin::LShr, a, k13);
-        let (low10, quiet) = (k(self, 0x3FF), k(self, 0x7E00));
-        let payload = self.s.m.bin(c, Bin::And, payload, low10);
-        let nan = self.s.m.bin(c, Bin::Or, payload, quiet);
-        let r = self.s.m.select(c, is_nan, nan, r);
-        self.s.m.bin(c, Bin::Or, r, sign)
+        self.s.m.select(c, small, den, normal)
     }
 
     /// Fused f16 multiply-add with one nearest-even rounding. The product
@@ -4173,6 +4218,9 @@ impl<'a> Lower<'a> {
             let index = l.s.m.bin(c, Bin::LShr, at, two);
             let n = l.s.m.i32(l.s.lds_dwords);
             let inside = l.s.m.cmp(c, pred::IULT, index, n);
+            if l.x.mac.elide_lds_bounds && !l.x.p.thread_counts {
+                l.s.m.lds_bounds_checks.push(inside);
+            }
             let zero = l.s.m.i32(0);
             let index = l.s.m.select(c, inside, index, zero);
             let lds = l.s.lds();
@@ -9666,8 +9714,13 @@ impl<'a> Lower<'a> {
     /// An image instruction, its reads of texture views marked (module
     /// notes, "Read marks") after it.
     fn image(&mut self, inst: &Inst, b: usize, i: usize) -> Result<(), Why> {
+        if self.x.res.waterfall.guarded_images.contains(&(b, i))
+            && let Some(guard) = self.guard(b, i)?
+        {
+            return self.guarded_image(inst, b, i, guard);
+        }
         self.s.texture_reads.clear();
-        let lowered = self.image_op(inst, b, i);
+        let lowered = self.image_op(inst, b, i, false);
         for index in std::mem::take(&mut self.s.texture_reads) {
             if lowered.is_ok() {
                 self.mark_view_read(index);
@@ -9772,7 +9825,36 @@ impl<'a> Lower<'a> {
         }
     }
 
-    fn image_op(&mut self, inst: &Inst, b: usize, i: usize) -> Result<(), Why> {
+    fn guarded_image(&mut self, inst: &Inst, b: usize, i: usize, guard: V) -> Result<(), Why> {
+        let mut previous = Vec::with_capacity(inst.writes.len());
+        for &(reg, _) in &inst.writes {
+            // Same inactive-lane convention as write_placed.
+            let old = inst.read(reg);
+            let read = old.is_some_and(|v| self.read_phis.contains(&v));
+            previous.push(match old.map(|v| self.i32_of(v)) {
+                Some(Ok(v)) => v,
+                _ => self.s.m.i32(0),
+            });
+            if let Some(v) = old.filter(|_| !read) {
+                self.read_phis.remove(&v);
+            }
+        }
+        let at = self.begin_guarded(Some(guard));
+        self.s.texture_reads.clear();
+        self.image_op(inst, b, i, true)?;
+        self.s.texture_reads.clear();
+        let mut pairs = Vec::with_capacity(previous.len());
+        for (&(_, id), old) in inst.writes.iter().zip(previous) {
+            pairs.push((self.i32_of(id)?, old));
+        }
+        let merged = self.end_guarded(at, &pairs);
+        for (&(_, id), value) in inst.writes.iter().zip(merged) {
+            self.vals.insert(id, Val::I32(value));
+        }
+        Ok(())
+    }
+
+    fn image_op(&mut self, inst: &Inst, b: usize, i: usize, guarded: bool) -> Result<(), Why> {
         let Fields::Image {
             data,
             addr,
@@ -9798,7 +9880,7 @@ impl<'a> Lower<'a> {
         // A load or sample with no channel enabled returns the first.
         let dmask = if *dmask == 0 { &1 } else { dmask };
         let site = (b, i);
-        let guard = self.guard(b, i)?;
+        let guard = if guarded { None } else { self.guard(b, i)? };
         let c = self.cur;
         let (kind, coords) = match dim {
             0 => (1, 1),

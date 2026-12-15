@@ -84,7 +84,7 @@ fn step_value(h: u16) -> f64 {
 
 /// The f32 `x` rounded to f16, to nearest even (IEEE 754, f16 denormals
 /// kept, 65,520 and above to infinity), NaN as [`nan16`].
-fn rne16(x: f32) -> u16 {
+pub(super) fn rne16(x: f32) -> u16 {
     let bits = x.to_bits();
     let sign = (bits >> 16 & 0x8000) as u16;
     if x.is_nan() {

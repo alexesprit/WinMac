@@ -741,6 +741,24 @@ pub struct UserData {
 /// How a translation is made.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Options {
+    /// Use lane-local masks and nested reads as one unit under the same binding and convergence contract.
+    pub nested_first_lane_traversal: bool,
+    /// Use lane-local owned masks. Requires stable disjoint bindings and convergence at entry and downstream.
+    pub local_mask_traversal: bool,
+    /// Eliminate proved Wave32 texture-width descriptor waterfalls.
+    pub texture_width_waterfall: bool,
+    /// Collapse proven nested Wave32 image selection with control-dependent explicit-LOD sampling.
+    pub guarded_texture_waterfall: bool,
+    /// Reuse complete exact Wave64 ballots within one emitted block on SIMD32 Metal.
+    pub reuse_wave64_ballots: bool,
+    /// Use up to two slots for exact Wave64 lockstep votes on SIMD32 Metal.
+    pub color_wave64_scratch: bool,
+    /// Remove proved LDS bounds checks. The host must dispatch with the exact NumThreads dimensions.
+    pub elide_lds_bounds: bool,
+    /// On qualified Metal, elide RNE NaN repairs whose packed bits are unobservable.
+    pub elide_f16_nan_repair: bool,
+    /// Use native FP16 narrowing for known RNE modes on a qualified Metal compiler.
+    pub native_f16_rne: bool,
     /// Writes through buffer views mark the pages they write (module notes,
     /// "Write marks"); the host must then bind the view-mark table and the
     /// bitmap ([`HostShader::view_marks`]).
@@ -1178,13 +1196,17 @@ struct Prepared<'a> {
 }
 
 fn prepare(container: &[u8]) -> Result<Prepared<'_>, ShaderError> {
-    prepare_for(container, false)
+    prepare_for(container, false, resource::WaterfallOptions::default())
 }
 
 /// [`prepare`]; `thread_counts`: a compute program is structured with EXEC
 /// on entry the lanes a dispatch counted in threads launches
 /// ([`Options::thread_counts`]).
-fn prepare_for(container: &[u8], thread_counts: bool) -> Result<Prepared<'_>, ShaderError> {
+fn prepare_for(
+    container: &[u8],
+    thread_counts: bool,
+    waterfalls: resource::WaterfallOptions,
+) -> Result<Prepared<'_>, ShaderError> {
     let c = Container::parse(container)?;
     let dxil = c
         .part(FourCC::DXIL)
@@ -1209,7 +1231,9 @@ fn prepare_for(container: &[u8], thread_counts: bool) -> Result<Prepared<'_>, Sh
         p.thread_counts = true;
         st = structure::structure(&p);
     }
-    let res = resource::track(&p, &native.layout, native.stage, st.as_ref().ok())?;
+    let res = resource::track_with_waterfalls(
+        &p, &native.layout, native.stage, st.as_ref().ok(), waterfalls,
+    )?;
     let io = io::raise(&p, &native)?;
     let st = st?;
     Ok(Prepared {
@@ -1265,8 +1289,14 @@ pub fn translate(container: &[u8]) -> Result<HostShader, ShaderError> {
 
 /// [`translate`] made as `options` say.
 pub fn translate_with(container: &[u8], options: Options) -> Result<HostShader, ShaderError> {
-    let prep = prepare_for(container, options.thread_counts)?;
-    emit_pruned(
+    let nested_images = options.guarded_texture_waterfall && options.host_wave32
+        && !options.view_marks && !options.min_gather_samples;
+    let waterfalls = resource::WaterfallOptions {
+        nested_images,
+        width: options.texture_width_waterfall && options.host_wave32,
+    };
+    let prep = prepare_for(container, options.thread_counts, waterfalls)?;
+    let translated = emit_pruned(
         &EmitInput {
             c: &prep.c,
             native: &prep.native,
@@ -1277,7 +1307,16 @@ pub fn translate_with(container: &[u8], options: Options) -> Result<HostShader, 
         },
         options,
         None,
-    )
+    );
+    if translated.is_err() {
+        if !prep.res.waterfall.widths.is_empty() {
+            return translate_with(container, Options { texture_width_waterfall: false, ..options });
+        }
+        if !prep.res.waterfall.guarded_images.is_empty() {
+            return translate_with(container, Options { guarded_texture_waterfall: false, ..options });
+        }
+    }
+    translated
 }
 
 /// Re-translates a mesh shader together with its paired pixel shader (or
@@ -1656,6 +1695,13 @@ fn emit_form_with(
             across: options.halves_across,
             wide_loads: options.wide_loads,
             f16_host: options.f16_host,
+            local_mask_traversal: options.local_mask_traversal,
+            nested_first_lane_traversal: options.nested_first_lane_traversal,
+            reuse_wave64_ballots: options.reuse_wave64_ballots,
+            color_wave64_scratch: options.color_wave64_scratch,
+            elide_lds_bounds: options.elide_lds_bounds,
+            elide_f16_nan_repair: options.elide_f16_nan_repair,
+            native_f16_rne: options.native_f16_rne,
             quad_swap: options.quad_swap,
             bvh_miss: options.bvh_miss,
             bvh_branch: options.bvh_branch,

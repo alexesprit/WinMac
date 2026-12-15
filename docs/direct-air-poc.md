@@ -1,5 +1,7 @@
 # Direct AIR in-game proof of concept
 
+See [the A/B/C/D compiler experiment](direct-air-compiler-experiment.md) for the stock and optimized launcher commands.
+
 The experimental build is in the `direct-air-poc` worktree. Its runnable Windows executable and Wine Metal bridge are under `target/`. Experiment artifacts, caches, and logs are under `/private/tmp/winmac-direct-air.ilAAv8` and `/private/tmp/winmac-air-refresh.qv0kK8`. The launcher uses the installed WinMac configuration, play prefix, and data directory in place. The refreshed build is ready for a manual Direct AIR gameplay test.
 
 ## Manual runs
