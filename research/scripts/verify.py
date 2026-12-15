@@ -260,3 +260,5 @@ if __name__=='__main__':
     composition()
     fields()
     wave32()
+    from texture_audit import audit
+    audit()

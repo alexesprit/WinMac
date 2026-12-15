@@ -1,5 +1,5 @@
 # M5 Pro compiler study
-[Report](REPORT.md) · [Commands](REPRODUCE.md) · [Architecture](ARCHITECTURE.md) · [Wave32](WAVE32.md)
+[Report](REPORT.md) · [Commands](REPRODUCE.md) · [Architecture](ARCHITECTURE.md) · [Wave32](WAVE32.md) · [Texture loops](TEXTURES.md)
 
 [Chronology](PROGRESS.md) · [Evidence](FINDINGS.md) · [Handoff](RESUME.md)
 
@@ -185,3 +185,23 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-15 00:24:50 · msc — Wave32 narrowed-read exposure after DXIL liveness
 
 - 2026-12-15 00:29:10 · msc — Nested descriptor selection at every guarded site
+
+- 2026-12-15 00:31:33 · msc — Two-level texture selection costs time on M5 Pro
+
+- 2026-12-15 00:35:06 · msc — First inner-loop proof failed on retry masks
+
+- 2026-12-15 00:35:53 · msc — Verify loop-carried retry by SSA identity
+
+- 2026-12-15 00:37:19 · msc — Synthetic GFX10 nested texture selection accelerates on hardware
+
+- 2026-12-15 00:38:39 · msc — Captured inner-loop AIR and archive panel
+
+- 2026-12-15 00:40:15 · msc — Reordered descriptor loads and conservative fallback tests
+
+- 2026-12-15 00:41:41 · msc — Per-lane descriptor distributions and partial waves
+
+- 2026-12-15 00:42:53 · air — Guarded AIR sampling reverses the random-key loss
+
+- 2026-12-15 00:45:01 · msc — WinMac and AIR guarded variants converge on the same native main
+
+- 2026-12-15 00:48:36 · msc — Final guarded panel and audited texture experiments

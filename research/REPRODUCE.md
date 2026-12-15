@@ -279,3 +279,38 @@ python3 msc/scripts/first_context.py
 ```
 
 [Controls and intentional mismatches](WAVE32.md). The two survival sweeps skip completed hashes in their CSV, appending failures to separate logs. Archive and context steps are independent. The archive host creates pipelines without dispatching the game shaders.
+
+## Nested selection and guarded sampling
+
+Use the Wave32 tools and strict scan above. At one point Xcode stopped finding the installed Metal component. Adding its bin directory to PATH fixed the lookup without installing anything. The commands below use Bash. The private compiler overlays are order-sensitive. All diagnostic loop tests use the built-in limit option and retain the original production default separately.
+
+```bash
+for bin in /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-*/Metal.xctoolchain/usr/bin; do
+    if test -x "$bin/metal-opt"; then export PATH="$bin:$PATH"; break; fi
+done
+for op in make convert build; do python3 msc/scripts/waterfall.py "$op"; done
+python3 msc/scripts/waterfall.py run wf-repeat
+python3 msc/scripts/waterfall.py run wf-reverse direct inner nested
+python3 msc/scripts/inner.py install test cap controls compile convert cconvert
+python3 msc/scripts/inner_run.py build
+SINGLE=1 SHORT=1 python3 msc/scripts/inner_run.py inner-one-repeat
+python3 msc/scripts/inner_run.py inner-repeat base inner
+python3 msc/scripts/inner_run.py inner-reverse inner base
+python3 msc/scripts/inner_scan.py emit summary convert
+python3 msc/scripts/inner_panel.py archive
+python3 msc/scripts/inner_order.py
+python3 msc/scripts/inner_escapes.py
+python3 msc/scripts/inner_dynamic.py cap cconvert build convert
+python3 msc/scripts/inner_dynamic_run.py build
+python3 msc/scripts/inner_dynamic_run.py dyn-cap-repeat base40 inner40
+python3 msc/scripts/inner_dynamic_run.py dyn-repeat base inner
+python3 air/scripts/texture.py
+python3 msc/scripts/inner_dynamic_run.py air-repeat base inner clean guard both
+python3 msc/scripts/inner_guard.py install test compile emit convert
+python3 msc/scripts/inner_dynamic_run.py guarded-repeat base inner guard branch
+python3 msc/scripts/inner_dynamic_run.py guarded-reverse branch guard inner base
+python3 msc/scripts/inner_final.py convert archive report
+python3 scripts/texture_audit.py
+```
+
+[Interpretation and raw results](TEXTURES.md). The audit reads the original labels. New runs require fresh labels. In the HLSL study the name branch denotes the deliberately divergent diagnostic. In the GFX10 study it denotes the final WinMac guarded version. Both are synthetic.

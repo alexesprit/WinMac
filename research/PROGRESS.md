@@ -424,3 +424,53 @@ Next — Inspect translated uses of the repeated guarded cluster, including an e
 python3 msc/scripts/first_panel.py build then convert then archive with a Metal device. python3 msc/scripts/first_context.py. Inspect msc/artifacts/first-panel/{context,programs}, msc/raw/first-panel.csv and WAVE32.md. Archive-only, no dispatch of game shaders. Preserve original no-device log and successful Metal log.
 
 Next — Test a bounded synthetic two-level sampler/image loop with real textures and compare indexed loop to per-lane image access on the GPU before extending an isolated compiler proof.
+
+### 2026-12-15 00:31:33 · msc · Two-level texture selection costs time on M5 Pro
+From research run python3 msc/scripts/waterfall.py make then convert then build then run wf-1 and run wf-2 direct inner nested. Same 32 textures, four address modes, dxil, MSC, strict native archives, 65536 lanes × eleven distributions, two warmups and fourteen timed trials. Raw wf-{1,2}/. Independent HLSL model, all loops explicitly bounded.
+
+Next — Try an isolated strict proof for an inner-only image loop. Keep parent sampler intact. Confirm emitted loop removal and use synthetic GFX10 as an execution control.
+
+### 2026-12-15 00:35:06 · msc · First inner-loop proof failed on retry masks
+From research run TRACE_INNER=1 python3 msc/scripts/inner.py install test compile. Initial script decoded a wrong shift and treated predicated destination preservation as an explicit texture coordinate. Corrected both. msc/raw/inner-stage2.log and msc/artifacts/inner/attempt.log. Compare exact input container d0130073bb6f7a7d with first-strict output.
+
+Next — Require a structural proof of identical loop-carried EXEC and scalar todo phi values. Retain exact participation and retry guards, exercise negative tests and use bounded synthetic variants only.
+
+### 2026-12-15 00:35:53 · msc · Verify loop-carried retry by SSA identity
+python3 msc/scripts/inner.py install test compile then convert. The private resource pass checks that the parent copies EXEC into the todo register and the inner back edge writes both via the very same s_andn2_wrexec_b32. msc/raw/inner-{induction,msc}.log and msc/artifacts/waves/tex_*.
+
+Next — Use the built-in diagnostics loop limit for bounded dispatches. Supply CPU texture references and sentinel checks. Check actual captured reach and negative controls before making any recommendation.
+
+### 2026-12-15 00:37:19 · msc · Synthetic GFX10 nested texture selection accelerates on hardware
+From research python3 msc/scripts/inner.py cap then cconvert. python3 msc/scripts/inner_run.py build. SINGLE=1 SHORT=1 python3 msc/scripts/inner_run.py inner-single. Default limits in python3 msc/scripts/inner_run.py inner-1 base inner then inner-2 inner base. python3 msc/scripts/inner_scan.py emit summary. Identical synthetic programs per pair. 65536 lanes, integer-coded nearest texels on 32 real textures and 4 sampler modes. Capture raw trials and outputs in msc/raw/inner-*.
+
+Next — Verify real AIR and native deltas, build explicit rejection and existing upstream unit controls. Check inactive lanes, per-wave dynamic inputs, sampler-only cases, and why escapes were refused.
+
+### 2026-12-15 00:38:39 · msc · Captured inner-loop AIR and archive panel
+python3 msc/scripts/inner_scan.py convert then python3 msc/scripts/inner_panel.py archive. Reuse only byte-identical baseline libraries from first-panel. Inspect msc/raw/inner-panel.{csv,log}. No game dispatch.
+
+Next — Extend image recognition by descriptor role to handle reordered loads. Investigate escaping dwords and preserve rejection unless proven. Add independent dynamic and rejection tests.
+
+### 2026-12-15 00:40:15 · msc · Reordered descriptor loads and conservative fallback tests
+python3 msc/scripts/inner.py install controls compile then python3 msc/scripts/inner_order.py. Records msc/raw/inner-{controls.log,order.csv} and msc/artifacts/inner/reordered. STUDY_REORDER permits either relative order for the two descriptor loads. STUDY_INNER remains opt-in.
+
+Next — Use seeded buffer keys and partial EXEC to check dynamic texture and sampler selection. Trace escaping phis to independent consumers.
+
+### 2026-12-15 00:41:41 · msc · Per-lane descriptor distributions and partial waves
+After inner.py install run python3 msc/scripts/inner_dynamic.py cap then cconvert then build then convert. python3 msc/scripts/inner_dynamic_run.py build, then inner-dynamic40, then inner-dynamic1 base inner and inner-dynamic2 inner base. Keep trials, full inputs and expected words under msc/raw/inner-dynamic*/. Three programs, masks include empty/full/singletons, 6 distributions, 65536 lane outputs each.
+
+Next — Check whether AIR texture sampling before select is a bottleneck. Compare control-dependent sampling, and direct second-level sampler selection only on synthetic known-valid inputs.
+
+### 2026-12-15 00:42:53 · air · Guarded AIR sampling reverses the random-key loss
+Set PATH to include the installed MobileAsset Metal.xctoolchain/usr/bin if xcrun -f metal-as fails. python3 air/scripts/texture.py then python3 msc/scripts/inner_dynamic_run.py inner-air1 base inner clean guard both then inner-air2 both guard clean inner base. Save air/raw/texture-path.log, msc/raw/inner-air*/ and tex_{keys,partial,reverse}_*.ll. Clean, guard and synthetic direct indices use the identical LLVM cleanup.
+
+Next — Look for a narrow WinMac lowering of guarded explicit LOD on proven inner operations. Preserve controls and rerun the full GPU panel.
+
+### 2026-12-15 00:45:01 · msc · WinMac and AIR guarded variants converge on the same native main
+python3 msc/scripts/inner_guard.py install test compile emit then convert. python3 msc/scripts/inner_dynamic_run.py inner-guard1 base inner guard branch and inner-guard2 branch guard inner base. cmp tex_{keys,partial,reverse}_{guard,branch}.metallib.archive.bin per case. Synthetic only.
+
+Next — Compile the remaining archive panel and audit data and negative cases. Distinguish direct proof inputs from game exposure.
+
+### 2026-12-15 00:48:36 · msc · Final guarded panel and audited texture experiments
+python3 msc/scripts/inner_final.py convert archive report, python3 msc/scripts/inner_escapes.py and python3 scripts/verify.py. Guarded AIR CFG audit, first-trial raw bytes, medians, paired ratios and guard counts. See TEXTURES.md, msc/raw/inner-{final.csv,paired.csv,escapes.csv}.
+
+Next — Test explicit nonzero LOD, additional channels and masks before closing this direction. Keep the provisional study isolated. Follow with a direct-from-stock AIR pass on MatMul.

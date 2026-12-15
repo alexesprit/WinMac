@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 00:29:10 UTC
+# Resume from 2026-12-15 00:48:36 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Commands run from repository root unless noted. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — msc · Nested descriptor selection at every guarded site
+Last checkpoint — msc · Final guarded panel and audited texture experiments
 
-Next — Test a bounded synthetic two-level sampler/image loop with real textures and compare indexed loop to per-lane image access on the GPU before extending an isolated compiler proof.
+Next — Test explicit nonzero LOD, additional channels and masks before closing this direction. Keep the provisional study isolated. Follow with a direct-from-stock AIR pass on MatMul.

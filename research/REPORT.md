@@ -196,9 +196,13 @@
 
 **Verified.** [Wave32 study](WAVE32.md). All 29 upstream DPP and swizzle probes passed. Ten added first-lane programs failed on all 62 active values despite ten passing EXEC controls. Three of five dynamic programs failed. Explicit definition-site participation and indexed reads repaired the synthetic cases, with no demonstrated speedup. The 126 guarded reads remaining across 14 active shaders after static screening all occur in nested image/sampler selection loops rejected by the existing single-block proof. The panel includes four Resolve variants. The [operand experiments](agx/README.md#follow-up-on-operands-and-arithmetic-framing) also show the limits of inferring active lanes from source-level control flow.
 
+## Nested texture selection
+
+**Verified.** [Guard the sample and remove the proven inner image loop](TEXTURES.md). The isolated WinMac pass and independent AIR edits converge on identical archived main bodies on three buffer-fed GFX10 programs. An independent audit recomputes the expected texels. **Preliminary.** Paired medians for fully random image and sampler selection were 0.58 and 0.59 of baseline in two run orders. Uniform keys show little gain. Removing just the loop regressed the random case. The control-dependent fetch matters. The compiler found 114 provable sites in 14 captured programs, including four Resolve variants. Twelve sites failed the use check. Captured performance and output equivalence remain unverified.
+
 ## Next decisions
 
 1. Exercise the known-RNE DXIL path on additional raw stores and producers, with signed zero, exceptional data and mode changes. Keep it opt-in while the full arithmetic and device contract is unresolved.
 2. Validate two-slot vote interference on another independently replayable shader and divergent loop shapes. Preserve trailing barriers on collisions and arbitrary unsupported forms. Measure each application against any existing upstream reuse.
-3. Acquire offline resource-complete Resolve and Gather fixtures through a separately authorized capture effort. Start with an affected Resolve such as 4653. Keep the current DXIL/MSC path as reference.
+3. Acquire offline resource-complete Resolve and Gather fixtures through a separately authorized capture effort. For texture selection prioritize 3a65 or d013. For conversion use 4653. Keep the current DXIL/MSC path as reference.
 4. Use the AIR and AGX tools for diagnosis. A full backend remains lower priority until a matched lowering and ABI show a reproducible advantage.

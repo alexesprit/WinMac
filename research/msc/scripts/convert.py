@@ -10,6 +10,12 @@ if sys.argv[1:2]==['--synthetic']:
 elif sys.argv[1:2]==['--demand-panel']:
     folder=work/'demand-panel'
     del sys.argv[1]
+elif sys.argv[1:2]==['--inner-branch']:
+    folder=work/'inner/guard'
+    del sys.argv[1]
+elif sys.argv[1:2]==['--inner']:
+    folder=work/'inner/panel'
+    del sys.argv[1]
 elif sys.argv[1:2]==['--first-panel']:
     folder=work/'first-panel/programs'
     del sys.argv[1]
