@@ -527,3 +527,21 @@
 - **air · Streaming all-bit controls pass a pilot** Verified 16,777,216 input words per path including negative NaNs, strict lookup, no mismatches or canary errors. The four batch types do not establish full coverage yet.
 
 - **air · All binary32 patterns, six strict pipelines** Verified 4,294,967,296 inputs on each of six pipelines. Zero predicate, conversion or canary mismatches. The predicate compares ordered equality with the exponent mask, unsigned shift and ordinary zero controls. The complete GFX10 round-trip uses stock integer, signed, demand, stock AIR rewrite and direct AIR. Widened NaNs canonicalized. Does not authorize raw half substitution.
+
+- **rt · Gather scheduling controls prepared** Verified each map bijective, all group-preserving maps visit complete 32-lane sets. The membership-breaking control is limited to the isolated block without collectives.
+
+- **rt · Separate group and lane address locality** Verified exact device output for 70 arrays. Preliminary coherent case 12.55/12.50→11.13/11.01 µs by group permutation. Scattering lanes across 32 groups costs 29.75/29.71. It has little effect on the constant texel control 4.56→4.40 or already scattered input 38.68→38.64. No simple Morton advantage. No inference on full Gather.
+
+- **rt · Texture result and address substitutions** Verified two new libraries. First read variant was rejected until the existing air.read_texture_3d declaration was reused. Half variant retains sample and explicitly extends its result to FP32. Point variant reads integer coordinates, valid only under controlled size, clamp, coordinate and sampler assumptions.
+
+- **rt · Texture view device results** Verified both modes match the nearest fixtures. Point read under trilinear changes 360,377 words per run despite a small maximum error, 4.80e−5. Half-to-float output unexpectedly matches filtered end results. Reverse medians 12.52→12.49/12.47 µs coherent, 38.69→38.73/38.64 scattered. The only large saving, 90.29→38.55 on filtered point substitution, is invalid.
+
+- **rt · Agreement precedes the arithmetic** Verified nearest exactly. In trilinear filtering, all 524,288 retrieved components match between half and float versions. They differ from 178,764 exact averages, and from 85,324 averages rounded once to nearest half. Largest absolute error 0.000244140625. The integer read still yields nearest samples.
+
+- **rt · Raw filtered results have a tie pattern** Verified all 85,324 deviations from nearest half were equally distant from the exact value and larger in magnitude. All raw float components in both RGBA16Float inputs are half-representable. This grid alone cannot tell the behavior on both signs.
+
+- **rt · Counterexamples to half sampling on wider formats** Verified zero numerical sign reversal errors on all 1,048,576 mirrored components. Nearest wide 491,673 half-vs-float differences, including 81,569 disagreements with host nearest-half conversion. Nearest unorm differs in 520,192 components. No general sample narrowing from this evidence.
+
+- **rt · Six layouts over identical texture footprints** Verified all 84 arrays equal. Preliminary simple group scramble helps row and 4×4×2 patterns, does little or regresses 8×4 (12.20→12.44 µs forward), and helps little on preshuffled rows. Within-group scattering consistently harms these workloads. Large drift and an outlier in the reverse series preclude averaging across runs. No generic schedule proposed.
+
+- **rt · Gather scheduling and texture audit saved** Verified 273 GPU arrays from nine runs and 13 implementations, with negative controls accounted for. Sample format changes and group scrambling are not general improvements.

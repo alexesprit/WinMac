@@ -1319,3 +1319,48 @@ Next — Run the remaining full domain as one contiguous sweep with per-batch lo
 python3 air/scripts/sweep.py full then check. Audit consecutive first and last IDs in 1,024 chunks and their outputs against an independent Python struct half conversion. Readback comparison was on every word with a CPU half cast or integer predicate and 64 guards each. See air/raw/sweep-all.csv and air/artifacts/sweep/sweep-all/.
 
 Next — Return to Gather. Test texture ordering with matched addresses, guards and exact GPU output.
+
+### 2026-12-15 03:57:57 · rt · Gather scheduling controls prepared
+python3 rt/scripts/gather_order.py build. Enumerate all 32,768 addresses for six formula permutations, preserve the verified 400-instruction text. Reverse, swap axes, scramble groups and Morton interleave preserve each 8×4 group and lane. Rotate changes lane order within a group. Scatter breaks the groups as a control only.
+
+Next — Measure both orders, including a constant-texel control that isolates scattered scalar-record access.
+
+### 2026-12-15 03:58:24 · rt · Separate group and lane address locality
+python3 rt/scripts/gather_order.py order order-rev, 12 trials × eight dispatches. Controlled whole-group and membership-breaking permutations on five identical datasets.
+
+Next — Probe half-result and explicit texel loads. Qualify with negative cases including linear filtering. Check the order result across input layouts.
+
+### 2026-12-15 03:59:16 · rt · Texture result and address substitutions
+rt/scripts/gather_views.py types build. Compile gather_types.metal against the local SDK and use those exact intrinsic signatures. Reuse any identical declaration already present in the module.
+
+Next — Test both orders against original including trilinear input as a deliberate counterexample.
+
+### 2026-12-15 03:59:39 · rt · Texture view device results
+python3 rt/scripts/gather_views.py gviews gviews-rev. Same sampler and resources. Compare a half result + extension and a 32³ explicit point read. CPU comparisons in the original fixture and device-to-device tests here.
+
+Next — Capture raw samples to distinguish downstream rounding from equality at the fetch. Extend group scheduling to nontrivial tile layouts.
+
+### 2026-12-15 04:00:34 · rt · Agreement precedes the arithmetic
+python3 rt/scripts/gather_samples.py build device check. Read 16 raw components from five texture samples per lane before subsequent arithmetic. Independently reconstruct voxels on the CPU from the fixture files. See rt/raw/gsamples/samples.csv.
+
+Next — Classify rounding, add a wider-format control and recheck locality across changed layouts.
+
+### 2026-12-15 04:01:25 · rt · Raw filtered results have a tie pattern
+python3 rt/scripts/gather_samples.py check and compare integer table values, exact eight-point means and struct half conversion. See rt/raw/gather-rounding.log.
+
+Next — Negate all stored half texels and test wider and normalized formats to constrain interpretation.
+
+### 2026-12-15 04:01:52 · rt · Counterexamples to half sampling on wider formats
+python3 rt/scripts/gather_formats.py build negative wide unorm check. Use mirrored RGBA16Float, perturbed RGBA32Float nearest and RGBA8Unorm nearest and linear. All CPU upload formats explicit. See rt/raw/gather-formats.csv.
+
+Next — Try a true 8×4 input layout and periodic tiling. Then close the isolated sample study.
+
+### 2026-12-15 04:02:40 · rt · Six layouts over identical texture footprints
+python3 rt/scripts/gather_layout.py build glayout glayout-rev. Permute whole scalar records and expected words together. All 32³ addresses used exactly once per texture. 14 rotated samples. Compare each 16-word result with the first retained device baseline under the same permutation.
+
+Next — Audit the saved experiment and proceed to direct backend reuse for LDS and conditional execution.
+
+### 2026-12-15 04:03:26 · rt · Gather scheduling and texture audit saved
+python3 rt/scripts/gather_audit.py. Reconstruct scores, repeated native bodies, CPU expectations, format and address controls. See GATHER.md and REPRODUCE.md.
+
+Next — Switch to direct. Reuse the existing WinMac control programs for true shared accesses and the explicit barrier, retain the reference for all unsupported semantics.

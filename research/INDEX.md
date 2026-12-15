@@ -17,8 +17,8 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
+- 2026-12-15 04:03:26 · rt — Gather scheduling and texture audit saved
 - 2026-12-15 03:56:23 · air — All binary32 patterns, six strict pipelines
-- 2026-12-15 03:55:25 · rt — Stage comparison for exponent alternatives
 - 2026-12-15 03:46:09 · msc — Emitter bounds milestone and audit
 - 2026-12-15 03:21:28 · replay — Reject unsafe texture and allocation combinations at binding time
 - 2026-12-15 03:13:22 · direct — Matched direct heap results on every retained shape

@@ -720,3 +720,18 @@ python3 air/scripts/sweep.py check
 ```
 
 The full control streams 4 Mi words per batch to six pipelines. Only counters, first/last words and hashes are needed for the sweep audit. Original per-lane results of the Gather region are under `rt/raw/gather*/`. [Interpretation](GATHER.md).
+
+## Gather texture and scheduling controls
+
+Use the preceding 32,768-lane Gather fixture. These schedules require exactly 1,024 groups. The build obtains Metal intrinsic signatures from the installed compiler using a local module cache.
+
+```sh
+python3 rt/scripts/gather_order.py build order order-rev
+python3 rt/scripts/gather_views.py types build gviews gviews-rev
+python3 rt/scripts/gather_samples.py build device check
+python3 rt/scripts/gather_formats.py build negative wide unorm check
+python3 rt/scripts/gather_layout.py build glayout glayout-rev
+python3 rt/scripts/gather_audit.py
+```
+
+The last command recomputes the comparisons for nine runs and checks the sample and format controls from disk. Expected numeric failures are verified separately. [Findings](GATHER.md#sampled-formats-and-locality).
