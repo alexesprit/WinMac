@@ -1270,3 +1270,18 @@ sh "$s/exp_verify.sh"
 ```
 
 For retained files use only the final shell command. Logs and tables under `agx/raw/elementary2` and `agx/raw/modifier` correspond to artifacts under identically named directories in `agx/artifacts`. Each hash folder has site rows, original and edited bodies, and individual or paired mappings where tested.
+
+## Source modifier transfer
+
+Requires the marker debug build, private LDS compiler tree, previous signed operand test and archive-panel executable. Use the Metal toolchain PATH above. The unmodified containers are read from the previous study. No game-derived variant is dispatched.
+
+```sh
+python3 msc/scripts/sign_trace.py pcs build emit
+python3 msc/scripts/sign_trace.py msc
+python3 msc/scripts/sign_score.py start ir g17s g17g runtime
+# Local checks without recompiling or submitting work
+python3 msc/scripts/sign_trace.py verify
+python3 msc/scripts/sign_score.py audit ir g17s g17g runtime
+```
+
+Look in `msc/raw/signs` and `msc/artifacts/signs`. The two offline target names refer to compilation targets. Only one physical GPU was used.

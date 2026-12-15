@@ -2699,3 +2699,28 @@ Next — Switch to msc in a private compiler copy. Determine whether ten fneg so
 sh agx/scripts/exp_verify.sh. See MODIFIERS.md and REPRODUCE.md. Preserve the earlier masks, the new frozen score, and the unresolved length failures.
 
 Next — Switch to msc. Inspect source GFX10 operands of 0452, 87bf, 9f01, cbf9 and 73ac via a local extension of the earlier sign mapper. Keep inputs unmodified.
+
+### 2026-12-15 08:59:54 · msc · Ten source negations recovered on Wave64 GFX10
+Compile msc/src/sign_pcs.rs against the existing private debug winmac_shader rlib and inspect the five local inputs in agx/raw/elementary2/fneg.csv. Direct rustc linking to release LTO objects failed due to LLVM23 versus Apple LLVM21.
+
+Next — Apply in-memory edits in a disposable WinMac copy before range analysis. Re-decode all and compare every field. Verify the same five unedited DXIL hashes before conversion.
+
+### 2026-12-15 09:02:32 · msc · Five DXIL controls reproduce with all 75 perturbations distinct from baseline
+Toggle the negation and absolute input fields of two decoded v_exp_f32 sites before analysis in a private Rust copy. python3 msc/scripts/sign_trace.py pcs build emit verify
+
+Next — Convert all 80 with the existing adapter, compare exact variants at each layer.
+
+### 2026-12-15 09:03:40 · msc · 256 source-to-IR chains preserve both fields
+Reuse PR58 converter and DXC dump, follow definitions from DXIL unary 21 and AIR fast_exp2 through sign and fabs back to operands. python3 msc/scripts/sign_trace.py msc && python3 msc/scripts/sign_score.py start ir
+
+Next — Compare unchanged libraries compiled by metal-nt for G17g and G17S and by runtime archive creation with the ten previous one-call AIR controls.
+
+### 2026-12-15 09:04:39 · msc · All 240 full mains match a prediction from two source fields
+Compile each original MSC metallib for applegpu_g17s and g17g and create PSOs with the existing runtime archive helper. python3 msc/scripts/sign_score.py start g17s g17g runtime && python3 msc/scripts/sign_score.py audit ir g17g g17s runtime
+
+Next — Record sign transfer separately from the frozen score, check another independent family of traces for a practical device experiment.
+
+### 2026-12-15 09:05:14 · msc · Source attribution complete, move to intact Gather
+Run both sign audits above. MODIFIERS.md records the program offsets, predicted XORs, controls and limits.
+
+Next — Profile costs on complete Gather replays, checking which controls and resource operations can be isolated safely. See WHOLE-GATHER.md and EXP.md.

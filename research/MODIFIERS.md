@@ -42,3 +42,19 @@
 - In fd46, seven calls yield five positions. Four individual edits change length. [Testing all six pairs](agx/artifacts/elementary2/fd46520032208bed/paired.csv) shows the two pairs with identical operands each change just one selector. Every other pairing changes length by −210 bytes.
 
 **Interpretation.** These experiments support both computation sharing and code replication by Apple’s final compiler. They do not identify the internal passes. No dynamic instruction count or benefit from manual deduplication has been demonstrated. For profiling, distinguish a shared native location from multiple locations on exclusive paths.
+
+## End-to-end attribution from Wave64 source
+
+**Verified on five held-out programs.** To test whether the signed form was introduced in translation we used [WinMac’s decoder](msc/src/sign_pcs.rs) on the original containers. All ten missed positions have a corresponding VOP3 `v_exp_f32` using input negation. Six plain VOP1 instructions provide unchanged controls. In a private copy [the experiment](msc/src/sign_tags.rs) toggles just those VOP3 input fields after container patch handling and before range analysis. Each instruction is decoded again. The source buffers on disk are unchanged.
+
+| Program prefix | Source offsets in bytes | Corresponding archived A5 offsets |
+|---|---|---|
+| 0452 | 3380, 3488 | 13442, 13746 |
+| 73ac | 3384, 3476 | 11798, 11914 |
+| 87bf | 3512, 3620 | 13202, 13506 |
+| 9f01 | 3276, 3384 | 12762, 13066 |
+| cbf9 | 4656, 4752 | 14318, 14424 |
+
+The [16 masks per program](msc/raw/signs/emit.csv) toggle sign 0 and 1 in the low two bits, then set abs 0 and 1 in the high two. All five original DXIL, library and AIR controls matched earlier digests. [Walking all 256 call chains](msc/raw/signs/intermediate.csv) shows that WinMac emits DXIL unary 6 then subtracts from negative zero when both fields are present. MSC produces `air.fast_fabs.f32` then `fneg` before `air.fast_exp2.f32`. Each combination occurs 40 times, with 96 additional plain controls.
+
+The [prediction](msc/scripts/sign_score.py) starts from each previous main with the previous per-call location. It applies XOR `0x40` at selector +2 when negation is removed and `0x80` at +3 for absolute value. The resulting **entire main** agrees 80/80 times on [G17g](msc/raw/signs/g17g.csv), 80/80 on [G17S](msc/raw/signs/g17s.csv) and 80/80 on [M5 Pro runtime archive creation](msc/raw/signs/runtime.csv), 160 byte changes per route. Clearing just one negation also reproduces all ten earlier AIR-only edits. The two extra IR operations can thus cost zero extra code bytes on these inputs. Dynamic cost is unknown. These are compile-only semantic perturbations, outside the original blind score. [Reproduce](REPRODUCE.md#source-modifier-transfer).

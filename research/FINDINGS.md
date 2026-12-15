@@ -1079,3 +1079,13 @@
 - **agx · Signed modifiers verified by 372 strict edited archive executions** Verified 186 modified bodies match full independent donors and CPU results with unchanged guard words on both datasets. 32 unchanged controls, 54 exclusions. Exp/log +2 xor 40 and +3 xor 80, rsqrt -1 xor 08 and +3 xor 40, reciprocal abs +3 xor 80 within the layouts.
 
 - **agx · Signed selector milestone and compiler handoff** Verified audit of the saved dispatches, all prior and new controls, negative results and selected AIR CFGs. Earlier notes called the separate cohort non-RT. It is disjoint by hash, not necessarily by family.
+
+- **msc · Ten source negations recovered on Wave64 GFX10** Verified via imported WinMac decoding. Ten VOP3 v_exp_f32 sites, each neg=1 and abs=0, and six VOP1 positive controls. The native programs are not uniquely addressable as uncompressed strings in their source containers.
+
+- **msc · Five DXIL controls reproduce with all 75 perturbations distinct from baseline** Verified 80 emits and reread every PC, mask and digest in msc/raw/signs. All five mask-zero builds exactly recover the earlier DXIL, each other mask changes DXIL, input container digests stay fixed. No modified program dispatched.
+
+- **msc · 256 source-to-IR chains preserve both fields** Verified all 80 MSC conversions and 256 exponential calls in msc/raw/signs/intermediate.csv. Every original library and AIR digest reproduced. Each of the four neg and abs states appears 40 times among the variable calls. Six positive controls retain both fields clear over 16 masks. DXIL uses fsub from negative zero and unary 6, AIR uses fneg and fast_fabs.
+
+- **msc · All 240 full mains match a prediction from two source fields** Verified exact archived body predictions on 80 variants × three routes including every baseline, all ten individually bypassed AIR fneg references and all four-bit combinations. Each route has 160 changed bytes at the predicted A5 offsets only. Game-derived variants were compiled only. No new post-link or speed claim.
+
+- **msc · Source attribution complete, move to intact Gather** Verified exact ten-site attribution through WinMac and MSC. Frozen window score unchanged. No additional compiler rewrite justified by these sign fields.
