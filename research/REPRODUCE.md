@@ -930,3 +930,35 @@ python3 agx/scripts/elementary_panel.py held build
 ```
 
 The 9a6e failure in elementary_codes is intentional. The next two commands test the recovery. For existing results, replace build with audit in the last five commands. Each source key is immutable for a run. The scripts resume from retained evidence in agx/artifacts/elementary and agx/raw/elementary. Use a fresh experimental folder when changing the source or compiler. Keep those directories local. Details in [UNARY.md](UNARY.md).
+
+Finish unmatched controls using `python3 agx/scripts/elementary_panel.py local build`, then `python3 agx/scripts/elementary_stats.py`. Recheck the saved comparisons with `python3 agx/scripts/elementary_panel.py held audit` and `python3 agx/scripts/elementary_panel.py local audit`. The subset requires CPU-side pipeline creation on a Metal device and never dispatches an edited unary operation in a retained full shader.
+
+## Whole Resolve
+
+Needs the [full graphs](#full-rt-graphs-and-binding-tests), [widening controls](#resolve-widening-attribution) and the private Gather timing source from `python3 rt/scripts/whole_batch.py`. Keep the MetalToolchain on PATH. The following are construction commands for fresh output locations. When using the retained results, run the audit commands below instead. See [WHOLE-RESOLVE.md](WHOLE-RESOLVE.md).
+
+```sh
+python3 rt/scripts/resolve_info.py 29be census 9a6e
+python3 rt/scripts/resolve_code.py
+python3 rt/scripts/resolve_build.py build
+python3 rt/scripts/resolve_device.py build
+python3 rt/scripts/resolve_gate.py build
+python3 rt/scripts/resolve_device.py run probe 1 1
+for m in 0 1 2 3 4; do python3 rt/scripts/resolve_device.py run "mask-$m" 256 2 "$m"; done
+python3 rt/scripts/resolve_observe.py host prepare
+python3 rt/scripts/resolve_observe.py run 4 2 3 1 0
+python3 rt/scripts/resolve_first.py prepare
+python3 rt/scripts/resolve_first.py run 4 3 2 1 0
+python3 rt/scripts/resolve_time.py build
+python3 rt/scripts/resolve_time.py run 4 0 3
+```
+
+Retained checks with no GPU dispatch use the following commands. Expect zero mismatch counts in all observation columns and zero overlapping clock intervals.
+
+```sh
+python3 rt/scripts/resolve_gate.py audit
+python3 rt/scripts/resolve_device.py audit probe mask-{0,1,2,3,4}
+python3 rt/scripts/resolve_observe.py audit mask-{0,1,2,3,4}
+python3 rt/scripts/resolve_first.py audit 0 1 2 3 4
+python3 rt/scripts/resolve_time.py audit time-{0,3,4}-{fwd,rev}
+```

@@ -18,7 +18,17 @@ def one(h,path,stage,local=False):
     def compile(key,txt):
         if stage=='audit':return (folder/(key+'.bin')).read_bytes()
         return compile_one(folder,orig,txt,threads,key)
-    if path=='msc' and (local or h.startswith('9a6e')):
+    if local:
+        def compile(key,txt):
+            f=folder/(key+'.metallib');arc=Path(str(f)+'.archive')
+            out=arc.with_suffix('.bin')
+            if stage!='audit' and not out.exists():
+                if not f.exists():compile_one(folder,orig,txt,threads,key)
+                with (folder/(key+'.pso')).open('w') as log:
+                    sp.run([base.parent/'msc/artifacts/archive-panel',*meta[h]['layout'].split('x'),f],check=True,stdout=log,stderr=log)
+                extract(arc)
+            return out.read_bytes()
+    elif path=='msc' and h.startswith('9a6e'):
         raw,b,ops,folder,compile=unit(h,path,stage)
     if not ops:status='empty'
     elif compile('baseline',raw)!=b:status='baseline'
@@ -56,7 +66,7 @@ def selection(mode):
     if mode=='fit':return [(h,p) for h,p in seq if h in train]
     if mode=='held':return [(h,p) for h,p in seq if h not in train]
     if mode=='local':
-        return [(z['hash'],z['path']) for z in csv.DictReader((r/'panel-held.csv').open()) if z['path']=='msc' and z['status']=='baseline']
+        return [(z['hash'],z['path']) for z in csv.DictReader((r/'panel-held.csv').open()) if z['status']=='baseline']
     raise ValueError(mode)
 if __name__=='__main__':
     mode,stage=sys.argv[1:3]

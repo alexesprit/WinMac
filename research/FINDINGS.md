@@ -751,3 +751,33 @@
 - **agx · 162 native sites for 164 Resolve AIR calls on each path** Verified all 28 masks, baseline and every full-body change on both paths. Each distant log2 pair and each exp2 pair changes just one selector, both pairs together change two. The two analogous chains in direct b542 and b1178 read the same pointer. Consistent with shared compiler output, exact merging stage and dynamic savings unknown. See agx/artifacts/elementary/sites/9a6e*/map.csv.
 
 - **agx · Freeze the six-program unary fit and start held-out panel** Verified 472/472 fit sites exact. Preliminary held-out 87df gives 39/43 and zero extras per path. The held run is continuing. Mismatched unmodified controls have no valid score.
+
+- **rt · Census of potential full Resolve replays** Verified all 124 use 32×1×1 groups. 16 have zero typed buffer stores, 69 have no dx.op.atomicBinOp, 52 have no ballot. 37–140 annotated heaps per graph remain dynamic or unresolved under the Gather example. This is a selection heuristic, not a bound.
+
+- **rt · Short Resolve write paths identified** Source. Zero typed buffer stores correlate with much larger graphs and dynamic output descriptors. 9a6e has a fixed output slot, a ballot-controlled entry and a final branch that writes a texture without typed stores. This suggests an earlier safe test before implementing all cases.
+
+- **agx · Resume held-out compiler comparison** Verified negative in agx/raw/elementary/panel-held.log. No existing score was replaced. The 29be pair alone lacks a peer declaration among the 126 remaining cases.
+
+- **rt · Bounded Resolve interpreter front end** Verified bytecode generation for 80 of 1373 blocks. Static slot inventory for this subset resolves 19 resources. CPU and device outputs not yet verified.
+
+- **rt · Whole Resolve 9a6e bounded CPU walk** Verified 37 blocks and 9,363,456 lane operations at 256 groups. Exactly 8192 distinct writes to slot 294 with no alias, bounds or path error. All 110 b0 descriptors evaluate to fixed offsets under the new root. CPU only. See rt/raw/resolve/{trial,pilot256}.txt.
+
+- **agx · Offline held-out results complete** Verified 199 controls matched runtime and cleanly swapped. 56 MSC and one direct archived main missed the offline control, excluded from this score. Retain both files for localization.
+
+- **rt · Intact Resolve dispatch on three compiler paths** Verified one group on the unmodified 9a6e MSC, early CSE and direct programs, each with a repeat. All wrote exactly 32 selected pixels to 0,0,0,1. All 8160 untouched pixels and three archived main bodies matched. This reaches a real ballot but a short output path. rt/raw/resolve/probe and rt/artifacts/resolve/probe.
+
+- **rt · Admission tests for partial and irregular lane masks** Verified 5 full 8192-lane fixtures write 8192,8179,4914,5440,3260 unique pixels. CPU rejected duplicate output, out-of-range typed read and path outside the 81-block whitelist in cases 90,91,92. See rt/raw/resolve/admission.csv. No rejected fixture dispatched.
+
+- **rt · Partial active Resolve execution verified** Verified 15 full-shader and fixture combinations × three dispatches. All output and untouched bits matched CPU and a separate closed-form reference in all paths. Archived mains matched. This tests control and a guarded store. The early exit writes a constant and uses a uniform shuffled value. rt/raw/resolve/masks.log.
+
+- **rt · Nonconstant first-active Resolve fixture** Verified 29985 active lanes in 1280 waves. The first active lane is nonzero in 309 waves. All five CPU trace buffers and output grids are exact. rt/artifacts/resolve/observe, rt/raw/resolve/observe.
+
+- **agx · All 128 held-out unary pairs validated** Verified 22828/23742 changed A4/A5 selectors recognized, zero extras in this joint-swap test. Identical exp and log site totals between the two paths for every held pair. 38/57 unmatched offline controls had equal length. See UNARY.md and agx/raw/elementary/summary.log.
+
+- **rt · Intact Resolve first-active trace** Verified 30 pipeline/grid combinations × two passes. Zero trace, guard or pixel mismatches on the tested dynamic masks. All 20 original and unmodified round-trip archive controls matched. 29985 active lanes per path with nonzero first in 309/1280 waves. Does not resolve the previously observed fixed-mask divergence. rt/raw/resolve/observe/actual.log.
+
+- **rt · Broadcast-first substitution on real Resolve** Verified all 20 masked pipeline tests with repeats. Both observers captured the right source and first value for 29985 lanes each. The uninstrumented archives shortened 144 bytes on MSC and 134 on direct. Does not show a time benefit. No evidence about fixed masks. See rt/raw/resolve/observe/first.log.
+
+- **rt · Initial Resolve timing on the early write** Preliminary six ordered comparisons without overlaps. Replacing the active ballot chain reduced MSC dense 13.19/13.18 to 12.91/12.77 µs and combined mask 20.76/20.81 to 20.50/20.29. Smaller and mixed changes on direct, including regressions on mask 3. Archive shortening overstates reliability of timing. No generic compiler decision.
+
+- **rt · Whole early Resolve milestone** Verified the retained full early-exit Resolve path and completed the held-out unary coverage audit. No timing result extends to typical scene shading.

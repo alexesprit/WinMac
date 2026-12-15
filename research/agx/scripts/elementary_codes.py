@@ -10,7 +10,14 @@ def edits(raw,choices,bit):
         if bit(j):
             out.extend([raw[pos:m.start(2)],'exp2' if op=='log2' else 'log2'])
             pos=m.end(2)
-    return ''.join(out)+raw[pos:]
+    text=''.join(out)+raw[pos:]
+    # A module with just one of these intrinsics needs the peer declaration.
+    for dst,src in [('exp2','log2'),('log2','exp2')]:
+        name='@air.fast_'+dst+'.f32'
+        if name in text and 'declare float '+name not in text:
+            old,=[l for l in text.splitlines() if l.startswith('declare float @air.fast_'+src+'.f32(')]
+            text=text.replace(old,old+'\n'+old.replace(src,dst))
+    return text
 def rounds(n):
     yield 'all',lambda i:True
     for b in range(n.bit_length()):yield 'bit'+str(b),lambda i,b=b:i>>b&1

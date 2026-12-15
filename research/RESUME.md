@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 06:02:06 UTC
+# Resume from 2026-12-15 06:18:14 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — agx · Freeze the six-program unary fit and start held-out panel
+Last checkpoint — rt · Whole early Resolve milestone
 
-Next — Keep session 28141 running. Begin Resolve input feasibility census while it compiles, then collect all remaining matched controls and score separately.
+Next — Use the existing ordered timer and mask oracle to test moving unused constant descriptor loads past b77 for this exact shader, stressing mask and dense grids.

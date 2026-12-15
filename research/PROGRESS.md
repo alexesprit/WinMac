@@ -1879,3 +1879,78 @@ Next — Freeze a narrow recognizer from these 472 selector sites. Test against 
 python3 agx/scripts/elementary_panel.py fit build then held build. SHA256 for the frozen scanner is in agx/raw/elementary/freeze.sha. New commands and evidence in UNARY.md.
 
 Next — Keep session 28141 running. Begin Resolve input feasibility census while it compiles, then collect all remaining matched controls and score separately.
+
+### 2026-12-15 06:03:45 · rt · Census of potential full Resolve replays
+python3 rt/scripts/resolve_info.py 29be census 9a6e inventories all retained pre-serialization graphs using the Gather symbolic address evaluator and its example root. See rt/raw/resolve/inventory.csv.
+
+Next — Identify a fully bounded Resolve path, preferably with observable texture output and no atomics. Continue the unary panel in session 28141.
+
+### 2026-12-15 06:04:43 · rt · Short Resolve write paths identified
+Inspected b0–b78 and final blocks of retained 9a6e pre-serialization graph, compared c8a9 and 29be and their inventories.
+
+Next — Resume a bounded CPU path interpreter for 9a6e after repairing an offline control that reached missing AIR declarations.
+
+### 2026-12-15 06:04:43 · agx · Resume held-out compiler comparison
+First 130 rows completed before 29be metal-opt saw an undefined log2 intrinsic. This module uses just exp2. Mirror the matching declaration only where missing in elementary_codes.edits, preserving the frozen native scanner.
+
+Next — Continue to complete all 256 held controls, then recover offline mismatches with runtime archive creation. Resume the Resolve CPU work concurrently.
+
+### 2026-12-15 06:06:47 · rt · Bounded Resolve interpreter front end
+python3 rt/scripts/resolve_code.py builds a host stream for the entry and early write of 9a6e, with a trap for each out-of-scope block. First-pass fixture declaration is rt/src/resolve_inputs.hpp.
+
+Next — Run the CPU interpreter, instrument dynamic bounds and check a complete 32-lane write before building any active pipeline.
+
+### 2026-12-15 06:07:46 · rt · Whole Resolve 9a6e bounded CPU walk
+python3 rt/scripts/resolve_build.py build then trial 0 1 99999 and pilot256 0 256 0 1. Reuse the Gather interpreter to walk raw/typed loads, FP16, ballot, lane read and texture writes. Add traps for unknown control paths.
+
+Next — Load all descriptor indices needed in entry and guard output. Recheck CPU postconditions, then try small device pilots.
+
+### 2026-12-15 06:08:10 · agx · Offline held-out results complete
+The resume command for elementary_panel.py held build finished in agx/raw/elementary/panel-resume.log. 256 pairs of unmodified and swapped IR were requested, stopping before swaps for unmatched originals.
+
+Next — python3 agx/scripts/elementary_panel.py local build creates runtime PSOs on those 57 alone while the Resolve host is built. Score only controls equal to original M5 Pro archives.
+
+### 2026-12-15 06:09:36 · rt · Intact Resolve dispatch on three compiler paths
+python3 rt/scripts/resolve_device.py build then run probe 1 1. Reuse replay/archive.h and whole_device.mm with the 32×1 root, 7 uint views, raw buffers, static sampler table and 128-entry dynamic sampler buffer.
+
+Next — Scale to 256 groups. Test a partly active, noncontiguous write mask and invalid fixture controls. Inspect deeper shading paths.
+
+### 2026-12-15 06:10:39 · rt · Admission tests for partial and irregular lane masks
+python3 rt/scripts/resolve_code.py then python3 rt/scripts/resolve_gate.py build. Added a checked return block b1371 after initial gate-1..4 tripped it. Compare every simulated grid with a closed-form permutation and write mask.
+
+Next — Run all five with strict archives. Inspect whether the current active ballot has a proof of redundancy.
+
+### 2026-12-15 06:11:15 · rt · Partial active Resolve execution verified
+python3 rt/scripts/resolve_device.py run mask-N 256 2 N for N from 0 through 4. CPU-admitted grids with an odd permutation, partial last wave, two independent masks and their intersection. Use audit mask-0 ... mask-4 for retained checks.
+
+Next — Make first-active data observable with varying input and a side table for the first Resolve ballot. Compare both AIR producers before considering an edit.
+
+### 2026-12-15 06:12:38 · rt · Nonconstant first-active Resolve fixture
+python3 rt/scripts/resolve_observe.py host. Supply per-x typed data and allocate enough raw slot 52 for every 14-bit address, including an unexpected source lane. Compare CPU trace against an independently computed mask, lane position, input and shuffle.
+
+Next — Test the four words on the device after auditing the completed native panel.
+
+### 2026-12-15 06:13:33 · agx · All 128 held-out unary pairs validated
+Runtime PSOs for 57 failed offline controls reestablished byte equality. python3 agx/scripts/elementary_stats.py and panel held/local audit. Frozen hash unchanged.
+
+Next — Resume full Resolve side-output checks. Potential native extension is an independent test on unseen AIR and non-RT shaders.
+
+### 2026-12-15 06:15:30 · rt · Intact Resolve first-active trace
+python3 rt/scripts/resolve_observe.py prepare and run 4 2 3 1 0. Capture mask, ctz, lane source and selected value after shuffle. Compare separate uninstrumented originals and reassemblies.
+
+Next — Test an isolated broadcast-first transform and verify the selected value when ballot removal is real. Time uninstrumented versions only if differential passes.
+
+### 2026-12-15 06:16:21 · rt · Broadcast-first substitution on real Resolve
+python3 rt/scripts/resolve_first.py prepare then run 4 3 2 1 0. Replace only the ballot/ctz/shuffle chain with simd_broadcast_first. Leave result-only probes with no reads of the removed ballot.
+
+Next — Run ordered MTL counters in both orders, uninstrumented libraries. Do not generalize a single branch proof.
+
+### 2026-12-15 06:17:18 · rt · Initial Resolve timing on the early write
+python3 rt/scripts/resolve_time.py build and run 4 0 3. Adapted Gather serial counter runner to the 256-group ABI. Twelve samples per variant per order, eight distinct outputs, uninstrumented. Inspect rt/raw/resolve/observe/time.log.
+
+Next — Diagnose large entry descriptor-load counts with a single-graph test. Keep the existing short path and require a deep path before recommending new lowering.
+
+### 2026-12-15 06:18:14 · rt · Whole early Resolve milestone
+WHOLE-RESOLVE.md, UNARY.md and REPRODUCE.md record the CPU and GPU results and all scripts. Unmodified runtime. All previous tasks have exited.
+
+Next — Use the existing ordered timer and mask oracle to test moving unused constant descriptor loads past b77 for this exact shader, stressing mask and dense grids.

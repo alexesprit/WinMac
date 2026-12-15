@@ -31,3 +31,16 @@ For the first 168 edits the entire predicted native body had to match the indepe
 **Verified negative and recovery.** In Resolve 9a6e the MSC offline control differed in 66 bytes. Runtime PSO archiving reproduced the original. Direct offline compilation matched. Changing alternating sites perturbed direct length by 58 bytes. Bisection implicated four calls in both paths. Swapping the two distant log calls together changes one selector. Swapping the two associated exp calls together changes one more. [Pair-constrained grouping](agx/scripts/elementary_pairs.py) maps 164 calls to 162 native selectors per path. All 28 masks pass. On direct the shared log/exp selectors are at 50726 and 50836. On MSC they are at 52302 and 52414.
 
 **Source and preliminary interpretation.** In the generated direct AIR, blocks b542 and b1178 load through the same v11864.a2 pointer and apply similar masked arithmetic and the same quarter exponent. Both logical expressions are sensitive to the same native region. This is consistent with Apple sharing computation. These tests cannot identify the internal pass or measure dynamic issue counts. They give no reason to introduce an analogous WinMac optimization without a device benefit.
+
+## Frozen region recognizer
+
+**Verified on held-out hashes.** [The scanner](agx/scripts/elementary_scan.py) was frozen at SHA-256 beaa99ee3a9fa3bd2f4b62e3c67ef29c50a7e01121dfec94452fc4fa5803ce26 using the above 472 sites. For each of the remaining 128 retained hashes compare both paths with all exp/log calls interchanged at once. Require a matching original archive and a clean selector-only byte difference in the edited main. This tests site and direction. It does not assign each changed site to an individual call.
+
+| Path | Correct matches | Missed selectors | Extra matches |
+|---|---:|---:|---:|
+| MSC | 11,393 | 478 | 0 |
+| Direct | 11,435 | 436 | 0 |
+
+The two paths had the same number of observed log and exp selectors on every held-out pair. In total 24,022 AIR calls produced 23,742 selector changes. The scanner found 96.15% of these. The 914 misses included 633 distinct windows, useful [negative examples](agx/raw/elementary/unmatched.csv). This comparison supports neither complete disassembly nor a difference in dynamic cost. Static shader variants share substantial code.
+
+**Verified negative.** Offline G17S gave unmatched controls on 56 MSC libraries and one direct library. The same unedited libraries under runtime PSO creation reproduced all 57 originals, so they were scored there. In 38 cases the byte lengths matched, while 19 even differed in length. The [deltas](agx/raw/elementary/offline-deltas.csv) measure the full main, with lengths recorded separately from the differing positions in the common prefix. Compare the [offline](agx/raw/elementary/panel-held.csv) and [runtime](agx/raw/elementary/panel-local.csv) rows by hash and path, with runtime taking priority. The cause of the offline difference remains open.
