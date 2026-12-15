@@ -2635,3 +2635,37 @@
 - **air · Unbatched reverse confirms transfer within the cohort** Verified 952 additional arrays, all no-edit archive comparisons and guards. Preliminary single-command reverse savings of 5.52%, 5.08%, 4.65%, 3.87%, all 68/68 paired directions. Duplicate shifts up to 1.86%.
 
 - **air · Residual study audited before the WinMac prototype** Verified the 12.88 billion ordered arithmetic inputs, both counterexamples, all four paired timing cohorts, unchanged native controls and 4,450 replay arrays.
+
+- **replay · Reprioritized for recorded matrix and tensor coverage** Source and earlier evidence — the SIMD and MPP trials used different epilogues. Earlier 200x128x128 fractional trials changed 20,913 and 19,375 raw half words. The frequency CSV has 24 distinct sampled frame IDs despite a prose count of ten. A new test must target an optimized baseline and an exact recurrence.
+
+- **replay · Name-independent packed tile scan found six candidates** Verified six programs with ≥8 packed half multiplies, ≥8 packed half FMAs, LDS read and write and d16 output stores. None active in the stationary outdoor profile. Two scalar-format variants and e457 use 80 scalar adds rather than 64 plus eight packed adds. A simple suffix search missed 153 names.
+
+- **replay · Eight independent capture tables joined to the entire 2,734 CS inventory** Verified zero unmatched recorded compute keys. Across three opening profiles, the exterior, three dockside resolutions and the RT sample, exactly three of six tile and three of four vector forms occur. 81 + 89 calls per dockside sample. Exterior 0 + 50. RT split-encoder cost 0.609 + 0.236 ms/frame or 1.708% + 0.662% of attributed compute time on that older configuration. The operation-count selectors agree with names and cannot establish a legal rewrite.
+
+- **replay · Only one family dominates useful matrix products** Verified f842 accounts for 1,169,817,600 of 1,245,081,600 dense MACs in 24 samples. Useful fraction for padded 32-square tiles on N=3 is only 7.79%, vs 35.65% even for 8-square. Independent live-check counts total 2,128 across 48 of these sizes. This model measures tiling, not actual hardware utilization.
+
+- **replay · Recovered live SSA for all ten named MatMul programs** Verified six candidate tile graphs each have 208 narrowing sites, 64 multiplies, 64 tertiary FP32 calls and 80 adds. Counts alone cannot license substitution. Four out-of-family candidates with atomic writes are explicitly refused. All four vector graphs were readable.
+
+- **replay · Verified register coordinates for SIMD-group tails** Verified all 64 output elements after direct half and float stores and both mixed-type identity multiplication orientations agree exactly. Row = ((lane>>1)&3)+((lane>>2)&4), column = 2*(lane&1)+((lane>>1)&4) plus component. Measured on this compiler/GPU only.
+
+- **replay · Six cooperative variants compile, including dynamic K=1** Verified Metal 4 no-fast-math compilation only. Each uses the original group geometry and heap slots. sg16/sg32 and mp16/mp32 compute full dots then add C. sgstep and mpstep attempt odd-round, even-FMA, horizontal sum and accumulator rounding. No staging dispatch.
+
+- **replay · First exact cooperative trajectories on three real layouts** Verified 60 arrays with zero guard errors. sgstep and mpstep preserve all 14,270 output words per mode, as do the retained fp16, six and exact Metal controls. Ordinary sg16 changed 5,688, sg32 4,667, mp16 and mp32 each 4,668. Timing of first loads excluded.
+
+- **replay · All recorded matrix dimensions executed on both hardware APIs** Verified 195,850 outputs per arm. Ordinary half SIMD differs on 70,159/97,925 fractional words. Float SIMD differs on 55,845. MPP differs on 55,849 at both precisions. Both step schedules and controls agree with FP16 bitwise. All ordinary integer results agree.
+
+- **replay · Original test runner rejects long-K midpoint plans** Verified no new GPU results in this attempt. Both local 4×4 midpoint arrays are indexed by t % 4, consistent with the earlier verified.m fix. The old mode remains protected.
+
+- **replay · Both K=1 schedules match all 456,240 stress words per path** Verified no FP16, six-switch, MSL, sgstep or mpstep difference from stock. Full-dot alternatives changed 127,717–130,291 values. No guard corruption. No proof for every possible bit pattern or compiler version.
+
+- **replay · Shifted split-source layout matches the matched input case** Verified the same mismatch counts as normal fractional inputs on all 68 dimensions. Each step schedule matched stock on 97,925 more outputs when the A view began at byte 256 of a distinct allocation. All guard checks passed.
+
+- **replay · Exact SIMD schedule wins only the narrow dockside shape in the first trial** Verified both step paths and controls agree with FP16 for every sequence. Preliminary GPU µs for f842/e457/0709 are 272.7/565.4/323.0 FP16 vs 1259.3/223.9/717.2 exact SIMD and 2547.8/762.6/1406.1 exact MPP. Ordinary MPP is fast and wrong. Investigate whether the e457 difference relies on a raw ABI instead of matrix operations.
+
+- **replay · Complemented timing agrees on all three integer-view sequences** Verified repeatable mismatch counts and bitwise step equivalence. Preliminary e457 FP16 556.7 µs vs 217.3 SIMD step, 760.4 MPP step and 260.0 exact MSL. The duplicate was 554.2. f842 and 0709 remain slower under both exact cooperative schedules.
+
+- **replay · Integer vs float layout does not erase the narrow exception** Verified unchanged comparison results. Preliminary e457 FP16 559.6, exact SIMD 218.0 and exact MPP 759.8 µs. The address-based experiments assume raw physical binary16 layout, including the relationships between descriptor addresses and texture views.
+
+- **replay · Weighted serial estimates across 68 recorded sizes** Verified ordinary raw differences for each shape. Preliminary serial sums over 2,592 counts in ms, 32.83 FP16, 29.01 six, 17.97 exact reference MSL, 63.72 exact SIMD, 141.50 exact MPP. Approximate MPP 7.42–7.46. Exact SIMD wins 32/32 narrow shapes and none of the 36 others. At 200×128×128 ordinary MPP measured 4.56 vs 16.26 µs FP16 but changed 17,295/25,600 words.
+
+- **replay · Eight-capture and six-kernel comparison verified** Verified all capture joins, matched graphs, calibration, compiled files, device arrays, native body hashes, balanced sequence orders and weights. Correctness is relative to the existing translated shader on synthetic resources.

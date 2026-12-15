@@ -2,6 +2,8 @@
 
 Some prior runs have [compacted generated files](STORAGE.md). Use the recovery guide before auditing saved data. Raw timing logs and verification tables remain in place.
 
+For [matrix hardware](MATRIX.md#reproduce), run `bash replay/scripts/matrix_hardware.sh audit`.
+
 For [producer-qualified FP16 narrowing](RESIDUAL.md#reproduce), select Apple LLVM 32023.922.4 and run `bash air/scripts/residual_audit.sh`.
 
 For [Metal 4 archive lookup and function constants](SPECIALIZATION.md#reproduce), use `bash air/scripts/fc_audit.sh` from the study directory.

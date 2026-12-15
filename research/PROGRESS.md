@@ -6589,3 +6589,88 @@ Next — Audit raw data and commit this milestone. The measured standalone benef
 bash air/scripts/residual_audit.sh with Apple LLVM 32023.922.4. See RESIDUAL.md and air/raw/residual/audit.log.
 
 Next — Switch to msc. Implement a narrow tagged pre-DXIL decision in a private compiler with rejected forms retained. Check emitted byte identity with the gate off and run returned-module tests.
+
+### 2026-12-15 23:08:38 · replay · Reprioritized for recorded matrix and tensor coverage
+Paused the pre-DXIL producer extension after 3eda8de. Reviewed external matrix/README.md, kernels.metal, control.metal and native-abc/report.md in the preserved 08b545c5 scratch bundle, 972f9fd4/matrix isolation study, compiler-next handoff, PR 58 layout_simd and current replay scripts.
+
+Next — Use a multi-capture coverage join and source-level recognizer. Test unchanged heap and exact rounding alternatives with hardware and overhead controls. Do not repeat the old square sweep.
+
+### 2026-12-15 23:11:51 · replay · Name-independent packed tile scan found six candidates
+python3 replay/scripts/matrix_survey.py run. Used existing local WinMac range::build census of 19,098 programs plus 2,734 compute containers. First table replay/raw/matrix-hardware/{inventory.log,compute.csv,keywords.csv}.
+
+Next — Widen name extraction, inventory all floating-point FMA spellings, join three scale grids, opening event traces and 531-frame RT profile. Reject non-matrix reductions despite high counts.
+
+### 2026-12-15 23:13:41 · replay · Eight independent capture tables joined to the entire 2,734 CS inventory
+python3 replay/scripts/matrix_reach.py run. First draft filtered kind 0 and failed its cross-check. The prior activity schema also reports compute kind 2. Both now reconcile to all 744 work.csv active Cs entries. See replay/raw/matrix-hardware/{profiles,grids,coverage,windows,capture-inputs}.csv and reach-both.log.
+
+Next — Check broader arithmetic lookalikes, optimize for the real grid and shape distributions, and test direct matrix hardware against a local FP16 library.
+
+### 2026-12-15 23:15:31 · replay · Only one family dominates useful matrix products
+python3 replay/scripts/matrix_context.py run context. Read single-matrix prior checks and checked all three frequency copies. The old batch-four rows have no GPU comparison and are excluded. See replay/raw/matrix-hardware/{prior.csv,bounds.log,shape-bounds.csv}.
+
+Next — Export all 10 MatMul graphs plus packed lookalikes using the existing WinMac analysis. Test fusion and narrowing structure. Preserve the smaller dockside grids separately.
+
+### 2026-12-15 23:16:04 · replay · Recovered live SSA for all ten named MatMul programs
+python3 replay/scripts/matrix_context.py run graphs. Reused the direct module compiler offline. See replay/raw/matrix-hardware/ssa/{programs,refused}.csv. Early attempt stopped at unsupported atomic, then recorded refusals individually without re-emitting prior results.
+
+Next — Trace producer-to-consumer edges through packed halves. Establish executable matrix-only paths on retained heap inputs and a native, zero-intermediate-copy ABI.
+
+### 2026-12-15 23:18:13 · replay · Verified register coordinates for SIMD-group tails
+python3 replay/scripts/matrix_build.py run compile laneB then run lane laneB. Compare ownership.csv and slots.csv in replay/raw/matrix-hardware/laneB. Initial laneA attempted vector assignment to the opaque storage type and failed. Use indexed components and the pinned Metal PATH.
+
+Next — Use safe masked loads and stores in a single dispatch. Start with strict SIMD-group and MPP paths sharing the same descriptor table, old C epilogue and physical buffers.
+
+### 2026-12-15 23:19:59 · replay · Six cooperative variants compile, including dynamic K=1
+python3 replay/scripts/matrix_build.py run gpu v2. Saved v1 failed source and log locally. Fixed K=1 is rejected by the SDK assertion for a multiple of 16. Cooperative tensor copy construction also failed. Used dynamic views with first extent one and row stride K, separate initialized cooperative tensors and per-element transfer.
+
+Next — Load strict archived pipelines and compare retained f16, six-switch and MSL controls. Preserve raw outputs including any errors, and inspect surviving cooperative AIR calls.
+
+### 2026-12-15 23:21:27 · replay · First exact cooperative trajectories on three real layouts
+python3 replay/scripts/matrix_device.py run build fixture then run v2 pilot. Reused private bench-study and shape_bench.py. See replay/raw/matrix-hardware/pilot/{results,differences,native}.csv.
+
+Next — Check all 68 layouts and exceptional values including midpoints, tails, prior C, subnormals, infinities and signed zeros. Then time steady sequences.
+
+### 2026-12-15 23:21:56 · replay · All recorded matrix dimensions executed on both hardware APIs
+python3 replay/scripts/matrix_device.py run v2 all. See replay/raw/matrix-hardware/all/{results,differences,native}.csv and outputs.bin. All 68 shapes in fractional and small-integer modes.
+
+Next — Challenge with signed zero, cancellation, denormals, arbitrary raw data, very large values and repeated accumulation. Keep exact and non-equivalent timings separate.
+
+### 2026-12-15 23:22:28 · replay · Original test runner rejects long-K midpoint plans
+python3 replay/scripts/matrix_device.py run v2 stress. The preexisting shape harness refuses mode 3 when K differs from four, before dispatch. See stress.log. Compiled the corrected repeated quartet as private mode 6 with run build midpoint.
+
+Next — Run the corrected fixture in stressDense and store full outputs.
+
+### 2026-12-15 23:22:59 · replay · Both K=1 schedules match all 456,240 stress words per path
+python3 replay/scripts/matrix_device.py run v2 stressDense. Six layouts, six data patterns, one and three dependent accumulations. See replay/raw/matrix-hardware/stressDense/outputs.bin and differences.csv.
+
+Next — Check the shifted A, separate allocation case, and time matched sequences on the precise dockside grid distributions using preserved sequence.inc.
+
+### 2026-12-15 23:23:20 · replay · Shifted split-source layout matches the matched input case
+python3 replay/scripts/matrix_device.py run v2 split. Check replay/raw/matrix-hardware/split/differences.csv and outputs.bin.
+
+Next — Replay the smaller 15/33/33 sequences with both API paths and an identical baseline duplicate in balanced orders.
+
+### 2026-12-15 23:24:27 · replay · Exact SIMD schedule wins only the narrow dockside shape in the first trial
+python3 replay/scripts/matrix_sequence.py run build then run dock v2 0 2 30 0. Reused sequence.inc with real 15/33/33 grid counts, modeled dimensions, integer views, barriers between triples, stable output checks every trial and a balanced Latin square. See replay/raw/matrix-hardware/dock/{medians,outputs,timing}.csv.
+
+Next — Complement the order and repeat using float and integer layouts. Isolate a matching 8×8 ordinary ALU path before drawing arithmetic conclusions.
+
+### 2026-12-15 23:24:41 · replay · Complemented timing agrees on all three integer-view sequences
+python3 replay/scripts/matrix_sequence.py run reverse v2 0 2 30 1. Reversed program order and complemented variant order. See replay/raw/matrix-hardware/reverse.
+
+Next — Measure float layouts on the same modeled sequences, then put the non-matrix arithmetic in exactly the same thread ownership.
+
+### 2026-12-15 23:24:59 · replay · Integer vs float layout does not erase the narrow exception
+python3 replay/scripts/matrix_sequence.py run floats v2 1 2 30 0. Same code and groups as dock. See replay/raw/matrix-hardware/floats/medians.csv.
+
+Next — Check shifted allocation and use-weighted 68 shapes including M=200 absent from dockside. Separate matrix work from changing texture operations and lane participation.
+
+### 2026-12-15 23:25:50 · replay · Weighted serial estimates across 68 recorded sizes
+python3 replay/scripts/matrix_device.py run v2 timing then python3 replay/scripts/matrix_rates.py run timing. See replay/raw/matrix-hardware/timing/{weights,rates}.csv. 10 rotated trials per shape with 16 serialized dispatches and two warm-ups.
+
+Next — Validate ALU, register mapping, buffer access and fence controls. Retain the actual GPU references, compare direct unrolled work at fixed threads and memory access.
+
+### 2026-12-15 23:27:49 · replay · Eight-capture and six-kernel comparison verified
+bash replay/scripts/matrix_hardware.sh audit. First attempt unexpectedly included rates.csv and weights.csv written after the fixture ledger. The corrected audit independently recomputes both derived files and checks the original manifest. See replay/raw/matrix-hardware/audit2.log and MATRIX.md.
+
+Next — Next test same-lane ALU controls with the same heap, matched hardware sources and exact rounding. Deepen recognition and coverage for the three vector shaders. Keep original measurement code immutable.
