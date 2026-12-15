@@ -1,5 +1,8 @@
 # Full shader-pack Direct AIR census
 
+See [Astra follow-up findings](direct-air-astra-findings.md) for candidate
+backend changes and shared compiler optimizations.
+
 The inventory reads the installed title's `shaders.rpf` and its executable,
 the same two inputs used by the existing offline shader and pipeline-pack
 tools. It uses WinMac's SGD5, packed-pipeline and shader-container parsers.
