@@ -1285,3 +1285,27 @@ python3 msc/scripts/sign_score.py audit ir g17s g17g runtime
 ```
 
 Look in `msc/raw/signs` and `msc/artifacts/signs`. The two offline target names refer to compilation targets. Only one physical GPU was used.
+
+## Gather volume stores
+
+Requires the complete Gather programs, previous serial and stress outputs and Metal toolchain PATH. Use these checks with the retained local files.
+
+```sh
+python3 rt/scripts/gather_flow.py audit
+python3 rt/scripts/column.py audit noop u1 u4 team reject noop-axis team-axis switch squad
+python3 rt/scripts/column_suite.py audit
+```
+
+For a fresh local experiment after the preceding Gather work, build the hosts in dependency order. The suite reads `rt/scripts/column_cases.txt` and skips existing run directories. Each row gives tag, program prefix, fixture, trial count and build order. A new tag preserves the original run. One panel can be run using `python3 rt/scripts/column_replay.py run` followed by its row, then `audit` and its tag. The physical-layout, order and switch checks are included in the suite.
+
+```sh
+python3 rt/scripts/gather_flow.py run
+python3 rt/scripts/column.py run noop u1 u4 team reject noop-axis team-axis switch squad
+python3 rt/scripts/column_axes.py
+python3 rt/scripts/column_command.py
+python3 rt/scripts/column_toggle.py host
+python3 rt/scripts/column_order.py host
+python3 rt/scripts/column_suite.py run
+```
+
+Run outputs, native code, input lists, normalized and raw texture bytes are in `rt/artifacts/flow/<tag>`. Commands, clocks, digests and scores are in `rt/raw/flow/<tag>`. The different measurement hosts use different reset schedules. Compare within panels.

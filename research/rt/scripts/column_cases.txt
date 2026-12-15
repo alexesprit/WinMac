@@ -1,0 +1,20 @@
+axis-0 776d 0 8 msc msc-noop-axis msc-team msc-team-axis
+axis-0r 776d 0 8 msc-team-axis msc-team msc-noop-axis msc
+axis-3 776d 3 8 msc-team msc-noop-axis msc msc-team-axis
+axis-iso0-m0 776d 0 8 msc msc-team-axis msc-noop-axis msc-team
+axis-iso0-m3 776d 3 8 msc-team msc-noop-axis msc-team-axis msc
+axis-iso1-m0 776d 0 8 msc-team msc-noop-axis msc-team-axis msc
+axis-iso1-m3 776d 3 8 msc msc-team-axis msc-noop-axis msc-team
+axis-iso1-toggle0 776d 0 8 msc msc-switch msc-switch-axis msc-squad msc-squad-axis
+axis-iso1-toggle3 776d 3 8 msc-squad-axis msc-squad msc-switch-axis msc-switch msc
+axis-iso1-toggleD 8bbc 3 8 msc direct-switch-axis direct-switch direct-squad direct-squad-axis
+order0-776d-0 776d 0 8 msc msc-morton msc-col msc-block msc-random
+order0-776d-3 776d 3 8 msc msc-morton msc-col msc-block msc-random
+order1-776d-0r 776d 0 8 msc-random msc-block msc-col msc-morton msc
+order1-776d-3r 776d 3 8 msc-random msc-block msc-col msc-morton msc
+start-0 776d 0 8 msc msc-noop msc-u1 msc-u4
+start-0d 776d 0 8 msc direct direct-noop direct-u1 direct-u4
+start-0r 776d 0 8 msc-u4 msc-u1 msc-noop msc
+start-3 776d 3 8 msc msc-noop msc-u1 msc-u4
+team-0 776d 0 8 msc msc-reject msc-team direct-team direct
+team-3 776d 3 8 direct direct-team msc-team msc-reject msc

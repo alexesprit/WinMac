@@ -1089,3 +1089,25 @@
 - **msc · All 240 full mains match a prediction from two source fields** Verified exact archived body predictions on 80 variants × three routes including every baseline, all ten individually bypassed AIR fneg references and all four-bit combinations. Each route has 160 changed bytes at the predicted A5 offsets only. Game-derived variants were compiled only. No new post-link or speed claim.
 
 - **msc · Source attribution complete, move to intact Gather** Verified exact ten-site attribution through WinMac and MSC. Frozen window score unchanged. No additional compiler rewrite justified by these sign fields.
+
+- **rt · A sparse volume-store loop dominates modeled Gather texture visits** Verified exact original host hit counts and step totals on 12 complete fixtures. Preliminary model in rt/raw/flow shows 3,570 owner lanes and 69,632 b221 visits for 242,760 lane iterations per dispatch. Its two 3D stores account for 139,264 of 162,816 to 213,762 modeled texture operations. Mean active fraction 10.9%. No GPU occupancy measurement.
+
+- **rt · First store controls assembled for MSC and direct AIR** Verified offline assembly of twelve libraries covering two programs and two ABIs. metal-opt rejects direct input for a missing air.max_device_buffers flag. The existing metal-as plus pack route preserves the direct container. No timing inference.
+
+- **rt · Zero-start specialization did more work on first resident test** Verified all 40 surfaces and exact neutral reassembly main. Preliminary 116.4 µs original, 118.4 neutral, 149.5 with the peeled branch, 164.0 unroll. No evidence of improvement from unrolling.
+
+- **rt · Unroll regression survives order reversal and direct emission** Verified 130 further surfaces including all ten on the stress profile where CPU math differs. Neutral rebuilds reproduce the respective 48,042 and 48,776 byte native controls. Preliminary mode 0 reversal 126.0→166.1 µs with MSC 4×, direct 114.9→159.6. Mode 3 MSC 316.4→327.9. Same-code controls sometimes differ by over 10%.
+
+- **rt · Full-group column sharing regressed by up to 8× despite exact outputs** Verified 100 complete GPU surfaces against original, calibrated clocks on 8-trial panels. Preliminary MSC 126.8→1,030.8 µs in mode 0 and 336.8→1,379.2 in mode 3. Direct regressions comparable. Reject 131.2/341.5. Hypothesis that filling lanes by spreading stores in z is useful here is rejected.
+
+- **rt · Changing physical axes isolates most of the cooperative slowdown** Verified 120 normalized surfaces including guard layers and exact outputs. Preliminary swapped axes 1,403→216 µs cooperative, 157→117 stock. Reverse order 1,436→224 and 147→134. Mode 3 1,474→212 and 364→181. Axes change the consumer ABI so this is evidence about locality only. Need independent guards and order controls before interpreting.
+
+- **rt · Physical image guards survive the transpose test** Verified all 24 physical images, including 14 extra sentinel layers and the original padding. Every rotated raw image differed prior to normalization. The result alone gives no layout-independent optimization.
+
+- **rt · Isolated GPU command durations confirm the layout sensitivity** Verified 160 output surfaces, 32 physical images and command timestamps within host clocks. Preliminary mode 3 shared original 323→179 µs and private 328→179 after transpose. Cooperative across z remains 1,371/1,339. Shared mode 0 156→122, private 160→132. Storage mode alone does not explain the effect.
+
+- **rt · Identical native code still shows a large change with one coordinate bit** Verified each paired library and native SHA, host switch trace and all surfaces including 30 physical images. Preliminary mode 3 original 334→181 µs on MSC 776d and 333→175 on direct 8bbc. Cooperative 1,361→218 and 1,344→218. Same main eliminates a compile-time code layout explanation. Mode 0 on original showed only a small effect.
+
+- **rt · Tile order alone moves GPU time by several times at fixed shader and output layout** Verified five unique permutations per case and exact native and output equality on 200 surfaces. Preliminary strided permutation 1,208 vs row 137 µs on mode 0 and 1,285 vs 331 µs on mode 3. Morton mode 3 260 vs 331 and 268 vs 322 on private, mode 0 237 vs 137 and 218 vs 156. Reordering whole groups has a strong input-dependent effect.
+
+- **rt · The first full volume suite passes all retained checks** Verified 90 build runs, 900 post-run surface checks and 720 timed samples across 20 panels in rt/raw/flow/full.csv. No known time overlap, content or native identity failure. Blit and compute schedules differ across hosts.

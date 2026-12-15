@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 09:05:14 UTC
+# Resume from 2026-12-15 09:19:19 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — msc · Source attribution complete, move to intact Gather
+Last checkpoint — rt · The first full volume suite passes all retained checks
 
-Next — Profile costs on complete Gather replays, checking which controls and resource operations can be isolated safely. See WHOLE-GATHER.md and EXP.md.
+Next — Preserve the first milestone and isolate the volume writes in a synthetic MSL writer using the validated host program and prior stock outputs.

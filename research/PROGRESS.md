@@ -2724,3 +2724,58 @@ Next — Record sign transfer separately from the frozen score, check another in
 Run both sign audits above. MODIFIERS.md records the program offsets, predicted XORs, controls and limits.
 
 Next — Profile costs on complete Gather replays, checking which controls and resource operations can be isolated safely. See WHOLE-GATHER.md and EXP.md.
+
+### 2026-12-15 09:07:40 · rt · A sparse volume-store loop dominates modeled Gather texture visits
+Add population histograms to the existing host SSA interpreter. python3 rt/scripts/gather_flow.py run then audit. Count each non-phi interpreter operation once per visiting 32-lane group. Keep per-lane totals and per-block histograms.
+
+Next — Try a local unroll control then a cooperative 32-lane rewrite with original bounds and a fallback for partial participation. Confirm both volume outputs and untouched cells.
+
+### 2026-12-15 09:09:35 · rt · First store controls assembled for MSC and direct AIR
+Parse the two write-only volume operations and their induction variables, reuse the body for a zero-start specialization and four-way unroll. python3 rt/scripts/column.py run noop u1 u4
+
+Next — Run unedited, neutral reassembly and both interventions on resident inputs, build a separate cooperative alternative.
+
+### 2026-12-15 09:10:24 · rt · Zero-start specialization did more work on first resident test
+Keep normal fallback and compare 1× vs 4× copies of two stores, preserving all ten texture outputs. python3 rt/scripts/column_replay.py run start-0 776d 0 8 msc msc-noop msc-u1 msc-u4
+
+Next — Gather order and active controls and test changing lane use.
+
+### 2026-12-15 09:10:34 · rt · Unroll regression survives order reversal and direct emission
+python3 rt/scripts/column_replay.py audit start-0r start-0d start-3. Full exact comparison with prior synthetic stock after 8 rotated trials per case.
+
+Next — Check the distinct cooperative alternative on both routes. Include forced fallback and confirm all variants against original device surfaces.
+
+### 2026-12-15 09:11:40 · rt · Full-group column sharing regressed by up to 8× despite exact outputs
+At a reconvergence require an all-ones ballot and zero start for every writer. For each writer shuffle its coordinates, six color values and threshold. Lanes store z, z+32 and a four-lane tail. Force a failed ballot in a separate control. python3 rt/scripts/column.py run team reject && python3 rt/scripts/column_replay.py audit team-0 team-3
+
+Next — Isolate the cause using equivalent MSL and permuted physical volumes. Distinguish shader structure and write locality before any broad pass.
+
+### 2026-12-15 09:13:19 · rt · Changing physical axes isolates most of the cooperative slowdown
+Increase both test output depths to 86 for a square X/Z plane, reset both volumes between builds, transpose all 3D destinations only in selected builds and inverse transpose on readback. python3 rt/scripts/column.py run noop-axis team-axis && python3 rt/scripts/column_axes.py. Audit axis-0 axis-0r axis-3 with column_replay.py.
+
+Next — Check the retained physical image bytes, and separate storage effects, scheduling and data layouts with single-command runs and MSL.
+
+### 2026-12-15 09:14:10 · rt · Physical image guards survive the transpose test
+Compare raw images to the previous stock GPU result using independent strided byte streams before host transposition. python3 rt/scripts/column_physical.py axis-0 axis-0r axis-3
+
+Next — Repeat inside separate compute-only commands for private and shared outputs, preserving 8 independent working sets.
+
+### 2026-12-15 09:15:33 · rt · Isolated GPU command durations confirm the layout sensitivity
+Use one compute-only command with eight independent sets. Blit all resets outside timing. Run shared vs private output volumes on otherwise identical geometry. python3 rt/scripts/column_command.py, column_replay.py audit axis-iso{0,1}-m{0,3}, column_physical.py with the same arguments.
+
+Next — Make a uniform dynamic axis choice in one native main and test alternative traversal with identical logical storage on the device. Use a standalone MSL store reference.
+
+### 2026-12-15 09:17:04 · rt · Identical native code still shows a large change with one coordinate bit
+Reserve the unused first root word of these two fixtures as a uniform switch. Select XYZ or ZYX at each store. python3 rt/scripts/column.py run switch squad && python3 rt/scripts/column_toggle.py host. After dispatch check column_toggle.py and column_physical.py on axis-iso1-toggle{0,3,D}.
+
+Next — Try reordering the classification list alone for identical original shader and layout. Follow with MSL controls.
+
+### 2026-12-15 09:18:09 · rt · Tile order alone moves GPU time by several times at fixed shader and output layout
+Use unchanged PR58 MSC output at original dimensions. Permute only the 1,024 classification entries. python3 rt/scripts/column_order.py host then audit order0-776d-{0,3} order1-776d-{0,3}r via the same script.
+
+Next — Follow up with matched tile shape tests and an isolated MSL volume writer. Check how upstream work lists are built before applying any reordering.
+
+### 2026-12-15 09:19:19 · rt · The first full volume suite passes all retained checks
+Regenerate the 20-case index then audit saved clocks, executable and library hashes, output images, list permutations and runtime switch pairs. python3 rt/scripts/column_suite.py audit.
+
+Next — Preserve the first milestone and isolate the volume writes in a synthetic MSL writer using the validated host program and prior stock outputs.
