@@ -2347,3 +2347,41 @@
 - **direct · Nine AIR permutations identify all 241 direct lighting sites** Verified 723/723 changes exactly XOR 1,2,3 at 241 offsets +5. Two extra NoHair candidates never change, including rank 15. Six replay archives agree on main, prefix, relocations and GPU metadata. Three differ in loader bytes while retaining the expected masks. Do not count the raw scan.
 
 - **direct · Direct sender and binding controls audited** Verified masks 0 in the table variants and 15 at +168 with explicit bindings. Negative main-workload timing holds on both lowering routes. No runtime edit.
+
+- **air · View-format branch pilot favors Resolve** Source evidence. Bit 31 selects integer handling in WinMac. Bits 22–29 describe the gap, 30 signedness. 8c99 and 9a6e each have 44 paired reads and 2 paired stores. Lighting has only two read pairs and its host uses R32Float. The retained typed Resolve host creates R32Uint views and sets bit 31. Restrict to per-access evidence and preserve gaps and all other bits.
+
+- **air · Resolve sign proof matches 43 of 46 choices** Verified IR evidence. 43 paired Resolve choices have constant-root descriptor indices on each route with the same distribution. Three dynamically selected sites are excluded. Both MSC HairOnly cases match. Direct HairOnly and MSC Gather require alternate address forms, retain them for now.
+
+- **air · Actual Resolve constructor confirms integer tags** Verified host evidence. The nested and siblings typed_inputs.hpp are identical. All 14 typed views report 0x80000000 with root bases 16 and 272. The 13 statically derived positions including 290 and 292 occur in that set. Runtime views are R32Uint. The 14th is 302, which is dynamically formed.
+
+- **air · 8c99 guard across all six covered dispatches** Verified 14 identical integer-view contracts across six inputs. 41 read branches and two writes with the same 13 slots on both backends. Direct has 39 distinct SSA conditions, including two feeding three admitted branches each. Identify the entire branch edge tuple before any edit.
+
+- **air · 43 guarded edges removed after matching controls** Verified four IR/MTLB builds and checks. Both edited variants retain 3 float and 44 integer read sites, 0 float and 2 integer write sites. Control→trial conditional branches 455→412 MSC and 464→421 direct. Original MSC was 504. Keep the pass-only control distinct.
+
+- **air · 43-site Resolve variants reach strict M5 Pro pipelines** Verified all four PSOs. Cleanup preserves direct text but changes MSC main by +36 bytes vs original. Trial reduces native body by 6380/6062 bytes relative to MSC/direct controls. Private frame indicator f14 moves 1584→1600 MSC, 1648→1616 direct. No performance inference.
+
+- **air · 8c99 guarded integer choices improve all twelve matched comparisons** Verified 36 complete outputs against three CPU surfaces, no overlap or guard mismatch. Preliminary paired GPU changes all negative, MSC -1.87…-2.79%, direct -2.62…-3.52%. These are synthetic complete-program inputs and the baseline has matched cleanup.
+
+- **air · 8c99 benefit also holds against the untouched originals** Verified 36 further outputs × three surfaces. Preliminary all 12 original-to-trial ratios negative. Paired changes -1.47…-2.49% MSC, -2.64…-3.59% direct. External references in MSC clean vs edited drop 67→1, direct stays at 1, so fewer relocations cannot by themselves explain gains.
+
+- **air · Transfer admission covers 20 intact Resolve programs** Verified 14 typed views on every input. Both stage graphs agree on 43 fixed choices for 19 programs and 39 for 0d0e, 856 per route. All 13 fixed slots agree. Six unique configuration payloads. Do not count these as 120 independent workloads.
+
+- **air · All 80 format-panel libraries built** Verified 80 IR and container builds. All trials retain three float reads, 40 or 44 integer reads, and two integer writes. Per-route edits remove 816 duplicate read alternatives and 40 write alternatives, retaining original matched modes. 0d0e has four fewer resolved read pairs per route than each sibling.
+
+- **air · Negative checks reject 26 incorrect records** Verified all 26 mismatches rejected, the three excluded branches remain intact and individually editing one branch sharing a predicate leaves the others untouched. The evidence applies only to the observed IR shapes.
+
+- **air · Separate 41 read and two write alternatives** Verified only the intended 41 duplicate float reads or two float writes disappear. Direct control branches 464→423 and 462, MSC control 455→414 and 453. The masks are independent at IR level.
+
+- **air · 80/80 strict native captures across 20 programs** Verified MSC cleanup changes every main in this panel, direct cleanup preserves all 20. Specialization changes all 40 mains. Relative to cleaned controls native bytes shrink in 16 MSC and 20 direct cases (median -4309 and -4776). Candidate private frames can grow, shrink or stay constant on both.
+
+- **air · Read-only and write-only native effects are non-additive** Verified unique strict archives. MSC changes by -10084 bytes with reads, -5442 with writes, -6380 with both. Direct -10434, -412 and -6062 respectively. Combining the optimizations yields larger code than reads alone.
+
+- **air · Guarded format edges transfer across Resolve** Verified 720/720 exact full output checks on the guarded synthetic fixtures. Preliminary paired median −1.62% MSC, −2.08% direct, 103/120 and 116/120 faster, both orders 49/60 and 57/60. Route after specialization +0.13% direct vs MSC overall. Some noisy cells reverse direction.
+
+- **air · Split pilot is too noisy for write attribution** Verified 72 exact arm checks. Preliminary clean→read median −2.63/−4.86%, clean→write +2.39/−1.62% (MSC/direct). Both edits win 3/6 and 5/6. Direct both spans −13.56 to +3.88%, downweight causal timing. Ratio and paired directions disagree on direct writes.
+
+- **air · Full matched controls rechecked before compacting synthetic storage** Verified 2160/2160 saved planes identical by SHA-256. 17/20 program medians improved with MSC, 20/20 with direct AIR on the cleanup comparison. Low disk space makes the local synthetic output copies worth sharing with APFS copy-on-write.
+
+- **air · Original-library comparison limits confidence in a small format win** Verified 4536/4536 exact output planes across 1512 arm checks. Preliminary vs original −1.52% MSC, −1.78% direct, 86 and 95 wins in 120 ordered comparisons. Both orders 34/60 and 41/60. 18/60 and 13/60 order reversals, unstable during the second experiment. Use as a conditional candidate.
+
+- **air · Format study audit complete, moving to combination controls** Verified on retained outputs. First prefixed direct and MSC libraries retain all 43 admitted choices and three unresolved ones. No variants dispatched on prefixed libraries yet.

@@ -5869,3 +5869,98 @@ Next — Recheck byte-for-byte direct graph generation and replay from stored da
 bash direct/scripts/light_slots_audit.sh passed. Added checks for identical sampler masks in isolated archives and private replay sidecars. python3 direct/scripts/light_slot_check.py audit. See LIGHT-AIR.md section on direct sampler arguments.
 
 Next — Switch to format tag coverage on actual AIR. Distinguish paired one-texel reads from conversion, gap and stride logic. Select controlled workloads before any new compiler change.
+
+### 2026-12-15 20:46:34 · air · View-format branch pilot favors Resolve
+Inspect emit/lower.rs::integer_view and view_word, emit/shader.rs, air/artifacts/corpus/*.ll, rt/artifacts/siblings/typed_inputs.hpp and timer8.mm. Reuse lighting whole-state evidence and prior MatMul formats.py ablation.
+
+Next — Match typed branch alternatives, their view-word and descriptor provenance in both libraries. Check all used indices against complete fixture layouts including dynamic slots. Try the unmodified control pass first.
+
+### 2026-12-15 20:48:08 · air · Resolve sign proof matches 43 of 46 choices
+python3 air/scripts/view_proof.py on AIR corpus 8c99, 9a6e, HairOnly, Gather and direct 8c99 + two-slot HairOnly. See air/raw/views/pilot.log. Follow actual indirect buffer positions, 32-byte root offset, 24-byte descriptors, image field at +8 and matching index and access modes.
+
+Next — Validate fixture slot values and resources. Create pass-only and 43-site MSC-only, direct-only controls for 8c99. Execute intact comparisons, including opposite order.
+
+### 2026-12-15 20:49:17 · air · Actual Resolve constructor confirms integer tags
+xcrun clang++ -std=c++17 -O2 -Irt/artifacts/nested -Irt/artifacts/resolve air/src/view_guard.cpp -o air/artifacts/views/guard. Run guard with 8c99 slots and input.cfg from air/raw/loop/8c99-lit-uneven-1-split-stock. air/raw/views/pilot-bindings.csv.
+
+Next — Guard every timed input and hash fixture. Build paired MSC/AIR controls from the intact 8c99 source used by existing certified inputs.
+
+### 2026-12-15 20:50:56 · air · 8c99 guard across all six covered dispatches
+python3 air/scripts/view_inputs.py run pilot. Recheck admission and outputs for lit-uneven, late-uneven and lit.fade.4 at 1 and 256 groups. air/raw/views/8c9910d177e922b6. Use fresh Apple typed IR. Earlier llvmlite copy omitted nocallback on LLVM intrinsics and the module comment but has identical function body.
+
+Next — Build four libraries for matched pass-only vs guarded branch choices, verify other AIR calls and metadata, compare against original archives.
+
+### 2026-12-15 20:52:19 · air · 43 guarded edges removed after matching controls
+python3 air/scripts/view_build.py run pilot clean all. Apple metal-opt and LLVM 14 both run simplifycfg and dce. Direct DCE failed registration twice (build-pilot{,2}.log), solved by creating the known backend pass registrations in an unused manager. See build-pilot3.log.
+
+Next — Capture all four strict PSOs and check actual controls for changes vs originals. Complete CPU-admitted GPU comparisons.
+
+### 2026-12-15 20:52:41 · air · 43-site Resolve variants reach strict M5 Pro pipelines
+python3 air/scripts/view_native.py run pilot clean all, air/raw/views/8c9910d177e922b6/native-clean-all.csv. Match the intact 32×1×1 dispatch.
+
+Next — Run the intact four-way admitted workload in both orders and compare three output surfaces. Preserve unedited original vs specialized trial separately.
+
+### 2026-12-15 20:53:27 · air · 8c99 guarded integer choices improve all twelve matched comparisons
+python3 air/scripts/view_device.py run pilot clean all lit-uneven late-uneven lit.fade.4. Reuse 1-group admission, 256 groups, all 290/292/294 outputs, rotating four-library panel, reversed order, trial zero removed. See air/raw/views/8c9910d177e922b6/clean-all and pairs-pilot.log.
+
+Next — Compare with the unmodified program. Measure selectivity and evidence across the larger Resolve panel before recommending specialization. Then separate read vs write and explore bounded raw reads.
+
+### 2026-12-15 20:54:03 · air · 8c99 benefit also holds against the untouched originals
+python3 air/scripts/view_device.py run pilot orig all lit-uneven late-uneven lit.fade.4. See air/raw/views/orig-pilot.log and 8c9910d177e922b6/orig-all. Compare each new library to existing strict stock rather than text cleanup.
+
+Next — Check view guards and dynamic cases on the remaining 19. Build controls and screen transfer, then isolate read vs write and effect with the prefix proof.
+
+### 2026-12-15 20:54:30 · air · Transfer admission covers 20 intact Resolve programs
+python3 air/scripts/view_inputs.py run rest and count matches.csv, views.csv and commands.csv in air/raw/views. 120 certified commands, three synthetic conditions and two launch sizes. See guard-rest.log.
+
+Next — Finish the controlled rebuild with view_build.py run rest clean all. Capture strict archives and guard the complete comparison suite.
+
+### 2026-12-15 20:54:57 · air · All 80 format-panel libraries built
+python3 air/scripts/view_build.py run rest clean all. Aggregation over the pilot and all build-clean-all.csv records. Local wrapper rechecks the source bitcode and retained IR.
+
+Next — Finish strict PSOs, add provenance and rejected-input tests, run admitted timing panel.
+
+### 2026-12-15 20:56:00 · air · Negative checks reject 26 incorrect records
+python3 air/scripts/view_negative.py run on two independent 8c99 parsings. Change root/descriptor positions, bindings, stride, index, threshold, volatility, clamp, operation kind, mode, element and call count in private in-memory records. Never compile the invalid controls.
+
+Next — Collect all strict PSO results and run the four-program admitted tests in both orders.
+
+### 2026-12-15 20:56:14 · air · Separate 41 read and two write alternatives
+python3 air/scripts/view_build.py run pilot read write. See air/raw/views/build-split.log and build-read-write.csv. Compare two edits matched against saved clean and all variants.
+
+Next — Use four-arm ablation clean/read/write/all per backend. First finish the larger panel transfer.
+
+### 2026-12-15 20:56:39 · air · 80/80 strict native captures across 20 programs
+python3 air/scripts/view_native.py run rest clean all. Include retained pilot. Inspect per-program native-clean-all.csv and raw native-rest.log with the matching controls.
+
+Next — Complete timing transfer. Keep original-vs-specialized comparisons separate for MSC where cleanup changes every main.
+
+### 2026-12-15 20:56:53 · air · Read-only and write-only native effects are non-additive
+python3 air/scripts/view_native.py run pilot read write. air/raw/views/native-split.log, 8c9910d177e922b6/native-read-write.csv.
+
+Next — Run the split cohort after the current transfer. Score native deltas, private frame indicators and matched timing independently.
+
+### 2026-12-15 20:59:22 · air · Guarded format edges transfer across Resolve
+Test all remaining programs against identical cleanup. python3 air/scripts/view_device.py run rest clean all lit-uneven late-uneven lit.fade.4, air/raw/views/pairs-rest.log and HASH/clean-all/*-pairs.csv. Combine the retained pilot.
+
+Next — Measure against original uncleaned inputs and read/write ablation. Quantify spread explicitly.
+
+### 2026-12-15 20:59:46 · air · Split pilot is too noisy for write attribution
+python3 air/scripts/view_split.py run pilot lit-uneven late-uneven lit.fade.4. Preserve air/raw/views/split-pilot.log plus eight PSOs and paired raw files split-msc and split-direct under 8c99….
+
+Next — Run an independent original comparison, inspect trial spread and retain the order reversals. Avoid timing conclusions from bytes or this single pilot.
+
+### 2026-12-15 21:02:42 · air · Full matched controls rechecked before compacting synthetic storage
+view_summary.timing over clean-all compared every archived GPU output directly against its matched references under each original source ID. 720 arms across 1 and 256 groups. Keep the original-vs-edited timings running separately.
+
+Next — Check the independent baseline and audit. Use only byte-identical generated experimental planes for any physical storage sharing, keeping every path and data file.
+
+### 2026-12-15 21:03:07 · air · Original-library comparison limits confidence in a small format win
+python3 air/scripts/view_device.py run rest orig all lit-uneven late-uneven lit.fade.4 and python3 air/scripts/view_summary.py run. air/raw/views/{orig-rest.log,aggregate.log,summary.csv}. Preserve existing pilot and both split cohorts.
+
+Next — Finish the offline audit and check format plus prefix in a compact panel with strong controls. No runtime edit is justified yet.
+
+### 2026-12-15 21:04:04 · air · Format study audit complete, moving to combination controls
+bash air/scripts/view_audit.sh audit completed with inputs, guard, proof, negative records, 88 archives, saved replays and aggregate. See air/raw/views/audit.log and VIEW-FORMAT.md. Inspected prefix 8c99 via lp.pd.library with the same matcher.
+
+Next — Keep generated planes readable with APFS copy-on-write where duplicate. Test the incremental edit on the retained prefix panel with original, cleaned and guarded controls.
