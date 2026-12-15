@@ -573,3 +573,25 @@
 - **direct · GPU selector backed by finite ownership evidence** Verified — 77 accepted and 66 fallback decisions, 429 output arrays bit-identical to current. 1,573 independent rejection probes on local CPU copies. All three normalized-context libraries reproduce the original whole archive mains. Logs direct/raw/owner-guard, owner-dispatch.csv. No on-device corruption, runtime guard or cache costs measured.
 
 - **direct · Live graph and guarded direct backend saved** Verified — retained direct MatMul and finite ownership proof reproducible. Source and laboratory prototype only. No production changes.
+
+- **direct · HairOnly and companion live graphs match DXIL call inventories** Verified — 3,412 baseline HairOnly, 3,298 two-slot and 3,171 non-Hair calls match existing disassemblies. HairOnly requires 27 DX operations including atomics, 2D, 3D and array access, comparison sampling, ballot, reduce, shuffle. PR68/71 uses root word 4 and 5 tables, t255 at byte 32 and a sampler table pointer at byte 40.
+
+- **direct · Lighting subset lowered to AIR** Verified — three libraries LLVM accepted. Barrier counts 349/0/463. All 38 distinct HairOnly and 37 companion AIR intrinsics represented after cleanup. Cleanup removes 422 or 501 arithmetic calls relative to MSC. No execution or timing conclusion from these counts.
+
+- **direct · Direct lighting pipelines accepted** Verified — three strict archive hits with physical width 32 and 1,520/16/1,520 bytes of static group memory. No correctness inference before dispatch.
+
+- **direct · First complete HairOnly direct execution verified** Verified — center byte-for-byte equal, 528 active and allocated, 50,688 shadow response. Initial 390/386 µs high relative to previous runs, 8 samples unsuitable for speed conclusions.
+
+- **direct · Lighting and NoHair pair complete** Verified — 19 paired reports and binary outputs exact, including two responses 50,688 and 42,240, nonempty patterned masks, disabled controls and bounded dispatch. Preliminary full two-slot 583.75→568.90 and 580.56→567.73 µs reversed. Multi 127.13→125.38 and 127.65→125.63. Single-slot full 628.13→603.88. Empty companion 158.46→153.40.
+
+- **direct · Common LLVM cleanup does not explain lighting gain** Verified — 11 paired payloads agree. Preliminary full 581.13→571.23 µs for bypass without extra passes, 580.19→594.19 with cleanup only on MSC, 595.00→567.50 comparing both cleaned. Direct raw→clean 572.08→567.19 full but 125.15→126.63 multi. Smaller AIR was a poor predictor.
+
+- **direct · MSC pass isolation and sampler observations** Verified — six reports equal. MSC places just four sampler loads in AIR. Direct emits 73 before and 42 after standard LLVM passes. Preliminary full identity 580.81→579.79, GVN+DCE 580.96→590.48, instcombine+CFG+DCE 581.56→583.40 µs. No improvement just from shrinking IR.
+
+- **direct · Sampler placement alone gives no clear gain** Verified — 8 pairs with exact multi and full payloads. 42 sampler loads reduce to 4 on eager builds, with comparable times 566–568 µs full and 125.9–126.5 multi. Require immutable valid sampler table and equivariance with the extra binding. No evidence to pursue this alone.
+
+- **direct · SIMD probe caught a missing control path** Verified harness issue — the original source, AIR and native bytes had the identical nondivergent path. Preserved direct/raw/any-missing-branch.csv. Added the explicit early return to the authored kernel.
+
+- **direct · SIMD reduction controls passed** Verified — all live words and inactive sentinels match. Offline MSL emits air.simd_any and air.simd_all vs i64 ballot. Runtime archive bodies were 144 vs 132 and 182 vs 170 bytes. No speed conclusion. Hair uses an i32 ballot, so an actual AIR test is separate.
+
+- **direct · Lighting audit and exchange census** Verified — both 197 ballots feed stores directly. Rerouting direct zero tests would find none here. Same predicate and block accounts for 15 redundant ballots before checking pair shape. Early data from the graph, no performance implication. All 45 matched payloads pass the independent audit.

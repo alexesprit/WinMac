@@ -1434,3 +1434,58 @@ Next — Save a report separating conditional specialization from backend choice
 See SSA-AIR.md for commands, matched profiles, a negative shared-context result and device-backed specialization. Checked report links and git exclusions. All generated payloads, selectors and hashes stay in ignored locations.
 
 Next — Continue direct analysis on HairOnly. Screen actual resource bindings, unsupported effects, math, wave and texture operation sets. Keep existing matched lighting variants as the fallback.
+
+### 2026-12-15 04:24:08 · direct · HairOnly and companion live graphs match DXIL call inventories
+python3 direct/scripts/light_graph.py uses the same private live adapter on both retained mask lighting containers. Created missing disassembly via msc/artifacts/dump replay/artifacts/A-nohair.dxil with DXC_LIB as in convert.py. Compared all call multisets and described their constant arguments.
+
+Next — Extend the experimental emitter only for the observed contracts. Check arithmetic and address semantics against the AIR references before GPU replay.
+
+### 2026-12-15 04:26:36 · direct · Lighting subset lowered to AIR
+air/scripts/py direct/scripts/light_air.py hair-2 nohair-0 hair-0 builds independent libraries, each in its own context. Compare resource annotations, offsets, special operations and static call counts against the existing typed references. Source in direct/scripts/light_air.py.
+
+Next — Test strict archive creation with 8×8 and 4×8 groups. Check canonical outputs, counters and topology through the PR68/71 runner.
+
+### 2026-12-15 04:26:55 · direct · Direct lighting pipelines accepted
+msc/artifacts/archive-panel TX 8 1 replay/artifacts/light-NAME.metallib for 8 hair-2, 4 nohair-0 and 8 hair-0. Extracted all three with agx/scripts/extract. Logs direct/raw/light-{compile,extract}.log.
+
+Next — Start with the original PR68 fixture and its invariant checks before multi-light and broader timings.
+
+### 2026-12-15 04:27:10 · direct · First complete HairOnly direct execution verified
+python3 replay/scripts/run.py ssalight0 hair-v2 light-hair-2 8 center. Reuses PR68 runner with PR71 controls and exact 8×8 launch. Inspect replay/raw/ssalight0/center.log and saved canonical planes.
+
+Next — Exercise both lighting variants and empty companion, multi, full, scattered, edge and corner. Reverse the order and separate cleanup effects.
+
+### 2026-12-15 04:28:08 · direct · Lighting and NoHair pair complete
+python3 replay/scripts/run.py with 112 samples per path. ssalight2 hair-v2 vs light-hair-2, ssalightN A-nohair vs light-nohair-0 empty, ssalightA A-hair vs light-hair-0, ssalightBack reversed two-slot. Full, multi, center, scattered, corner, edge.
+
+Next — Factor the bypass and cleanup independently, compare GVN and declarative ABI, and check aggregate invariants. No broad speedup claim.
+
+### 2026-12-15 04:28:59 · direct · Common LLVM cleanup does not explain lighting gain
+air/scripts/py direct/scripts/light_variants.py base msc. Run ssalightRaw, ssalightClean, ssalightPair, ssalightDirect via the existing adapter, 120 samples each. Compare unoptimized direct graph, same llvmlite pass list on MSC, and cross-path.
+
+Next — Test identity, CFG-only, GVN-only and isolate sampler indirection and typed pointer changes before attributing the residual difference.
+
+### 2026-12-15 04:29:35 · direct · MSC pass isolation and sampler observations
+ssalightId, ssalightGvn, ssalightCfg via replay/scripts/run.py on full and multi. Count loads in the independent and reference typed modules. Extract archived mains with agx/scripts/extract.
+
+Next — Match sampler hoisting and evaluate direct buffer-1 dispatch ABI. Screen masked ballot users for a SIMD any/all hook after a controlled hardware test.
+
+### 2026-12-15 04:31:28 · direct · Sampler placement alone gives no clear gain
+air/scripts/py direct/scripts/light_sampler.py. Four controls at fixed two-slot graph. Eager root loads, eager direct table, load at use from shared root pointer or bound sampler buffer 1. PR71 already tested a broader combined intervention. Raw ssalightEager, ssalightTop, ssalightLate and ssalightTable.
+
+Next — Test true SIMD any/all vs ballot nonzero with active lanes and early exit. Initial MSL get_mask syntax was rejected, the prior corpus uses uint(ulong(simd_ballot())). Compiled four controls with any_check.py build.
+
+### 2026-12-15 04:31:50 · direct · SIMD probe caught a missing control path
+python3 direct/scripts/any_check.py device. Variants 0 and 1 passed. The early-exit variant produced 40 mismatches. Inspected any2.ll, main and input source. A local text substitution had failed to insert the return due to spacing.
+
+Next — Rebuild offline AIR and rerun the four probes. Require actual active-lane outputs and untouched inactive words.
+
+### 2026-12-15 04:32:06 · direct · SIMD reduction controls passed
+python3 direct/scripts/any_check.py build device with the Metal toolchain on PATH. MSL any/all vs ballot nonzero or complemented ballot, with and without early returns, 64 lanes each, reopening strict archives.
+
+Next — Count eligible zero-test users in the live graph. Focus on optimizations with material coverage. Also consolidate the lighting evidence.
+
+### 2026-12-15 04:33:45 · direct · Lighting audit and exchange census
+python3 direct/scripts/light_check.py check validates 45 pairs, 15 stages, the DXIL inventories and archive identity. Scanned uses of ballot results in hair-v2 and light-hair-2 and inspected PR66/71 hardcoded site groups.
+
+Next — Save the lighting backend milestone. Then test if the repeated two-word publications can be reused without hardcoded sites, after accounting for other barrier obligations.

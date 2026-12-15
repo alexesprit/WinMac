@@ -760,3 +760,23 @@ air/scripts/py direct/scripts/owner_dispatch.py check view
 ```
 
 The graph, source copy, synthetic results, build-time selector, AIR and libraries are in `direct/artifacts/module` and `replay/artifacts/shapes`. The trusted runner binds immutable CPU-created records and uses synthetic input values. Selector checks assume the same compiler-produced graph and the same local runner. Never pass a graph or archive from an untrusted source to these experimental tools.
+
+## Direct lighting replay
+
+Run after the [live graph setup](#direct-translation-of-retained-compute-graphs), lighting reference generation, vote study, AGX probe and Metal toolchain setup. The inventory and audit compare with existing DXIL. The light emitter itself reads only the graph. An absent NoHair disassembly can be made with the same DXC library and dump as the conversion step. Use fresh labels or an isolated output copy for GPU reruns.
+
+```sh
+export DXC_LIB="$HOME/WinMac/runtime/wine-cx/lib/external/D3DMetal.framework/Versions/A/Resources/libdxcompiler.dylib"
+test -s replay/artifacts/A-nohair.dxil.dis || msc/artifacts/dump replay/artifacts/A-nohair.dxil
+python3 direct/scripts/light_graph.py
+air/scripts/py direct/scripts/light_air.py hair-2 nohair-0 hair-0
+air/scripts/py direct/scripts/light_variants.py base msc
+air/scripts/py direct/scripts/light_sampler.py
+msc/artifacts/archive-panel 8 8 1 replay/artifacts/light-hair-2.metallib
+msc/artifacts/archive-panel 4 8 1 replay/artifacts/light-nohair-0.metallib
+msc/artifacts/archive-panel 8 8 1 replay/artifacts/light-hair-0.metallib
+python3 direct/scripts/light_check.py run extract check
+python3 direct/scripts/any_check.py build device
+```
+
+Check existing results without GPU access using `python3 direct/scripts/light_check.py check` and `python3 direct/scripts/any_check.py check`. The check requires the local fixtures and sidecars. [Interpretation and controls](LIGHT-AIR.md).
