@@ -4,6 +4,8 @@ set -eu
 cd "$(dirname "$0")/../../.."
 repo=$PWD
 out=${1:-"$repo/target/direct-air-offline/compiler"}
+study=${2:-}
+case "$study" in ""|--prefix-study) ;; *) echo "expected --prefix-study or no second argument" >&2; exit 2 ;; esac
 mkdir -p "$out/crates"
 out=$(cd "$out" && pwd)
 cp Cargo.toml Cargo.lock "$out/"
@@ -16,13 +18,16 @@ for dir in apps xtask; do
     cp -R "$dir/." "$out/$dir/"
 done
 cp tools/metal/direct-air/study_export.rs "$out/crates/winmac-shader/src/emit/bitcode/"
+if [ "$study" = --prefix-study ]; then
+    cp tools/metal/direct-air/prefix/* "$out/crates/winmac-shader/src/emit/bitcode/opt/"
+fi
 mkdir -p "$out/crates/winmac-shader/examples"
 cp tools/metal/direct-air/export.rs "$out/crates/winmac-shader/examples/direct_air_export.rs"
 cp crates/winmac-gpu/src/pipeline/layout.rs "$out/crates/winmac-shader/examples/study_layout.rs"
 sed -i '' '/^\[dependencies\]/a\
 blake3.workspace = true
 ' "$out/crates/winmac-shader/Cargo.toml"
-python3 - "$out" <<'PY'
+python3 - "$out" "$study" <<'PY'
 from pathlib import Path
 import re
 import sys
@@ -47,6 +52,13 @@ def insert(path, anchor, code):
     path.write_text(text.replace(anchor, code + anchor))
 
 insert("bitcode.rs", "use std::collections::HashMap;", "mod study_export;\n")
+if sys.argv[2] == "--prefix-study":
+    opt = emit / "bitcode/opt.rs"
+    opt.write_text(opt.read_text() + "\nmod study_prefix;\n")
+    insert("shader.rs", "        let bitcode = self.m.write_with_uses(uses);", """        if self.threads.is_some() && self.mesh.is_none() && self.gs.is_none() && !self.pixel {
+            self.m.study_prefix();
+        }
+""")
 insert("shader.rs", "        let bitcode = self.m.write_with_uses(uses);", """        let study = std::env::var_os("STUDY_SSA").and_then(|path| {
             let threads = self.threads.filter(|_| self.mesh.is_none() && self.gs.is_none() && !self.pixel)?;
             let graph = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
