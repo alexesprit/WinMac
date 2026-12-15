@@ -841,3 +841,41 @@
 - **rt · Four controlled distributions reach identical aggregate work** Verified all four have 196608 original checks, 32768 owned visits and 163840 skips at 8192 lanes. Exact even with unbalanced record counts.
 
 - **rt · Peak lane work is an effective cost signal** Verified 384 ordered intervals and exact final output comparisons. Preliminary equal total work at fixed union gives about 13–15 µs saved for a lane peak of 4 versus 1.8–2.9 µs at 24, from about 120 µs. Suggest tracking union versus peak in future profiling. Scene distribution unknown.
+
+- **msc · Before serialization, OR result census** Verified 457 used OR reductions across 72 programs. 158 carry five phis with the small traversal header and at least 15 have eight phis. This is a candidate list only.
+
+- **msc · Independent pre-DXIL split-latch filter** Verified 84 candidates in 52 programs. Named comparison against AIR counts misses one program with a combined latch. In 9a6e a nearby similar loop fails due to an internal first-lane operation. Use inside the true branch is legal and common.
+
+- **msc · Pre-serialization and AIR loop counts align** Verified 85 live candidates across 53 programs, same multiset of 85 program/read/root counts as AIR. This is structural agreement. It cannot prove reconvergence or immutability for arbitrary bindings.
+
+- **msc · Mutation controls reject 81 invalid applications** Verified all target sites rejected without new matches. Conditions include altered masks, branch predicates, payload identity, loop caps and extra state users, barriers, atomics, samples and other wave operations. The script checks the full multiset of static reads/roots by module against AIR.
+
+- **msc · First Rust emitter test and root signature control** Verified all live SSA for off and inspect match previous export. First adapter emitted bare DXIL, shorter by 396 bytes. Six common chunks identical, missing 384-byte RTS0 plus framing. Local traversal and membership ablations generated, but do not use bare libraries.
+
+- **msc · Corrected emitter baseline is byte-identical** Verified the complete 519228-byte baseline and the inspection-only output equal the reference. One match, all five modes have the same root and layout. Four changes are independent experiments. The intervening translation through a Python selector is for research.
+
+- **msc · Both routes recompile from the generic pre-serializer hook** Verified reference metallibs byte-identical on both routes. Original counts 14 OR and 17 first-lane calls. First-only 14 and 16. The three lane-local variants have 12 and 16 in WinMac SSA, emitted DXIL, MSC AIR and direct AIR.
+
+- **msc · Compiler-generated local masks match both manual native bodies** Verified byte for byte including all native archives previously measured for equivalent OR removal. MSC-local matches MSC lane, direct-local matches own. All ten outputs exact. Compact saves 124 bytes MSC and 130 direct, without a timing claim yet.
+
+- **msc · Corpus isolation and intact 5-way device timing** Verified 78/78 declined modules and 53/53 off controls are byte-identical through DXIL. All 100 full shader results exact. Preliminary disjoint triple off → local MSC 118.70→103.16 and 118.00→104.38 µs, direct 120.90→105.28 and 120.01→106.52. Removing ownership checks and reusing x-1 contributed little. With a lane owning 24 bits, savings collapsed to ~2 µs.
+
+- **msc · Matched live SSA, DXIL, MSC AIR and direct AIR** Verified 424 stage comparisons for 106 revised programs. Each site eliminates two OR reductions and one broadcast at each stage, with no other named intrinsic count change. This measures compilation only.
+
+- **msc · Every local mask loop can be revisited** Verified static evidence. All 85 have a path back to the loop. 31 have a reachable ballot, 32 have a sample or gather. Even lane-private accumulation needs a participation argument before a general switch. Reachability overestimates feasible paths.
+
+- **msc · All 53 MSC candidates reproduce the hand-edited native body** Verified 212 modified PSOs. All 53 local-pass MSC mains equal the corresponding AIR-edited mains byte for byte. None of the 212 mains match stock. Local grew in 15/53 modules on each route, compact in 23/53 MSC and 21/53 direct. Compact median size change −124/−118 B is not a performance finding.
+
+- **msc · The inner ballot distinguishes compiler paths** Verified for 6 instrumented libraries. Eight expected partial masks with union traversal and one full mask with local traversal. All 32 lanes report full participation on all eight exits. Ballot insertion itself can affect scheduling.
+
+- **msc · Participation controls through two serialization routes** Verified 393216 lane comparisons. Every final owner mask was predicted correctly. The intersection of all eight exit ballots was all ones in every lane. Limited to instrumented paths. All eight configurations have at least one bit per lane on the first visit.
+
+- **msc · First zero-mask trial leaves before entering the outer loop** Verified. A fully zero cell is excluded at b1110. 7,168 of 8,192 lanes entered b1112 in the candidate. The original expects all lanes to enter. A low-bit presence flag can force an otherwise empty cell to visit a separately bound zero word.
+
+- **msc · Admitted both zero-cell encodings** Verified on CPU for 20 paths. Five absent configurations and their explicit zero-word counterparts produce identical outputs in both traversals. Union visit counts differ. In the one-of-eight case the original visits 1024 vs 8192 times. Local does 1024 visits in both.
+
+- **msc · Reachability after actual compilation** Verified static evidence. All 85 edited sites still have reachable first-lane calls. For 53 sites they are the only identified potentially sensitive calls. On 9a6e, closest is b1342, 56 CFG edges away, absent from the current path. 31 other sites can reach ballots.
+
+- **msc · All partial participation diagnostics agree** Verified 10 × 6 instrumented rows with zero ownership and intersection errors. Distinct masks as predicted, including zero lane 0 and all zero cells. Awaiting independent uninstrumented output control.
+
+- **msc · Full zero-cell device control and compiler milestone** Verified 60/60 additional uninstrumented runs and 60/60 instrumented runs. Partial participation including missing lane 0 and a completely empty wave preserved. No change to the runtime.

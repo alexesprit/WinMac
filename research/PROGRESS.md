@@ -2104,3 +2104,98 @@ Next — Measure the original and per-lane mask in both compilers. Check calibra
 python3 rt/scripts/typed_balance.py run then audit. Reverse both panel sequence and library order. See WHOLE-MASK.md for the updated eligibility and timing evidence.
 
 Next — Checkpoint before pre-DXIL work. Assess whether the proven shape is recognizable directly on live WinMac SSA. Keep the production compiler untouched.
+
+### 2026-12-15 06:59:29 · msc · Before serialization, OR result census
+python3 rt/scripts/ssa_masks.py scan. Use WinMac live instruction layout after folding on 131 retained graphs. Inspect the actual DXIL-building Module before serialization.
+
+Next — Build an independent structural filter with per-edge checks, side-effect rejection and payload preservation. Compare to the existing AIR filter after freezing decisions.
+
+### 2026-12-15 07:02:01 · msc · Independent pre-DXIL split-latch filter
+python3 rt/scripts/ssa_guard.py all. 457 used ORs checked before serialization. Require exact ownership and state transfer, only immutable entry-rooted raw loads, pure operations, static caps and closed subgraphs. Save split.csv before extending.
+
+Next — Add a combined-latch case using its own cap predicate. Test rejection on mutated predicates, escapes and opcodes before code generation.
+
+### 2026-12-15 07:03:32 · msc · Pre-serialization and AIR loop counts align
+python3 rt/scripts/ssa_guard.py all with split and combined latches. Saved combined.csv intermediate where the inverted self loop still failed. Count eligible tuples by program, number of raw reads and distinct handles against mask-effects.csv.
+
+Next — Test rejection on structural counterexamples. Add a disposable WinMac compiler adapter, scoped to opt-in research builds, and verify fresh generated DXIL against the hardware reference.
+
+### 2026-12-15 07:04:34 · msc · Mutation controls reject 81 invalid applications
+python3 rt/scripts/ssa_negative.py. Feed in-memory live layouts to the same stdin selector planned for the compiler. Exercise 27 code perturbations each in single, multi-site and combined-latch modules. None of the malformed inputs is submitted to Metal.
+
+Next — Drive the selector from a disposable WinMac compiler copy just before final uses and serialization. Check disabling it leaves baseline DXIL identical.
+
+### 2026-12-15 07:06:04 · msc · First Rust emitter test and root signature control
+python3 rt/scripts/ssa_build.py build and emit 9a6e off inspect first local owned compact. Preserve the first outputs under bare/. Compared all DXBC chunks by offset and SHA.
+
+Next — Insert the existing with_root_signature call used by the profile builder. Require byte identity in the disabled and inspect-only controls.
+
+### 2026-12-15 07:06:35 · msc · Corrected emitter baseline is byte-identical
+Restore with_root_signature in the private example. python3 rt/scripts/ssa_build.py build then emit 9a6e off inspect first local owned compact.
+
+Next — Convert revised graphs through PR58 and direct AIR. Compare strict archives, correctness and measured costs.
+
+### 2026-12-15 07:07:21 · msc · Both routes recompile from the generic pre-serializer hook
+air/scripts/py rt/scripts/ssa_air.py direct 9a6e, python3 rt/scripts/ssa_air.py msc 9a6e, then check 9a6e. Verify through the adapted PR58 converter and the direct backend independently.
+
+Next — Use the mixed fan8 fixture to verify all ten libraries and compare archived mains to hand edits. Test several distributions with ordered clocks.
+
+### 2026-12-15 07:07:55 · msc · Compiler-generated local masks match both manual native bodies
+python3 rt/scripts/ssa_device.py probe run then probe audit. Ten strict libraries, two repeated fan8 passes, 8192 lanes and two guarded typed outputs.
+
+Next — Run both orderings, all five modes in each compiler. Test the selector over the complete corpus including untouched shaders.
+
+### 2026-12-15 07:10:52 · msc · Corpus isolation and intact 5-way device timing
+python3 rt/scripts/ssa_series.py emit re-emitted 237 paths in the isolated compiler. python3 rt/scripts/ssa_device.py run and audit compared 5 modes, two backends, both orders, 5 admitted fixtures. See rt/raw/ssa-mask/{emitted,time}.csv.
+
+Next — Audit both routes in all 53 modified modules, including equivalence to previous manual AIR versions.
+
+### 2026-12-15 07:12:16 · msc · Matched live SSA, DXIL, MSC AIR and direct AIR
+air/scripts/py rt/scripts/ssa_series.py direct and python3 rt/scripts/ssa_series.py msc then python3 rt/scripts/ssa_compare.py ir. Compare call multisets to the independently retained unedited programs in rt/raw/ssa-mask/intrinsics.csv.
+
+Next — Check strict PSOs and compare 212 archives to the original and prior post-MSC experiment. Archive runs in progress.
+
+### 2026-12-15 07:13:29 · msc · Every local mask loop can be revisited
+python3 rt/scripts/ssa_tail.py run computes unpruned CFG reachability from the exit of each candidate. See rt/raw/ssa-mask/future.csv.
+
+Next — Track remaining convergence operations excluding the rewritten loop, and add dynamic participation controls to the admitted program. Waiting for strict archive compilation.
+
+### 2026-12-15 07:17:14 · msc · All 53 MSC candidates reproduce the hand-edited native body
+python3 rt/scripts/ssa_series.py archive msc and archive direct then python3 rt/scripts/ssa_compare.py native. Strict archive tests and all hashes in rt/raw/ssa-mask/{comparison,msc-bodies,direct-bodies}.csv.
+
+Next — Validate participation on instrumented copies. rt/scripts/ssa_observe.py build emit, msc and direct produced all six variants with two extra ballots.
+
+### 2026-12-15 07:17:31 · msc · The inner ballot distinguishes compiler paths
+python3 rt/scripts/ssa_participation.py run triple. Diagnostic XORs the last owned ballot into 290 and the intersection of all exit ballots into 292. Undo with exact uninstrumented CPU outputs.
+
+Next — Run remaining 7 cases including unequal lengths, then audit and document.
+
+### 2026-12-15 07:18:35 · msc · Participation controls through two serialization routes
+python3 rt/scripts/ssa_participation.py run and audit. Eight distributions, 6 diagnostic libraries and two XOR-recovered ballot results per lane. Compare union bit and local rank prediction for the final owned visit.
+
+Next — Challenge with zero-ownership lanes skipping the entire first inner loop, then retain a milestone before moving to more modules.
+
+### 2026-12-15 07:19:39 · msc · First zero-mask trial leaves before entering the outer loop
+python3 rt/scripts/ssa_zero.py cpu initially failed the union-visit assertion. Inspected mixed-zero0-256-{local,union}/cpu.csv and b1109..b1115 in the private graph. No GPU run.
+
+Next — Test both existing pre-gated cells and explicitly present zero-mask cells. Predict participating subsets before any device submission.
+
+### 2026-12-15 07:20:44 · msc · Admitted both zero-cell encodings
+python3 rt/scripts/ssa_zero.py cpu and rt/scripts/ssa_holes.py. Observed cells, mask-bit order, second-word visits, full handle set, output addresses and byte references. rt/raw/ssa-mask/holes-host.csv.
+
+Next — Instrumented and stock GPU runs active in holes-gpu.log. Audit expected exit subgroups, native hashes and original outputs separately.
+
+### 2026-12-15 07:21:33 · msc · Reachability after actual compilation
+python3 rt/scripts/ssa_residual.py run. Re-read local-mode live graph. Duplicate OR disappears during dead instruction elimination once expressed as a pure operation. Recomputed CFG reachability in remaining.csv.
+
+Next — Determine what controls b1342 in the original. Keep the wider zero-cell checks running.
+
+### 2026-12-15 07:22:20 · msc · All partial participation diagnostics agree
+python3 rt/scripts/ssa_zero.py run. Prior to uninstrumented controls the 60 instrumented runs wrote rt/raw/ssa-mask/participation-holes.csv.
+
+Next — Stock jobs in progress. In parallel on CPU only, try a slot 275 and 297 flag pair to enter the first reachable broadcast after the loop.
+
+### 2026-12-15 07:24:02 · msc · Full zero-cell device control and compiler milestone
+python3 rt/scripts/ssa_zero.py audit, SSA-MASK.md and reproduction commands. Recheck retained digests, archive main hashes and CPU guards for all uninstrumented controls.
+
+Next — Move to the two remaining uniform-descriptor loops on the intact 9a6e path. Three CPU-only probes late-a,b,c retained under typed.

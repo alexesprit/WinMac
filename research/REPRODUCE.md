@@ -1030,3 +1030,51 @@ python3 rt/scripts/typed_balance.py audit
 ```
 
 All typed admission files, first-lane traces, measured samples, strict pipeline archives and bitwise outputs remain local in rt/raw/resolve/typed. Paths in run.json and digests assume the captured workspace and executable builds. Start a separate output directory for a new toolchain.
+
+## Mask pass
+
+Requires the 131 original [RT graphs](RT-SSA.md) and their isolated compiler template, the [AIR mask pass](TRAVERSAL.md), PR58 converter, typed CPU and timing fixtures in [Whole Mask](WHOLE-MASK.md), and the Metal toolchain on PATH. These are conditional experiments. Only dispatch via the CPU-admitted runners. From `research/` inspect the retained data without a GPU as follows.
+
+```bash
+s=rt/scripts
+python3 "$s/ssa_masks.py"
+python3 "$s/ssa_negative.py"
+python3 "$s/ssa_tail.py" audit
+python3 "$s/ssa_residual.py" audit
+python3 "$s/ssa_compare.py"
+python3 "$s/ssa_device.py" audit
+python3 "$s/ssa_participation.py" audit
+python3 "$s/ssa_zero.py" audit
+```
+
+To rebuild in a fresh copy, first prepare the dependencies above. Keep existing retained measurements intact. The compiler copy, products, and manifests are under `rt/{artifacts,raw}/ssa-mask`. The typed runner also keeps outputs, clocks and individual archives under `rt/raw/resolve/typed` (emit-, participation-, zero-). The series scripts and panels resume completed entries, so use new output directories after code or environment changes.
+
+```bash
+s=rt/scripts
+python3 "$s/ssa_masks.py" scan
+python3 "$s/ssa_guard.py" all
+python3 "$s/ssa_negative.py"
+python3 "$s/ssa_tail.py" run
+python3 "$s/ssa_build.py" build
+python3 "$s/ssa_build.py" emit 9a6e off inspect first local owned compact
+air/scripts/py "$s/ssa_air.py" direct 9a6e
+python3 "$s/ssa_air.py" msc 9a6e
+python3 "$s/ssa_air.py" check 9a6e
+python3 "$s/ssa_device.py" probe run
+python3 "$s/ssa_device.py" run
+python3 "$s/ssa_series.py" emit
+python3 "$s/ssa_residual.py" run
+air/scripts/py "$s/ssa_series.py" direct
+python3 "$s/ssa_series.py" msc
+python3 "$s/ssa_series.py" archive msc
+python3 "$s/ssa_series.py" archive direct
+python3 "$s/ssa_compare.py"
+python3 "$s/ssa_observe.py" build emit
+air/scripts/py "$s/ssa_observe.py" direct
+python3 "$s/ssa_observe.py" msc
+python3 "$s/ssa_participation.py" run
+python3 "$s/ssa_zero.py" cpu
+python3 "$s/ssa_zero.py" run
+```
+
+The last compiler build installs a diagnostic only in the experiment copy. Re-running ssa_build.py build restores the isolated version without instrumentation. The [diagnostic](rt/src/ssa_observe.rs) deliberately assumes one inspected graph layout. The [optimizer](rt/src/ssa_study.rs) uses dynamic selection.

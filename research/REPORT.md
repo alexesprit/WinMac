@@ -6,7 +6,7 @@
 
 **Evidence labels.** Verified means an executed test or artifact check. Source identifies a code path by inspection. Preliminary means short paired measurements on this device. Hypothesis means a mechanism, generalization or proposal that still needs a test. All times below are **median GPU microseconds**. No game execution or FPS estimate. The post-link bytes of arbitrary game pipelines remain unknown.
 
-**Resolve and Gather.** [Direct AIR selection](RT-SSA.md) reached strict pipeline reload on all 131 retained programs without writing DXIL. Four-path probes caught and corrected a 2D quad ordering error. These probes have synthetic data. The full shaders still lack execution inputs.
+**Resolve and Gather.** [Direct AIR selection](RT-SSA.md) reached strict pipeline reload on all 131 retained programs without writing DXIL. Four-path probes caught and corrected a 2D quad ordering error. [Two complete Gather programs](WHOLE-GATHER.md) and [one complete Resolve program](WHOLE-RESOLVE.md) now run on CPU-checked synthetic bindings. No full scene capture is available. On Resolve, a [guarded WinMac transform](SSA-MASK.md) reproduces all 53 AIR-edited native bodies. In the most expensive retained Resolve program it saved about 12% on disjoint triples and little on shared inputs.
 
 **Lighting extension.** [Direct selection on the retained lighting programs](LIGHT-AIR.md) passed 45 paired replay comparisons. HairOnly full coverage with two-slot voting measured about 568 vs 581–584 µs via MSC. Cleanup alone slowed MSC in this test. The magnitude and mechanism are less compelling than the Wave64 optimization.
 
@@ -232,6 +232,8 @@
 **Verified.** [Profile-wide traversal](TRAVERSAL.md) identifies 85 structurally eligible loops in 53 of 124 Resolve hashes, zero in seven Gather hashes. All 106 edited PSOs passed strict archive lookup. A control without a per-lane ownership predicate silently corrupts 901,120 words. **Preliminary.** Traversing lane-local masks on synthetic inputs can save over 75% on sparse, scattered bits and lose on dense inputs. The profile lacks the input data and reconvergence evidence to enable a generic pass.
 
 **Verified.** [Extracted Resolve arithmetic](SLICE.md) ran with bounded synthetic inputs. The 21-block loop passed 1,632 bit-exact GPU comparisons, with independent host traversal within 6.55 × 10⁻⁶ scaled absolute error. The same capped AIR rule passed strict lookup on all 53 eligible full shaders, without dispatch. **Preliminary.** Two scattered bits took 546 / 539 µs before and 136 / 135 µs after on the long-count fixture. Under the less conservative rule the same 14-bit masks improved by 34% on short inner work and regressed by 32–35% on long inner work. Measure distributions of both masks and body costs before gating a runtime experiment.
+
+**Verified.** [Whole-program traversal](WHOLE-MASK.md) and its [pre-serialization implementation](SSA-MASK.md) compare 9a6e with actual output changes driven by synthetic mask records. The original, local and compact versions pass both ordinary and instrumented tests with partial ownership. The gain correlates with the union size minus the busiest lane’s count. **Preliminary.** Two submission orders on the complete program gave 118.70 / 118.00 → 103.16 / 104.38 µs via MSC and 120.90 / 120.01 → 105.28 / 106.52 via direct AIR on disjoint triples. With a 24-bit outlier the saving fell to about 2 µs. The ownership predicate and stable-input assumptions remain essential.
 
 ### Follow-up on native attribution
 
