@@ -1888,3 +1888,7 @@ bash agx/scripts/library_audit.sh audit identifiers traces
 ```
 
 [Driver](agx/scripts/library_audit.sh) · [Selection](LIBRARY.md) · [Samplers](SAMPLERS.md) · [Linked values](POSTLINK.md) · [Raw](agx/raw/library/) · [Local objects](agx/artifacts/library/). The commands record per-process arguments, output digests, source and archive hashes. The census includes compile-only game-derived controls and never dispatches those inputs. Keep the entire output tree local.
+
+## Lighting sampler bindings
+
+From `research/` use `bash air/scripts/slot_audit.sh`. See [inputs and methods](SLOTS.md#reproduce) before using `run` on a clean device tree. This reuses the original PR71 runner and previous lighting auditor in a private copy.

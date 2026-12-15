@@ -5604,3 +5604,73 @@ Next — Finish linking the reproduction notes, commit source-only checkpoint, t
 Saved LIBRARY.md, SAMPLERS.md, POSTLINK.md, the grouped reproduction driver, per-file captures and score tables. The retained-data audit passed. Check git status before committing notes and experimental sources.
 
 Next — Switch to AIR and existing lighting replay. Prove fixed sampler offsets from AIR. Build reversible slot bindings as a private ABI experiment, preserve the original heap for controls, then measure using equivalent host sampler objects. No runtime edits.
+
+### 2026-12-15 20:01:08 · air · Verified fixed bindings for 73 and 95 sampler uses
+python3 air/scripts/slot_lighting.py run. Walk typed AIR from every sampler operand through field 0 of a 24-byte record and the table pointer at root byte 40. For three private lighting fixtures append four sampler arguments and metadata to the MSC entry. Apply DCE and verify alongside untouched and DCE-only controls. Save the reconstructed library and both IRs.
+
+Next — Build all strict PSOs, inspect native main, metadata and relocation deltas. Retain the original runner and build a private PR71 adapter for direct slots.
+
+### 2026-12-15 20:01:59 · air · The mixed sampler rule transfers to three MSC lighting objects
+python3 air/scripts/slot_native.py run lighting. Create strict PSOs matching PR71 threadgroup requirements, extract and compare paired compute sections, loader records and frame candidates. Keep PSO data separate from the forthcoming replay artifacts.
+
+Next — Run a private PR71 replay with slot and heap simultaneously bound to the same objects. Check original vs retained upstream planes even on reversed comparisons.
+
+### 2026-12-15 20:02:28 · air · Private slot runner built from the retained PR71 tool
+python3 air/scripts/slot_host.py run. Copy the retained replay tools, unmodified driving script and six existing synthetic fixtures. The only source delta binds the four existing MTLSamplerState objects at indices 0 through 3 in addition to their existing table entries. Retain the original host and artifacts.
+
+Next — Run a short original-to-slot pilot for center and multi. Require all existing checks and compare the files with earlier full results.
+
+### 2026-12-15 20:03:21 · air · Direct sampler slots pass single and multi-light replay
+python3 air/scripts/slot_run.py run pilot. Reuse unmodified driving script, eight samples after warmups per path and per case, equal fixtures and host states, upstream lighting checks and retained reference files for center and multi. Raw reports and bytes in air/raw/slots/runs/pilot.
+
+Next — Run 96 samples in each order across six HairOnly fixtures, the second vote layout and NoHair. Then compare constexpr state and direct graph if justified.
+
+### 2026-12-15 20:04:13 · air · Thirteen forward slot comparisons preserve reference planes
+python3 air/scripts/slot_run.py run first second. First set completed and validated by the original auditor. Record every 96-sample timing array, report and both canonical planes in air/raw/slots/runs. Reverse order underway in the same process.
+
+Next — Complete the existing reverse pass without launching another process. Compare with the first set, then check stronger sampler specialization using compile-time states under fixture-only assumptions.
+
+### 2026-12-15 20:04:45 · air · Removing all lighting sampler relocations gives no useful gain
+python3 air/scripts/slot_run.py run first second finished. Compare 96 samples per path and 13 cases in both orders. Check normalized masks against saved original files and upstream controls. See air/raw/slots/{first,second}-timings.csv including paired ratios.
+
+Next — Test fixed constexpr sampler constants from matching Metal 3.2 compiler state under the exact replay descriptors. Include direct graph controls and check effect of resource format decisions on the more heavily typed RT families.
+
+### 2026-12-15 20:05:36 · air · Fixture-constant sampler AIR passes verification
+python3 air/scripts/slot_static.py run. Compile air/src/slot_states.metal with Metal 3.2 targeting macOS 15. Extract compiler state declarations and sampler metadata for the four actual lighting descriptors. Insert typed bitcasts at verified uses in all three MSC fixtures, DCE and verify. Constants and hashes at air/raw/slots/constants.csv.
+
+Next — Create strict native controls, then replay against the original on all synthetic cases in forward and reversed order.
+
+### 2026-12-15 20:06:21 · air · Static and direct-slot PSOs differ at one byte per sample call
+python3 air/scripts/slot_native.py run static. Compare the new strict PSOs against prior slot objects in the same three programs. Inspect prefix, metadata, main and per-byte changes.
+
+Next — Run static replay and reverse the argument order as a separate control. Then test the hypothesized selector in small independent MSL programs, without patching WinMac artifacts.
+
+### 2026-12-15 20:07:22 · air · All static sampler forward fixtures pass
+python3 air/scripts/slot_more.py run static msc 88. The forward half and independent checks are complete. Keep the existing reverse run. Compare original and static arrays and slot-vs-static native differences.
+
+Next — Change metadata list order and constant definition order separately while preserving actual binding semantics. Check full-body identity to the direct-slot candidate and test the selector in synthetic code.
+
+### 2026-12-15 20:07:55 · air · Lighting sampler constants provide no convincing benefit
+Run completed for python3 air/scripts/slot_more.py run static msc 88 across 18 cases. Reverse checks cover full and multi for both variants and empty NoHair. python3 air/scripts/slot_order.py run build prepared nine order controls without changing any source use.
+
+Next — Inspect native state-order controls and replay a version matching direct slot order exactly. Confirm native selection with controlled substitutions only on synthetic fixtures.
+
+### 2026-12-15 20:08:28 · air · AIR sampler list order controls 241 apparent native operands
+python3 air/scripts/slot_order.py run native check. Compare three combinations of declaration and named-list order with the original static and dynamic slot controls in three programs. Record changed PCs, bytes and complete code hashes in air/raw/slots/{lighting-sites,order-checks}.csv.
+
+Next — Replay ordered constants vs dynamic slot programs with identical native text. Verify that reordering does not change any observed pixel. Test independent direct graph entry slots.
+
+### 2026-12-15 20:09:33 · air · Identical direct and static native bodies retain lighting output
+python3 air/scripts/slot_more.py run list slots 16. Run slot arguments vs reordered constants in both orders on active full and multi, simple NoHair, and forward-only secondary fixtures. Existing PR71 checks, retained original hashes and full payload comparisons.
+
+Next — Checkpoint the lighting AIR data. Investigate the low four bits and operation class of the sample windows with independent MSL kernels. Then compare the direct backend and selected RT programs.
+
+### 2026-12-15 20:10:15 · air · Replay archives retain code but differ in non-code sections
+python3 air/scripts/slot_evidence.py run. Re-extract the 12 final replay archives and join each to its own standalone strict PSO. Join paired ratios and canonical plane hashes from the measurement tables.
+
+Next — Run the complete local audit. Preserve the no-gain result and metadata-order control, then transfer the operand finding to the native fixtures.
+
+### 2026-12-15 20:11:06 · air · Private lighting binding study audited and linked
+bash air/scripts/slot_audit.sh. Validate the AIR adaptation, private replay source hashes, independent controls, time arrays, all 64 paired reports and full saved planes. See SLOTS.md and air/raw/slots/audit.log.
+
+Next — Switch to AGX with the 241 marked sample windows. Validate the field and any compacted-slot behavior under real M5 execution. Next revisit the direct graph and Resolve heap indices, then typed resource choices.

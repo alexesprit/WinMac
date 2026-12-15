@@ -2241,3 +2241,31 @@
 - **agx · Archive and relocation evidence audit passed** Verified all steps complete. LIBRARY.md and SAMPLERS.md document provenance, sampler selection and model fitting limits. No speed estimate follows from this audit.
 
 - **agx · Selection, sampler references, wide literals and trace boundary checkpoint** Verified experimental results and limits are linked in INDEX.md. Direct slots eliminated the external reference in our mixed controls. Their effect on actual MSC performance remains unknown.
+
+- **air · Verified fixed bindings for 73 and 95 sampler uses** Verified three MSC variants have four fixed loads, used 1/18/48/6 times in stock and two-slot HairOnly and 1/34/48/12 in NoHair. All nine preserved the checked AIR call multisets, stores and barrier counts. The slot versions remove eight loads. The earlier independently generated lighting AIR lacks an Apple verifier module flag and needs its original writer. No timing claim.
+
+- **air · The mixed sampler rule transfers to three MSC lighting objects** Verified all nine strict hits. Matched DCE copies retain native main, prefix, both metadata sections and relocation list. Direct samplers remove all 13/13/1 relocations for HairOnly, two-slot votes and NoHair. Main length deltas +568, −1258, −126 bytes. f14 368→368, 352→368, 288→272. SIMD width and static shared storage unchanged. Performance unmeasured.
+
+- **air · Private slot runner built from the retained PR71 tool** Verified all 32 copied inputs, one source delta and a successful build. The runner has the existing strict archive and full output checks. No dispatch yet.
+
+- **air · Direct sampler slots pass single and multi-light replay** Verified bitwise canonical planes and upstream allocation, shadow, disabled, second-word and bounded checks, including packed and patterned multi-light. Preliminary medians center 119→154.188 µs and multi 164.021→165.979. Large cold outlier. These eight samples establish correctness, not direction.
+
+- **air · Thirteen forward slot comparisons preserve reference planes** Verified all 13 forward pairs across seven fixture types agree with independent retained replay bytes. Preliminary forward medians in µs, full 634.396→644.479 and 584.417→590.354, multi 137.625→138.542 and 127.583→128.979. NoHair 159.208→160.958. Mixed signs on smaller masks.
+
+- **air · Removing all lighting sampler relocations gives no useful gain** Verified all 26 comparisons and retained original matches. Preliminary negative. Relative full-mask direct overhead stock +1.59% and +2.36%, two-slot +1.02% and +1.40%. Multi differs by order. Median paired ratios imply no stable win on any large case. Some reversed absolute times were highly variable. No runtime promotion.
+
+- **air · Fixture-constant sampler AIR passes verification** Verified the four specific host filter, mip, normalized address and comparison settings have distinct AIR constants. All three modified libraries reparse, leave zero sampler loads, and preserve 73/73/95 typed use counts and all checked AIR calls and stores. Requires known binding invariance, not assumed for other commands.
+
+- **air · Static and direct-slot PSOs differ at one byte per sample call** Verified all six strict hits. Static vs slot has identical main length, prefix, GPU_METADATA and zero relocations in all three. Loader metadata grows by 304 bytes. Exactly 73, 73 and 95 main bytes differ, always consistent with the observed operand counts on initial inspection. Preliminary hypothesis of a four-bit sampler selector. No performance inference.
+
+- **air · All static sampler forward fixtures pass** Verified 13 forward cases match reference output and PR71 checks. On all 241 main differences the changed byte is odd-aligned, XOR 3. Five bytes earlier the low nibble is 15, next byte 0x0c on regular samples and 0x0d on comparisons. The occurrence counts agree 1/18/48/6 and 1/34/48/12. This suggests a location operand, not yet an independent decode.
+
+- **air · Lighting sampler constants provide no convincing benefit** Verified all 18 paired replays, including saved original planes and multi-light checks. Preliminary full stock 634.854→645.208 and 689.250→699.167 µs. Two-slot reverse 651.646→651.208. Several medians are elevated in both variants. Constant specialization has no useful consistent advantage. No broad transform proposed.
+
+- **air · AIR sampler list order controls 241 apparent native operands** Verified declaration reversal alone preserves all three static mains. Reversing only !air.sampler_states makes all three main and prefix pairs exactly match the dynamic four-slot bindings. Loader metadata differs. All 241 changed positions have XOR 3 and agree with the per-slot use count. This is specific to the tested cases.
+
+- **air · Identical direct and static native bodies retain lighting output** Verified 18/18 pairs and all original hashes. Absolute timings are highly variable even between byte-identical mains and cannot separate the loader paths. Evidence of correctness only. The retained Resolve inputs also use fixed byte addresses in the nominally dynamic sampler heap, distinct from the root table.
+
+- **air · Replay archives retain code but differ in non-code sections** Verified 12/12 final mains, prefixes, relocation lists and GPU_METADATA are identical to the separately compiled controls. Six loader and 12 stats sections differ. This is a final-sidecar check, not per-dispatch executable inspection. See air/raw/slots/lighting-last.csv.
+
+- **air · Private lighting binding study audited and linked** Verified 64/64 comparisons. Direct and fixture-constant samplers provide native attribution but no useful speed signal. All original code and baseline artifacts preserved.
