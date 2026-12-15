@@ -1,6 +1,6 @@
 # Read-only data placement on M5 Pro
 
-[Uniform metadata evidence](UNIFORM.md) · [Audit and ordered commands](agx/scripts/bank_audit.sh) · [Sources](agx/scripts/) · [Tables and logs](agx/raw/memory/) · [Libraries and archives](agx/artifacts/memory/)
+[Intact and two-pass trials](PLACEMENT.md) · [Uniform metadata evidence](UNIFORM.md) · [Audit and ordered commands](agx/scripts/bank_audit.sh) · [Sources](agx/scripts/) · [Tables and logs](agx/raw/memory/) · [Libraries and archives](agx/artifacts/memory/)
 
 **Verified.** One extra statically indexed word can change Apple's placement of an entire input table. The boundary moves with the layout. **Preliminary.** In one flat 250-word workload the new placement costs about 7% relative to an equivalent device input. In the indirect experiment even the sign depends on packing. These results support testing alternatives on intact programs. They do not justify a global address-space substitution.
 

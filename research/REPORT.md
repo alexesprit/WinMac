@@ -8,6 +8,8 @@
 
 **Loop optimization.** A [20-program Apple loop reduction test](LOOP-PANEL.md) found under 0.5% median gain across the tested paths, with mixed signs. The guarded WinMac prefix alone saved 5.75% on the active-row input and won both orders on all 20. A separate internal-value observer checks 2,640 row events. Single-pass timings can change even when the altered loop never runs in the CPU reference.
 
+**Gather replay.** In [a controlled test of descriptor address spaces](PLACEMENT.md), binding the existing immutable heap as device saved 8.7% across eight-dispatch commands using WinMac’s pooled root helper. One-grid results varied. Applying the same change after separating volume writes increased end-to-end time by 21.8% through MSC. Keep this as an experimental variant.
+
 **Uniform placement.** In [controlled tests](BANK.md), changing one flat read-only input from constant to device saved 7% at 250 words. On the same indirect argument table the scalar layout improved by 6% and the packed layout regressed. Test the actual bindings before drawing conclusions.
 
 **Bindings and native equivalence.** [Uniform input controls](UNIFORM.md) show that identical archived text can return different results. A single metadata byte selects a different bound buffer. All 25 binding edits passed on two inputs. We found the corresponding root pointer descriptor on 84 of 262 archived RT paths. Every AIR path retains the pointer read. Keep the descriptor data with each archive.

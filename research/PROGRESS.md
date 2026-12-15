@@ -4939,3 +4939,113 @@ Next — Consolidate all layouts and rejected samples before transfer.
 BANK.md links the ordered runs and rejected controls. bash agx/scripts/bank_audit.sh passed, including 48 imported and 38 indirect variants. The data remains under agx/{raw,artifacts}/memory.
 
 Next — Check read-only outer descriptor and root pointer uses in the retained Resolve and Gather MSC and direct libraries. Require metadata and ABI agreement, then compare strict device archives.
+
+### 2026-12-15 17:39:34 · air · Retag only outer table pointers in intact RT programs
+Run python3 air/scripts/place_panel.py run pilot build with metal-opt on PATH. Reassemble MSC with Apple tools, direct with llvmlite and the original direct emitter. Change slot 0, slot 2, both or neither. Reverse the edit byte for byte and verify the serialized text. See air/raw/placement/pilot-ir.csv.
+
+Next — Check strict reload, compare no-edit assembly controls to stored originals and inspect all four native fields per class before running fixtures.
+
+### 2026-12-15 17:40:01 · air · Strict device archive controls separate two placement regimes
+Run python3 air/scripts/place_panel.py run pilot native. Compare reassembly with the original and all subsequent variants with reassembly. Use 8x4x1 for Gather and the original declared geometry for Resolve. See air/raw/placement/pilot-native.csv.
+
+Next — Measure active and control cases on 776d and 8c99 using each original ABI, exact reference output and both timing orders. Avoid inferring latency from F14.
+
+### 2026-12-15 17:41:26 · air · 776d profile 5 placement pilot survives output validation
+Run python3 air/scripts/place_device.py run gather 5. Three paired panels and their reversals compare the stock-class reassembly with heap, root or both. Check all ten targets per participant against retained GPU results. See air/raw/placement/gather-*/profile-5.csv.
+
+Next — Check remaining stress profiles, independent native controls and family transfer. Test Resolve on its separate CPU-checked host.
+
+### 2026-12-15 17:42:09 · air · Gather class timing changes with the active input
+Run python3 air/scripts/place_device.py run gather 2 3 4. Compare every build to the retained MSC output on each stress profile, not the less accurate CPU projection. Verify archive bodies and timestamp order.
+
+Next — Use fresh one-grid commands, known CPU bounds and independent data on all seven Gather programs to distinguish repeat dispatch effects from class effects.
+
+### 2026-12-15 17:43:28 · air · Seven Gather programs share a placement pattern
+Run python3 air/scripts/place_panel.py run family build native after the pilot. Compare the 48 additions to both frontends and the 776d pilot. See air/raw/placement/family-{ir,native}.csv.
+
+Next — Check one-grid replay at controlled mask coverage and both shared and private fixture recipes.
+
+### 2026-12-15 17:43:28 · air · Little movement on the 8c99 Resolve pilot
+Run python3 air/scripts/place_device.py run 8c99 lit-uneven lit-off early-uneven. Reuse nested strict replay and independent host proof, four variants on each frontend with one-group gates before 256-group timing. See air/raw/placement/resolve-{msc,direct}.
+
+Next — Concentrate on Gather first. A load-density or setup explanation still needs a direct test.
+
+### 2026-12-15 17:43:43 · air · One-grid 776d short profile removes the initial advantage
+Run python3 air/scripts/place_grid.py run build then run 1 776d. Keep all seven-program host fixtures and CPU admission. Disable splitting in a private host copy. Verify both orders and eight builds against the 10 prior MSC surfaces and archive sections.
+
+Next — Hold inputs and storage fixed when testing repeat count. Finish the short panel for all ten recipes.
+
+### 2026-12-15 17:44:44 · air · Fresh grid separates winners from regressions within Gather
+Run python3 air/scripts/place_grid.py run 1. Reuse the 776d pilot and complete the paired 7-program, 10-recipe matrix with both orders. Check the final 1,600 GPU surfaces against prior outputs and reload all library sections. See air/raw/placement/grids/pairs.csv.
+
+Next — Run identical recipes with eight dispatches per command. Check whether placement savings survive removing the interval store loop and whether control timing is stable.
+
+### 2026-12-15 17:45:44 · air · Holding all inputs fixed changes the class result with command size
+Run python3 air/scripts/place_grid.py run 8. Check eight outputs per build on device and save a representative set under air/artifacts/placement/grids. Use air/raw/placement/grids/pairs-x8.csv and pairs.csv. Each observation is the paired median over eight rotations.
+
+Next — Use duplicate native controls to isolate timing bias, then test the store phase separately.
+
+### 2026-12-15 17:47:18 · air · Repeated-dispatch heap effect exceeds typical control differences
+Run python3 air/scripts/place_duplicate.py run msc heap 8 with four positions and 12 rounds. Compare original vs no-edit reassembly and two loads of the same heap edit, then compare pair averages within each round. See grids/controls-msc-heap-8.csv.
+
+Next — Check one-grid duplicate controls. Validate producer-only retagging with the preexisting interval transform.
+
+### 2026-12-15 17:47:31 · air · One-grid duplicates reject a universal heap win
+Run python3 air/scripts/place_duplicate.py run msc heap 1. Only the copies per encoder change. See air/raw/placement/grids/controls-msc-heap-1.csv.
+
+Next — Test one-grid producer phase after removing the original store loop. Compare the same curves with controlled active column and light counts.
+
+### 2026-12-15 17:48:52 · air · Hold the two-pass interval producer ABI fixed
+Run python3 air/scripts/place_split.py run build followed by run reflect. Retag only the outer slots on the prior FAMILY.md transform. Verify zero-edit reassembly equals the original metallib byte for byte and all edited IR equals the intended readback. Verify the ABI with the retained reflection helper.
+
+Next — Time producer and writer separately as well as end-to-end. Confirm every record remains byte-identical.
+
+### 2026-12-15 17:49:07 · air · Placement benefit reverses after the volume write transform in 8a7b
+Run python3 air/scripts/place_split.py run 1 8a7b. Compare single-grid producers with the same voxel consumer and fixed argument table layout. Require matching range records and all ten output surfaces for four pairs of controls.
+
+Next — Screen all masks and sibling graphs. Test a change in depth with unchanged executable to separate store pressure from compilation effects.
+
+### 2026-12-15 17:49:50 · air · Universal regression in the separate producer under tested conditions
+Run python3 air/scripts/place_split.py run 1. Compare the 120 paired changes across ten mask/graph recipes, two orders, two backends and three retags. Verify 160 complete interval streams against the original proof and 1,600 surface comparisons. See air/raw/placement/split/pairs-x1.csv.
+
+Next — Change the input scale on fixed binaries, keeping the total number of writes constant while varying how the depth intervals are partitioned. Use CPU bounds plus differential device comparisons.
+
+### 2026-12-15 17:50:35 · air · Depth control varies interval count at fixed write count
+Run python3 air/scripts/place_depth.py run cpu primary. Reuse the wide model for 8a7b and 87df with mask zero. Hold mode 3, distance and slope at 1, vary only buffer 24 byte 592. Reuse short CPU runs. See air/raw/placement/depth/primary-cpu.csv.
+
+Next — Keep storage fixed to shared for both, use paired control libraries, compare all outputs, preserve the existing short controls and explicitly cross-check private vs shared.
+
+### 2026-12-15 17:51:36 · air · Depth controls prepared for siblings
+Run python3 air/scripts/place_depth.py run cpu other. Add bc6c and 776d with the same scales and host checks. See air/raw/placement/depth/other-cpu.csv. Parameters are injected into model and driver from the same tuple.
+
+Next — Use the single-dispatch controls at each scale. Cross storage types at the short point and compare every participant to the original GPU and CPU.
+
+### 2026-12-15 17:52:08 · air · Identical interval counts do not predict the effect
+Run python3 air/scripts/place_depth.py run gpu primary. Use two baseline and two heap PSOs per graph at four shared scales, then the short private cross-check. Compare all outputs byte for byte and with the host. See depth/primary-{device,validation}.csv.
+
+Next — Finish the sibling controls and audit the original matrix. Keep improved synthetic cases separate from a production optimization.
+
+### 2026-12-15 17:52:28 · air · Sibling controls reproduce the interaction
+Run python3 air/scripts/place_depth.py run gpu other. Keep texture format and storage fixed across the four scale values. Read all 10 outputs and compare across order and with the prior mask-zero short runs. See depth/other-{device,validation}.csv.
+
+Next — Preserve the conditional result. Audit negative edit controls and a single command for the complete placement matrix.
+
+### 2026-12-15 17:53:52 · air · Reject unsafe pointer derivations before synthesis
+Run air/scripts/py air/scripts/place_reject.py run. Perturb IR in memory only, across Gather, Resolve and both backends. Reject non-read table declarations, changed slot or class, escapes, calls, stores and mixed provenance PHIs. Compare load result types and all calls on accepted edits.
+
+Next — Test both one and eight dispatches with the actual pooled root binding helper on the same offline Gather panels. Check output and sampled native identities, keep the runtime untouched.
+
+### 2026-12-15 17:55:20 · air · WinMac pooled root and sampler bindings preserve the one-grid result
+Run python3 air/scripts/place_bind.py run build and run 1. Compile a private copy of bind_compute_args, a shared untracked pool, rotating nonzero 16-byte offsets and an independent sampler binding. Use the same four PSOs per grid with the original runtime untouched.
+
+Next — Validate eight calls per encoder, summarize all controls and run the complete reproducibility audit.
+
+### 2026-12-15 17:56:08 · air · The pooled binding helper reproduces the repeated-dispatch gain
+Run python3 air/scripts/place_bind.py run 8 then python3 air/scripts/place_report.py run. Check 800 representative images and all copies. See air/raw/placement/bridge/controls-msc-heap-8.csv plus summary.csv and recipes.csv.
+
+Next — Complete bash air/scripts/place_audit.sh. Snapshot the decision with the original binding helper lines and control deltas before the next direction.
+
+### 2026-12-15 17:57:15 · air · Placement matrix audited before indirect execution study
+bash air/scripts/place_audit.sh passed. See PLACEMENT.md, air/raw/placement/audit.log and per-program files in air/artifacts/placement. Forty combinations for the split test account for the two frontends separately, with three edits each.
+
+Next — Use the retained actual atomic classification producer and one indirect consumer on its returned list. Compare fixed programs under production-style list ordering instead of the original sorted short grids.

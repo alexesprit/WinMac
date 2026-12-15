@@ -1975,3 +1975,47 @@
 - **agx · Disjoint allocation control keeps the flat crossover** Verified 768 outputs and guards. Preliminary relative paired times at n=249 change by under 1%, then −7.21/−7.10% at 250. Individual absolute medians for 256 and 288 can even reverse the result amid large clock swings. Use matched ratios only.
 
 - **agx · Placement study closed before intact transfer** Verified primary F0 is 11 for flat AS1 at 250 and 8 for the scalar indirect and separate tail cases. Restrict interpretations to measured layouts.
+
+- **air · Retag only outer table pointers in intact RT programs** Verified IR for 32 cases across four workloads and both frontends. Apple verification requires flags absent on stock direct AIR. Direct GVN introduces same-table pointer PHIs, which a linear use walker missed before verification. Limit handling to PHIs with known common input provenance. In 8c99, MSC vs direct has 211 vs 163 heap loads, 111 vs 35 root loads.
+
+- **air · Strict device archive controls separate two placement regimes** Verified all 32 strict captures. Eight reassembled controls match main, prefix, metadata and relocations. On 8c99 root alone leaves the MSC program unchanged. On Gather 776d MSC the same change contracts the prefix 5056 to 64 bytes and takes F14 from 512 to 864. F14 also rises on d513 and d846 without dispatching those two.
+
+- **air · 776d profile 5 placement pilot survives output validation** Verified 240 GPU surfaces bit exact to prior MSC. CPU absolute error up to 1.19e−7 here. Preliminary MSC heap −17.39/−16.27% with F14 increasing. Direct heap −7.33/−4.02%. Both is weaker in reverse order. Treat this as a lead only.
+
+- **air · Gather class timing changes with the active input** Verified a further 720 images matching prior MSC. CPU discrepancies on modes 2–4 remain as in EXP.md. Preliminary MSC root on mode 2 saves 14.51/10.21%, on 3 costs 2.87/1.41%, on 4 saves 1.25/1.41%. Heap loses in mode 4. No global change follows.
+
+- **air · Seven Gather programs share a placement pattern** Verified 14/14 reassembled Gather controls match originals for all four sections. F1 is 168–184 originally, 116–124 for heap, 48 for root and both. Root alone takes every prefix to 64 bytes, every F14 from 400–512 to 688–912. All 42 changed cases differ across all four sections.
+
+- **air · Little movement on the 8c99 Resolve pilot** Verified exact CPU results in 72 program runs with no timing overlap. Preliminary all lit-uneven changes within 0.69% on both backends, root address-space change on MSC within 0.31% even with identical archived sections. Early heap costs about 1%. No generalization to other Resolve programs.
+
+- **air · One-grid 776d short profile removes the initial advantage** Verified 160 comparisons for 776d. Preliminary root costs 15.82/4.58% MSC and 17.54/2.72% direct at one grid on the short profile. Heap on MSC changes sign. The input, storage and dispatch policy also changed from stress replay.
+
+- **air · Fresh grid separates winners from regressions within Gather** Verified exact comparisons. Preliminary median MSC root change across masks and orders ranges from +10.2% (776d) to −18.9% (8a7b). Direct 8a7b −23.9%, 8bbc +19.0%. Counting static root AIR loads fails to separate 87df from 8a7b or bc6c.
+
+- **air · Holding all inputs fixed changes the class result with command size** Verified all final copies identical within command and 1,600 saved surface comparisons exact. Preliminary MSC heap wins 20/20 recipe-order comparisons at eight copies, median −7.9%, vs 15/20 at one, median −6.7%. MSC root wins 18/20 at eight vs 16/20 at one. Do not assume this transfers to the original frame.
+
+- **air · Repeated-dispatch heap effect exceeds typical control differences** Verified all 800 saved surfaces and each of eight copies. Preliminary MSC heap median −8.49% in 20 comparisons, 19 wins. Median absolute same-code differences 2.75% and 2.56%. Individual control shifts can exceed 12%, and 87df mask zero reverses sign.
+
+- **air · One-grid duplicates reject a universal heap win** Verified all 800 images. Preliminary median −1.60% and 11/20 wins against typical absolute 4.51/3.63% control shifts. 8a7b and bc6c improve for both masks and orders, while 776d and 87df regress. A one-grid default is unjustified.
+
+- **air · Hold the two-pass interval producer ABI fixed** Verified all 56 producer libraries and strict PSOs. All reflect mask 15, width 32, shared 0, slot 3 used read-write for ranges. The read-only heap or root never replaces the new scratch parameter.
+
+- **air · Placement benefit reverses after the volume write transform in 8a7b** Verified all 32 interval records and 320 saved image comparisons for both masks in both orders with the same post kernel. Preliminary MSC heap now costs 21.91/21.22% (mask 0) or 35.21/27.84% (mask 1). The first phase alone regresses. Do not stack the two changes on this input.
+
+- **air · Universal regression in the separate producer under tested conditions** Verified all outputs and every active scratch binding. Preliminary 120/120 slower. For MSC heap the median end-to-end change is +21.8%, producer +26.6% and unchanged writer +0.5%. Direct heap +23.0%, +27.7% and +0.9%. This is strong evidence against stacking regardless of gains on intact Gather.
+
+- **air · Depth control varies interval count at fixed write count** Verified CPU ownership, no invalid accesses and no nonuniform first-lane input. At scale 0 / 0.5 / 0.9375 / 1 the interval counts are 3570 / 9595 / 12528 / 12535 with 242760 writes to each volume and 150436 reductions unchanged. Both programs visit more blocks at nonzero scales.
+
+- **air · Depth controls prepared for siblings** Verified the same 3,570 columns, 242,760 writes per volume and range counts as both primary programs. 776d needs no mask reads, bc6c uses the original mask-zero recipe.
+
+- **air · Identical interval counts do not predict the effect** Verified 800 image checks including reused short controls. Volumes agree with the CPU within 1.79e−7, only target 287 exceeds tolerance. Preliminary at scale 0.5 8a7b saves 12.61/9.76% while 87df costs 2.74/2.76%. At zero 8a7b reverses. There is no interval threshold in these controls.
+
+- **air · Sibling controls reproduce the interaction** Verified 800 checks including reused runs and the same sole 287 projection difference. Preliminary bc6c improved across all tested points, while 776d short regressed 9.06/6.03% shared and 6.82/9.08% private. Storage class alone cannot explain the difference.
+
+- **air · Reject unsafe pointer derivations before synthesis** Verified 64/64 negative cases and eight valid inverse edits. This restricted walker expects otherwise well-formed structured input. Source tools/macos/metal-bridge.sh lines 5663–5680, 6122–6125 and 6227–6230 show pooled root data and sampler buffers, while the original host uses setBytes.
+
+- **air · WinMac pooled root and sampler bindings preserve the one-grid result** Verified 800 image checks against prior results, all root copies and native archive identities. Preliminary one-grid median −4.18%, 15/20 wins, typical identical-code deltas 3.35/2.62%. This is a test of two host changes together, without direct performance attribution to a particular binding.
+
+- **air · The pooled binding helper reproduces the repeated-dispatch gain** Verified outputs. Preliminary MSC heap saves 8.70% across the 20 pooled comparisons, winning both orders on ten recipes. Same-code controls vary by 3.65/3.44% median absolute. Root contents are equivalent across copies and the command pattern is synthetic.
+
+- **air · Placement matrix audited before indirect execution study** Verified all reassembly, CPU and archive controls. The conditional repeated-dispatch effect has no demonstrated frame-level meaning. No runtime changes.

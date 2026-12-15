@@ -1844,6 +1844,10 @@ Run from `research/` with the saved [prefix families](PREFIX-PANEL.md), [typed c
 
 After the loop panel, `bash air/scripts/row_study.sh audit` reassembles and verifies the [count-placement experiments](LOOP-PANEL.md#does-moving-the-count-help) without issuing GPU work. Use `run` only on fresh `row` subdirectories of the loop outputs. The script runs the probes and intact timings sequentially. Records include `air/raw/loop/row/{plans-native,anchors,forward,diffs}.csv` and individual logs under `intact-compare`.
 
+## Descriptor and root placement
+
+Run `bash air/scripts/place_audit.sh` to verify [the intact and two-pass trials](PLACEMENT.md#reproduce).
+
 ## Read-only placement
 
 Follow the uniform buffer experiment below, then run `bash agx/scripts/bank_audit.sh` to audit the [timings and layouts](BANK.md#reproduce).
