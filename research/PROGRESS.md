@@ -3124,3 +3124,13 @@ Next — Use fresh known-count versus indirect commands with shared and distinct
 python3 rt/scripts/class_dispatch.py build then run. Six configurations on the same PSO object, CPU count, preset indirect, or GPU count each with separate encoders or one encoder plus a memory barrier. 8 checked profiles. See rt/raw/classification/dispatch/results.csv.
 
 Next — Amortize one classification across all seven tracked consumers. Compare sorted large buckets only with unconditional reorder and dense write deferral.
+
+### 2026-12-15 10:58:21 · rt · Seven-class composite reference closes every output column
+python3 rt/scripts/many_model.py build run. Derive six partitions from synthetic textures passed through the 690e interpreter. Compose a CPU membership oracle and reference GPU bytes from the seven checked full-grid results. Data in classification/many/{pattern}/.
+
+Next — Verify a guarded parallel reordering stage and test one clear and one final writer shared across all active classes.
+
+### 2026-12-15 11:00:20 · rt · Bounded GPU reorder across seven or more classes passes fault controls
+python3 rt/scripts/many_rank.py build (Metal PATH) then run. Compare guarded input and output, full payload, counters and decisions with seed 840912 across width 32, 31, 19. See classification/many/rank/result.csv and rank-data in artifacts.
+
+Next — Share one texture heap for seven stages after checking layout inclusion. Preserve the two different comparison sampler indices and a distinct root table per index.

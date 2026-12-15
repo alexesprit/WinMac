@@ -1249,3 +1249,7 @@
 - **rt · Classification checkpoint and standalone audit pass** Verified the census, 102 holdout pipelines, solver counterexamples, classifier output sets, command timings, archive hashes and both linked dispatch panels from preserved data. A previous dynamic log redirection was prevented by the shell protection hook. The audit used an explicit append-only evidence log.
 
 - **rt · Matched indirect controls reject a 240 us explanation** Verified 624 fresh commands and all 480 final surface checks. Preliminary two-entry case measured the main at 243.04, 244.44 and 242.92 microseconds for direct count, preset and GPU indirect alike. The 18-entry main measured 61.71, 61.79 and 61.75. Paired differences change sign. No fixed indirect penalty established. Device clock, cache and fixture dependence remain open.
+
+- **rt · Seven-class composite reference closes every output column** Verified host partition in all six scenarios. Each has 1024 distinct tiles, 3570 disjoint columns, 12528 interval records. Rows and mixed use the same counts 148+6×146. Heavy and band use 640+6×64. Also single-class and four-class cases. No GPU multi-program results yet.
+
+- **rt · Bounded GPU reorder across seven or more classes passes fault controls** Verified 480 class cases on M5. 232 ranked, 196 copied, 15 empty. 22 malformed coordinates or duplicates detected and copied, 15 overfull counts flagged without writes. An invalid count remains unsafe to dispatch and must be rejected by the caller. No mutation of source or guard regions.
