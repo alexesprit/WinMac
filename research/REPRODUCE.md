@@ -1742,3 +1742,26 @@ bash "$j/prefix_audit.sh"
 ```
 
 The optional `build first` installs an earlier read-only diagnostic in place of the real pass. Rebuild with `build checks` before following the sequence. The Python drivers enable the stable and disjoint resource mode only for the study. Treat any new resource layout as unverified. Evaluate host-side accesses, results and resource compatibility before device work.
+
+## Coefficient transfer
+
+[Additional programs](PREFIX-PANEL.md). First complete the WinMac specialization and earlier sibling and nested host setup. From `research/`, these commands use the private outputs in `msc/{artifacts,raw}/coeff/transfer`. One-group probes that exit early are expected in the first command. Preserve them. The next command splits instrumentation per mask site and checks every prior success.
+
+```bash
+j=msc/scripts
+probe=(lit-uneven early-uneven late-uneven)
+timed=("${probe[@]}" lit-off lit-two lit-eight)
+small=("${timed[@]}" lit-uniform lit-once lit-nine lit-other)
+python3 "$j/prefix_transfer.py" run build "${probe[@]}"
+python3 "$j/prefix_observe.py" run build "${probe[@]}"
+python3 "$j/prefix_admit.py" run 1 "${small[@]}"
+python3 "$j/prefix_admit.py" run 256 "${timed[@]}"
+python3 "$j/prefix_device.py" run check "${small[@]}"
+python3 "$j/prefix_device.py" run time "${timed[@]}"
+python3 "$j/prefix_effects.py" run "${timed[@]}"
+python3 "$j/prefix_adjust.py" run
+python3 "$j/prefix_phi.py" run build measure
+bash "$j/prefix_transfer_audit.sh"
+```
+
+The two commands using `prefix_device.py` need normal device access. The audit checks all saved host manifests and visits, archived pipeline digests, individual sample rows and final arrays. It refreshes the earlier replay checker’s derived tables. The first instrumented trace of the output phi incorrectly matched an unregistered edge at value ID zero. See `transfer/outgoing.log` for that failure and `transfer/outgoing-edges.log` for the corrected batch.

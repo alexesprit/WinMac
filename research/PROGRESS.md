@@ -3934,3 +3934,133 @@ Next — Audit the checkpoint, commit the private specialization, then run a sib
 bash msc/scripts/prefix_audit.sh. See msc/raw/coeff/audit.log, PREFIX.md, REPRODUCE.md. Audit reads saved raw products and updates derived check7 tables only.
 
 Next — Test 20 additional eligible Resolve programs using sibling_cpu and nested fixture adapters. Check actual selector visits, outputs, mask partitions and ABI on CPU before any GPU execution. Keep originals as fallback.
+
+### 2026-12-15 14:12:09 · msc · First sibling path census and a trace limitation
+python3 msc/scripts/prefix_transfer.py run lit-uneven late-uneven early-uneven. Reuse the stock sibling hosts and coefficient inputs. See msc/raw/coeff/transfer/probe-*.csv and probe.log.
+
+Next — Build all edited host programs. Instrument independent per-site records without changing interpreter operations. Check each traversal and both outputs, then run GPU trials only on admitted inputs.
+
+### 2026-12-15 14:12:37 · msc · Edited sibling host bytecode
+python3 msc/scripts/prefix_transfer.py run build. Reuse the original sibling opcode assembler for every edited graph and compare its slot set with its own parent. See msc/raw/coeff/transfer/{ops.csv,build.log}.
+
+Next — Record mask histories by site and compare successful earlier walks byte for byte. Re-evaluate all 18 failures without removing any checks.
+
+### 2026-12-15 14:13:31 · msc · Independent traces recover two-mask sibling cases
+python3 msc/scripts/prefix_observe.py run build lit-uneven late-uneven early-uneven. Clone the original walk source and split probes and taken bits by mask site. Preserve the same per-site monotonicity and range checks. See msc/raw/coeff/transfer/split-*.csv.
+
+Next — Check the edited programs with equivalent trace coverage, map all unaffected hits and derive expected original and tail iteration counts for each. Compare entire CPU outputs before hardware trials.
+
+### 2026-12-15 14:15:15 · msc · Exact visit and memory model on 60 sibling cases
+python3 msc/scripts/prefix_admit.py run 1 lit-uneven early-uneven late-uneven. Check every unchanged basic block and each entry, self-edge, bypass, tail and exit. Model mask positions, late partitions, addresses, handles, width, mip, output ownership and dynamic slot 73 accesses. msc/raw/coeff/transfer/host-*-1.csv.
+
+Next — Launch the 256-group lit panel. Prepare strict four-way stock and edited device comparisons using unmodified sibling hosts and the saved archives.
+
+### 2026-12-15 14:16:22 · msc · Strict device checks on all 20 sibling hashes
+python3 msc/scripts/prefix_device.py run check lit-uneven early-uneven late-uneven. Reuse nested_replay.submit and the sibling six- and eight-static-sampler hosts. Exact product and strict archive checks use the actual recorded 32×1×1 libraries. See msc/raw/coeff/transfer/device-*-check.csv.
+
+Next — Complete lit 256-group dual host runs. Measure both orders with counter timestamps. Split by reachability and predicted read savings.
+
+### 2026-12-15 14:16:31 · msc · Full lit host panel complete
+python3 msc/scripts/prefix_admit.py run 256 lit-uneven. Each member supplies original and transformed bytecode plus the three complete CPU outputs. See msc/raw/coeff/transfer/{host-lit-uneven-256.csv,lit256.log}.
+
+Next — Run paired stage times. Compare two-hit programs avoiding no raw calls with the five programs avoiding calls. Contrast with dormant-only controls.
+
+### 2026-12-15 14:17:17 · msc · Transfer timing on other intact programs
+python3 msc/scripts/prefix_device.py run time lit-uneven and python3 msc/scripts/prefix_effects.py run lit-uneven. Reuse the prior four-library stage-counter runs with 11 paired samples per order. msc/raw/coeff/transfer/{summary,effects,paired}-lit-uneven.csv.
+
+Next — Check count sensitivity with the same 20 programs including short, exact prefix and disabled counts. Isolate early and late sites with alternate paths. Keep the noisy direct reverse-order outlier.
+
+### 2026-12-15 14:17:34 · msc · Boundary inputs for sibling reliability
+python3 msc/scripts/prefix_admit.py run 1 lit-two lit-eight lit-off. Hold packed directions and image parameters fixed and alter the count or activation. msc/raw/coeff/transfer/{count-pilot.log,host-lit-*-1.csv}.
+
+Next — Run strict GPU pilots and large CPU checks of the three count controls plus the early and late uneven fixtures. Hold device timing until the host work is done.
+
+### 2026-12-15 14:18:20 · msc · Count pilots dispatch on all sibling archives
+python3 msc/scripts/prefix_device.py run check lit-two lit-eight lit-off. See msc/raw/coeff/transfer/device-lit-*-check.csv.
+
+Next — Time the large cases once both CPU batches complete. Investigate the untouched middle chain region by locating the first reached predecessor in ad87.
+
+### 2026-12-15 14:19:24 · msc · A middle switch alone is insufficient
+python3 msc/scripts/prefix_middle.py run census positive. Walk backward to the nearest reached predecessors for currently unvisited chains. In ad87 inspect v49587 and set the load of buffer 65 byte 1788 to 1.0 in the lit-uneven host input. See msc/raw/coeff/transfer/middle.
+
+Next — Trace the actual coordinates on all participating lanes. Test bounds and one legal mask using the same checked interpreter. No dispatch for these probes.
+
+### 2026-12-15 14:19:33 · msc · Single-site large CPU controls
+python3 msc/scripts/prefix_admit.py run 256 early-uneven late-uneven. msc/raw/coeff/transfer/{single256.log,host-early-uneven-256.csv,host-late-uneven-256.csv}.
+
+Next — After the independent count task completes, time all five remaining panels. Record intermediate mask addresses in a one-group trace in the meantime.
+
+### 2026-12-15 14:20:18 · msc · Typed view versus ordinary texture read
+python3 msc/scripts/prefix_coords.py run build positive, first image-only instrumentation. Host calls and outputs match the prior ad87 probe, but the trace is empty despite 80 logged reads to slot 89.
+
+Next — Instrument the checked buffer path and compare the unmodified outputs. Trace the conditions and select one safe record in the correct view.
+
+### 2026-12-15 14:20:43 · msc · Two independent reads see identical zero cells
+python3 msc/scripts/prefix_coords.py run build positive with typed-view instrumentation. Recheck block counts and all three surfaces. See msc/raw/coeff/transfer/middle/ad87-positive-view.csv.
+
+Next — Add a single known record bit at those four observed elements. Check branch gates and resource access interpretation on the original host.
+
+### 2026-12-15 14:21:00 · msc · Paired activation causes a resource refusal
+python3 msc/scripts/prefix_middle.py run mask lower. Supply bit 8 in the four observed cells, with and without the positive slot 65 value. msc/raw/coeff/transfer/mask.log.
+
+Next — Trace v52126, actual slot and route. Prefer an input with the existing binding shape. Gate further execution on a supported ABI.
+
+### 2026-12-15 14:21:00 · msc · All three count controls pass the large host
+python3 msc/scripts/prefix_admit.py run 256 lit-two lit-eight lit-off. See msc/raw/coeff/transfer/count256.log and host-lit-*-256.csv.
+
+Next — Time five outstanding sibling panels with exact archives before pursuing the unsupported middle binding.
+
+### 2026-12-15 14:22:17 · msc · Reached b823, unsupported binding traced to a record
+python3 msc/scripts/prefix_middle.py run layer. Reproduce traces with prefix_coords.tap on ad87 mask v51640..52126 and v51626..51646. Slot 16 word 1 was 0. Supplying slot 119 matches the array texture kind only.
+
+Next — Set the existing 511 sentinel in the synthetic record. Require no descriptor issues and no nonfinite values before further investigation. Keep these failed controls.
+
+### 2026-12-15 14:22:44 · msc · Synthetic sentinel reaches a formerly unexercised loop
+python3 msc/scripts/prefix_middle.py run sentinel bit15 triple. Preserve the original record flags while setting the 9-bit field to 511. Exercise bits 8, 15 and 13–15. See msc/raw/coeff/transfer/sentinel.log.
+
+Next — Trace the record classification and force a numerically observable result if feasible. Confirm the two alternate branch gates in the original program.
+
+### 2026-12-15 14:22:52 · msc · Short counts, prefix boundary and isolated paths
+python3 msc/scripts/prefix_device.py run time lit-off lit-two lit-eight early-uneven late-uneven, then the same list to prefix_effects.py run. See msc/raw/coeff/transfer/{effects-extra,time-extra}.log and summary-*.csv.
+
+Next — Match each program against its own disabled shift. Audit every control and timing. Preserve separate negative findings for the dormant branch.
+
+### 2026-12-15 14:23:53 · msc · Per-program disabled normalization and numerical caveat
+python3 msc/scripts/prefix_adjust.py run. Compare each active ratio with its own binary pair and order on lit-off, then aggregate across programs. msc/raw/coeff/transfer/{adjusted,control,outputs}.csv.
+
+Next — Trace per-lane merge phi bits at the executed sites and vary a coefficient row at fixed count. Distinguish internal witnesses from final output changes. Continue the middle path no-shadow tests.
+
+### 2026-12-15 14:24:41 · msc · Row perturbation changes subsequent mask topology
+python3 msc/scripts/prefix_admit.py run 1 lit-uniform lit-once lit-nine lit-other. msc/raw/coeff/transfer/rows.log. No device work on an unmet mask forecast.
+
+Next — Map the original partition for the two ninth-count controls, distinguish by source structure, and retain the per-lane bit and width check.
+
+### 2026-12-15 14:25:01 · msc · Conditional test expectation confirmed by original traces
+Run prefix_observe.split on all original lit-nine and lit-other inputs, then python3 msc/scripts/prefix_admit.py run 1 lit-nine lit-other. See msc/raw/coeff/transfer/tail-rows.log.
+
+Next — Check loaded PSOs on the four new inputs, then record every executed outgoing coefficient value on both host graphs.
+
+### 2026-12-15 14:25:59 · msc · Row and fallback cases on both GPU routes
+python3 msc/scripts/prefix_device.py run check lit-uniform lit-once lit-nine lit-other. msc/raw/coeff/transfer/row-check.log and four device-*-check.csv files.
+
+Next — Resolve a host instrumentation assertion when filtering merge phi uses. Check masking by prior block ID and join identity rather than final hashes alone.
+
+### 2026-12-15 14:26:35 · msc · Per-lane outgoing values without downstream ambiguity
+python3 msc/scripts/prefix_phi.py run build measure. Observe the original exit predecessor and consuming phi ID in both interpreters. Require nonzero filter entries because ID 0 is real. First failed log outgoing.log and corrected outgoing-edges.log preserved. msc/raw/coeff/transfer/outgoing/{filters,values,witness}.csv.
+
+Next — Audit the sibling matrix, document the results and commit. Pursue the remaining middle paths with host checks and targeted traces.
+
+### 2026-12-15 14:27:37 · msc · Complete sibling panel audit
+bash msc/scripts/prefix_transfer_audit.sh. Complete saved samples and interpreted-output check at msc/raw/coeff/transfer/audit.log. Includes all 20 programs on ten one-group and six timed inputs.
+
+Next — Document results, commands, ABI limits and the separate exploratory middle branch.
+
+### 2026-12-15 14:27:37 · msc · A second middle subpath is reachable
+python3 msc/scripts/prefix_middle.py run different class inside. Inspect the original class in ad87 via prefix_coords.tap on sentinel at the ranges 4979, 10959–10962, 49655–49656 and 50656–50678. See msc/raw/coeff/transfer/class.log.
+
+Next — Trace b790–795 and construct a valid synthetic indirect table for the third arm. Keep exposure distinct from a numerical witness.
+
+### 2026-12-15 14:28:48 · msc · Transfer report and checkpoint before middle-domain work
+See PREFIX-PANEL.md, REPRODUCE.md and msc/raw/coeff/transfer. The sibling audit passed. Separate host experiments prefix_middle.py and prefix_coords.py currently stop after the class and different probes.
+
+Next — Continue b790–795 on the third middle case. Save the ABI rejection probes, synthetic field choices, executable controls and any new device checks separately.

@@ -1573,3 +1573,55 @@
 - **msc · Adjacent ABAB controls distinguish noise from repeated trend** Verified 64 full comparisons. Preliminary uneven stock MSC −9.00% duplicate and −9.15% split, direct −7.07/−7.10%. With masks MSC −4.94/−4.81%, direct −3.56/−4.38%. Five stock MSC −2.30/−2.80%. Some five-count ratios are skewed by individual 300+ µs observations. Keep all raw trials. No consistent site pruning advantage.
 
 - **msc · Prefix milestone and audit before sibling work** Verified all 131 recognition results, 58 graph checks, 116 paired archive identities, mutation outcomes and both complete CPU and GPU panels including split and duplicate-library controls. Timings remain preliminary and include a conflicting interval.
+
+- **msc · First sibling path census and a trace limitation** Verified late 20/20 complete with ten active selectors. Early 16/20 complete with 16 hits. Lit 6/20 complete with six first and four last hits. The remaining 18 walks stop on unexpected traversal before device use. Preliminary cause is one per-lane trace accumulator shared across distinct mask loops. No failed walk is admitted.
+
+- **msc · Edited sibling host bytecode** Verified all 20 additional live graphs compile into the host interpreter, including eight-record profiles. All slot file hashes are identical to each corresponding original.
+
+- **msc · Independent traces recover two-mask sibling cases** Verified 60 stock walks complete. All 42 earlier successes match block counts and three output buffers byte for byte. For the 18 earlier exits, the two sites legitimately select the same lane positions. Lit activates two coefficient chains in ten programs, one in six, none in four. The late site has 12 probes on 16 lanes versus 24 on all lanes for the first mask when present.
+
+- **msc · Exact visit and memory model on 60 sibling cases** Verified all 60 host pairs match all three surfaces, including the 18 formerly blocked. Per-group read differences 0, 224, 384 or 608 match original iterations − first reads − tail reads for all edited sites. No differences in other tracked slot ranges and counts. This is host work, not a device-load metric.
+
+- **msc · Strict device checks on all 20 sibling hashes** Verified 240/240 device comparisons agree with the host in every word of all three surfaces across three complete inputs and four library choices per program. Includes four lit programs with only dormant edits.
+
+- **msc · Full lit host panel complete** Verified all 20 edited CPU graphs agree at 8,192 invocations. Modeled hits scale to 330,752 iterations before editing and 138,240 remaining tail iterations across the two reached sites. All per-lane checks pass.
+
+- **msc · Transfer timing on other intact programs** Verified 160 full GPU comparisons. Preliminary MSC medians across 4/6/10 programs with 0/1/2 active sites were −0.25/−3.66/−9.22%. Direct −0.29/−3.71/−8.94%. MSC improves in both orders on 16/16 active programs, direct 15/16. Even six two-site programs with unchanged host read counts show −8.79% MSC and −7.56% direct. No causal attribution to buffer load removal.
+
+- **msc · Boundary inputs for sibling reliability** Verified 60 one-group CPU pairs, including exact 1- and 7-step bodies and disabled baseline. All three surfaces, static record counts, common block visits and predicted read deltas pass.
+
+- **msc · Count pilots dispatch on all sibling archives** Verified another 240 exact three-surface comparisons. Every loaded main matches the earlier saved archive, including all 20 disabled controls.
+
+- **msc · A middle switch alone is insufficient** Verified 45 unvisited middle loops in 15 additional programs. The positive-word probe completes on CPU but stops at the same b755 predecessor for all three ad87 loops. Source also requires nonzero masks from two slot-89 reads.
+
+- **msc · Single-site large CPU controls** Verified 40 additional 8,192-invocation CPU pairs, per-lane masks and full three-surface outputs. These isolate early and late sites without simultaneous visits.
+
+- **msc · Typed view versus ordinary texture read** Verified OP_tex sees no slot 89 traffic. Source confirms that the typed coordinate is passed through OP_buffer and a zero-based buffer view. Preserve the empty image trace.
+
+- **msc · Two independent reads see identical zero cells** Verified 80 word accesses. v45952 and v48686 each visit elements 7440, 7960, 11536 and 15120 four times apiece with zeros. The earlier and later traversals use different cells with nonzero masks.
+
+- **msc · Paired activation causes a resource refusal** Verified setting the bit alone still bypasses the feature. With both conditions enabled the original interpreter enters the new region then rejects an invalid descriptor in b837. No device dispatch. No checks disabled.
+
+- **msc · All three count controls pass the large host** Verified 60 additional full-size interpreted pairs. No tail visits in these three count configurations. No sentinel, address, access, mask or bit differences beyond modeled counts.
+
+- **msc · Reached b823, unsupported binding traced to a record** Verified 16 b823 hits in the partial walk but 48 issues. Sampling demands a depth array, finite coordinates and valid layer. Source identifies a sentinel after the coefficient result. At b834 word (record×128 + 4) from buffer 73 bits 9–17 is compared with 511. Record zero read 0x78000000.
+
+- **msc · Synthetic sentinel reaches a formerly unexercised loop** Verified on the original CPU graph, b823 executes 16, 368 and 768 times, with no invalid handles, out-of-bounds accesses or nonfinite comparisons. All results still match the positive-only reference. This is weak as a numerical witness. b784 and b806 remain inactive.
+
+- **msc · Short counts, prefix boundary and isolated paths** Verified 800 more full-size pipeline comparisons. Preliminary all-disabled medians −0.98% MSC / −1.07% direct. Two-site counts 2 −1.27/−1.70%, counts 8 −6.40/−5.82%. Isolated early uneven −6.91/−7.20% in 16 programs. Late uneven −3.94/−4.71% in ten. All four isolated panels improve in both orders on every active program.
+
+- **msc · Per-program disabled normalization and numerical caveat** Verified 480 one-group and 960 timed pipeline comparisons, all 80 native main identities stable. Preliminary two-site normalized changes for count 2 / 8 / uneven are −0.44/−5.65/−8.32% MSC and −0.39/−4.43/−7.23% direct. All 20 programs have three distinct slot 292 digests, including the four that never visit a matched chain. Final hashes alone cannot prove that each edited calculation is observed.
+
+- **msc · Row perturbation changes subsequent mask topology** Verified all 40 uniform and row-one count-eight CPU pairs. The lit-nine control with row one ×0.5 reaches all 32 lanes at the last mask in ad87, instead of 16 predicted by the uneven model. It failed the admission assertion. This program has no active matched loop here.
+
+- **msc · Conditional test expectation confirmed by original traces** Verified the four middle-only programs independently use a full final partition for both count-nine cases. Other 16 have the original two partitions. After expressing this in the fixture, all 80 row/control host pairs pass including every gate. This is an observation on these exact cases.
+
+- **msc · Row and fallback cases on both GPU routes** Verified 320 additional GPU comparisons on the row and tail fixtures. All 20 programs match the host on the three complete surfaces with unchanged archived products.
+
+- **msc · Per-lane outgoing values without downstream ambiguity** Verified 16,608 outgoing i32 words match by lane, site, and visit across nine input families and 20 programs. All 26 reached sites respond to a fixed-count row perturbation. With row 1 scaled at counts 8 and 9, all eight equality sites change on every visit and the 18 UGE sites stay fixed. This verifies the different fallback rows internally. The GPU only checks final surfaces.
+
+- **msc · Complete sibling panel audit** Verified saved host manifests, strict archive copies, raw per-trial pairings, 1,760 GPU result sets, 16,608 outgoing words, 20 edited bytecode manifests and all mask/width checks. No fresh GPU timing in the audit.
+
+- **msc · A second middle subpath is reachable** Verified the raw word at structure index zero, slot 18 byte 52, masked to 13 bits, reaches the b784 path for 8190. b823 is bypassed. A nonmatching class in the high half of slot 73 byte 104 instead reaches b795. Three CPU traces pass access checks.
+
+- **msc · Transfer report and checkpoint before middle-domain work** Verified repeated benefits under long synthetic counts across multiple programs, with the disabled shift, noisy reverse panel and weak short case recorded. Timing remains preliminary. All artifacts remain private.
