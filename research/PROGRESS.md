@@ -5964,3 +5964,13 @@ Next — Finish the offline audit and check format plus prefix in a compact pane
 bash air/scripts/view_audit.sh audit completed with inputs, guard, proof, negative records, 88 archives, saved replays and aggregate. See air/raw/views/audit.log and VIEW-FORMAT.md. Inspected prefix 8c99 via lp.pd.library with the same matcher.
 
 Next — Keep generated planes readable with APFS copy-on-write where duplicate. Test the incremental edit on the retained prefix panel with original, cleaned and guarded controls.
+
+### 2026-12-15 21:05:06 · rt · Physical duplication in private synthetic outputs measured
+python3 rt/scripts/plane_clones.py placement scan and same for family. Copy-on-write test on two scratch planes verified distinct inodes and independent edits. No runtime files involved.
+
+Next — Keep every path, permission and modification time. Use APFS copies only where each new byte stream equals the prior output. Audit all saved hashes again afterwards.
+
+### 2026-12-15 21:05:57 · rt · All 16650 synthetic Gather planes reverified after APFS sharing
+For placement and family in turn ran python3 rt/scripts/plane_clones.py STUDY share followed by the same command with audit, across only our generated synthetic gpu-*.bin planes. See rt/raw/{placement,family}/plane-sha256.csv. Use audit only for routine verification.
+
+Next — Return to AIR. Use the same proof and combo timing with a four-way per-backend factor comparison against prefixed and original programs.

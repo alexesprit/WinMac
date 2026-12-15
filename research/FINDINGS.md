@@ -2385,3 +2385,7 @@
 - **air · Original-library comparison limits confidence in a small format win** Verified 4536/4536 exact output planes across 1512 arm checks. Preliminary vs original −1.52% MSC, −1.78% direct, 86 and 95 wins in 120 ordered comparisons. Both orders 34/60 and 41/60. 18/60 and 13/60 order reversals, unstable during the second experiment. Use as a conditional candidate.
 
 - **air · Format study audit complete, moving to combination controls** Verified on retained outputs. First prefixed direct and MSC libraries retain all 43 admitted choices and three unresolved ones. No variants dispatched on prefixed libraries yet.
+
+- **rt · Physical duplication in private synthetic outputs measured** Verified checksums of 16650 synthetic output planes in two completed Gather studies. 16216 repeated plane files account for 20583457280 bytes. Private raw plane-sha256.csv in each study saves all original digests before physical sharing.
+
+- **rt · All 16650 synthetic Gather planes reverified after APFS sharing** Verified 9600+7050 byte-identical plane digests, separate inodes with COW. No changes to library, archive, measured times, user input, runtime or replay utility. Local free space recovered from 26 to 46 GiB during this operation.
