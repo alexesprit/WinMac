@@ -1217,3 +1217,7 @@
 - **rt · Order controls transfer at fixed membership** Verified another 780 exact image checks. Preliminary on all three full shuffled panels, column ranking drops GPU time by 66–70%. On 256 already ordered keys, row-ranking adds 3–6% and column-ranking adds 9–20%. No universal order established.
 
 - **rt · Order controls audited, expand static scope beyond active Gather variants** Verified 39 saved ordering panels, 2470 surface comparisons and unchanged archived shader bodies for the ordering controls. The retained log lists more Gather variants than the timing table. No measured benefit may be assigned to dormant programs.
+
+- **rt · Static coverage expands from seven timed to 32 registered Gather variants** Verified local inventory. 2,682 first-seen compute IDs all have containers. Of the 124 name-selected programs, all 32 Gather and 82 other graphs exported. Ten helpers hit an unsupported AtomicRmw in the study serializer. Every Gather program uses 8×4 groups, 12 static texture stores and either two or six buffer reads. Only the original seven have timing attribution here.
+
+- **RT · Atomic effects recovered in ten producer candidates** Verified static export of 10/10 former panics, with 13 LDS Add, 3 Or and two dx.op.atom declarations/calls in live graphs. Two controls have identical SSA, root and layout hashes. No atomic execution or CAS behavior inferred.

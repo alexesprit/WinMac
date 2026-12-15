@@ -3044,3 +3044,13 @@ Next — Check the structural assumptions across the additional inactive Gather 
 Run sh rt/scripts/list_audit.sh then read SPARSE.md. Inspect first-seen compute names in the retained stock log independently of measured profile costs.
 
 Next — Inventory and translate the unmeasured Gather inputs using the existing isolated graph exporter. Check group dependence, class offset and disjoint-writer conditions for a reusable proof.
+
+### 2026-12-15 10:28:42 · rt · Static coverage expands from seven timed to 32 registered Gather variants
+Run python3 rt/scripts/class_graph.py run or audit. Use first-seen compute records and retained CDXIL containers. Reuse existing SSA for measured Gather hashes and export the others in default mode 0 from the isolated study compiler.
+
+Next — Add atomic serialization in an isolated exporter copy. Test both backend recognizers on the 25 extra Gather programs and trace plausible writers without assuming them to be the producer.
+
+### 2026-12-15 10:31:47 · RT · Atomic effects recovered in ten producer candidates
+Would recording RMW and CAS SSA restore all helper graphs? python3 rt/scripts/class_atomic.py build run then audit. Copy previous compiler to rt/artifacts/classification/compiler and preserve failures in rt/raw/classification. Logs and hashes in atomic/.
+
+Next — Match actual packed list bits and index structure, including programs sharing the Gather name suffix. Test unrelated atomic candidates as negative controls.
