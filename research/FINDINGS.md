@@ -1333,3 +1333,31 @@
 - **air · Matched native evidence across backends and configurations** Verified 215 saved bodies from 49 panels. Same program, route and hint always repeated its native main including no-op reprint. Inferred backward spans always 682→184 early and 812→200 late on disable, 404 or 1,628 at explicit late factors 2 or 8. These are byte distances between recognized records.
 
 - **air · Loop probe checkpoint to DXIL** Verified AIR proof. Speedup is input-sensitive. Keep the default for now. Unresolved whether the DXIL/MSC boundary retains a valid loop attachment.
+
+- **msc · DXC reads genuine WinMac loop attachments** Verified 776d off is byte-identical at 71,864 bytes, one hint +80, both +92. Two distinct self-referencing nodes point to a single unroll-disable property. DXC places them on exactly the expected two conditional backedges. This checks disassembly, not independent DXIL validation.
+
+- **msc · All 28 WinMac DXIL listings differ only by design** Verified 28/28 exact normalized listings, 7/7 exact binary controls, 28/28 same resource layout and root signature, 28 distinct loop IDs across 21 variants. See msc/raw/loop/dis.csv.
+
+- **msc · Converter carries both Gather loop hints into AIR** Verified all 28 listings still pass. Seven re-emissions reproduce original metallib bytes, 21 changes each retain the expected number of loop hints and all four AIR texture writes. No conversion errors.
+
+- **msc · Full local validator accepts attached DXIL** Verified default IDxcValidator call and result both S_OK, zero diagnostics in all 28 cases. This applies to the installed dylib. Independent negative control pending.
+
+- **msc · Independent negative DXIL validation** Verified original returned success. IDxcValidator refused the 4,096-thread declaration with status 80aa0009 and a specific 1,024 limit diagnostic. See msc/raw/loop/oversize.log. Earlier 28 passes have an active semantic check.
+
+- **msc · All post-MSC Gather hints reproduced from DXIL** Verified all 28 native mains match byte for byte, all 280 surfaces matched including references. All 21 edited metallibs differed in bytes despite matching native mains. An emitter can request this hint without an AIR round trip. No new speed claim.
+
+- **msc · Live WinMac loop detection and count emission** Verified disabled builds recover all 12 prior DXIL container hashes across three matrix layouts, two view selections and with or without LDS proof. Four changes, all eight-trip loops with 32 shared loads and 64 FMad calls on h0, at different instruction positions. h1 and h2 unchanged. Repeated serializer calls give identical picks.
+
+- **msc · DxcValidator accepts fixed two-way counts** Verified 24/24 statuses zero, no diagnostics. DXC shows a self-referencing loop with llvm.loop.unroll.count and a constant i32 2 on the intended backward branch, including the LDS proof path.
+
+- **msc · Emitter matches independent two-way AIR placement** Verified normalized AIR listings match for all four. No other instruction or attribute changed. Container bytes differ, so test native output and actual replay. msc/raw/loop-matrix/converted.csv.
+
+- **msc · Two provisional matches, one final changed container** Verified 768 no picks, final f842 changed and recovered with optimization off. fd46 first lowering selects a four-iteration arithmetic loop, later writer reports three barriers and its final container is unchanged. Its trace needs module checking. Do not conflate pass hits with selected binaries.
+
+- **msc · Byte-checked candidate selection at return** Verified fd46 provisional module 18,548→18,632 bytes never returned. Both cases return the same 24,936-byte module with three barriers. All three writes of f842 equal its selected module, 45,268→45,348. Raw msc/raw/loop-matrix/modules.csv.
+
+- **msc · Two-way count has little residual benefit with proven ranges** Verified 192 complete guarded outputs exactly match, all native pairs match by mode. Preliminary 64×1536×128 baseline 189.9→173.6 µs and SRV 176.0→160.1. With the LDS proof 154.6→152.5 and disjoint SRV plus proof 143.1→141.1. Reversed differences 8.6/8.9 vs 1.0/1.5%. Larger native code ran faster.
+
+- **msc · K128 frequency-weighted loop comparison** Verified 528 GPU buffers stock-exact, 5,280,000 half positions, guards intact. 1,375,000 CPU mismatches are all NaN-to-NaN. Preliminary sum over 480 recorded dispatches 7.640→6.960 and 7.639→6.967 ms tagged. After LDS and SRV 5.757→5.663 and 5.754→5.651. Small incremental value.
+
+- **msc · Loop controls complete to offline native discrepancies** Verified direct DXIL propagation gives the same native results as AIR treatment on all tested cases. Size is a poor proxy. The remaining marginal effect has narrow reach.

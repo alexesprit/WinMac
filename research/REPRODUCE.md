@@ -1551,3 +1551,32 @@ done
 ```
 
 For new results start from the prior fixtures in a separate output tree. Run `python3 air/scripts/volume.py host build run`. Use `build` then `run` on each of `volume_panels.py`, `volume_family.py` and `volume_depth.py`. Finally run `python3 air/scripts/volume_native.py run`. Runs reuse saved commands if present. New AIR files are under `rt/artifacts/flow/*-vol*` and study copies under `air/artifacts/volume`, with [per-command data and diagnostics](air/raw/volume/). [Interpretation](VOLUME-LOOP.md).
+
+## DXIL loop controls
+
+[Findings and interpretation](DXIL-LOOPS.md). Run `sh msc/scripts/loop_audit.sh` with the retained files. This checks all ten stages without GPU dispatch. The prior [Gather metadata](#gather-loop-metadata), [private SSA emitter](SSA-MASK.md), [threadgroup study](#threadgroup-addresses), [shape files](#matrix-dimensions-and-heap-controls), scoped PR71 replay and original converter must exist. Use original input paths for manifests. For regeneration, use a fresh study output location after preparing those prerequisites. The scripts preserve completed runs by name.
+
+```sh
+export DXC_LIB="$HOME/WinMac/runtime/wine-cx/lib/external/D3DMetal.framework/Versions/A/Resources/libdxcompiler.dylib"
+python3 msc/scripts/loop_dxil.py build
+python3 msc/scripts/loop_dxil.py emit
+python3 msc/scripts/loop_check.py dump
+python3 msc/scripts/loop_check.py convert
+xcrun clang++ -std=c++17 -I "$HOME/WinMac/reports/compiler-next" -arch x86_64 -O2 msc/src/loop_validate.cpp -o msc/artifacts/loop/check
+msc/artifacts/loop/check msc/artifacts/loop/*.dxil > msc/raw/loop/validator.csv 2> msc/raw/loop/validator.log
+python3 msc/scripts/loop_validator.py run
+python3 msc/scripts/loop_device.py run
+python3 msc/scripts/loop_tile.py build
+python3 msc/scripts/loop_tile.py run
+msc/artifacts/loop/check msc/artifacts/loop-matrix/h*.dxil > msc/raw/loop-matrix/validator.csv 2> msc/raw/loop-matrix/validator.log
+msc/artifacts/dump msc/artifacts/loop-matrix/h0-*.dxil
+python3 msc/scripts/loop_matrix.py convert
+python3 msc/scripts/loop_matrix.py build
+python3 msc/scripts/loop_census.py run
+python3 msc/scripts/loop_modules.py run
+python3 msc/scripts/loop_replay.py run
+python3 msc/scripts/loop_shapes.py run
+sh msc/scripts/loop_audit.sh
+```
+
+The matrix build needs the earlier Metal toolchain PATH. The negative validator control is isolated under `msc/artifacts/loop/negative`. Never pass that control to Metal. [Gather data](msc/raw/loop/) · [Matrix data](msc/raw/loop-matrix/) · [Per-fixture reports](replay/raw/loop-matrix/).

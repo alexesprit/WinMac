@@ -3334,3 +3334,73 @@ Next — Document this AIR milestone before switching to DXIL metadata propagati
 Completed VOLUME-LOOP.md and reran all five audit commands in REPRODUCE.md. The successful test path is isolated and every retained comparison reproduced.
 
 Next — Move to msc. Use a private copy or record writer on unabridged LLVM 3.7 bitcode, require DXC listing and metadata verification. Compare identical ASTs and downstream artifacts.
+
+### 2026-12-15 11:57:42 · msc · DXC reads genuine WinMac loop attachments
+python3 msc/scripts/loop_dxil.py build then emit 776d. Append metadata nodes, kind 14 and function attachment records in the private LLVM 3.7 writer. DXC dump with existing msc/artifacts/dump and DXC_LIB. Raw msc/raw/loop and artifacts in msc/artifacts/loop.
+
+Next — Validate the entire disassembly except new metadata on all seven, independently convert via existing PR58 converter and compare AIR and native effects.
+
+### 2026-12-15 11:58:30 · msc · All 28 WinMac DXIL listings differ only by design
+python3 msc/scripts/loop_dxil.py emit and python3 msc/scripts/loop_check.py dump. Compare both branches separately and together in each of seven source programs. Require identical listing after stripping the attached records, their definitions and shader hash.
+
+Next — Check converter preservation and explore IDxcValidator availability for the DXIL variants.
+
+### 2026-12-15 11:59:20 · msc · Converter carries both Gather loop hints into AIR
+Run python3 msc/scripts/loop_check.py convert. Isolated copy of PR58 conversion and typed extraction. Original family 1010 and flags 0x696. Compare msc/raw/loop/msc.csv and convert.log.
+
+Next — Check exact placement and normalized AIR. Use the local DXC validator and compare strict PSO outputs to equivalent AIR edits.
+
+### 2026-12-15 11:59:36 · msc · Full local validator accepts attached DXIL
+Use xcrun clang++ -std=c++17 -I "$HOME/WinMac/reports/compiler-next" -arch x86_64 -O2 msc/src/loop_validate.cpp -o msc/artifacts/loop/check then call with DXC_LIB and the 28 DXIL files. Read msc/raw/loop/validator.csv and validator.log.
+
+Next — Verify that a compute shader outside the allowed thread-count range fails validation. Compare post-serialization native mains and original-ABI replay.
+
+### 2026-12-15 12:00:22 · msc · Independent negative DXIL validation
+python3 msc/scripts/loop_validator.py run or audit. Private copy changes only the compute dimensions metadata to 1024×4×1 with the same disassembled function. Run original and oversize through default validator. Do not send the intentionally invalid control to MSC or Metal.
+
+Next — Use the original Gather host to dispatch all DXIL hints and compare bodies with the AIR edits.
+
+### 2026-12-15 12:01:19 · msc · All post-MSC Gather hints reproduced from DXIL
+python3 msc/scripts/loop_device.py setup then run or audit. Validate attachment on the corresponding AIR backedge. Dispatch unchanged ABI with prior short-depth listings and every checked payload type. Compare original archive mains and 21 previous AIR edits. See msc/raw/loop/bodies.csv.
+
+Next — Explore the positive case from SYNC.md. Does a two-way count survive, and can fixed LDS arithmetic loops be selected on the WinMac representation without any DXIL disassembly?
+
+### 2026-12-15 12:03:38 · msc · Live WinMac loop detection and count emission
+python3 msc/scripts/loop_tile.py build then run. Insert msc/src/study_tile.rs only into a private copy of study-lds. Require a single fixed self-loop with a constant induction variable on each exit term, LDS reads, arithmetic whitelist and no side effects. Count all emitted instructions to the branch.
+
+Next — Run IDxcValidator and PR58 MSC conversion. Verify counts, hashes and actual device effect. Scan the same 770 variant profile for selectivity.
+
+### 2026-12-15 12:03:49 · msc · DxcValidator accepts fixed two-way counts
+Same IDxcValidator command on msc/artifacts/loop-matrix/*.dxil. DXC dump all matched h0 layouts. See msc/raw/loop-matrix/validator.csv and validator.log.
+
+Next — Compile the four matched inputs through the standard PR58 conversion and pair with independently selected AIR metadata.
+
+### 2026-12-15 12:04:52 · msc · Emitter matches independent two-way AIR placement
+python3 msc/scripts/loop_matrix.py convert and build. Run the prior tile.py selection independently on the four original MSC outputs, repackage them. The first diagnostic attempted to read the comparison before its build. The build creates it.
+
+Next — Compare original, emitter and AIR routes across short and long K. Scan all 770 inputs in the retained profile against original proof hashes.
+
+### 2026-12-15 12:06:11 · msc · Two provisional matches, one final changed container
+python3 msc/scripts/loop_census.py run then audit. Compare against the 770 prior LDS-optimized DXIL hashes and preserve per-invocation diagnostics in msc/raw/loop-matrix/census.
+
+Next — Check emitted module stream for fd46. Measure all four h0 matrix comparisons against original and AIR and through direct and MSL references.
+
+### 2026-12-15 12:06:37 · msc · Byte-checked candidate selection at return
+python3 msc/scripts/loop_modules.py run or audit. Record the complete bitcode stream for each translation and compare every module to DXIL returned from WinMac, with and without the hint.
+
+Next — Run PR71 MatMul replay on each actual returned 16×16 profile. Continue to check both directions.
+
+### 2026-12-15 12:07:49 · msc · Two-way count has little residual benefit with proven ranges
+python3 msc/scripts/loop_replay.py run or audit. Use previous scoped PR71 runner on identical six fixtures, four proof/view pairs and 48 trials. First original vs DXIL hint, reverse same hint from AIR vs original, both with direct AIR and MSL references. See msc/raw/loop-matrix/{native,replay}.csv and replay/raw/loop-matrix.
+
+Next — Before recommending the hint, run all four retained 16×16 group shapes at K128, including M=50/200 excluded from PR58.
+
+### 2026-12-15 12:09:02 · msc · K128 frequency-weighted loop comparison
+python3 msc/scripts/loop_shapes.py run or audit. Adapt native-abc shape sweep for four retained h0 dimensions, separate A and C, eleven kernels, both directions, 15×32 timed repetitions and untimed 1/3-chain edge tests. See msc/raw/loop-matrix/shape.
+
+Next — Write the loop metadata report and record precise reruns. Review remaining native and binding priorities.
+
+### 2026-12-15 12:11:00 · msc · Loop controls complete to offline native discrepancies
+Documented DXIL-LOOPS.md and full commands. sh msc/scripts/loop_audit.sh completed on retained inputs including both replay routes, inactive selection and the validator control. Runtime remains untouched.
+
+Next — Switch to agx. Investigate 9a6e runtime vs metal-nt 66-byte difference using preserved cross-target controls, reprints, descriptors and cohort comparisons. Prior exact post-link limitation still stands.
