@@ -1414,3 +1414,18 @@ sh rt/scripts/family_audit.sh
 ```
 
 The [control driver](rt/scripts/family_controls.py) verifies correct rejection of the 64-layer input before allowing the wider fixtures. The [device driver](rt/scripts/family_device.py) allows an optional prefix such as `87df` after `run` to restrict a device test. It checks the matching CPU access log before dispatch. All ten panels are required for the aggregate tables. Only `grid-...` timings belong to the full family comparison. The `probe-...` builds include extra instrumentation.
+
+### Sparse Gather tests
+
+Run after [the full family panels](#full-seven-program-runs-and-typed-checks). Keep the previous list permutations and the layer consumer. Use the Metal toolchain PATH for the compact writer. Prefix arguments encode program, light-mask value and private flag, plus the route for the compact runs.
+
+```sh
+python3 rt/scripts/sparse_grid.py build
+python3 rt/scripts/sparse_grid.py run 776d-0-0 87df-1-1 84ea-0-1
+python3 rt/scripts/sparse_tiles.py build
+python3 rt/scripts/sparse_dispatch.py build
+python3 rt/scripts/sparse_dispatch.py run 776d-0-0-msc 87df-1-1-direct 84ea-0-1-msc
+sh rt/scripts/sparse_audit.sh
+```
+
+The last command rechecks the stored runs. See [sparse results](SPARSE.md) and [aggregate tables](rt/raw/family/sparse/). Each row has an identically named folder in `rt/{raw,artifacts}/family`.

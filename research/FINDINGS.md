@@ -1197,3 +1197,13 @@
 - **rt · Per-lane typed-read traces match across 12 diagnostic PSOs** Verified 12 sets of 32,768 exact lane records and 120 unchanged images. Mask 1 causes 150,436 unsigned reads per grid with index sum 75,218. Mask zero causes none. Both paths match the host including per-lane sums of the returned markers. This supplies evidence of real typed operations despite identical final surfaces. Diagnostic clocks excluded.
 
 - **rt · Full-family audit passes, move to sparse dispatch costs** Verified saved family artifacts on this device. The measured split gains come from a full row-major list of 1,024 groups. Smaller or scattered lists still lack a cost threshold. No runtime or shared implementation changes.
+
+- **rt · Sparse prefixes expose a cost crossover and little benefit from a smaller clear** Verified 300 surfaces, intact guards and all poison records. Preliminary both clears lose for 16 and 64 groups. Random 256 improves 21–23%, random 1024 improves 76%. Row 512 regresses 5–6%. Header-only clear changes paired times by −4 to +3% versus full clear.
+
+- **rt · Both sparsity and order determine the value of deferred volume writes** Verified all 900 surfaces using full-grid predictions masked to the dispatched tiles. Preliminary both clears slow all 16- and 64-group panels. At 256 groups, full clearing regresses 7–16% packed but improves 17–28% random. Header-only versus complete clear has a median paired change of −0.66%. A group-count-only choice would miss the crossover.
+
+- **rt · Eight candidates per tile suffice for the checked geometry** Verified 672 tile footprints of six possible columns and 352 of eight. The map is injective within each footprint, subject to a single owner of each output column. Six assembled producers and a writer await execution. Only the active prefix of scratch needs to be allocated.
+
+- **rt · Compacting the writer restores the scattered-store cost** Verified 360 surfaces. Preliminary. At 64 groups the list writer is 7% faster than dense but 10–12% slower than stock. At 1,024 scattered groups it is 296% slower than dense. With the producer about 160–164 µs, the consumer grows from 32 to 621 µs, losing almost the whole gain. The same number of compact groups on packed rows takes 31 µs for the consumer.
+
+- **rt · Compaction penalty reproduces on direct 87df and MSC 84ea** Verified 560 more exact image comparisons. Preliminary on 1,024 scattered groups, writer time increases from 30 to 580 µs on 87df and 33 to 561 on 84ea while producer times differ by under 6 µs. Following the list keeps scattered stores. Compaction loses on 256 groups in both scattered cases too.

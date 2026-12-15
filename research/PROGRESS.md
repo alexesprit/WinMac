@@ -2994,3 +2994,28 @@ Next — Commit the new coverage and replay checks. Stress-test the split for sp
 Run sh rt/scripts/family_audit.sh and read FAMILY.md. The check reconstructs AIR, validates 322 negative cases, host pilots, reflected PSOs, lists, surfaces, numerical controls and typed diagnostic probes.
 
 Next — Compare clear policy and the effect of 16 through 1,024 classification groups. Test packed and sparse lists and force untouched columns to retain nonzero initial values. Review guard cost before outlining an automatic compiler pass.
+
+### 2026-12-15 10:15:21 · rt · Sparse prefixes expose a cost crossover and little benefit from a smaller clear
+Compile sparse_grid.py build then run 776d-0-0. Compare 16/64/256/512/1024 groups in packed rows and a permutation. Reconstruct all partial images from full outputs over original sentinels. Clear the full 772096 bytes or just 59392 bytes of headers, leaving poison in unused records.
+
+Next — Repeat for 87df private and 84ea. Test a workgroup-indexed consumer with the same ownership validation and measure scaling independently of the old dense dispatch.
+
+### 2026-12-15 10:16:08 · rt · Both sparsity and order determine the value of deferred volume writes
+Run sparse_grid.py run 87df-1-1 84ea-0-1. Compare with the 776d trial under rt/raw/family/sparse, 30 panels and 1,080 measured commands.
+
+Next — Move the records to eight slots per active group. Verify address uniqueness and compare the same data via dense and list-local consumers.
+
+### 2026-12-15 10:17:04 · rt · Eight candidates per tile suffice for the checked geometry
+Use Metal PATH and python3 rt/scripts/sparse_tiles.py build. Enumerate all 8×4-to-3×3 source tiles, assign column slots by X modulo 4 and Y modulo 2, pack absolute XY into the promoted header and group data in 32-column blocks. Build a matching MSL writer.
+
+Next — Verify all active coordinates, pointer limits and poison regions with old dense results as controls. Measure every cost including zeroing.
+
+### 2026-12-15 10:18:33 · rt · Compacting the writer restores the scattered-store cost
+Run sparse_dispatch.py build then run 776d-0-0-msc. Within each panel, validate the packed scratch against dense records in a new layout and every output against masked references. Include 1 and 17 groups for boundary coverage.
+
+Next — Check transfer to 87df direct and 84ea MSC, then isolate ordering using a GPU prepass with the existing unmodified main.
+
+### 2026-12-15 10:19:18 · rt · Compaction penalty reproduces on direct 87df and MSC 84ea
+Run sparse_dispatch.py run 87df-1-1-direct 84ea-0-1-msc. Include both unsplit controls on the direct path. Audit compact mapping, headers, all planes, poison, padding and every original surface.
+
+Next — Try a separate GPU reorder stage into a new typed list with unchanged stock PSO. Preserve the original resource list, compare every sorted key and output against CPU predictions and measure order costs independently.
