@@ -2507,3 +2507,31 @@
 - **msc · Mixed guard holds on shared outputs and relocations normalize** Verified across both programs 1,600 surface checks and 5,242,880 four-word records. 32 checked hits and 96 fallbacks across 128 candidate requests after warmup. All 72 relocation locations match relative to main, with identical flags and symbols. Absolute position 5,172 to 5,236 in 8a7b MSC corresponds to byte 52 in both mains.
 
 - **msc · Mixed-format study audited before AIR specialization work** Verified audit of two programs and storage modes, four formats, two compilers, 40 regular and instrumented libraries and automatic fallback. No timing claim or change to the runtime.
+
+- **air · Apple optional function constant donor at the retained language level** Verified compiler emits CNST public metadata, an addrspace(2) initializer, static constructor, air.is_function_constant_defined and air.function_constants for optional uint 42. AIR object differs from final library. No behavior inferred from presence.
+
+- **air · Optional initializer works without an AIR constructor** Verified 15 strict reloads and 960 output words plus guards. The direct initializer gives the donor’s identical 48/26/30-byte main for missing/zero/one, including higher unused-bit aliases. Removing externally_initialized failed Apple verification. With CNST removed, the function reflected zero constants, so the probe stopped before pipeline creation.
+
+- **air · Eight translated libraries with optional uint layouts built** Verified MSC via metal-opt. Direct AIR lacks air.max_device_buffers. metal-as accepts it. Use the direct backend LLVM14 verifier for both text and serialized bitcode. The first repack rejected the Darwin wrapper, now explicitly unwrapped. All four pairs preserve the original calls and fall back to the dynamic predicate in IR.
+
+- **air · One-library requests pass 40 strict pipeline checks** Verified all reflect one optional uint at 42. All 40 load strictly at 8 × 4 with zero static group bytes. None matches the corresponding prior main. Preliminary medians of initial function creation for ordinary programs range 70.78–129.90 ms. Archive construction includes disk serialization. No cold-cache assertion.
+
+- **air · A single library serves four live layouts and the general fallback** Verified all 160 measured requests, 1,600 surfaces and 5,242,880 diagnostic records. 32 hits use the requested PSO, 96 mismatches choose the empty-key fallback and 32 explicit dynamic controls exercise that fallback. All 40 matching strict native components reproduced at dispatch.
+
+- **air · Checkpoint before worktree-only space reclamation** Verified original SHA of the 87df MSC library is unchanged. Reassembly differs at two bytes in the string 32023.922.4 versus 32023.928.1. Both produce the same typed IR. No reuse GPU tests yet.
+
+- **audit · Local Cargo intermediate cleanup completed** Verified 55,119 intermediate files removed in 191 subdirectories. df free rose from 26.5 to 49.7 GiB. Regenerate through the original Cargo builds. A ditto HFS compression test on an independent copy had an empty data fork, so no original was changed that way.
+
+- **audit · Generated-file recovery pilot verified** Verified 10 synthetic queue textures restored exactly from 811,008 bytes of indexed storage, including SHA-256, permissions and mtime checks. 12,714,496 source bytes. No measurements or original game files in this batch.
+
+- **audit · Repeated replay outputs stored and verified** Verified 10,586 distinct SHA-256 payloads for 140,294 paths in a 648,929,280-byte worktree-only store. About 74 GB of loose synthetic output and replay copies, including already shared planes.
+
+- **audit · Complete compressed set verified before release** Verified all six classes are recoverable. Single-writer only from here. Protect the top-level listings in active use.
+
+- **audit · Cargo example intermediates and supplemental inventory** Verified the object file removal ledger. Example executables retained. Excluded active compiler listings from the additional inventory.
+
+- **audit · 227,504 generated paths compacted** Verified 136,182,350,674 logical bytes consolidated in this stage. APFS free space reached 120,291,140 KiB. Avoid inferring physical savings from logical file sizes.
+
+- **audit · Additional generated outputs verified** Verified an additional 11,627,618,176 bytes of regenerable files fit in 660,340,736 incremental bytes.
+
+- **audit · Worktree cleanup complete with verified recovery** Verified the study shrank from 193.7 to 37.3 GiB. APFS free space increased from 26.5 to 124.9 GiB during cleanup. No edits to other worktrees, runtime, captures or originals.

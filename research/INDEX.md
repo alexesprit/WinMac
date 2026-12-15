@@ -2,7 +2,7 @@
 
 [Main report](REPORT.md) · [Reproduction guide](REPRODUCE.md) · [Chronological log](PROGRESS.md) · [Evidence by checkpoint](FINDINGS.md) · [Resume](RESUME.md)
 
-All experiments are isolated here. No game launch or runtime edits. Scripts, authored fixtures and notes are tracked locally. Each direction has its own ignored `raw/` and `artifacts/` for runs, captures, generated code and binaries. Links to those files resolve on this machine.
+All experiments are isolated here. No game launch or runtime edits. Scripts, authored fixtures and notes are tracked locally. Each direction has its own ignored `raw/` and `artifacts/` for runs, captures, generated code and binaries. For compacted per-run outputs, [restore just the required paths](STORAGE.md) before following older links or rechecking a run.
 
 | Direction | Current result | Evidence |
 |---|---|---|
@@ -18,8 +18,9 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
+- 2026-12-15 22:23:41 · audit — Worktree cleanup complete with verified recovery
+- 2026-12-15 22:11:01 · air — Checkpoint before worktree-only space reclamation
 - 2026-12-15 22:01:02 · msc — Mixed-format study audited before AIR specialization work
-- 2026-12-15 21:22:34 · air — Scalar transfer audit complete before the compiler study
 - 2026-12-15 21:21:16 · replay — Upstream recheck at 21:20 UTC
 - 2026-12-15 21:05:57 · rt — All 16650 synthetic Gather planes reverified after APFS sharing
 - 2026-12-15 20:45:14 · direct — Direct sender and binding controls audited
@@ -27,4 +28,3 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 - 2026-12-14 23:14:08 · report — Performance and ABI comparison recorded
 - 2026-12-14 23:11:18 · inventory — Local decoder and input backups checked
 - 2026-12-14 23:09:14 · architecture — Frontend reuse boundary and upstream comparison
-- 2026-12-14 23:07:50 · audit — Independent saved-result audit passes

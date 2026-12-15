@@ -6269,3 +6269,73 @@ Next — Audit and link the evidence. Next investigate late Metal function const
 bash msc/scripts/mix_audit.sh audit > msc/raw/view/mixed/audit.log. MIXED.md gives the separate diagnostic ABI and exact runtime guard limits.
 
 Next — Switch to AIR. Study optional Metal function constants in MSC and direct modules so a single library can retain dynamic fallback and multiple keys. Reuse the constant and replay hosts.
+
+### 2026-12-15 22:02:22 · air · Apple optional function constant donor at the retained language level
+metal -std=metal3.2 -mmacosx-version-min=15.0 -fmodules-cache-path=air/artifacts/constant/modules -c air/src/constant.metal -o air/artifacts/constant/optional.air then metallib and loop_panel.typed. air/artifacts/constant/optional.final.ll. Default module location failed, local cache worked. Compare agx/src/constants.m.
+
+Next — Compare the native donor, a shorter initializer and CNST removal on the 64-word synthetic test before editing translated AIR.
+
+### 2026-12-15 22:04:08 · air · Optional initializer works without an AIR constructor
+python3 air/scripts/fc_control.py run prepare then run device. air/raw/constant/{controls,device}.csv. Retain prepare.log and missing-attribute.log. Remove static constructor/global copy, then compare exact donor and no-tag controls.
+
+Next — Recover predicate and typed handles in Gather AIR, then inject the minimal initializer and optional choice on both routes.
+
+### 2026-12-15 22:06:05 · air · Eight translated libraries with optional uint layouts built
+python3 air/scripts/fc_edit.py run 87df 8a7b. air/raw/constant/*-{plan,lib}.csv and {gather,dual,unwrapped}.log. Existing AIR proof recovers root 5 + 32 once and 4 + 160 twice in each ordinary graph. Check signs against compiler keys, then reuse the same edits for trace copies.
+
+Next — Test reflected key, all four specializations and omitted key for each of the two programs. Compare strict archive components before device comparison.
+
+### 2026-12-15 22:07:45 · air · One-library requests pass 40 strict pipeline checks
+python3 air/scripts/fc_archive.py run 87df 8a7b. air/raw/constant/*-native.csv and per-library times.csv. One opening for each of eight libraries. Use empty values then indices 0–3.
+
+Next — Exercise the empty, matching and mismatched cases in the prior mixed-layout hosts. Measure function request costs on immediate reuse separately.
+
+### 2026-12-15 22:09:12 · air · A single library serves four live layouts and the general fallback
+python3 air/scripts/fc_grid.py run PHASE 87df 8a7b for build trace plain. air/raw/constant/grid/*-verify.csv and per-layout runtime archives. Reuse the exact view gate and mixed fixtures. Open two libraries per process, one per compiler.
+
+Next — Compare reuse inside the same process, opening a new library, requesting redundant upper bits, and strict cross-archive acceptance.
+
+### 2026-12-15 22:11:01 · air · Checkpoint before worktree-only space reclamation
+air/raw/constant/reuse.log and check-repeat.log show the first reuse audit stopped before dispatch. xcrun now resolves MetalToolchain 27.3. Both 27.2 and 27.3 are mounted. Use explicit 27.2 bin directory for earlier research. User requested regenerable artifacts cleaned in this worktree only.
+
+Next — Pause experiments. Inventory and clean regenerable worktree files with recovery notes. Then pin 27.2, rerun the failed audit and proceed to reuse tests.
+
+### 2026-12-15 22:13:28 · audit · Local Cargo intermediate cleanup completed
+From research/ ran python3 air/raw/storage/prune_build.py plan then apply. air/raw/storage/{before-df.txt,after-build-df.txt,targets.list,compiler-caches.csv}. Only 38 self-built Rust target directories with Cargo cache tags. No symlinks. Retain the dependency output used directly by sign_trace and all runnable tools.
+
+Next — Consolidate regenerable derived outputs into verified compressed recovery storage in the same worktree. Leave original inputs and measurement logs alone.
+
+### 2026-12-15 22:15:34 · audit · Generated-file recovery pilot verified
+python3 air/raw/storage/collect.py plan then pack pilot, python3 scripts/derived.py verify, local release pilot, then restore rt/artifacts/placement/queue-direct/mixed/device. All paths worktree-local. Class inventory and candidate manifest under air/raw/storage/.
+
+Next — Consolidate only inventoried generated images, CPU planes, replay copies and regenerable listings. Verify stored assets before releasing any originals.
+
+### 2026-12-15 22:16:52 · audit · Repeated replay outputs stored and verified
+python3 air/raw/storage/collect.py pack queue planes reference copies then python3 scripts/derived.py verify. See air/raw/storage/outputs-{pack,verify}.log.
+
+Next — Release only rechecked loose outputs. Consolidate per-run Metal duplicates and text listings next. No research experiments running.
+
+### 2026-12-15 22:19:51 · audit · Complete compressed set verified before release
+python3 air/raw/storage/collect.py pack replay listing then python3 scripts/derived.py verify passed for 27,295 unique payloads over 227,535 generated paths. The parallel read during the pack stopped cleanly at a database lock after 49,140 releases. See library-{pack,verify}.log, outputs-release.log and release.csv in air/raw/storage.
+
+Next — Resume from the recorded paths with a read-only store, then verify space and representative extractions.
+
+### 2026-12-15 22:21:42 · audit · Cargo example intermediates and supplemental inventory
+Inventoried debug and release examples with a Cargo cache tag. python3 air/raw/storage/objects.py discarded 1,569 .rcgu.o files (879,492,640 bytes). python3 air/raw/storage/extra.py plan enumerated 7,817 synthetic planes, staged local libraries and diagnostic text outputs. See objects.csv and extra.csv.
+
+Next — Verify the remaining ledger and store before releasing the supplemental outputs.
+
+### 2026-12-15 22:22:23 · audit · 227,504 generated paths compacted
+python3 air/raw/storage/collect.py release queue planes reference copies replay listing then python3 air/raw/storage/verify_ledger.py. The ledger matches every catalog path and SHA. Explicitly left 21 active top-level listings and 10 pilot planes loose (33,032,058 bytes).
+
+Next — Test a representative extraction of each class after the supplemental pack and verification.
+
+### 2026-12-15 22:23:02 · audit · Additional generated outputs verified
+python3 air/raw/storage/extra.py pack many reports staging then python3 scripts/derived.py verify passed with 28,495 unique blobs. See air/raw/storage/combined-{stats,verify}.log.
+
+Next — Complete selective release and test a sample from every class, including preservation of pre-existing files.
+
+### 2026-12-15 22:23:41 · audit · Worktree cleanup complete with verified recovery
+Sequential extra.py release many reports staging, then verify_ledger.py and test_restore.py under air/raw/storage. All 235,352 entries accounted for. Nine representative files restored byte-exactly. See STORAGE.md and final-{du.tsv,df.txt}. Generated outputs, logs and the store remain ignored.
+
+Next — Resume the optional function-constant archive audit with Apple LLVM 32023.922.4 pinned, then compare warm strict requests. Use scripts/derived.py window for saved panel checks.
