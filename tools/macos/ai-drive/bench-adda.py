@@ -21,7 +21,7 @@ ANSI = re.compile(r"\x1b\[[0-9;]*m")
 SUMMARY = re.compile(r"\b(frame|gpu_ms|gpu_errors|skipped|drawable)=([\d.x]+)")
 ZERO_TRAFFIC = re.compile(r"^population +crowd density .*?, traffic density 0 \(")
 ARTIFACTS = ("bin/xinput1_4.dll", "mods/ViceHook.dll", "mods/Seat.asi")
-PROFILES = {"A": "baseline", "B": "baseline", "D": "direct-air"}
+PROFILES = {"A": "baseline", "B": "baseline", "D": "direct-air", "O": "direct-air"}
 spec = importlib.util.spec_from_file_location("console_route", Path(__file__).with_name("console-route.py"))
 console_route = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(console_route)
@@ -95,8 +95,8 @@ def environment(args, run, variant):
            and k not in ("RAYS", "BRIDGE_DIR", "CARGO_TARGET_DIR")}
     install = args.install
     wine = install / "runtime/wine-cx/bin/wine"
-    cache = args.opt_cache if variant == "D" else args.stock_cache
-    manifest = {"A": "", "B": args.stock_manifest, "D": args.optimized_manifest}[variant]
+    cache = args.opt_cache if variant in ("D", "O") else args.stock_cache
+    manifest = {"B": args.stock_manifest, "D": args.optimized_manifest}.get(variant, "")
     msc = wine.parent.parent / "lib/external/D3DMetal.framework/Versions/A/Resources/libmetalirconverter.dylib"
     env.update(WINE=str(wine), WINEPREFIX=str(args.out / "prefix"), BRIDGE_DIR="metal",
                WINMAC_CONFIG=win(install / "config.toml"), WINMAC_GAME_DIR=win(args.game.parent),
@@ -110,8 +110,10 @@ def environment(args, run, variant):
                WINMAC_METAL_DISPLAY_SYNC="0", WINMAC_KEYS="menu:Enter", WINMAC_LOG="info",
                WINMAC_HOST_PADS="0", WINMAC_MOUSE_PAD="0", WINEDLLOVERRIDES="xinput1_4=n,b",
                WINMAC_WORKLOAD_STATS="1",
-               WINMAC_DIRECT_AIR="0" if variant == "A" else "experimental",
+               WINMAC_DIRECT_AIR="experimental" if variant in ("B", "D") else "0",
                WINMAC_DIRECT_AIR_DIR=str(manifest))
+    if variant == "O":
+        env["WINMAC_SHARED_OPTS_DXIL"] = str(args.shared_opts_dxil)
     if args.legacy_route:
         env["WINMAC_SEAT_GATE"] = win(run / "seat.now")
     else:
@@ -293,20 +295,30 @@ def trial(args, label, variant, recorded, references):
                             require_no_skips=not args.legacy_route and not label.startswith("warm-"))
         stamp = 0
         air = [0,0]
+        shared_before = shared_end = 0
         misses = 0
         for line in lines:
             if match := re.match(r"(\d{4}-\S+Z)\s", line):
                 stamp = dt.datetime.fromisoformat(match[1][:-1]+"+00:00").timestamp()
+            if match := re.search(r"shared-opts completed total=(\d+)", line):
+                if stamp < start_s:
+                    shared_before = max(shared_before, int(match[1]))
+                if stamp <= end_s:
+                    shared_end = max(shared_end, int(match[1]))
             if start_s <= stamp <= end_s:
                 if match := re.search(r"direct-air completed direct=(\d+) indirect_slots=(\d+)", line):
                     air[0] += int(match[1])
                     air[1] += int(match[2])
                 if "shader translated" in line and "cached=false" in line:
                     misses += 1
-        if not any(air) and variant != "A":
+        if not any(air) and variant in ("B", "D"):
             raise ValueError(f"No Direct AIR completions observed within the {variant} route")
-        if any(air) and variant=="A":
-            raise ValueError("Direct AIR unexpectedly executed in A")
+        if any(air) and variant in ("A", "O"):
+            raise ValueError(f"Direct AIR unexpectedly executed in {variant}")
+        if variant == "O":
+            result["guarded_msc_counter_delta"] = shared_end - shared_before
+            if result["guarded_msc_counter_delta"] <= 0:
+                raise ValueError("No guarded MSC completions observed within the scored route")
         result.update(valid=True, route_seconds=end_s-departure, score_window_seconds=end_s-start_s,
                       direct_air_dispatches=air[0], direct_air_indirect_slots=air[1], route_shader_cache_misses=misses,
                       **measurement)
@@ -336,7 +348,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("out", "prior", "mods", "winmac", "bridge", "game", "stock-cache"):
         parser.add_argument("--"+name, type=lambda x: Path(x).resolve(), required=True)
-    for name in ("stock-manifest", "opt-cache", "optimized-manifest"):
+    for name in ("stock-manifest", "opt-cache", "optimized-manifest", "shared-opts-dxil"):
         parser.add_argument("--"+name, type=lambda x: Path(x).resolve())
     parser.add_argument("--install", type=Path, default=Path.home()/"WinMac")
     driver = parser.add_mutually_exclusive_group(required=True)
@@ -351,7 +363,7 @@ def main():
     if args.driver and not args.driver.is_file():
         parser.error("build BenchDrive.asi with tools/macos/ai-drive/build.sh")
     if len(args.runs) != len(set(args.runs)) or any(
-        not re.fullmatch(r"(?:warm-(?:[0-9]+-)?[ABD]|[ABD][0-9]+(?:-[a-z0-9]+)?)", label)
+        not re.fullmatch(r"(?:warm-(?:[0-9]+-)?[ABDO]|[ABDO][0-9]+(?:-[a-z0-9]+)?)", label)
         for label in args.runs
     ):
         parser.error("each run must have a unique label, such as warm-A, warm-2-B, A1, or B2-retry")
@@ -361,6 +373,8 @@ def main():
     if "D" in variants and (not args.opt_cache or not args.optimized_manifest
                             or not (args.optimized_manifest/"manifest-v1.json").is_file()):
         parser.error("D requires --opt-cache and --optimized-manifest")
+    if "O" in variants and (not args.opt_cache or not args.shared_opts_dxil or not args.shared_opts_dxil.is_file()):
+        parser.error("O requires --opt-cache and --shared-opts-dxil")
     args.out.mkdir(parents=True, exist_ok=True)
     if not (args.out/"tools").exists():
         stage_launcher(args)

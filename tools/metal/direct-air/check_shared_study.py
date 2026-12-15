@@ -9,13 +9,15 @@ from pack_census import lower, probe, write_json
 from study_environment import offline_environment
 
 MODES = {"control": {}, "readers": {"STUDY_READERS": "disjoint"},
-         "scope": {"STUDY_SCOPE": "disjoint"}, "unroll": {"STUDY_TILE": "2"}}
+         "scope": {"STUDY_SCOPE": "disjoint"}, "unroll": {"STUDY_TILE": "2"},
+         "combined": {"STUDY_READERS": "disjoint", "STUDY_SCOPE": "disjoint", "STUDY_TILE": "2"}}
+GUARDED = ("readers", "scope", "combined")
 
 
 def export(args, case, mode, env):
     case.mkdir()
     graph = case / "shader.ssa"
-    options = dict(STUDY_READERS="off", STUDY_SCOPE="off")
+    options = dict(STUDY_READERS="off", STUDY_SCOPE="off", STUDY_TILE="off")
     options.update(MODES[mode])
     result = subprocess.run([args.exporter, args.source, args.options], capture_output=True, text=True, timeout=120,
                             env=dict(env, **options, STUDY_SSA=str(graph)))
@@ -56,12 +58,12 @@ def main():
         if artifact:
             attempt["metal_pipeline"], attempt["bridge_abi"] = probe(args, env, row, ref, artifact,
                                                                       args.selector, case)
-        if mode == "unroll":
+        if mode in ("unroll", "combined"):
             changed = row["rooted_dxil"] != control[0]
             if changed != bool(re.search(r"^loop-unroll b\d+ 2$", text, re.M)):
                 raise ValueError("DXIL and AIR disagree on the selected loop")
         results.append(dict(row, mode=mode, changed=row["rooted_dxil"] != control[0],
-                            fixture_binding_guard_required=mode in ("readers", "scope"), **attempt))
+                            fixture_binding_guard_required=mode in GUARDED, **attempt))
         write_json(args.out / "results.json", results)
         print(mode, results[-1]["changed"], attempt.get("bridge_abi", attempt.get("llvm")), flush=True)
     return int(any(row.get("bridge_abi", {}).get("status") != "passed" for row in results))

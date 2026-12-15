@@ -2907,6 +2907,7 @@ static int lift_readonly(u64 va, u64 len)
 // `ok` 2 the buffer is made and not made resident: call 17 does that, before
 // the first submission whose work reaches it (WINMAC_METAL_LAZY_RESIDENCY).
 struct wrap_args { u64 va, len, ok, handle, gpu; };
+static void shared_track_buffer(id<MTLBuffer> b);
 enum { WRAP_RETRIES = 2 };
 // WINMAC_METAL_CPU_TIMES=1: where a wrap's time goes (lifting the Mach protections, creating the buffer, making it resident).
 static _Atomic u64 wrap_split_ns[3];
@@ -2948,6 +2949,7 @@ static NTSTATUS wrap(void *p)
             return 0;
         }
         b.label = @"w";
+        shared_track_buffer(b);
         atomic_fetch_add(&mem_wrap, (long long)a->len);
         if (!deferred) make_resident(b);
         a->handle = hand_out(b);
@@ -3553,6 +3555,7 @@ static void conc_drop(u64 handle)
 
 #include "hair-exchange.h"
 #include "direct-air.h"
+#include "shared-opts.h"
 
 static NTSTATUS make_pipeline(void *p)
 {
@@ -3625,6 +3628,7 @@ static NTSTATUS make_pipeline(void *p)
             return 0;
         }
         a->handle = hand_out(pipeline);
+        if (!air_shader) shared_prepare(a, pipeline);
         if (air_shader) fprintf(stderr, "winmac_metal: direct-air selected shader=%s handle=0x%llx\n", air_shader.UTF8String, a->handle);
         const char *conc_list = getenv("WINMAC_METAL_CONCURRENT_PIPES");
         const char *shadow = a->len == 3860 && a->threads_x == 8 && a->threads_y == 8 &&
@@ -5809,8 +5813,10 @@ static NTSTATUS submit(void *p)
         int rt_scratch_slot = -1;
         NSMutableDictionary *workload = workload_on() ? [NSMutableDictionary new] : nil;
         const BOOL air_enabled = air_mode() != nil;
+        const BOOL shared_enabled = shared_path() != NULL;
         u64 air_direct = 0, air_indirect = 0;
         u64 cur_cpipe = 0, cur_ch0 = 0, cur_ch1 = 0;
+        BOOL cur_shared = NO;
         int cur_ctlab = 0, cur_rtlab[4] = {0, 0, 0, 0};
         const bool reuse_args = bindings_enabled();
         struct bound_args compute_args = {0}, render_args[4] = {0};
@@ -5868,7 +5874,7 @@ static NTSTATUS submit(void *p)
             default_depth = [device newDepthStencilStateWithDescriptor:dd];
         }
         u64 pass_w = 0, pass_h = 0;
-#define RESET_COMPUTE_CACHE() do { cur_cpipe = 0; cur_ch0 = 0; cur_ch1 = 0; cur_ctlab = 0; } while (0)
+#define RESET_COMPUTE_CACHE() do { cur_cpipe = 0; cur_ch0 = 0; cur_ch1 = 0; cur_ctlab = 0; cur_shared = NO; } while (0)
 #define RESET_RENDER_CACHE() do { if (reuse_args) { has_info = object_scratch = false; memset(vertex_slots, 0, sizeof vertex_slots); } \
     cur_rpipe = 0; cur_rdstate = ~0ull; memset(cur_rh, 0, sizeof(cur_rh)); memset(cur_rtlab, 0, sizeof(cur_rtlab)); cur_has_raster = 0; cur_has_blend = 0; cur_has_sref = 0; } while (0)
 #define END_COMPUTE if (compute) { [compute updateFence:fence]; [compute endEncoding]; compute = nil; rt_run.buffer = 0; enc_is_decode = 0; compute_dirty = 0; compute_conc = 0; compute_wrote_since_enc = 0; ind_c_saw_barrier = 0; RESET_COMPUTE_CACHE(); }
@@ -6204,10 +6210,11 @@ static NTSTATUS submit(void *p)
                         if (profile_cpu) atomic_fetch_add(&bar_auto, 1);
                         compute_dirty = 0;
                     }
-                    if (cur_cpipe != o[8]) {
+                    if (cur_shared || cur_cpipe != o[8]) {
                         if (enc_notes && enc_note.length < 512) [enc_note appendFormat:@" indirect=%#llx@%llu", o[8], at];
                         [compute setComputePipelineState:OBJ(o[8])];
                         cur_cpipe = o[8];
+                        cur_shared = NO;
                     }
                     if (o[9] && cur_ch0 != o[9]) { [compute setBuffer:OBJ(o[9]) offset:0 atIndex:0]; cur_ch0 = o[9]; }
                     if (o[10] && cur_ch1 != o[10]) { [compute setBuffer:OBJ(o[10]) offset:0 atIndex:1]; cur_ch1 = o[10]; }
@@ -6318,10 +6325,24 @@ static NTSTATUS submit(void *p)
                         gt_cur->pipes = 1; gt_cur->last_pipe = o[0];
                     } else if (gt_cur->last_pipe != o[0]) { gt_cur->pipes++; gt_cur->last_pipe = o[0]; }
                 }
-                if (cur_cpipe != o[0]) {
+                if (shared_enabled && !compute_conc) {
+                    id<MTLComputePipelineState> variant = objc_getAssociatedObject(OBJ(o[0]), &shared_pipeline_key);
+                    if (variant && shared_dispatch(commands, compute, variant, o)) {
+                        cur_cpipe = o[0];
+                        cur_shared = YES;
+                        cur_ch0 = 0;
+                        cur_ctlab = 0;
+                        compute_dirty = 1;
+                        compute_wrote_since_enc = 1;
+                        workload_add(workload, o[0], 0, 1);
+                        break;
+                    }
+                }
+                if (cur_shared || cur_cpipe != o[0]) {
                     if (enc_notes && enc_note.length < 512) [enc_note appendFormat:@" direct=%#llx@%llu", o[0], at];
                     [compute setComputePipelineState:OBJ(o[0])];
                     cur_cpipe = o[0];
+                    cur_shared = NO;
                 }
                 if (o[1] && cur_ch0 != o[1]) { [compute setBuffer:OBJ(o[1]) offset:0 atIndex:0]; cur_ch0 = o[1]; }
                 if (o[2] && cur_ch1 != o[2]) { [compute setBuffer:OBJ(o[2]) offset:0 atIndex:1]; cur_ch1 = o[2]; }
@@ -8301,6 +8322,7 @@ static NTSTATUS make_buffer_view(void *p)
         id<MTLTexture> t = [b newTextureWithDescriptor:d offset:a->offset bytesPerRow:a->width * a->bytes_per_texel];
         if (!t) return 0;
         a->resource_id = t.gpuResourceID._impl;
+        shared_track_view(t);
         a->handle = hand_out(t);
         a->ok = 1;
     }
@@ -8381,6 +8403,7 @@ static NTSTATUS make_buffer(void *p)
         a->handle = hand_out(b);
         a->gpu = b.gpuAddress;
         a->cpu = (u64)(uintptr_t)b.contents;
+        shared_track_buffer(b);
         a->ok = 1;
     }
     return 0;
