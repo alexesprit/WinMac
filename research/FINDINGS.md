@@ -239,3 +239,49 @@
 - **msc · Single-writer HairOnly and reverse replay** Verified. All images agree across 12 further comparisons. Preliminary. One writer on both sides 633.88→594.50 µs full, 138.60→129.94 multi. Single-writer two-slot vs unmodified DXIL reversed 594.96 vs 629.15, 130.00 vs 137.29. Reverse partner load 598.23 vs 579.77. Prefer the barrier study, reject partner-only as a default.
 
 - **msc · Wave64 case matrix independently audited** Verified. All 339 replay reports and 1124 mode records checked. 63 upstream tests plus the initialization control, 280 unique small-case dispatches across ordinary/forced suites counting each suite separately, 1728 scaled dispatches including ablations, hashes, guards and expected negative controls passed.
+
+- **agx · Shorter synchronization signature recovers missing HairOnly sites** Preliminary. HairOnly 459 old matches plus two 0c00 and two 1000 suffixes give 463. Two-slot 347+1+1=349. In synthetic tests candidates can be 2/4/8 times AIR sites. MatMul mode 11 yields air.atomic.fence(7,4,3) then wg.barrier(0,1) twice, with 0f2f0006 and 07510006 candidate regions. WinMac selects mode 11 if any UAV writes exist anywhere.
+
+- **air · Scope of s_barrier matters after FP16 optimization** Verified. No path from any of the four device writes reaches either barrier for this single kernel. All six shapes and five GPU edge cases exact in the central test. Preliminary K1536 189.58→181.73 µs, 190.38→186.06 first, 190.50→186.90 last. Main shrinks 18 bytes per site. Combined bound/read ablation 163.79→156.65. Unmodified conversion 3784.75→3760.33. Do not infer safety from writes alone if reads can alias a later write.
+
+- **agx · Broad barrier and texture-fence signatures separate** Preliminary. The 8726/871e pair occurs 14 times with 12 texture fences and 2 broad barriers. Replacing one or both broad sites reduces the pair to 13 or 12. Removing the input or all texture fences leaves 6 or 2 with both broad sites. This motivates differential controls for device, texture and shared scopes.
+
+- **agx · Eight group and SIMD scope controls** Verified. All 16 masks preserve both GPU outputs. WG flags 0/1/2 give 0751/0f69/2751. Texture gives 8767 plus 875f. Composite WG scopes concatenate these forms. SIMD flags 0–3 show no such sequence on the arithmetic test, 4–7 yield 8726/871e. A standalone unqualified memory_order_acquire is unavailable under this runtime language mode.
+
+- **agx · Controlled atomic fences and 128 synchronized exchanges** Verified. 15 arithmetic scope controls and 48 kernels with true cross-SIMD dependencies passed. 128 explicit WG sync calls map to 128 2751 regions. Device component present at 64 sites as 53 0f69…0000 and 11 0f69…0c00. Texture 8767 has analogous suffix variation. Atomic device scope is 2 in this MSL, not the MSC tuple 7,4,3.
+
+- **agx · AIR scope field isolated at the native level** Verified. 7 masks × 2 orders × 3 scopes. Strict replay of each witness and its serialized archive agrees with expected bits. The MSC 7,4,3 tuple yields 0f2f/8726/871e/0751. Scope 2 yields 0f2b in place of 0f2f. Arithmetic output equality is no memory consistency test.
+
+- **agx · Constant threadgroup word addressing, training controls** Verified 48 train cases on GPU and all four differential patterns k = (u16le(+6) >> 7) & 63. Training vectors include repeated values. Narrow templates only. No proof of instruction width.
+
+- **agx · Threadgroup held-out field predictions** Verified 48/48 held-out logged executions and exact predictions. One candidate per positive and no matches in 416 arithmetic and synchronization controls. Six-bit window may be part of a wider field.
+
+- **agx · 72 execution-verified address changes** Verified 72/72, changing 64 output words for each broadcast or exactly two for each redirected single writer. All spare words intact. SHA and paths in agx/raw/tgo-swaps.csv. Establishes word selection for these layouts.
+
+- **agx · Wider threadgroup displacement and six-byte transition** Verified 20/20. Low six bits preserved. Reads differ at relative byte 13 for powers ≥64. Writes grow from 316 to 322 bytes and set bit 63 of the window when index exceeds 63. Bit 63 cannot identify load versus store.
+
+- **agx · Split 12-bit constant offset predicted through word 4095** Verified exact full body predictions from the zero-index control on 46+34 cases including 60 new GPU-checked cases. Predict six-byte insertions from the short write form. Untried with dynamic offsets, halfwords, or different registers.
+
+- **agx · 74 wider-address substitutions correct** Verified all 74 changed the intended result and matched the independent donor and CPU model, including word 4095. Window expansion tested through compilation only.
+
+- **agx · AIR controls native duplication and higher GPU cost** Verified all 16 loopref bodies equal original. Disabling unrolling matches tg prefixes to static AIR in all 16. Changes 10/16 from factors 2,4,8 to one. All exact. Self v0 shrank 878→302 B yet slowed 129→205 µs. HairOnly 1000 suffix interpretation still preliminary.
+
+- **agx · Positive AIR unroll controls with a size tradeoff** Verified 720 dispatches exact. All 32 requested factors recovered from native window ratios. Matching default factors reproduced byte identity. Chain 2× saved 10.37%, force 2× 8.93%, diamond 16× regressed 11.47%. SCC absolute times shifted, paired comparisons only. MatMul first pass stopped at two backedges.
+
+- **agx · Same unroll choice can reverse under Wave64 lowering** Verified 720 more correct dispatches and all 32 factors. Chain factor two changed from -10.37% with dual slot to +4.36% with single slot. Force factor two -5.31% with single. No universal count rule.
+
+- **agx · MatMul internal loop with llvm.loop.unroll.count** Verified all 12 comparisons equal. Inner factor two 182.33→166.50 µs at K1536, 75.25→69.77 at K520. Inner four 182.13→184.50 and outer hints no meaningful change.
+
+- **agx · MatMul pointer specialization changes the optimum** Verified all 12 equal. K1536 inner four 156.63→148.08 µs. Inner two improved 229.75→205.96 with direct reference also elevated, requiring a repeat. Both stock outer hints produced identical native bodies.
+
+- **agx · Loop order reversals and four-way MatMul replay** Verified six numeric and five stress layouts byte-equal. Non-finite stress exits 2 as expected. K1536 stock-exact 188.60→172.04 µs with inner2 alone, reversed 188.90→173.06. Fully conditional combination 140.38 vs 3778.29 original, 119.23 direct, 119.42 MSL. Same game shader with synthetic inputs. No game frame extrapolation.
+
+- **agx · 330 further cross-target comparisons** Verified byte-identical main for G17g vs G17S and G17S vs runtime archive 330/330 on this input set. No G17g execution. Same archive body cannot establish runtime relocation or specialization.
+
+- **agx · Pressure controls did not explain the 1000 suffix** Verified all 72 CPU comparisons, 648/648 2751 windows ended in 0000. 0c00 seen with constrained WinMac loops, 1000 remains a HairOnly candidate. No suffix semantics inferred.
+
+- **air · Separating device and texture cost from rendezvous** Verified all 39 report pairs equal. Both components matter. K1536 after inner2, dropping only device 173.25→169.63, only texture 172.35→170.02, both 172.02→165.88. Scope2 alone within noise. Reversing the original local test 189.25→182.02. No evidence for non-disjoint resources.
+
+- **air · Audit of extended artifact sets** Verified 327 new MSL probes, 42 AIR variants, 146 donor substitutions, 2,016 loop dispatches and 330 cross-target sets. Overall 480 replay reports, 1,688 mode records, expected edge flags and half4 discrepancies preserved.
+
+- **air · Checkpoint before WinMac lowering** Verified archive and replay evidence summarized in SYNC.md. Scope benefit remains conditional. Inner unroll benefit also exists on unspecialized stock-exact.

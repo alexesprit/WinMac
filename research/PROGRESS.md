@@ -599,3 +599,118 @@ Next — Audit the exact and ordinary cases, CPU outputs, native sizes and paire
 python3 scripts/verify.py >msc/raw/lock-audit.log. See WAVE64.md and REPRODUCE.md for the pinned inputs, commands and counterexamples.
 
 Next — Switch to native evidence for synchronization and threadgroup reads. Review prior signatures before attempting new substitutions. Preserve the VCC positive control as a diagnostic only.
+
+### 2026-12-15 01:25:24 · agx · Shorter synchronization signature recovers missing HairOnly sites
+Scan even offsets for 27510006 plus suffix over msc/artifacts/waves/large_* and replay/artifacts/{A-hair,hair-v2,current,stock-exact}.metallib.archive.bin. Inspect disassembled DXIL and AIR plus emit/lower.rs:4379.
+
+Next — Test replacing just that pair with the emitted mode-9 sequence in the disjoint replay. Compare the new device signature against controlled kernels and validate placement first.
+
+### 2026-12-15 01:26:33 · air · Scope of s_barrier matters after FP16 optimization
+python3 air/scripts/scope.py stock-exact fmt-combined fmt-combined-read view-bounded view-bounded-relaxed current-typed. Manifests scopeCore, Edge, First, Last, Fmt, Ptr, Fast, Stock in replay/raw. agx/scripts/extract output air/raw/scope-native.log. Preserve texture fences and both group rendezvous in the core controls.
+
+Next — Validate native modes and suffixes on independent sources. Test whether a conservative directed-effect proof can choose mode 9 in isolated WinMac, preserving any uncertain UAV interaction.
+
+### 2026-12-15 01:27:04 · agx · Broad barrier and texture-fence signatures separate
+Compare even-offset 0f2f0006, 07510006, 27510006, 87260006, 871e0006 in stock-exact, first, last, local, read and all archive mains. See air/raw/scope-native.log for main sizes.
+
+Next — Generate safe MSL kernels with separate memory flags and orders. Verify every output and measure selector correlation with embedded AIR.
+
+### 2026-12-15 01:28:06 · agx · Eight group and SIMD scope controls
+python3 agx/scripts/sync.py sync then sync analyze. First 16 MSL controls preserved in agx/raw/sync-corpus.csv and sync-signatures.csv, subsequent atomic compile diagnostic agx/raw/sync.log. Archive embedded AIR re-extracted with metal-opt.
+
+Next — Use the correct Apple order namespace. Run independent cross-SIMD true-dependence tests, keeping the previous 16.
+
+### 2026-12-15 01:29:09 · agx · Controlled atomic fences and 128 synchronized exchanges
+python3 agx/scripts/sync.py atomic and python3 agx/scripts/sync.py shared. Logs and signatures in agx/raw. Source and serialized archive/AIR in agx/artifacts/operands. Supported MSL memory_order_seq_cst compiles to order 5.
+
+Next — Compile controlled variants from the same single AIR module, isolating order and scope fields, and validate against the MSC native regions.
+
+### 2026-12-15 01:30:55 · agx · AIR scope field isolated at the native level
+python3 agx/scripts/scope_grid.py build then run. First try with MSC-only packer rejected the runtime multi-table container. Reused air/scripts/ballot.py flat writer, preserving HSRP, HDYN, RLST and SLST. Embedded module sy_c7 and 42 controlled variations in agx/artifacts/operands/scope. See agx/raw/scope-grid.csv.
+
+Next — Find synthetic witnesses for alternate suffixes. Establish read and write displacements independently with controlled cross-SIMD programs and exact compiler-donor substitutions.
+
+### 2026-12-15 01:33:31 · agx · Constant threadgroup word addressing, training controls
+python3 agx/scripts/tg_fields.py. 12 constant indices across reads and writes in two live-register arrangements, with 64 lanes and sentinel words. See agx/raw/tgo* and agx/artifacts/operands/tm_*.
+
+Next — Fix templates before 48 held-out cases. Substitute exact donor bodies in synthetic archives using distinct whole-number values.
+
+### 2026-12-15 01:34:12 · agx · Threadgroup held-out field predictions
+python3 agx/scripts/tg_fields.py --held then python3 agx/scripts/tg_swap.py. Frozen candidate templates in tg_decode.py use even starts, four eight-byte windows and bits 55 through 60.
+
+Next — Validate swaps against compiler donors and independent lane data on strict archive hits.
+
+### 2026-12-15 01:34:41 · agx · 72 execution-verified address changes
+python3 agx/scripts/tg_swap.py execute with strict no-fallback. Each original archive keeps its source key. Substitute one of 18 addresses, enforce whole-body equality with an independent compiler donor, run distinct whole-number inputs.
+
+Next — Challenge width and generality by varying 1024-word and wider arrays.
+
+### 2026-12-15 01:35:18 · agx · Wider threadgroup displacement and six-byte transition
+python3 agx/scripts/tg_wide.py 64. Hold 4,096 initialized words and row loops fixed while compiling 0,1,32,63 and powers of two through 2,048. agx/raw/twide64*.
+
+Next — Predict mixed high and low values and the six-byte transition. Validate 16- and 64-row executions and exact donor changes.
+
+### 2026-12-15 01:35:47 · agx · Split 12-bit constant offset predicted through word 4095
+python3 agx/scripts/tg_wide.py 64 --held and 16 with and without --held then python3 agx/scripts/wide_swap.py. wide_decode.py defined from 20 training binaries. word = low6 | ((byte13 & 63)<<6) in the longer forms.
+
+Next — Validate same-length synthetic donor edits only, retaining existing archive lengths.
+
+### 2026-12-15 01:36:08 · agx · 74 wider-address substitutions correct
+python3 agx/scripts/wide_swap.py execute. Strict loads of the x=0 or x=64 archive with equal-length exact compiler donor regions, recorded in agx/raw/wide{16,64}-swaps.csv.
+
+Next — Trace the sync signatures through WinMac-controlled loop trip counts and cross-compile controls on both G17 targets.
+
+### 2026-12-15 01:37:36 · agx · AIR controls native duplication and higher GPU cost
+python3 agx/scripts/unroll.py build then run. Loopref metal-opt verify round trip versus identical IR with llvm.loop.unroll.disable. python3 agx/scripts/sync_view.py >agx/raw/sync-windows.csv. See msc/raw/lock-unroll for 576 timed dispatches with 2,048 groups each.
+
+Next — Test explicit small unroll counts on the same CPU-checked controls and consider the MatMul loop.
+
+### 2026-12-15 01:38:27 · agx · Positive AIR unroll controls with a size tradeoff
+python3 agx/scripts/loop_sweep.py build v2 then run v2 then report v2. agx/raw/unroll-count2.csv, msc/raw/lock-count-v2. Compare identical AIR with loop counts 2/4/8/16. Same-trial deltas, discard 2/18.
+
+Next — Target inner and outer MatMul loops separately. Confirm other vote version and inspect uncommon suffixes.
+
+### 2026-12-15 01:38:58 · agx · Same unroll choice can reverse under Wave64 lowering
+python3 agx/scripts/loop_sweep.py build v0 then run v0 then report v0. agx/raw/unroll-count0.csv and msc/raw/lock-count-v0.
+
+Next — Verify MatMul inner and outer experiments using paired synthetic replay. Keep actual factors distinct from requested ones.
+
+### 2026-12-15 01:39:13 · agx · MatMul internal loop with llvm.loop.unroll.count
+python3 agx/scripts/loop_sweep.py mat stock-exact-local. replay/scripts/run.py loopStock{inner2,inner4,outer2,outer4} stock-exact-local stock-exact-local_<mode> 54 on trio, STUDY_DIRECT set. Archives extracted in agx/raw/stock-loop-native.log.
+
+Next — Test the faster guarded pointer path, confirm reverse order, then tune only factors with real benefits.
+
+### 2026-12-15 01:39:31 · agx · MatMul pointer specialization changes the optimum
+loop_sweep.py mat view-bounded-relaxed-local and four replay/raw/loopFast* sets with the same three shapes, 54 samples each.
+
+Next — Compare inner two and four directly in both orders. Verify the no-specialization variant and edge words.
+
+### 2026-12-15 01:40:24 · agx · Loop order reversals and four-way MatMul replay
+See replay/raw/loop{NoSpec,NoSpecB,No4,StockB,FastB,FastPair,FastPairB,StockEdge,AllEdge,All}. Six ordinary and five special layouts, reversed A/B ordering, 48–72 timed samples or 12 stress. agx/raw/paired-stock-native.log.
+
+Next — Cross-check native analysis for identical AIR on G17g and G17S, preserve measurements, then test generic AIR loop matching.
+
+### 2026-12-15 01:41:10 · agx · 330 further cross-target comparisons
+python3 agx/scripts/sync_cross.py >agx/raw/sync-cross.csv. Reuse cross.py Metal target and archive harness. Covers 79 sync, 42 AIR grid, 176 address, 24 WinMac synthetic Wave64, 9 MatMul modules.
+
+Next — Try pressure controls to isolate a witness for the 1000 suffix. Close the sync study and retain conservative evidence labels.
+
+### 2026-12-15 01:41:54 · agx · Pressure controls did not explain the 1000 suffix
+python3 agx/scripts/pressure.py run. 1–48 independent references live near one to ten shared-memory exchanges, three access patterns. agx/raw/pressure-check.csv.
+
+Next — Save the native and AIR reproduction recipe and run the audit before moving to generic lowering.
+
+### 2026-12-15 01:42:44 · air · Separating device and texture cost from rendezvous
+python3 air/scripts/scope_parts.py stock-exact stock-exact_inner2. Replays part{device,texture,shared,s1,s2}, partI* reversed with unrolling, scopeBack, scopeFastBack. sync-parts-complete.csv excludes the two unscheduled stock-exact outer controls.
+
+Next — Audit saved outputs, document the synchronization, offset and loop results, checkpoint and move to generic lowering.
+
+### 2026-12-15 01:43:42 · air · Audit of extended artifact sets
+python3 scripts/sync_audit.py and python3 scripts/verify.py. Saved agx/raw/sync-audit.log and sync-bundle-verify.log. Corrected scope tuple parsing where mask 4 coincides with order 4.
+
+Next — Record reproduction instructions and commit the controlled milestone locally before the compiler study.
+
+### 2026-12-15 01:44:47 · air · Checkpoint before WinMac lowering
+SYNC.md, agx/README.md, REPRODUCE.md and scripts/sync_audit.py now explain the new evidence. Prior offsets and pressure controls closed. 1000 suffix still inferred.
+
+Next — Inspect WinMac resource and CFG data, model conservative conditions in a private emitter clone, compare mode 9 to AIR results and add negative controls. No runtime changes.

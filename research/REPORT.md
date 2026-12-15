@@ -208,3 +208,7 @@
 2. Validate two-slot vote interference on another independently replayable shader and divergent loop shapes. Preserve trailing barriers on collisions and arbitrary unsupported forms. Measure each application against any existing upstream reuse.
 3. Acquire offline resource-complete Resolve and Gather fixtures through a separately authorized capture effort. For texture selection prioritize 3a65 or d013. For conversion use 4653. Keep the current DXIL/MSC path as reference.
 4. Use the AIR and AGX tools for diagnosis. A full backend remains lower priority until a matched lowering and ABI show a reproducible advantage.
+
+### Follow-up on loop and memory cost
+
+**Verified outputs, preliminary timings.** [Barrier and loop study](SYNC.md) isolates two additional costs on the same MatMul. A two-way inner unroll hint after the generic half pass reduced the K1536 comparison from 188.60 to 172.04 µs. On disjoint views, narrowing both broad barriers plus that hint reached 166.50 µs. The conditional combination reached 140.38 µs, compared with 119.23 direct AIR and 119.42 Metal. See [native displacement tests](agx/README.md#threadgroup-constant-addressing) for 146 more verified edits in synthetic archives.

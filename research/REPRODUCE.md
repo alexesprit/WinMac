@@ -405,3 +405,55 @@ python3 scripts/verify.py
 ```
 
 The [Wave64 report](WAVE64.md) identifies the expected negative controls. The exact reference XML from AMD is stored locally. Its SHA-256 is `d671ecbc36543674ab59e9b2feffd56718fd2137e7ad913c314f2e2508b9f4f7`. The public latest URL can change. To add a case, provide a bounded GFX10 program in `msc/src/lock_scale.rs`, an expected result in `msc/src/lock_oracle.h`, and an independent check in `scripts/lock_audit.py`. Keep normal and forced selection separate.
+
+## Native addressing, synchronization and loop controls
+
+Run from the research directory with the Metal component in PATH as above. Raw directories named by replay and lock benchmarks must be fresh. Use the audits to inspect existing data.
+
+```bash
+python3 scripts/sync_audit.py
+python3 scripts/verify.py
+# Regeneration on an M5 Pro. Prepare agx/artifacts/probe.m, the extractor,
+# msc/artifacts/waves/run and large wave fixtures as in the preceding sections.
+for s in sync atomic shared; do python3 agx/scripts/sync.py "$s"; done
+python3 agx/scripts/scope_grid.py build
+python3 agx/scripts/scope_grid.py run
+python3 agx/scripts/pressure.py run
+python3 agx/scripts/tg_fields.py
+python3 agx/scripts/tg_fields.py --held
+python3 agx/scripts/tg_swap.py execute
+for n in 64 16; do
+    python3 agx/scripts/tg_wide.py "$n"
+    python3 agx/scripts/tg_wide.py "$n" --held
+done
+python3 agx/scripts/wide_swap.py
+python3 agx/scripts/wide_swap.py execute
+python3 agx/scripts/unroll.py build
+python3 agx/scripts/unroll.py run
+for v in v0 v2; do
+    for action in build run report; do python3 agx/scripts/loop_sweep.py "$action" "$v"; done
+done
+```
+
+Prepare stock-exact, view-bounded-relaxed and the replay runner first. The loop and fence experiments are isolated AIR files. Never deploy the narrowed scopes to unknown bindings. The program refuses a workgroup barrier reachable after any recognized device write in these MatMul variants. The disjoint allocation assumption still comes from the caller.
+
+```bash
+python3 air/scripts/scope.py stock-exact fmt-combined fmt-combined-read view-bounded view-bounded-relaxed current-typed
+for f in stock-exact stock-exact-local view-bounded-relaxed-local; do
+    python3 agx/scripts/loop_sweep.py mat "$f"
+done
+python3 air/scripts/scope_parts.py stock-exact stock-exact_inner2
+export STUDY_DIRECT="$PWD/direct/artifacts/gemm.metallib"
+six=(layout-64-128-128 wide-64-520-128 wide-64-1536-128 layout-128-256-64 layout-8-32-8 wide-80-264-72)
+python3 replay/scripts/run.py checkLoop stock-exact stock-exact_inner2 72 "${six[@]}"
+python3 replay/scripts/run.py checkScope stock-exact stock-exact-local 72 "${six[@]}"
+python3 replay/scripts/run.py checkAll current view-bounded-relaxed-local_inner2 48 "${six[@]}"
+python3 replay/scripts/run.py checkStress current view-bounded-relaxed-local_inner2 12 layout-edge-{initial,multiply,add,random,zero}
+agx/scripts/extract replay/artifacts/{stock-exact_inner2,stock-exact-local,view-bounded-relaxed-local_inner2}.metallib.archive
+```
+
+See the [recorded comparisons](SYNC.md). All other invocations are recorded in `replay/raw/<label>/manifest.json` under argv (substitute a new label). The archives are produced by replay, so extract every variant to be analyzed first. On the complete recorded set use
+```bash
+python3 agx/scripts/sync_view.py stock-exact{,_inner2}-bar-{device,texture,shared,s1,s2} stock-exact_{inner2,inner4} {stock-exact,view-bounded-relaxed}-local_{inner2,inner4,outer2,outer4}
+python3 agx/scripts/sync_cross.py
+```

@@ -255,3 +255,51 @@ Each directory contains src and scripts plus local-only raw measurements and art
 - 2026-12-15 01:22:11 · msc — Single-writer HairOnly and reverse replay
 
 - 2026-12-15 01:24:17 · msc — Wave64 case matrix independently audited
+
+- 2026-12-15 01:25:24 · agx — Shorter synchronization signature recovers missing HairOnly sites
+
+- 2026-12-15 01:26:33 · air — Scope of s_barrier matters after FP16 optimization
+
+- 2026-12-15 01:27:04 · agx — Broad barrier and texture-fence signatures separate
+
+- 2026-12-15 01:28:06 · agx — Eight group and SIMD scope controls
+
+- 2026-12-15 01:29:09 · agx — Controlled atomic fences and 128 synchronized exchanges
+
+- 2026-12-15 01:30:55 · agx — AIR scope field isolated at the native level
+
+- 2026-12-15 01:33:31 · agx — Constant threadgroup word addressing, training controls
+
+- 2026-12-15 01:34:12 · agx — Threadgroup held-out field predictions
+
+- 2026-12-15 01:34:41 · agx — 72 execution-verified address changes
+
+- 2026-12-15 01:35:18 · agx — Wider threadgroup displacement and six-byte transition
+
+- 2026-12-15 01:35:47 · agx — Split 12-bit constant offset predicted through word 4095
+
+- 2026-12-15 01:36:08 · agx — 74 wider-address substitutions correct
+
+- 2026-12-15 01:37:36 · agx — AIR controls native duplication and higher GPU cost
+
+- 2026-12-15 01:38:27 · agx — Positive AIR unroll controls with a size tradeoff
+
+- 2026-12-15 01:38:58 · agx — Same unroll choice can reverse under Wave64 lowering
+
+- 2026-12-15 01:39:13 · agx — MatMul internal loop with llvm.loop.unroll.count
+
+- 2026-12-15 01:39:31 · agx — MatMul pointer specialization changes the optimum
+
+- 2026-12-15 01:40:24 · agx — Loop order reversals and four-way MatMul replay
+
+- 2026-12-15 01:41:10 · agx — 330 further cross-target comparisons
+
+- 2026-12-15 01:41:54 · agx — Pressure controls did not explain the 1000 suffix
+
+- 2026-12-15 01:42:44 · air — Separating device and texture cost from rendezvous
+
+- 2026-12-15 01:43:42 · air — Audit of extended artifact sets
+
+[Barrier and loop evidence](SYNC.md) · [Constant address fields](agx/README.md#threadgroup-constant-addressing)
+
+- 2026-12-15 01:44:47 · air — Checkpoint before WinMac lowering
