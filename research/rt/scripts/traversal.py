@@ -24,7 +24,7 @@ class Graph:
             self.s[key]=rhs;self.block[key]=b
             self.lines[b].append(key)
             for k in names.findall(rhs):self.users[k].add(key)
-            if rhs.startswith('br '):
+            if rhs.startswith(('br ','switch ')) or re.match(r'i\d+ -?\d+, label %',rhs):
                 for v in re.findall(r'label ('+var+')',rhs):self.pred[v].add(b)
     def reached(self,k,blocks):
         seen={k};queue=[k]

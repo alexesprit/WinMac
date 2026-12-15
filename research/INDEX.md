@@ -341,3 +341,29 @@ Each directory contains src and scripts plus local-only raw measurements and art
 [Resolve and Gather traversal](TRAVERSAL.md) · [Loop hint selection](SYNC.md#selecting-the-loop-without-ids)
 
 - 2026-12-15 02:03:59 · rt — Profile and negative controls audited
+
+- 2026-12-15 02:05:11 · rt — Negative result in CFG completeness
+
+- 2026-12-15 02:05:55 · rt — Rechecked 280,636 unique CFG edges against emitted predecessors
+
+- 2026-12-15 02:07:03 · rt — Recovered split and combined update forms
+
+- 2026-12-15 02:07:56 · rt — All 85 candidate bodies contain an internal cycle
+
+- 2026-12-15 02:08:48 · rt — Bounded inner-loop recognizer admits 84
+
+- 2026-12-15 02:09:11 · rt — Verified opposite nested termination form
+
+- 2026-12-15 02:10:38 · rt — Exact-shape proof exercised on GPU
+
+- 2026-12-15 02:11:29 · rt — Adverse mask rule tests
+
+- 2026-12-15 02:11:59 · rt — AIR mask recognizer across the full profile
+
+- 2026-12-15 02:13:54 · rt — Remaining assumptions on account of reconvergence and resource data
+
+- 2026-12-15 02:14:45 · rt — 106 strict profile alternatives created
+
+- 2026-12-15 02:17:15 · rt — Pass-through ownership and low-bit clear ablation
+
+- 2026-12-15 02:18:06 · rt — Profile and fixture audit

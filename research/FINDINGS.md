@@ -321,3 +321,29 @@
 - **rt · Mask traversal screen finds 85 narrow candidates** Verified 451 Resolve and 3 Gather live broadcast traversals plus 3 direct ctz uses, one dead OR per live. Of 454 DXIL loops, 279 lack the tested predicate, 69 reach uniform-flag handles and 21 more have collectives, leaving 85 candidates in 53 Resolve hashes. The ten handles at 9a6e %45751 agree with earlier work. Screening alone proves no rewrite.
 
 - **rt · Profile and negative controls audited** Verified 393 hashes plus matched per-stage counts for 454 mask loops and the same candidate multiplicity per hash. All seven Gather shaders excluded at this point.
+
+- **rt · Negative result in CFG completeness** Verified initial traversal covered branch predecessors only and missed switch edges in the AIR. Screened counts require rechecking. Direct SSA operand uses still apply.
+
+- **rt · Rechecked 280,636 unique CFG edges against emitted predecessors** Verified 194,597 printed labels in 262 modules, 423 switches and all 280,636 predecessor edges exact. Corrected 175 per-IR loop sizes and 41 collective counts. The 85 candidates and all exclusion buckets remained the same.
+
+- **rt · Recovered split and combined update forms** Verified all 85 have three externally visible phi values and one of two update forms, 84 split and one combined. Recovered 21 blocks for the last 9a6e loop with switch edges. No eligibility decision based on shape alone.
+
+- **rt · All 85 candidate bodies contain an internal cycle** Verified 85/85 decline an acyclic-only policy. The last 9a6e traversal includes a nested arithmetic self-loop at %53749. Need a finite-trip argument rather than simply permitting cycles.
+
+- **rt · Bounded inner-loop recognizer admits 84** Verified structural check admitted 84 of 85 and rejected one unrecognized inner loop. Does not prove runtime inputs immutable. No changes to original libraries.
+
+- **rt · Verified opposite nested termination form** Verified 85 structural matches on this subset. Bounds only. Need independent positive and negative proof tests. No dispatch claim.
+
+- **rt · Exact-shape proof exercised on GPU** Verified 234 saved output and guard sets equal to the separately compiled HLSL pass1. Synthetic split + nested case 2 172.39→39.49 and 172.55→39.53 µs. Dense case 4 239.10→255.92 and 240.09→254.20. Removing just the broadcast has a smaller effect.
+
+- **rt · Adverse mask rule tests** Verified 70/70 refused with unchanged text. Both hint modes on all four fixtures were idempotent. These tests do not prove every defined shader or resource binding.
+
+- **rt · AIR mask recognizer across the full profile** Verified new libraries assembled and all required counts and CFG conditions met. Rejected modules retain originals. Profile variants are archive-only.
+
+- **rt · Remaining assumptions on account of reconvergence and resource data** Verified 38–70 static load sites per candidate and two or three outside pointers, all defined in the entry block. Every case can return to the traversal and reach five texture write sites. 32 can reach quad operations. This is conservative reachability including reentry. Neither immutability nor downstream mask behavior is established.
+
+- **rt · 106 strict profile alternatives created** Verified all 106 strict archive loads and SIMD32 widths. Broadcast removal median main delta −42 bytes with 12 larger, lane median −46 with 15 larger, range −750 to +1474. No full shader timing. A 9a6e loop boundary has 13 external values and all 70 address expressions are structurally recoverable.
+
+- **rt · Pass-through ownership and low-bit clear ablation** Verified 180 buffers match. Preliminary, 01 dense union 239.54/240.10 µs, lane 255.73/255.10, both edits 244.10/244.77. Up to two bits 172.35/172.41 to 38.86/38.70. Dense still loses. This fixture cannot predict a real loop.
+
+- **rt · Profile and fixture audit** Verified the same 85 matches, 106 edited PSOs and no additional accepted sites. No profile dispatch.

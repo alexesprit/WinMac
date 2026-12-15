@@ -804,3 +804,68 @@ Next — Validate exact loop update, skipping semantics, state carry, resource i
 python3 rt/scripts/traversal_audit.py, rt/raw/traversal-audit.log. TRAVERSAL.md summarizes the pair, SYNC.md records the AIR selector.
 
 Next — Document commands and save a local milestone before pursuing a narrower supported subgraph.
+
+### 2026-12-15 02:05:11 · rt · Negative result in CFG completeness
+First run of python3 rt/scripts/mask_shape.py stopped because the reduction and incoming phi can be separated by an arithmetic preheader. Escaped operands in 9a6e also revealed absent switch targets. Preserved *-branches.csv and mask-shapes-incomplete.csv.
+
+Next — Teach the private inspector switch case destinations, account for preheaders and verify the reconstructed CFG independently against the printer predecessor lists.
+
+### 2026-12-15 02:05:55 · rt · Rechecked 280,636 unique CFG edges against emitted predecessors
+python3 rt/scripts/traversal.py profile then python3 rt/scripts/traversal_audit.py and python3 rt/scripts/check_cfg.py. Include default and case edges. rt/raw/cfg-validation.csv. Preserve traversal-branches.csv for the comparison.
+
+Next — Account for two distinct loop-tail layouts and optional preheader operations. Prove the skip edge and check side effects.
+
+### 2026-12-15 02:07:03 · rt · Recovered split and combined update forms
+python3 rt/scripts/mask_shape.py. Inspect rt/raw/mask-shapes.csv. Initial assumption that every latch has one predecessor failed on one shader. The revised shape diagnostic permits combined join and latch.
+
+Next — Complete mask_guard.py with DAG and memory checks. Verify matched and refused examples, then compare synthetic hardware paths.
+
+### 2026-12-15 02:07:56 · rt · All 85 candidate bodies contain an internal cycle
+python3 rt/scripts/mask_guard.py. First pass rejected cyclic bodies after checking loop state, exits, single mask bit, callback list and load bases. Preserve rt/raw/mask-guard-dag.csv.
+
+Next — Test whether nested loops have an independently bounded induction that resets for each live bit. Preserve all loop guards.
+
+### 2026-12-15 02:08:48 · rt · Bounded inner-loop recognizer admits 84
+python3 rt/scripts/mask_guard.py with explicit proof of a zero-reset phi, unit increment and OR exit at 16,384. rt/raw/mask-guard-84.csv.
+
+Next — Inspect the remaining representation. Generate two synthetic equivalents with the exact loop endings and a nested induction. Require CPU and GPU agreement.
+
+### 2026-12-15 02:09:11 · rt · Verified opposite nested termination form
+Inspect a5dc nested branch and rerun python3 rt/scripts/mask_guard.py. Inverted form uses continue if AND, unsigned increment <16,384. Require the same reset and exact backedge, plus no external uses of joins beyond exit phis.
+
+Next — Use compiler-generated HLSL seed, synthesize branch and switch equivalents and check every output against the existing pass1 trial.
+
+### 2026-12-15 02:10:38 · rt · Exact-shape proof exercised on GPU
+python3 rt/scripts/mask_fixture.py build then run model-fwd and run model-rev reverse. python3 rt/scripts/model_check.py. Two loop endings × direct multiply or switch and counted addition nested body × baseline, broadcast removed or lane traversal. First matcher rejected HLSL vector assembly. Allowed pure element operations; retained strict load and call filters.
+
+Next — Perturb each guard and bound to test fallback. Apply offline transformation across the profile with native archive comparison, preserving original entries.
+
+### 2026-12-15 02:11:29 · rt · Adverse mask rule tests
+python3 rt/scripts/mask_negative.py. 70 text-only changes to skipped values, surrounding uses, vote, predicate, loads, frame effects, body edges and nested bounds. These are rejection tests only.
+
+Next — Generate alternatives by running the recognizer over every AIR module. Preserve unchanged cases and compare strict archive bodies for the matches only.
+
+### 2026-12-15 02:11:59 · rt · AIR mask recognizer across the full profile
+python3 rt/scripts/mask_panel.py build. Recognizer recomputes matches from typed AIR. It does not select shaders by name or prior screen. Original and edited library digests in rt/raw/mask-selected.csv.
+
+Next — Create strict archive PSOs at the original dimensions. Try a synthetic mask-clear identity to improve dense cases without changing ordering.
+
+### 2026-12-15 02:13:54 · rt · Remaining assumptions on account of reconvergence and resource data
+python3 rt/scripts/mask_effects.py. Count per-iteration scalar loads, provenance of descriptor pointers and calls reachable in the CFG from the loop exit. See rt/raw/mask-effects.csv.
+
+Next — Investigate a bounded, isolated slice of the real arithmetic loop supplied with synthetic storage, separately from full-shader executions. Finish pending archive and mask-clear controls first.
+
+### 2026-12-15 02:14:45 · rt · 106 strict profile alternatives created
+python3 rt/scripts/mask_panel.py archive. Use original geometry and archive-panel. Inspect rt/raw/mask-native.csv. Each variant preserves original library and archive separately.
+
+Next — Run synthetic bit clearing ablations and address checks for a standalone slice. Do not execute any full profile shader.
+
+### 2026-12-15 02:17:15 · rt · Pass-through ownership and low-bit clear ablation
+With the lane-only induction already established, test a constant true owner branch and replacing flag xor by x & (x-1). python3 rt/scripts/clear_test.py build, run clear-fwd, run clear-rev reverse, check. See rt/raw/mask-clear.csv.
+
+Next — Close the profile recognizer milestone. Audit all addresses in one candidate, then run the actual arithmetic with isolated synthetic buffers if safe.
+
+### 2026-12-15 02:18:06 · rt · Profile and fixture audit
+python3 rt/scripts/mask_audit.py checks SHA-256 values, native sizes, static candidates, control flow and entry pointer counts. Commands and assumptions in TRAVERSAL.md and REPRODUCE.md.
+
+Next — Prove memory bounds and input controls for a wrapper that reuses one actual 21-block loop.

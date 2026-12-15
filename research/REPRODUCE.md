@@ -506,3 +506,26 @@ python3 rt/scripts/traversal_audit.py
 ```
 
 All game-derived series inputs and outputs remain ignored. The only executable kernels in this section are the earlier mask source and synthetic variants. The optional tagged matrix trials used the guarded runner with scope-off as original and scope-off-tile2 or scope-dx-tile2 as candidate. A binding check message of narrow means the candidate was allowed, independent of which library the experiment provided.
+
+### Control flow and guarded mask edits
+
+After the profile series and CPU mask check, run from this directory with the Metal component on PATH. The profile commands only compile, extract or inspect shaders. Only the synthetic fixtures enter the GPU timing runner. Keep existing folders intact when rerunning trials.
+
+```bash
+python3 rt/scripts/check_cfg.py
+python3 rt/scripts/mask_shape.py
+python3 rt/scripts/mask_guard.py
+python3 rt/scripts/mask_effects.py
+python3 rt/scripts/mask_fixture.py build
+python3 rt/scripts/mask_negative.py
+python3 rt/scripts/mask_fixture.py run model-fwd
+python3 rt/scripts/mask_fixture.py run model-rev reverse
+python3 rt/scripts/model_check.py
+python3 rt/scripts/clear_test.py build
+python3 rt/scripts/clear_test.py run clear-fwd
+python3 rt/scripts/clear_test.py run clear-rev reverse
+python3 rt/scripts/clear_test.py check
+python3 rt/scripts/mask_panel.py build
+python3 rt/scripts/mask_panel.py archive
+python3 rt/scripts/mask_audit.py
+```

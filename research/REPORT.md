@@ -212,3 +212,7 @@
 ### Follow-up on loop and memory cost
 
 **Verified outputs, preliminary timings.** [Barrier and loop study](SYNC.md) isolates two additional costs on the same MatMul. A two-way inner unroll hint after the generic half pass reduced the K1536 comparison from 188.60 to 172.04 µs. On disjoint views, narrowing both broad barriers plus that hint reached 166.50 µs. The conditional combination reached 140.38 µs, compared with 119.23 direct AIR and 119.42 Metal. See [native displacement tests](agx/README.md#threadgroup-constant-addressing) for 146 more verified edits in synthetic archives.
+
+### Follow-up on mask traversal
+
+**Verified.** [Profile-wide traversal](TRAVERSAL.md) identifies 85 structurally eligible loops in 53 of 124 Resolve hashes, zero in seven Gather hashes. All 106 edited PSOs passed strict archive lookup. A control without a per-lane ownership predicate silently corrupts 901,120 words. **Preliminary.** Traversing lane-local masks on synthetic inputs can save over 75% on sparse, scattered bits and lose on dense inputs. The profile lacks the input data and reconvergence evidence to enable a generic pass.
