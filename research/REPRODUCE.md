@@ -1863,3 +1863,7 @@ From `research/`, run `bash agx/scripts/mem_audit.sh audit` for the saved [unifo
 Run `bash agx/scripts/lane_audit.sh` from `research/` for the saved [selector and grouping tests](DEVICE-READS.md). The script needs the retained feasibility host, the pinned G17g decoder under `agx/artifacts/tools/m5-agx-decoder`, and the uniform panel above. On fresh outputs use `bash agx/scripts/lane_audit.sh run`. The plan step requires that its held-out shaders have never been generated there. For partial recovery use the individual script commands in order with `audit` on completed steps. The `lane_depend` host requires its two bounded permutation data files. Use only the provided harness for those kernels.
 
 Inspect a two-read case with `python3 agx/scripts/device_window.py agx/artifacts/memory/pack-0-vxyz-y.bin`. Compare [the public field outputs](agx/raw/memory/grid-g17g.csv) and [saved audit](agx/raw/memory/grid-audit.log).
+
+## Resolve read localization
+
+After the [row placement experiments](LOOP-PANEL.md), run `bash air/scripts/mark_audit.sh` to check the retained [read localization](ROW-MAP.md). Append `run` only for fresh output directories in `air/{raw,artifacts}/loop/mark`. Build the markers in order and keep the manifests with their matching libraries. The marker PSOs deliberately change addresses and outputs and are confined to offline tests. Only the hint panel uses the original semantics. The [ordered audit log](air/raw/loop/mark/audit.log) includes both the discarded reference check and corrected results.

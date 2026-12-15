@@ -5184,3 +5184,58 @@ Next — Compare exact spans and fields against the saved G17g database. Audit s
 python3 agx/scripts/lane_audit.py run. Run bash agx/scripts/lane_audit.sh offline. Each device_window.py detection has six field corruptions, a truncation and an odd-address rejection. Decoder revision and records are in grid-audit.log and grid-g17g.csv.
 
 Next — Write the local reproduction note and test scope, then correlate the actual five Resolve row loops with controlled alignments.
+
+### 2026-12-15 18:26:30 · agx · Five candidate backward spans in intact 8c99
+Read the existing air/raw/loop/row/anchors.csv, use row_singles.distance.offsets on the control archive and inspect each bounded window. Indexed byte pairs are in slot family 0x8c with low six bits of byte 2 equal to 3.
+
+Next — Switch to AIR. Use controlled changes to the four adjacent addresses independently of the fifth. Match affected spans and run the diagnostic replay only on bounded synthetic inputs.
+
+### 2026-12-15 18:27:48 · air · Separate displacement witnesses for first four and fifth read
+python3 air/scripts/mark_row.py run intact build then native. Shift only the first four addresses (pN) or the fifth (qN) by four words at one site. Reassemble and strictly load ten pipelines, see air/raw/loop/mark/intact-markers-*.csv.
+
+Next — Compare p and q directly on the other two sites, test new signed shifts and build independent observer references for output checks.
+
+### 2026-12-15 18:29:56 · air · Observer block identity from literal salts
+python3 air/scripts/mark_row.py run probe build then native. Map the five observer latches by their xor salts instead of assuming source order. Use air/raw/loop/mark/probe-markers-native.csv and observer/emit.csv.
+
+Next — Patch only a private copy of the existing CPU interpreter at the matching original SSA reads. Confirm reference and observer traces agree and reproduce independent event digests.
+
+### 2026-12-15 18:30:53 · air · Diagnostic reference failure caught before GPU comparison
+Compile the independent offset-walk interpreter with python3 air/scripts/mark_cpu.py run. Test lit.tag.4 control, p0, p4, q0 and q4. The initial cpu-probe-* manifests in air/raw/loop/mark retain this failing test.
+
+Next — Use the final observer .ssa to walk from each bitcast through extract to the raw read. Require an exact per-event address and value match on both CPU variants before GPU submission.
+
+### 2026-12-15 18:31:47 · air · Independent altered-SSA and observer references agree
+Run python3 air/scripts/mark_cpu.py run then python3 air/scripts/mark_trace.py run. Walk bitcast→extract→raw call for all 25 values, adjust each raw offset in an isolated checked CPU interpreter and reconstruct the per-lane hash directly from input.cfg. See air/raw/loop/mark/marks-events.csv.
+
+Next — Submit intact and observer versions of all ten markers and the two controls on both inputs with strict archive hits. Confirm outputs byte for byte.
+
+### 2026-12-15 18:32:30 · air · Forty-four exact diagnostic outputs and unique site localization
+python3 air/scripts/mark_device.py run marks. The existing strict reuse host runs one library per expected output. Compare original and probe archive pairs and air/raw/loop/mark/marks-{events,gpu}.csv.
+
+Next — Persist span deltas and offset encodings. Measure sensitivity to physically splitting the fourth word, then test whether the apparent four-way expansion respects loop metadata.
+
+### 2026-12-15 18:33:36 · air · Held-out component displacements and exact loop-only variants
+python3 air/scripts/mark_shapes.py run build intact probe and run cpu. Shift third or fourth component out of the vector, duplicate the third in place of the fourth, or reuse fourth for scale. Other libraries change only loop metadata on the five known backedges. See air/raw/loop/mark/components-events.csv.
+
+Next — Complete strict pipeline capture, GPU execution of the four interventions and span comparison. Run a four-way replay for equivalent unroll hints.
+
+### 2026-12-15 18:34:27 · air · Four-way expansion identified independently of AIR widths
+python3 air/scripts/mark_shapes.py run native intact probe then run gpu. Inspect all five localized spans. Conditional branches are tagged with disable, two, four and eight. Device outputs for the component markers are in components-gpu.csv.
+
+Next — Audit all displacement and grouping predictions. Use mark_hint.py to check hint-only performance with and without active rows.
+
+### 2026-12-15 18:34:46 · air · The no-visit control tracks a small single-program unroll gain
+python3 air/scripts/mark_hint.py run probe intact. Compare independent loop metadata suggestions to four, verifying the original native text first. See air/raw/loop/mark/hints-intact/changes.csv, both gpu.csv tables and hints.log.
+
+Next — Finish byte audit and test whether the same hints transfer to the nineteen other coefficient programs, with active and inactive rows and equivalent controls.
+
+### 2026-12-15 18:36:03 · air · Width checks localized by paired edits instead of whole-file scanning
+python3 air/scripts/mark_layout.py run. See air/raw/loop/mark/{correspondence,sizes,windows}.csv. Compare intact against observer, all matched displacements and hint-only expansions. All-layer audit running via bash air/scripts/mark_audit.sh.
+
+Next — Save the single-program milestone. A family-wide matcher should require the five offsets on the same expression and the 16,384 limit. Ignore specific parameter numbers.
+
+### 2026-12-15 18:36:58 · air · Localized row-read study audited end to end
+bash air/scripts/mark_audit.sh completed. See ROW-MAP.md and air/raw/loop/mark/audit.log. The ten pairs, 190 spans, 60 changed-address checks and 112 equivalent-hint checks are retained with their separate references.
+
+Next — Extend loop hints to stock and guarded code across the twenty Resolve inputs. Keep active and inactive timings separate.

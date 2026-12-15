@@ -2073,3 +2073,25 @@
 - **agx · Dependent vector data with 0x20 fixed** Verified 60 directional substitutions through the fixed 41 20 80 suffix. Only byte 3 changes. A public 10-byte load decode at the first +4 covers six bytes of the independently varied next region starting at +8. Restrict any correction to tested forms.
 
 - **agx · Read-window recognizer and G17g comparison audited** Verified 681 distinct kernels and 250 substitutions, 1,862 output comparisons in all. Of 1,491 template hits, 1,443 recognized, 48 intentionally excluded. Across 32 paired uint4 and dependent reads the G17g decoder extends 20 first reads into a proven consumer selector and labels 12 other first words operand_word. Six second reads also start with operand_word.
+
+- **agx · Five candidate backward spans in intact 8c99** Preliminary. Five spans at ordinals 0, 6, 11, 13, 25 contain four repetitions of 78/18, ending in 78/00. The main has 31 backward candidates. Compute field 13 is empty. A narrow slot-zero decoder cannot be applied directly.
+
+- **air · Separate displacement witnesses for first four and fifth read** Verified archive effects. For sites 2–4 the first edit changes four bytes and the second eight, at disjoint locations within backward spans 11/13/25. The repeated differences are 0xb4→0xc4 and 0x0480→0x0500 respectively. At sites 0 and 1 sizes change. No diagnostic output or speed claim yet.
+
+- **air · Observer block identity from literal salts** Verified ten additional diagnostic pipelines. AIR order maps to original blocks 555, 551, 1363, 1361, 1187. Different output logic shifts binary layouts. Compiling these programs alone provides no dynamic evidence.
+
+- **air · Diagnostic reference failure caught before GPU comparison** Negative. The observer manifest identifies bitcasts of extracted results. For block 555 the first watch is v39576 and the actual raw read is v39574. The uninstrumented path recorded 64 shifted visits versus 96 original, but the initial observer version erroneously retained 96.
+
+- **air · Independent altered-SSA and observer references agree** Verified matching interpreter visits, read addresses, values and independent fold across 9,632 rows. All eleven digests differ on lit.tag.4, six differ on lit.fade.6. Original failure retained as a negative test.
+
+- **air · Forty-four exact diagnostic outputs and unique site localization** Verified all 44 GPU results including every payload and untouched word. All eleven tagged observer digests occur, while intact 290 outputs hide the changes. Within each site, the two marker mains differ only in backward spans 0,6,11,13,25 respectively. Four of five intact pairs differ in exactly twelve positions.
+
+- **air · Held-out component displacements and exact loop-only variants** Verified Apple reader round trips and exact text after removing metadata. Component intervention reaches 3,584 modeled rows over two inputs. The four observer digests differ on the tagged input. All four collapse on the untagged surface.
+
+- **air · Four-way expansion identified independently of AIR widths** Verified 16 more diagnostic results. Main and prefix equal the default under factor four with the same metadata and relocations. Candidate row widths from byte 4 bits 5–6 reproduce 4+1 N times. Moving only the fourth component gives 3+1+1. Reusing the third gives 3+1. Reusing the fourth as scale gives 4. Other format bits differ across observer and intact programs.
+
+- **air · The no-visit control tracks a small single-program unroll gain** Verified 40 additional observer and 72 intact output checks. Preliminary median −1.406% for disabled expansion over six cases and two orders. Faster in 12/12, including the no-visit case at −1.45 and −1.25%. Factors two and eight are within half a percent overall. No proof of reduced loop cost.
+
+- **air · Width checks localized by paired edits instead of whole-file scanning** Verified 10 isolated pairs and 190 matched spans. All 1,580 candidate windows agree with expected widths, including one to eight repeated 4+1 sequences. This is local evidence only. The simple direct-input stride rule does not transfer to these indirect loop inputs.
+
+- **air · Localized row-read study audited end to end** Verified byte-for-byte output and archive audit. This result explains the earlier vectorization null result on the active loop.
