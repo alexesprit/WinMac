@@ -3149,3 +3149,28 @@ Next — Record the shared-writer contract, probe disjointness and alias guards,
 Checked saved CPU partitions, GPU rank guards, isolated and queued encoder results with python3 rt/scripts/many_{model,rank,device,queue}.py audit individually. See CLASSIFICATION.md and REPRODUCE.md.
 
 Next — Refresh upstream research and PRs before selecting the next compiler experiment. Check opportunities for static ownership proofs, physical stores and guarded compiler lowering.
+
+### 2026-12-15 11:12:48 · replay · Replay and research refresh through PR 182
+gh api repos/sahib453/WinMac/pulls (updated order, both pages) plus path commits, PR59 files, PRs 45/59/69/71/158/162 and babyjiang7 branches. Saved replay/raw/{pr-refresh*,pr59-*,pr-info-*,pr-comments-*,replay-*.tsv}. git ls-tree 8d32b8d:tools/metal/frame-replay.
+
+Next — Compare the guarded PR59 kernel, its actual CPU and GPU routing, compiler candidates and raw MSL using the same retained PR58/71 inputs and dispatches.
+
+### 2026-12-15 11:15:09 · replay · Guarded PR59 and compiler comparison pilot
+python3 replay/scripts/guarded.py build pilot. Adapt a copy of the guarded PR71 build with the verified PR59 header. Exercise stock, source pass, postprocessed AIR, direct SSA, raw tiled AIR, Metal and two guarded fallbacks under the same concurrent encoder. See replay/raw/guarded/pilot/.
+
+Next — Run forward and reverse plus a deliberate descriptor comparison miss without changing bindings. Check exceptional data before comparing inferences.
+
+### 2026-12-15 11:15:45 · replay · Guard hit and miss costs under one descriptor layout
+python3 replay/scripts/guarded.py forward back miss. Paired eight-arm schedule, reverse trials and forced GPU mismatch of snapshot only. Strict new PSOs and extracted archives. See replay/raw/guarded/{forward,back,miss}/results.csv.
+
+Next — Probe all output half words and exceptional operand data on supported grids. Distinguish missed guards from numerical limitations.
+
+### 2026-12-15 11:16:40 · replay · Exceptional inputs on supported mixed-kernel grids
+python3 replay/scripts/guarded_edge.py run. Eight eligible fixtures sweep every initial half word, seven more cover random finite and unrestricted patterns, tiny values, NaNs, signed zeros, infinities and a K520 segmented case. See replay/raw/guarded/edge/{deltas,results}.csv.
+
+Next — Record the eight-mode comparison and investigate a cross-path format or store optimization.
+
+### 2026-12-15 11:17:57 · replay · Guarded matrix milestone to native image stores
+python3 replay/scripts/guarded.py check-pilot check-forward check-back check-miss and python3 replay/scripts/guarded_edge.py audit. See GUARDED.md and raw tables.
+
+Next — Return to AGX using synthetic texture writes and strict donor controls. Locate what can be attributed to the deferred 3D store without trusting byte consumption.

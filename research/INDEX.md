@@ -10,7 +10,7 @@ All experiments are isolated here. No game launch or runtime edits. Scripts, aut
 | AIR | Typed MSC bitcode round trips to device execution. Targeted FP16, loop and barrier edits work. General cleanup gave mixed results. | [Widening control](WIDEN.md) · [MatMul](AIR-MATMUL.md) · [LDS proof](LDS.md) · [Loop and barrier tests](SYNC.md) · [Scripts](air/scripts/) |
 | Direct backend | Three full matrix and two lighting programs through WinMac SSA. Matched lowering gave similar MatMul times and a small HairOnly gain. | [Lighting](LIGHT-AIR.md) · [Direct SSA](SSA-AIR.md) · [Architecture and LLVM fork](ARCHITECTURE.md) · [Probes](direct/raw/) |
 | WinMac and MSC | Analyses for observable half bits, participation and guarded resource selection. The LDS range proof changes 41 archived mains in 770 inputs. Two-slot votes improved HairOnly by about 8% in offline replay. | [Source modifier transfer](MODIFIERS.md#end-to-end-attribution-from-wave64-source) · [Ballot reuse](VOTES.md) · [Wave64](WAVE64.md) · [Wave32](WAVE32.md) · [Textures](TEXTURES.md) · [Typed readers](READERS.md) · [Bounds](LDS.md) · [Emitter coverage](msc/raw/demand-summary.txt) |
-| Offline replay | Four matched matrix paths and paired lighting trials. At 64 × 1536 × 128 the half-use prototype measured about 189 µs vs 3,783 µs baseline. | [68 recorded shapes](SHAPES.md) · [Per-run summary](replay/raw/summary.csv) · [Scripts](replay/scripts/) · [Audit](scripts/verify.py) |
+| Offline replay | Four matched matrix paths and paired lighting trials. At 64 × 1536 × 128 the half-use prototype measured about 189 µs vs 3,783 µs baseline. | [Guarded MatMul](GUARDED.md) · [68 recorded shapes](SHAPES.md) · [Per-run summary](replay/raw/summary.csv) · [Scripts](replay/scripts/) · [Audit](scripts/verify.py) |
 | Classification | All 32 Gather pipelines and one compatible atomic writer. Full indirect classification and consumer tests on synthetic resources. Strong order sensitivity at large counts. | [Producer, proofs and paired runs](CLASSIFICATION.md) · [Fresh command timings](rt/raw/classification/indirect/results.csv) |
 | Resolve and Gather | 131 retained graphs now compile via both MSC and direct AIR. 85 ordinary and 19 conditional nested loop candidates. The width proof changes all 124 Resolve programs. 22 intact Resolve programs and all seven Gather programs run on synthetic bindings. The combined changes save about 17% on the later, high-diversity Resolve path. | [Sparse prefixes](SPARSE.md) · [Complete Gather family](FAMILY.md) · [Two-pass Gather](INTERVALS.md) · [Gather volume stores](VOLUME.md) · [Word cost model](WORDS.md) · [Nested reads](NESTED.md) · [22-program test](RESOLVE-PANEL.md) · [Texture width](WIDTH.md) · [Pre-DXIL pass](SSA-MASK.md) · [Whole mask traversal](WHOLE-MASK.md) · [Full Resolve](WHOLE-RESOLVE.md) · [Full Gather](WHOLE-GATHER.md) · [Exponential sensitivity](EXP.md) · [Direct compilation and probes](RT-SSA.md) · [Loop screen](TRAVERSAL.md) · [Resolve slice](SLICE.md) · [Gather samples](GATHER.md) · [Stage hashes](rt/raw/series.csv) |
 
@@ -18,12 +18,12 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
+- 2026-12-15 11:17:57 · replay — Guarded matrix milestone to native image stores
 - 2026-12-15 11:10:09 · rt — Classifier milestone and upstream review handoff
 - 2026-12-15 09:05:14 · msc — Source attribution complete, move to intact Gather
 - 2026-12-15 08:58:48 · agx — Signed selector milestone and compiler handoff
 - 2026-12-15 05:19:37 · air — All 124 Resolve widening controls preserve archived native bodies
 - 2026-12-15 05:08:09 · direct — Full RT backend and quad probe milestone
-- 2026-12-15 03:21:28 · replay — Reject unsafe texture and allocation combinations at binding time
 - 2026-12-14 23:14:08 · report — Performance and ABI comparison recorded
 - 2026-12-14 23:11:18 · inventory — Local decoder and input backups checked
 - 2026-12-14 23:09:14 · architecture — Frontend reuse boundary and upstream comparison

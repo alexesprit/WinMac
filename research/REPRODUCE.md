@@ -1495,3 +1495,21 @@ for s in model rank device queue; do python3 rt/scripts/many_$s.py audit || brea
 ```
 
 `many_device.py run mixed` and `many_queue.py run mixed` select one near-equal interleaved case. The [multi-class summary](CLASSIFICATION.md#one-classifier-and-seven-consumers) links both tables. Results live in `rt/{raw,artifacts}/classification/many/` with the queued variant in `burst/`. Score each run against the existing checks on the large consumer layout, payload, counter padding, unused list capacity, classifier key sets, original sampler contracts, prior full-grid references, protected memory and original main hashes. All shader records and generated code remain local.
+
+## Guarded MatMul
+
+After the scoped replay build, LDS aligned variants, direct GEMM and SSA-AIR panels. [Detailed comparison](GUARDED.md). Build and measure in fresh output directories. Use the final two commands alone to recheck saved measurements. See `replay/raw/guarded/*/{manifest,native}.json` for input and archive digests, or `replay/artifacts/pr59` for the disposable runner and archive objects.
+
+```sh
+python3 replay/scripts/guarded.py build pilot forward back miss
+python3 replay/scripts/guarded_edge.py run
+python3 replay/scripts/guarded.py check-pilot check-forward check-back check-miss
+python3 replay/scripts/guarded_edge.py audit
+```
+
+Upstream refresh from the public API at 11:11 UTC, 15 December 2026. [First](replay/raw/pr-refresh.tsv) and [second](replay/raw/pr-refresh-2.tsv) 100-item pages ordered by update. [Replay heads](replay/raw/replay-fork.tsv), [main path](replay/raw/replay-head.tsv) and [pinned PR 59 blobs](replay/raw/pr59-tree.tsv). Re-query for updates without replacing these snapshots.
+
+```sh
+gh api --paginate 'repos/sahib453/WinMac/pulls?state=all&sort=updated&direction=desc&per_page=100' --jq '.[]|[.number,.title,.head.sha,.merged_at,.updated_at,.user.login,.state,.base.sha,.head.ref]|@tsv'
+gh api 'repos/babyjiang7/WinMac/contents/tools/metal/frame-replay?ref=9d483d581afb3e33d78bb3784a300280ba2adb50' --jq '.[]|[.name,.sha]|@tsv'
+```

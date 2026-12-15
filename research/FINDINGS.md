@@ -1259,3 +1259,13 @@
 - **rt · Queued rotations confirm the spatial cost and reject a count-only model** Verified an independent 936 commands and 1440 bookend image checks. Measured within-rotation gaps fell to 69–138 us. Preliminary split saved 37–45% on equal mixed classes versus 5–11% with just 7/12 wins on contiguous classes at identical counts. Column rank gained little on these interleaved small lists. Split saved 37% with one 640-entry scattered class and 28–29% in bands. Effects hold on both routes. Copy controls remain noisy, especially for rows.
 
 - **rt · Classifier milestone and upstream review handoff** Verified saved audits complete. Seven indirect dispatches can share a final pass for disjoint synthetic tiles under the tested contracts. Guaranteed exclusive ownership and real producer connectivity remain unresolved.
+
+- **replay · Replay and research refresh through PR 182** Source. Heads of 56, 58, 68, 71 unchanged. 4c2f38d concerns shadow blur. PR59 at 9d483d5 shares all seven matrix sources with our replay base except a bridge-only switch. PR158 leaves counted paths alone. PR comments citing earlier numbers do not constitute independent reproduction.
+
+- **replay · Guarded PR59 and compiler comparison pilot** Verified 24 arrays matched CPU and each other, eight samples per arm. Eligible K1536 used the guarded kernel on every segment, 80×264×72 took CPU fallback. Preliminary K1536 stock 3962, source 150, guarded stock 134, modified AIR 126 µs. Tiny runs depend on device speed.
+
+- **replay · Guard hit and miss costs under one descriptor layout** Verified 176/176 complete arrays match CPU. 2496 guarded native, 576 CPU fallback, 832 forced GPU fallback segments across both guarded modes. Preliminary K1536 in µs, 3797–3968 stock, 146–148 WinMac passes, 146–148 direct graph, 123–125 specialized AIR, 134–135 guarded stock, 121–122 MSL. Forced misses took 170 with the compiler fallback and 4002 with stock.
+
+- **replay · Exceptional inputs on supported mixed-kernel grids** Verified 120 stable arrays with no differences vs translated stock. Including NaNs, all guards intact. CPU comparison is intentionally a placeholder in this group. No inference of universal mixed-precision equivalence.
+
+- **replay · Guarded matrix milestone to native image stores** Verified all 320 arrays including pilot and the seven archived main hashes across all five panels. Results concern aligned layouts and do not test the bridge fingerprint.
