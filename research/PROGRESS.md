@@ -6694,3 +6694,38 @@ Next — Measure barrier sensitivity on independent inputs. Then improve the exa
 Bound extra synchronization cost at matched dispatch counts. Run python3 replay/scripts/matrix_controls.py run c1 freeControl 0 0 30 0 and strictControl 0 1 30 1 from research/. Compare dockControl policy 2.
 
 Next — Save these controls, then measure exact hardware alternatives with cooperative operand reuse.
+
+### 2026-12-15 23:35:40 · replay · MPP cooperative inputs restrict tile shape
+Test retaining both operands across full exact inner loops. python3 replay/scripts/matrix_reuse.py run b1 build failed for 16×16×16. Preserve replay/artifacts/matrix-hardware/b1/failed.metal and replay/raw/matrix-hardware/b1/compile.log. Use b2 build for 16×16×32 with separate masked operands and an 8×8 SIMD alternative.
+
+Next — Create the b2 pipelines and compare explicit rounding with half destinations on the pilot.
+
+### 2026-12-15 23:36:11 · replay · Tensor reuse fails first correctness gate
+Run python3 replay/scripts/matrix_reuse.py run b2 pilotReuse. Two static cooperative inputs from indexed component views, strict arithmetic, one outer product per rounding. Raw replay/raw/matrix-hardware/pilotReuse.
+
+Next — Isolate MPP cooperative input coordinates, validity, and reduction using a standalone diagnostic before deciding how to measure hardware reuse.
+
+### 2026-12-15 23:36:56 · replay · Deployment version fixes cooperative input arithmetic
+Inspect installed MPP __impl/MPPTensorOpsMatMul2dImpl.h get_multidimensional_index and target conditional. Run python3 replay/scripts/matrix_version.py run b3 26.2 then python3 replay/scripts/matrix_reuse.py run b3 pilotReuseB. Source unchanged from b2.
+
+Next — Test full and stress inputs on b3. Measure coverage of input coordinates directly at both deployment versions before generalization.
+
+### 2026-12-15 23:37:27 · replay · F16 matrix destinations expose midpoint rounding
+Compare reused tiles on all inputs with python3 replay/scripts/matrix_reuse.py run b3 allReuse then splitReuse and stressReuse. See replay/raw/matrix-hardware/stressReuse/differences.csv.
+
+Next — Time these matched alternatives. Check cooperative coordinates before attributing the target effect. Isolate double rounding with deterministic finite operands.
+
+### 2026-12-15 23:38:04 · replay · Reusing operands helps SIMD and hurts this MPP mapping
+Run python3 replay/scripts/matrix_reuse.py run b3 with dockReuse 0 2 30 0, revReuse 0 2 30 1 and timingReuse. Compare matched shuffled arithmetic mxblock, direct mxvec and dynamic mpstep.
+
+Next — Verify exact operand coverage in the minimal probe. Keep this comparison distinct from unequal full-dot tests and investigate a leaner MPP arithmetic path.
+
+### 2026-12-15 23:38:22 · replay · Input coordinates truncated at old MPP deployment target
+Remove multiplication and tensor data entirely. python3 replay/scripts/matrix_coordinates.py run build then run probe. Use the same shader, 32 threads, MPP descriptor 16×16×32, target 26.0 vs 26.2 only. See replay/raw/matrix-hardware/coords{0,2}/locations.csv.
+
+Next — Audit the stage, preserve the failure, and move to pre-DXIL recognition and active vector coverage. Follow up with directed midpoint arithmetic and leaner device MPP.
+
+### 2026-12-15 23:39:06 · replay · Audit complete before semantic recognition
+Run bash replay/scripts/matrix_reuse.sh audit to check shader and host identities, 26.0 failure and 26.2 fix, guard, result and timing files. Summarize in MATRIX.md with controls and prior weighted comparisons.
+
+Next — Move to direct graph checks. Read direct SSA helpers then prove recurrence links and operand layout, count deliberate counterexample rejections, and inspect vector geometry. Preserve all b2 and b3 artifacts.

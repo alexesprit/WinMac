@@ -86,6 +86,26 @@ SIMD step beats matching shuffles by 6%. Packing two pairs in registers saves an
 
 **Preliminary.** On independent allocations, [no extra barriers](replay/raw/matrix-hardware/freeControl/medians.csv) and [a barrier after each previous call](replay/raw/matrix-hardware/strictControl/medians.csv) gave 115.0 and 115.3 µs for the direct N=3 vector control, 217.8 and 219.0 for SIMD step. Real interleaved dependencies may cost more. These trials give no license to remove runtime barriers.
 
+## Reuse and rounding
+
+**Verified negative result and fix.** Keeping both MPP inputs in cooperative tensors exposes a deployment constraint. The installed Metal 32023.922.4 headers [reject 16×16×16](replay/raw/matrix-hardware/b1/compile.log) because at least one dimension must be 32. A 16×16×32 implementation compiled with minimum target 26.0. On the same macOS 26.6.2 M5 Pro it failed on [13,578/14,270 words with float and 14,115 with half](replay/raw/matrix-hardware/pilotReuse/results.csv), even on integer data. Compiling the [same source](replay/src/matrix_reuse.metal) for [26.2](replay/raw/matrix-hardware/pilotReuseB/results.csv) fixed both. In the installed `MPPTensorOpsMatMul2dImpl.h` header and saved AIR, 26.0 generates destination-only accessors. The 26.2 calls include an operand index. A [probe without a multiply](replay/src/matrix_coordinates.metal) exposed [256 of 512](replay/raw/matrix-hardware/coords0/summary.csv) input coordinates at 26.0, [all 512](replay/raw/matrix-hardware/coords2/summary.csv) at 26.2. Both targets exposed all 256 output coordinates. Ordinary device-view MPP uses only the output accessors. Its reduction-order problem is independent.
+
+**Verified.** Load each K tile once, zero both sides outside the selected position, and preserve the original rounding points. [SIMD float and both MPP forms passed](replay/raw/matrix-hardware/stressReuse/results.csv) all 750,015 words. A half SIMD destination passed all ordinary cases but changed 4,824 midpoint words. Even one nonzero term per product does not guarantee identical rounding.
+
+**Preliminary.** [GPU µs, 30 balanced trials](replay/raw/matrix-hardware/dockReuse/medians.csv) and [frequency-weighted serial sums](replay/raw/matrix-hardware/timingReuse/weights.csv). The last column covers all 2,592 recorded calls. The sequence columns use the smaller dockside model.
+
+| Variant | f842 ×15 | e457 ×33 | 0709 ×33 | Sum (ms) |
+|---|---:|---:|---:|---:|
+| FP16 | 275.3 | 559.3 | 317.7 | 33.57 |
+| SIMD step | 1,250.2 | 218.4 | 708.1 | 65.08 |
+| Reused SIMD float | 533.1 | 143.6 | 313.5 | 29.98 |
+| Matched operand shuffles | 441.3 | 139.5 | 296.3 | 28.06 |
+| Four-column direct | 316.2 | 115.1 | 248.6 | 18.02 |
+| MPP step | 2,650.1 | 792.5 | 1,451.9 | 151.00 |
+| Reused MPP half | 4,723.8 | 1,504.9 | 2,493.4 | 297.48 |
+
+Reused SIMD beat FP16 on the 32 narrow sizes and 11 small aligned sizes with M ≤ 24. It lost all four f842 comparisons. For 200×128×128 the matched trial gave 36.96 µs SIMD and 16.31 FP16. Repeated masking of two 512-element inputs and handling the accumulator in this MPP variant cost more than reloading a single K position. No separate packing pass or new inter-dispatch barrier enters these times. To repeat, use `bash replay/scripts/matrix_reuse.sh audit` following the controls. This script includes the intentional old-target failure.
+
 ## Reproduce
 
 From `research/` use `bash replay/scripts/matrix_hardware.sh audit`. With the prior inputs and a fresh local experiment directory run `bash replay/scripts/matrix_hardware.sh run` on the M5 Pro. [Driver](replay/scripts/matrix_hardware.sh) lists each individual command. Keep the saved binaries and inputs for the audit. All generated libraries, private sources, graphs and outputs remain ignored in [artifacts](replay/artifacts/matrix-hardware/) and [raw](replay/raw/matrix-hardware/). The script pins Apple LLVM 32023.922.4. Set input overrides in [matrix_inputs.py](replay/scripts/matrix_inputs.py) for the prior matrix, native-abc, isolation, scale, compiler-next and RT studies. The device adapters require the retained [shape harness](SHAPES.md) and the [direct graph exporter](SSA-AIR.md).

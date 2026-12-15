@@ -2677,3 +2677,17 @@
 - **replay · Direct arithmetic beats matrix instructions on narrow dispatches** Verified equal outputs. Preliminary µs for 33 narrow calls, FP16 557.3, shuffled 232.9, SIMD step 218.2, guarded dual-pair SIMD 204.8, same tile direct ALU 146.8 and direct four-column ALU 115.1. Reversed and float cohorts agree. Over 68 dimensions the four-column serial sum was 17.64 ms vs 33.14 FP16 and 63.75 SIMD. This rules out attributing the full N=3 gain to matrix arithmetic.
 
 - **replay · Barrier controls leave the ranking intact** Verified all 81 modeled results stable. Preliminary N=3 medians with no added barriers vs a barrier between every dispatch were FP16 556.6 vs 557.2, SIMD step 217.8 vs 219.0, MPP step 761.4 vs 762.4 and direct vector 115.0 vs 115.3 µs. Independent resources on a serial encoder cannot bound true dependencies or authorize barrier removal in game.
+
+- **replay · MPP cooperative inputs restrict tile shape** Verified with metal 32023.922.4 targeting macOS 26. One of M,N,K must be 32 for two MPP cooperative tensor inputs. All recorded K are multiples of 32. b2 compiles and AIR verification passes, runtime behavior pending.
+
+- **replay · Tensor reuse fails first correctness gate** Verified all three SIMD tile controls matched 14,270 words. MPP float and half differed on 13,578 and 14,115, including small integers. This is a functional failure distinct from precision loss. No timing claims for those kernels.
+
+- **replay · Deployment version fixes cooperative input arithmetic** Verified. Changing minimum target 26.0 to 26.2 switched the AIR helper from destination-only coordinates to an operand-indexed call. Both cooperative input kernels then matched all 14,270 words. This is separate from the ordinary MPP full-dot mismatches.
+
+- **replay · F16 matrix destinations expose midpoint rounding** Verified. Reused SIMD float and MPP float and half matched all 750,015 stock words. Reused SIMD half changed 4,824, all in midpoint mode 6 (e.g. first output 0x5021 vs 0x5020). It passed both ordinary distributions including every size. Keep that path as a negative control.
+
+- **replay · Reusing operands helps SIMD and hurts this MPP mapping** Preliminary. The reused strict SIMD serial sum fell from 65.08 to 29.98 ms vs 33.57 FP16, 28.06 shuffled and 18.02 direct. It won 32 narrow, 11 smaller 32-column and no large sizes. For 200×128×128 FP16 16.31 µs, SIMD 36.96, matching shuffle 34.60 and static MPP float 502.2. MPP half passed stress but costing 297.48 ms weighted. Real frame benefit unproven.
+
+- **replay · Input coordinates truncated at old MPP deployment target** Verified on macOS 26.6.2 with metalfe 32023.922.4. Each 26.0 input exposed just 256 unique slots of 512 for both half and float destinations. The 26.2 variant exposed 512/512. Destinations covered all 256 at both targets. Header and AIR select operand-aware accessors at 26.2. Device tensor input versions do not use the affected accessors.
+
+- **replay · Audit complete before semantic recognition** Verified audit exit 0. Source and hardware constraints documented. Reused exact SIMD is sensitive to shape and loses to direct arithmetic in aggregate. Unknowns include stage eligibility, binding proof, real numeric distributions and actual accelerator issue.

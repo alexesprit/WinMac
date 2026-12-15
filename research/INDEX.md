@@ -19,7 +19,7 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 23:33:29 · replay — Barrier controls leave the ranking intact
+- 2026-12-15 23:39:06 · replay — Audit complete before semantic recognition
 - 2026-12-15 23:05:32 · air — Residual study audited before the WinMac prototype
 - 2026-12-15 22:48:50 · msc — Trace census of all remaining FP16 repairs
 - 2026-12-15 22:23:41 · audit — Worktree cleanup complete with verified recovery
