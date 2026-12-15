@@ -2929,3 +2929,68 @@ Next — Reuse the checked host with direct buffer 3, disable heap 319, compare 
 Build and run python3 rt/scripts/family_trial.py build run. Use the checked two-stage host with an empty descriptor 319 and the new binding 3, one shared and one private output fixture, 8 timed rotations. Verify archive hashes against the independent reflection pass.
 
 Next — Extend the checked pre-DXIL CPU interpreter to the other five programs. Start with static layouts and the smaller programs, then verify lane operations for 87df.
+
+### 2026-12-15 10:02:21 · rt · Static layouts differ in sampler, constant and indirect reads
+Reuse the whole_code.py host encoder with a 16-word instruction record and additional lane, arithmetic and half operations. Run python3 rt/scripts/family_model.py build or audit. Locate induction, cutoff and store registers automatically per graph.
+
+Next — Check dynamic accesses and ownership with the extended model and uniform zero light masks before submitting additional GPU work.
+
+### 2026-12-15 10:03:29 · rt · CPU rejects the initial 64-layer auxiliary mask texture
+Run python3 rt/scripts/family_cpu.py build then family_cpu.py run 1 0 base short. Model the 32 active lanes, reductions, typed loads, dynamic offsets, table lengths and store intervals. Preserve rt/raw/family/pilot.log.
+
+Next — Trace lane operands and texture coordinates, enlarge only the generated auxiliary input volume or constrain its producer, then run full host walks. Keep pilot outputs for comparison.
+
+### 2026-12-15 10:04:35 · rt · Auxiliary mask bounds explained and checked on 33 groups
+Inspect SSA and run python3 rt/scripts/family_cpu.py run 33 0 short. Use 198 layers for the synthetic mask and recognize the specific entry broadcast when its only consumer clears five low bits. Keep the prior pilot inputs available under audit-pilot.
+
+Next — Check all 1,024 groups with the widened input and probe the limits of nonempty masks.
+
+### 2026-12-15 10:04:50 · rt · Full host walks cover exactly 3,570 columns on all seven programs
+Run python3 rt/scripts/family_cpu.py run 1024 1 short and retain references under rt/artifacts/family/model. Reconstruct each range, per-lane ownership, image extents, dynamic buffer offsets and all auxiliary accesses.
+
+Next — Match the sampler choice and bind the typed resource at 21. Run the intact device paths, validating each against unmodified MSC and measuring host deviations separately.
+
+### 2026-12-15 10:05:07 · rt · Positive and negative dynamic mask controls
+Call family_cpu.observe for 87df, 8a7b and bc6c on two short groups with mask 1 and mask 0x3f800000. Model typed 21 with four zero uint components. Save all issue logs, even the deliberately bad inputs.
+
+Next — Test bit 0 across 1,024 groups. Compare nonempty and empty masks with device readbacks, including an observable payload control.
+
+### 2026-12-15 10:05:48 · rt · One-bit selector passes full host access checks
+Run family_cpu.observe for the three programs on short, mask 1, 1,024 groups. Verify the exact bit pattern in the synthetic texture and initialize all four components of typed 21 to zero.
+
+Next — Use the strict pipelines and check all outputs. Preserve host deviations separately. Validate sensitivity to mask and payload.
+
+### 2026-12-15 10:06:16 · rt · First full executions of 87df and 84ea match across GPU paths
+Run python3 rt/scripts/family_device.py build then run 84ea 87df with the earlier slots, adaptive compare sampler, explicit read-write scratch, and optional RGBA32Uint texture buffer 21. Compare each image, list and native hash. Keep CPU comparisons separate.
+
+Next — Run remaining checked paths. Isolate projection error using the existing exp2 table and measure whether mask 1 actually changes output.
+
+### 2026-12-15 10:06:58 · rt · All seven complete Gather programs now execute through both backends
+Run python3 rt/scripts/family_device.py run or audit. Ten short profiles include three empty and bit-zero selector pairs, both storage modes, four builds and eight timed rotations. Check rt/raw/family/grid.csv and host.csv.
+
+Next — Check independently sampled exp2 substitution for surface 287. Verify actual dynamic reads on hardware by recording typed indices on separate diagnostic runs.
+
+### 2026-12-15 10:08:12 · rt · Observed exponential table explains 87df, misses smaller siblings
+Run python3 rt/scripts/family_exp.py build run. Apply the existing independently measured exp2 table at the last triple feeding a subtraction, match exact inputs, and preserve original branch totals and interval events. Compare the revised host to MSC.
+
+Next — Use the existing standalone kernels to measure 5,965 unseen exp2 inputs and retest. Instrument additional typed loads directly because zero payload hides their execution.
+
+### 2026-12-15 10:09:05 · rt · All six exp2 kernels agree on the additional 5,965 inputs
+Use python3 rt/scripts/family_more.py measure to reuse whole_exp_gfx.device, the existing libraries and 14 rounds of a 1,048,576-word tape. Only the initial 4 × 5,965 operands change. Check the remaining output independently against the earlier tape.
+
+Next — Replay only the six host grids missing coverage, then verify actual typed resource payloads on hardware.
+
+### 2026-12-15 10:09:18 · rt · Expanded exp2 lookup reduces smaller-shader errors to six words
+Run python3 rt/scripts/family_more.py run then audit. Recompute six full host images sets using just the three selected exponentials with independently tabulated results, retaining the 5496 initial inputs.
+
+Next — Verify additional typed resource operations with a device-side diagnostic. Isolate diagnostic timings from performance measurements.
+
+### 2026-12-15 10:11:16 · rt · Per-lane typed-read traces match across 12 diagnostic PSOs
+Run family_typed.py build cpu, run, audit. Keep the three used components of RGBA32Uint 21 zero. Stamp its otherwise unused fourth component by index. Add a private per-group/per-lane uint4 accumulator in a new buffer 3. Compare host and M5 on both paths and check every original output.
+
+Next — Commit the new coverage and replay checks. Stress-test the split for sparse classification lists and cost of clearing scratch. Keep unmodified MSC as fallback.
+
+### 2026-12-15 10:12:37 · rt · Full-family audit passes, move to sparse dispatch costs
+Run sh rt/scripts/family_audit.sh and read FAMILY.md. The check reconstructs AIR, validates 322 negative cases, host pilots, reflected PSOs, lists, surfaces, numerical controls and typed diagnostic probes.
+
+Next — Compare clear policy and the effect of 16 through 1,024 classification groups. Test packed and sparse lists and force untouched columns to retain nonzero initial values. Review guard cost before outlining an automatic compiler pass.

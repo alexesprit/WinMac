@@ -1171,3 +1171,29 @@
 - **rt · Metal reflects the new range argument after strict archive reload** Verified M5 Pro. 14 originals have bindings 0–2. All 14 transformed PSOs show an additional used read-write buffer named ranges at index 3. All 28 strict lookups succeed at width 32 with zero static threadgroup memory. No dispatch in this probe.
 
 - **rt · Dedicated buffer ABI reproduces saved images and range bytes** Verified 80 exact image checks on 776d curve and 8bbc mix, including the old saved results. The four new lists match the prior heap records and reconstructed intervals. Preliminary paired reductions 19–45%. The curve command took over 1 ms here and far less in the old run, so do not compare absolute timings between runs.
+
+- **rt · Static layouts differ in sampler, constant and indirect reads** Verified from the seven graphs. The comparison sampler is 6 on four programs and 7 on three. Constant tables span 70 to 78 entries. 87df, 8a7b and bc6c require an extra typed resource at 21 and each contain 32 reads with dynamic offsets into buffer 116. All constant raw extents end at or before byte 3412.
+
+- **rt · CPU rejects the initial 64-layer auxiliary mask texture** Verified host rejection on 87df, 8a7b and bc6c. The first group accesses layer 197 of the 64-layer mask and 31 first-lane values differ. No GPU submission for these inputs. Other four programs accepted both one-group probes.
+
+- **rt · Auxiliary mask bounds explained and checked on 33 groups** Source and host. The saturated index times 32 selects bins 0–32 with six layers per bin, including +5. The first-lane source is the linear thread ID, and the upper bits are zero for all 32 invocations. All seven host walks passed for 87 columns each. The three extended paths reached layer 197 and used 4,876 lane reduction operations.
+
+- **rt · Full host walks cover exactly 3,570 columns on all seven programs** Verified in the restricted host model on synthetic zero-mask inputs. All 7 grids passed. Each wrote exactly 242,760 voxels per volume, with one owner for the full 68-layer history of each column. The three larger layouts evaluated 150,436 reduction lane-operations each, with no reads of typed slot 21. No device claims yet.
+
+- **rt · Positive and negative dynamic mask controls** Verified in the host model. Bit 0 reaches 284 additional typed operations, raw end 176 and maximum layer 197 for each. The float-one bit pattern is an invalid selector word with high bits set. Host rejection includes layer 215 and offset 109,328. The earlier 197 upper limit applies to the initial bin lookup and to the valid fixture masks only. Do not dispatch the rejected case.
+
+- **rt · One-bit selector passes full host access checks** Verified host walks. 150,436 typed operations and 300,872 lane reductions each, maximum end 176 bytes in raw buffer 116. All have 3,570 unique columns. The zero-valued extra payload might hide work or numerical differences on hardware.
+
+- **rt · First full executions of 87df and 84ea match across GPU paths** Verified 120/120 exact device comparisons with and without the one-bit mask. All predicted 12,528 records per grid agree. Host disagreements above 1e-4 concentrate on 287, 10,602 floats on 87df and 46,668 on 84ea. Preliminary matched split gains 11–45%. Mask sensitivity is unproven.
+
+- **rt · All seven complete Gather programs now execute through both backends** Verified 400/400 exact output surfaces relative to original MSC, 20 complete list comparisons with 12,528 records each, and independent native hashes on all. Preliminary 20/20 paired medians improve 11.5–47.8%. CPU errors above 1e-4 occur on surface 287. The additional zero payload is not a demonstrated output sensitivity case.
+
+- **rt · Observed exponential table explains 87df, misses smaller siblings** Verified CPU intervention. Four larger-program panels drop from 10,602 to 1 differences above threshold per grid, including both masks on 87df. Other six panels still have 46,668. Only 2 of 225,654 inputs hit the table there. Toggling the mask alone with zero typed payload leaves all ten outputs unchanged on both host and M5.
+
+- **rt · All six exp2 kernels agree on the additional 5,965 inputs** Verified complete GPU output equality and unchanged control suffix. Of 5,965 new inputs, 2,716 rounded to nearest, 2,124 were one step higher, 1,118 one lower and 7 two lower. This is a standalone numerical control.
+
+- **rt · Expanded exp2 lookup reduces smaller-shader errors to six words** Verified on the host. All 225,654 requests per grid were covered and 87,041 output words of exp2 changed. On each of the six panels, disagreements above the 1e-4 diagnostic threshold fell from 46,668 to 6. Block visits, resource counts and interval events stayed identical. This leaves residual model differences.
+
+- **rt · Per-lane typed-read traces match across 12 diagnostic PSOs** Verified 12 sets of 32,768 exact lane records and 120 unchanged images. Mask 1 causes 150,436 unsigned reads per grid with index sum 75,218. Mask zero causes none. Both paths match the host including per-lane sums of the returned markers. This supplies evidence of real typed operations despite identical final surfaces. Diagnostic clocks excluded.
+
+- **rt · Full-family audit passes, move to sparse dispatch costs** Verified saved family artifacts on this device. The measured split gains come from a full row-major list of 1,024 groups. Smaller or scattered lists still lack a cost threshold. No runtime or shared implementation changes.

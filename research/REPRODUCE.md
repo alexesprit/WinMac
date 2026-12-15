@@ -1392,3 +1392,25 @@ done
 ```
 
 The [family report](FAMILY.md) describes all host-side preconditions. The [raw evidence](rt/raw/family/) and [working files](rt/artifacts/family/) include IR, metallibs, PSO reflection, archived native code, final images, scratch snapshots and timestamps. The strict PSO probe runs without dispatch.
+
+### Full seven-program runs and typed checks
+
+After [the screen](#family-wide-gather-screen) and the original [exp2 study](#gather-stress-and-exponentials), use the saved-data audit or a fresh run. The fresh run builds generated sources only inside ignored local directories. The two invalid mask fixtures are CPU-only.
+
+```sh
+sh rt/scripts/family_audit.sh
+# On an empty set of experiment directories
+python3 rt/scripts/family_model.py build
+python3 rt/scripts/family_cpu.py build
+python3 rt/scripts/family_controls.py run
+python3 rt/scripts/family_device.py build
+python3 rt/scripts/family_device.py run
+python3 rt/scripts/family_exp.py build run
+python3 rt/scripts/family_more.py measure
+python3 rt/scripts/family_more.py run
+python3 rt/scripts/family_typed.py build cpu
+python3 rt/scripts/family_typed.py run
+sh rt/scripts/family_audit.sh
+```
+
+The [control driver](rt/scripts/family_controls.py) verifies correct rejection of the 64-layer input before allowing the wider fixtures. The [device driver](rt/scripts/family_device.py) allows an optional prefix such as `87df` after `run` to restrict a device test. It checks the matching CPU access log before dispatch. All ten panels are required for the aggregate tables. Only `grid-...` timings belong to the full family comparison. The `probe-...` builds include extra instrumentation.
