@@ -1684,3 +1684,58 @@ Next — Finish AIR archive audit. Return to the CPU interpreter for all dynamic
 python3 air/scripts/rtcv_native.py archive audit summary. All 372 new strict PSOs passed. air/raw/rtcv/native.csv contains all 620 hash records. See WIDEN.md.
 
 Next — Continue the two whole Gather fixtures. rt/scripts/whole_code.py generates a checked SSA interpreter stream. CPU simulation is still required for the fixtures before running a kernel.
+
+### 2026-12-15 05:21:22 · rt · First CPU traversal of both Gather paths
+python3 rt/scripts/whole_run.py build pilot builds a local typed graph interpreter. Use ascending blocks, simultaneous phis, 32 active lanes and raw/image assertions. The shared C++ bindings use one unique winner within each 3 by 3 ownership region. See rt/raw/whole/pilot{0,1}.txt and CSV.
+
+Next — Scale to all tiles for both hashes, add CPU input sensitivity and out-of-bounds negatives, then strict paired PSOs and guarded GPU runs on the bounded cases only.
+
+### 2026-12-15 05:21:47 · rt · Scale CPU traversal to all 1,024 tiles
+Call whole_run.cpu(h,mode,1024,h[:4]+"-full"+str(mode),save=True) for both programs and modes 0 and 1. rt/raw/whole and rt/artifacts/whole hold host trajectories and all ten output surfaces per fixture.
+
+Next — Test rejection controls and the original programs against both host predictions. Add input variation for stronger coverage after the first device test.
+
+### 2026-12-15 05:22:10 · rt · Adverse binding controls
+python3 rt/scripts/whole_run.py build negative. Mutate the host inputs only. Controls make the 3×3 extrema nonunique, limit image width, introduce a NaN in the classification channel and duplicate a tile across workgroups.
+
+Next — Create a local strict archive driver based on the earlier RT fixture ABI. Limit to individually host-checked, nonnegative test profiles and real table sizes.
+
+### 2026-12-15 05:23:54 · rt · First whole unmodified Gather execution on synthetic resources
+python3 rt/scripts/whole_device.py build then run tiny0 776d 0 1 1 on M5 Pro. Copy each unedited library into its own local area, require strict archived PSO, bind the original root plus 52 slots and eight static samplers. Check every output word at each repetition against the first dispatch.
+
+Next — Run the active mode, use both orderings and both hashes, then stress more varied nonzero arithmetic and selective control paths.
+
+### 2026-12-15 05:24:16 · rt · Active one-group control
+python3 rt/scripts/whole_device.py run tiny1 776d 1 1 1. Lower the 1048-byte threshold in one table and retain fixed 3×3 ownership.
+
+Next — Start the full 32,768-lane panel and inspect unvisited control blocks using only the synthetic host fixture.
+
+### 2026-12-15 05:25:06 · rt · All tiles for two whole Gather programs, three builds
+With PYTHONPATH=rt/scripts call whole_device.run for 776d and 8bbc, modes 1 and 0, n=1024, reps=9, both orders. Eight manifests under rt/raw/whole/whole-*. Separate outputs are compared to trial zero on every iteration. The host is run before every GPU invocation.
+
+Next — Increase control and output coverage with additional bounded synthetic values. Design a GPU-resident comparison without readback between timed dispatches and with identical initial UAV values.
+
+### 2026-12-15 05:26:57 · rt · Reject initial timestamp scale
+python3 rt/scripts/whole_device.py run time-pilot1 776d 1 1024 9. Stage-boundary samples in one command buffer with GPU resets and snapshots. Compare begin/end stamps, device timestamp pairs, mach_absolute_time and command-buffer duration.
+
+Next — Use the reported timestamp frequency and cross-check four independent boundaries. Add a small workload warmup and a balanced repeated counter trial.
+
+### 2026-12-15 05:27:54 · rt · Clock calibration corrected, per-pass timing still noisy
+Run time-pilot2 776d 1 1024 12. Timestamp set from MTLCounterSampleBuffer, encoder boundary data via resolveCounterRange. Calibrate with sampleTimestamps and verify equivalent nanoseconds against independently converted Mach ticks. Query device frequency separately.
+
+Next — Batch independent dispatches per compute encoder. Keep UAVs disjoint within batches, restore only the two read/write inputs, and inspect identical-body controls.
+
+### 2026-12-15 05:28:51 · rt · Reject overlapping stage timestamps
+python3 rt/scripts/whole_batch.py. Run batch-pilot0 and batch-pilot1, 776d mode 1, 1,024 groups, eight private sets of textures per library, twelve measured trials per order. Check seriality directly from saved counter begin/end intervals.
+
+Next — Serialize with the very same eight UAV sets across builds and a restore write dependency on the two read-modify-write textures between passes. Assert timestamp order and coverage.
+
+### 2026-12-15 05:29:34 · rt · Ordered stage panel on whole 776d
+python3 rt/scripts/whole_batch.py builds the serial alternative. Run serial-776d-1-{0,1}, 12 rotations of 8 disjoint output sets per pass. All variants reuse one common group of sets. Restore slots 285 and 290 on GPU, take comparison snapshots for each after measurement.
+
+Next — Finish smaller control panel for both programs. Build a nontrivial branch-sensitive host fixture. Validate calibration again independently in a saved audit script.
+
+### 2026-12-15 05:31:07 · rt · Independent whole replay and timing audit
+python3 rt/scripts/whole_audit.py verifies recovered CPU and GPU data, SHA-256 bodies, PSO metadata, input labels, all 312 ordered counter intervals and four negative controls. Results under rt/raw/whole/{whole,serial,clock}.csv.
+
+Next — Preserve the paired replay milestone. Use the interpreter to target branches with material nonzero output before exploring alternate lowerings.

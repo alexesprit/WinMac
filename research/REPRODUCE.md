@@ -861,3 +861,21 @@ python3 air/scripts/rtcv_native.py build archive audit summary
 ```
 
 Only bench and archive need device access. Rerun audit on saved data. To make new timing runs use new labels in rtcv_loop.py and preserve the original control references. The [interpretation](WIDEN.md) separates widened calls from native code.
+
+## Whole Gather
+
+Requires the precomputed RT graphs, MSC and direct libraries and the early-CSE step in [Resolve widening attribution](#resolve-widening-attribution). From research/ the first four commands run without a GPU. The benchmark creates private copies and never changes runtime libraries or the study archives.
+
+```sh
+python3 rt/scripts/whole.py
+python3 rt/scripts/whole_run.py build pilot negative
+python3 rt/scripts/whole_device.py build
+python3 rt/scripts/whole_batch.py
+python3 rt/scripts/whole_device.py run check01 776d 1 1 1
+python3 rt/scripts/whole_device.py run check02 776d 1 1024 9
+python3 rt/scripts/whole_device.py run serial-check03 776d 1 1024 12
+python3 rt/scripts/whole_device.py run serial-check04 776d 1 1024 12 rev
+python3 rt/scripts/whole_audit.py
+```
+
+The run arguments are a fresh label, short hash 776d or 8bbc, profile, group count, trial count and optional rev. The serial- prefix selects the batched timestamp implementation. Use 1,024 groups with it. The last command specifically audits the retained sixteen full panels, rejection cases and clock pilots. For new runs use `python3 rt/scripts/whole_device.py audit LABEL` and `PYTHONPATH=rt/scripts python3 -c 'from whole_audit import save; save(["serial-check03","serial-check04"],"check")'`. The [report](WHOLE-GATHER.md) describes the two timing methods. Keep all generated files local.

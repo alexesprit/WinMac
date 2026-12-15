@@ -25,7 +25,7 @@ def make(p):
     for line in p.code.splitlines():
         k,*q=line.split()
         if k.startswith('c') and k[1:].isdigit():
-            if q[1] in ['int','float']:initial.extend([operand(k),int(q[2])&0xffffffff])
+            if q[1] in ['int','float']:initial.extend([operand(k),int(q[2])&(1 if q[0]=="i1" else 0xffffffff)])
         elif k=='block':
             assert int(q[0][1:])==len(blocks)
             blocks.append(len(records));phi=0

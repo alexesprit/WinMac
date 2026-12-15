@@ -673,3 +673,25 @@
 - **rt · Draft bounded host data for the two Gather variants** Source only. Inputs are not yet approved by the host run. Stream files and static checks are retained. Full widening archive job completed 372/372.
 
 - **air · All 124 Resolve widening controls preserve archived native bodies** Verified. Every text-only and isolated reuse main is identical to its original. Early-CSE changes only a5dc by −12 bytes. Zero exact native synthetic conversion probe forms applied, so no native conversion count is implied. The direct −521,584 aggregate bytes need other explanations.
+
+- **rt · First CPU traversal of both Gather paths** Verified host pilot on 776d. One 8×4 group visited 22/232 or 55/232 blocks with zero bad operations, equal wave-first arguments, 68 maximum loop visits, all ten outputs, 136 volume writes per volume. The interpreter still needs validation against the GPU. It does not represent every path.
+
+- **rt · Scale CPU traversal to all 1,024 tiles** Verified host only. 44,558,302 or 132,366,212 lane operations in each program. Each 2D target received 32,768 writes. Each volume received 242,760. Zero checked address, numeric conversion, conflicting owner or first-lane disagreements. All outputs finite but mostly simple. 55 blocks of 232 is limited coverage.
+
+- **rt · Adverse binding controls** Verified. All four controls rejected before GPU use, including 7,072 conflicting owner checks for the equal-extrema probe and a single invalid conversion for the NaN. See rt/raw/whole/reject*.txt.
+
+- **rt · First whole unmodified Gather execution on synthetic resources** Verified. All ten texture byte arrays of stock MSC, early-CSE and direct AIR matched the independent WinMac SSA interpreter exactly, including untouched areas. MSC and direct archive hashes match the preexisting PSOs. Only 22/232 blocks on the CPU path. No captured input or timing claim. See rt/raw/whole/tiny0.
+
+- **rt · Active one-group control** Verified. Host visits 55 blocks and reads additional sampled images. All 12,714,496 bytes per GPU build match the host on this single-group test. These include many untouched output bytes.
+
+- **rt · All tiles for two whole Gather programs, three builds** Verified on bounded synthetic data. 240 saved surfaces (8 panels × 3 builds × 10) match the host byte for byte, including all guard regions. All 240 dispatches including initial controls match each respective first result. Preliminary times noisy due to CPU resets between commands. Even identical native code varies by over 20%. These timings are unfit for ranking.
+
+- **rt · Reject initial timestamp scale** Verified negative. Output bytes still match. Device reports only timestamp. The first host implementation multiplied an already-nanosecond CPU sample by the Mach ratio 125/3, giving impossible reported us values. Do not use the us column of time-pilot1. Its raw clock pairs agree exactly, and enclosing Mach duration is 16.7 ms. GPU duration 15.703 ms.
+
+- **rt · Clock calibration corrected, per-pass timing still noisy** Verified. CPU and GPU timestamp pair deltas 27,514,459, Mach wall 27.516 ms, command buffer 26.550 ms. Resolved intervals are in ns here, while queryTimestampFrequency reports 24 MHz. Early-CSE and original bodies identical but medians 161 vs 203 µs during per-iteration allocations and blits. Noise prevents a ranking.
+
+- **rt · Reject overlapping stage timestamps** Verified negative. Separate outputs per variant allowed GPU scheduling of independent passes to overlap or reorder. Even despite all eight copies of every output matching the CPU for all three builds, these timing comparisons cannot rank the variants.
+
+- **rt · Ordered stage panel on whole 776d** Verified. Zero overlaps in either set of 39 timed encoders. Sample intervals sum to 45.0 of 72.0 and 46.7 of 74.5 ms. Eight copies of each final output agree with the CPU for all three. Preliminary per-dispatch medians 142/151 µs MSC, 138/142 identical early, 150/152 direct. No speed gain established.
+
+- **rt · Independent whole replay and timing audit** Verified. Both full graphs and profiles exactly match CPU and MSC in eight serial and eight original panels. Each serial final readback also compared the eight copies. All timed intervals disjoint. Preliminary active-path medians original 142–151 µs vs direct 150–153. Paired identical-body differences span −9.2% to +7.2%. No direct advantage.
