@@ -6327,7 +6327,8 @@ static NTSTATUS submit(void *p)
                 }
                 if (shared_enabled && !compute_conc) {
                     id<MTLComputePipelineState> variant = objc_getAssociatedObject(OBJ(o[0]), &shared_pipeline_key);
-                    if (variant && shared_dispatch(commands, compute, variant, o)) {
+                    if (variant && shared_dispatch(commands, compute, variant,
+                            objc_getAssociatedObject(OBJ(o[0]), &shared_guard_key), o)) {
                         cur_cpipe = o[0];
                         cur_shared = YES;
                         cur_ch0 = 0;

@@ -114,6 +114,8 @@ def environment(args, run, variant):
                WINMAC_DIRECT_AIR_DIR=str(manifest))
     if variant == "O":
         env["WINMAC_SHARED_OPTS_DXIL"] = str(args.shared_opts_dxil)
+        if args.shared_opts_range_air:
+            env["WINMAC_SHARED_OPTS_RANGE_AIR"] = str(args.shared_opts_range_air)
     if args.legacy_route:
         env["WINMAC_SEAT_GATE"] = win(run / "seat.now")
     else:
@@ -348,7 +350,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("out", "prior", "mods", "winmac", "bridge", "game", "stock-cache"):
         parser.add_argument("--"+name, type=lambda x: Path(x).resolve(), required=True)
-    for name in ("stock-manifest", "opt-cache", "optimized-manifest", "shared-opts-dxil"):
+    for name in ("stock-manifest", "opt-cache", "optimized-manifest", "shared-opts-dxil", "shared-opts-range-air"):
         parser.add_argument("--"+name, type=lambda x: Path(x).resolve())
     parser.add_argument("--install", type=Path, default=Path.home()/"WinMac")
     driver = parser.add_mutually_exclusive_group(required=True)
@@ -375,6 +377,8 @@ def main():
         parser.error("D requires --opt-cache and --optimized-manifest")
     if "O" in variants and (not args.opt_cache or not args.shared_opts_dxil or not args.shared_opts_dxil.is_file()):
         parser.error("O requires --opt-cache and --shared-opts-dxil")
+    if args.shared_opts_range_air and not args.shared_opts_range_air.is_file():
+        parser.error("--shared-opts-range-air must be a generated MSC guard library")
     args.out.mkdir(parents=True, exist_ok=True)
     if not (args.out/"tools").exists():
         stage_launcher(args)

@@ -2,7 +2,8 @@
 // The rooted DXIL digests pin the entire shader, root layout and option set.
 static const char shared_base[] = "fcf99e28c63723a4104dda50067ce291685bcb8b1a61b00471ee51fe21eab739";
 static const char shared_variant[] = "530c37e6dfa714a1aaf160482254bfad353b1f6fa175e0a8f002ce69929fbb7f";
-static char shared_pipeline_key;
+static const char shared_guard[] = "58f3b628bd6928f9cd27c7ba1eb7d9e6c70075cf51b3294a0c6180b04e75c5d4";
+static char shared_pipeline_key, shared_guard_key;
 static os_unfair_lock shared_lock = OS_UNFAIR_LOCK_INIT;
 static NSMapTable<NSNumber *, id<MTLBuffer>> *shared_buffers;
 static NSMapTable<NSNumber *, id<MTLTexture>> *shared_views;
@@ -26,6 +27,13 @@ static BOOL shared_digest(const void *bytes, size_t size, const char *expected)
     return strcmp(hex, expected) == 0;
 }
 
+static BOOL shared_compatible(id<MTLComputePipelineState> p, id<MTLComputePipelineState> base)
+{
+    return p && p.threadExecutionWidth == base.threadExecutionWidth &&
+        p.staticThreadgroupMemoryLength == base.staticThreadgroupMemoryLength &&
+        p.maxTotalThreadsPerThreadgroup >= 256;
+}
+
 static void shared_prepare(const struct pipeline_args *a, id<MTLComputePipelineState> base)
 {
     const char *path = shared_path();
@@ -47,15 +55,32 @@ static void shared_prepare(const struct pipeline_args *a, id<MTLComputePipelineS
     NSError *error = nil;
     id<MTLComputePipelineState> p = f && threads[0] == 16 && threads[1] == 16 && threads[2] == 1
         ? [device newComputePipelineStateWithFunction:f error:&error] : nil;
-    if (!p || p.threadExecutionWidth != base.threadExecutionWidth ||
-        p.staticThreadgroupMemoryLength != base.staticThreadgroupMemoryLength ||
-        p.maxTotalThreadsPerThreadgroup < 256) {
+    if (!shared_compatible(p, base)) {
         fprintf(stderr, "winmac_metal: shared-opts fallback variant pipeline %s %s\n",
                 message, error.localizedDescription.UTF8String ?: "");
         return;
     }
     objc_setAssociatedObject(base, &shared_pipeline_key, p, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     fprintf(stderr, "winmac_metal: shared-opts ready shader=f8425d3c03df62a0\n");
+    const char *guard_path = getenv("WINMAC_SHARED_OPTS_RANGE_AIR");
+    if (!guard_path || !*guard_path) return;
+    NSData *artifact = [NSData dataWithContentsOfFile:@(guard_path)];
+    if (!artifact.length || artifact.length > UINT32_MAX ||
+        !shared_digest(artifact.bytes, artifact.length, shared_guard)) {
+        fprintf(stderr, "winmac_metal: shared-opts fallback range artifact digest\n");
+        return;
+    }
+    error = nil;
+    dispatch_data_t bytes = dispatch_data_create(artifact.bytes, artifact.length, NULL, DISPATCH_DATA_DESTRUCTOR_DEFAULT);
+    id<MTLLibrary> lib = [device newLibraryWithData:bytes error:&error];
+    id<MTLFunction> entry = [lib newFunctionWithName:@"main"];
+    id<MTLComputePipelineState> guard = entry ? [device newComputePipelineStateWithFunction:entry error:&error] : nil;
+    if (!shared_compatible(guard, base)) {
+        fprintf(stderr, "winmac_metal: shared-opts fallback range pipeline %s\n", error.localizedDescription.UTF8String ?: "");
+        return;
+    }
+    objc_setAssociatedObject(base, &shared_guard_key, guard, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    fprintf(stderr, "winmac_metal: shared-opts range guard ready shader=f8425d3c03df62a0\n");
 }
 
 static void shared_track_buffer(id<MTLBuffer> b)
@@ -146,7 +171,7 @@ static struct shared_entry shared_read_entry(const struct shared_entry *src)
 
 static const char *shared_snapshot(id<MTLBuffer> heap, struct shared_args *root,
                                    struct shared_entry entries[4], uint32_t flags[4],
-                                   NSMutableArray *resources)
+                                   NSMutableArray *resources, BOOL *shared_output)
 {
     const u64 offset = root->constants[4], slot = offset / 32;
     id<MTLBuffer> types = shared_find_buffer(root->types);
@@ -196,6 +221,14 @@ static const char *shared_snapshot(id<MTLBuffer> heap, struct shared_args *root,
             BOOL cpu = shared_overlap(a.cpu, a.size, b.cpu, b.size);
             BOOL backing = a.object == b.object && shared_overlap(a.offset, a.size, b.offset, b.size);
             if (gpu || cpu || backing) {
+                // The guarded shader can compare relative offsets only when
+                // A and C start at the identical physical byte.
+                if (j == 1 && i == 2 && gpu && cpu && backing && a.gpu == b.gpu &&
+                    a.cpu == b.cpu && a.offset == b.offset && a.size == b.size &&
+                    flags[i] == 0x80000008u && entries[j].view == e.view) {
+                    *shared_output = YES;
+                    continue;
+                }
                 static _Atomic u64 details;
                 if (atomic_fetch_add(&details, 1) < 8)
                     fprintf(stderr, "winmac_metal: shared-opts overlap slots=%u,%u gpu=%d cpu=%d backing=%d "
@@ -214,15 +247,18 @@ static const char *shared_snapshot(id<MTLBuffer> heap, struct shared_args *root,
 }
 
 static BOOL shared_dispatch(id<MTLCommandBuffer> commands, id<MTLComputeCommandEncoder> encoder,
-                            id<MTLComputePipelineState> variant, const u64 *o)
+                            id<MTLComputePipelineState> variant, id<MTLComputePipelineState> guard, const u64 *o)
 {
     struct shared_args root;
     if (!o[1] || !o[3] || o[4] != sizeof(root) || !o[5] || !o[6] || o[7] != 1 ||
         o[8] != 16 || o[9] != 16 || o[10] != 1) return NO;
     memcpy(&root, (const void *)(uintptr_t)o[3], sizeof(root));
     NSMutableArray *resources = [NSMutableArray arrayWithObject:variant];
-    struct { struct shared_entry entries[4]; uint32_t flags[4]; } snapshot;
-    const char *fallback = shared_snapshot(OBJ(o[1]), &root, snapshot.entries, snapshot.flags, resources);
+    struct { struct shared_entry entries[4]; uint32_t flags[4], status; } snapshot = {0};
+    BOOL shared_output = NO;
+    const char *fallback = shared_snapshot(OBJ(o[1]), &root, snapshot.entries, snapshot.flags, resources, &shared_output);
+    if (!fallback && shared_output && (!guard || o[5] > UINT32_MAX || o[6] > UINT32_MAX))
+        fallback = "range guard unavailable";
     if (fallback) {
         static _Atomic u64 seen;
         u64 n = atomic_fetch_add(&seen, 1) + 1;
@@ -236,13 +272,31 @@ static BOOL shared_dispatch(id<MTLCommandBuffer> commands, id<MTLComputeCommandE
     [resources addObject:heap];
     root.constants[4] = 0;
     root.types = heap.gpuAddress + sizeof(snapshot.entries);
-    [encoder setComputePipelineState:variant];
+    if (shared_output) {
+        const u64 status = heap.gpuAddress + sizeof(snapshot.entries) + sizeof(snapshot.flags);
+        memcpy(root.constants, &status, sizeof(status));
+        root.constants[2] = (uint32_t)o[5];
+        root.constants[3] = (uint32_t)o[6];
+        [resources addObject:guard];
+        [encoder useResource:heap usage:MTLResourceUsageRead | MTLResourceUsageWrite];
+    }
+    [encoder setComputePipelineState:shared_output ? guard : variant];
     [encoder setBuffer:heap offset:0 atIndex:0];
     [encoder setBytes:&root length:sizeof(root) atIndex:2];
     [encoder dispatchThreadgroups:MTLSizeMake(o[5], o[6], o[7]) threadsPerThreadgroup:MTLSizeMake(16, 16, 1)];
     [commands addCompletedHandler:^(id<MTLCommandBuffer> done) {
         (void)resources;
         if (done.status == MTLCommandBufferStatusCompleted) {
+            if (shared_output) {
+                const uint32_t *status = (const uint32_t *)((char *)heap.contents +
+                    sizeof(snapshot.entries) + sizeof(snapshot.flags));
+                if (*status != 1) {
+                    static _Atomic u64 range_rejected;
+                    u64 r = atomic_fetch_add(&range_rejected, 1) + 1;
+                    if ((r & (r-1)) == 0) fprintf(stderr, "winmac_metal: shared-opts fallback GPU range proof count=%llu\n", r);
+                    return;
+                }
+            }
             u64 n = atomic_fetch_add(&shared_completed, 1) + 1;
             if (n == 1 || n % 128 == 0) fprintf(stderr, "winmac_metal: shared-opts completed total=%llu\n", n);
         }

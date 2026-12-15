@@ -44,7 +44,7 @@ separate buffers. A second panel sharing the A and C views selected the
 parent pipeline for all eight cases. Both panels matched their respective
 parent output bit for bit.
 
-## Hardware RT run
+## Initial hardware RT run
 
 The benchmark stopped at the O warm-up. Hardware ray tracing was active
 and the diagnostic route recorded 40,152 bottom-level and 15,565 top-level
@@ -55,14 +55,59 @@ backing range. The two warm-ups with integer views recorded 4,090 and 110
 parent MatMul dispatches across their logged work intervals, and zero
 guarded completions. Those runs did not yield an all-nine FPS measurement.
 
-The descriptor ranges establish shared backing, while the dispatch's
-actual read and write elements depend on its live parameter buffer. A
-range proof for those individual accesses, including parameter stability
-through execution, is needed to admit that binding.
-
 Logs and integer-view replay outputs are under
 `/private/tmp/winmac-nine-guard.K8Euz8`. The final route's decision trace
-is `alias-diagnostic/warm-O/game.log`.
+for that attempt is `alias-diagnostic/warm-O/game.log`.
+
+## Shared A and C backing
+
+The GPU guard is restricted to the exact rooted MSC pair described above
+and the audited shapes M=50 or 200, K=128, N=32 or 128, segment 0. The
+bridge requires slots 1 and 2 to identify the same unsigned RGBA16
+buffer view with equal backing start and length. The full extents of slot
+0 (B) and the constant buffer must be disjoint from A/C and from each
+other. The guard receives the original GPU-visible parameters and checks
+the submitted grid against the 64×64 output tiling.
+
+The proof uses half-open byte ranges. A and B are read, while C is read
+and written. The indices below are in half elements relative to a view.
+Every memory operand accesses four adjacent halves. Row, K and column
+predicates suppress the loads and stores outside these dimensions.
+K and N are multiples of four and the column and K lanes start at
+multiples of four, so a valid vector has all four elements in range.
+
+| Slot | Index before dividing by four for the texture | Byte interval |
+|---|---|---|
+| A | `8*a + row*K + k` | `[16*a, 16*a + 2*M*K)` |
+| B | `8*b + k*N + column` | `[16*b, 16*b + 2*K*N)` |
+| C | `8*c + row*N + column` | `[16*c, 16*c + 2*M*N)` |
+
+The guard checks every interval against its descriptor length and
+requires `A.end <= C.begin` or `C.end <= A.begin`. This accepts adjacent
+slices, which the dockside trace samples contain. For example, the
+sample with `a=6058`, `c=6858`, and M×K×N of 50×128×128 has
+A at [96,928, 109,728) and C at [109,728, 122,528). These CPU
+observations locate cases for analysis. All 64 sampled tuples passed the
+interval calculation and 52 had adjacent endpoints. The in-game decision
+comes from GPU loads inside the guarded shader.
+
+The builder pins both input MSC Metal libraries. It follows all ten
+parameter loads in the optimized body back to their byte offsets and
+replaces those loads with the exact values used by the proof. Thus the
+optimized body uses the values it checked. Legal dispatches already
+require the constant buffer to remain stable across lanes and workgroups.
+The parent body is kept in the same kernel for failed proofs. Both branches
+execute inside the original dispatch at its existing queue position.
+One lane records a completion marker after returning from the optimized
+body. The CPU counts that marker only after the Metal command buffer
+completes. The builder retains the two-way loop hint and uses the MSC
+bodies, adding only the branch, scalar parameter reuse and marker.
+
+On the integer-view differential fixture, six qualifying shared-buffer
+cases chose optimized MSC, including the 200×128×128 and special-value
+cases. The unknown shape and true overlap controls chose parent MSC.
+All eight GPU outputs matched the corresponding parent outputs bit for
+bit. Apple Metal's LLVM verifier passed before pipeline creation.
 
 ## Reproduction
 
@@ -95,7 +140,7 @@ STUDY_READERS=disjoint STUDY_SCOPE=disjoint STUDY_TILE=2 STUDY_SSA="$work/varian
 cmp "$work/base.root" "$work/variant.root"
 cmp "$work/base.layout" "$work/variant.layout"
 shasum -a 256 "$work/base.dxil" "$work/variant.dxil"
-sh tools/macos/metal-bridge.sh target/metal-nine-guard "$(command -v x86_64-w64-mingw32-gcc)"
+sh tools/macos/metal-bridge.sh target/metal-range-guard "$(command -v x86_64-w64-mingw32-gcc)"
 ```
 
 Set `WINMAC_SHARED_OPTS_DXIL` to the private variant path and use
@@ -108,12 +153,17 @@ route and separate stock and optimized caches for every run.
 
 ```sh
 work=/private/tmp/winmac-nine-guard.K8Euz8
+PYTHONPATH="$PWD/target/direct-air-offline/py" /usr/bin/python3 -B \
+  tools/metal/direct-air/guard_matrix_msc.py "$work/h0-base.metallib" \
+  "$work/h0-variant.metallib" "$work/range/rebuilt"
 python3 -B tools/macos/ai-drive/bench-adda.py \
   --out "$work/abba-retry" --prior /private/tmp/winmac-dockside-abba \
   --mods /private/tmp/winmac-seat.QCw18S --legacy-route \
   --winmac target/direct-air-optimized/x86_64-pc-windows-gnullvm/release/winmac.exe \
-  --bridge target/metal-nine-guard \
+  --bridge target/metal-range-guard \
   --game "$HOME/Downloads/GTA.6.Recomp-InsaneRamZes/Game/game_scarlett_master.exe" \
   --stock-cache "$work/stock" --opt-cache "$work/opt" \
-  --shared-opts-dxil "$work/variant.dxil" --runs warm-O warm-A A1 O1 O2 A2
+  --shared-opts-dxil "$work/variant.dxil" \
+  --shared-opts-range-air "$work/range/rebuilt/guard.metallib" \
+  --runs warm-O warm-A A1 O1 O2 A2
 ```
