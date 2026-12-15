@@ -529,3 +529,44 @@ python3 rt/scripts/mask_panel.py build
 python3 rt/scripts/mask_panel.py archive
 python3 rt/scripts/mask_audit.py
 ```
+
+### Isolated Resolve arithmetic
+
+Run after the previous profile and mask commands, from this directory, with the Metal component on PATH. All derived IR stays in `rt/artifacts/slice/` and `rt/artifacts/density/`. The build checks a specific typed AIR hash and exits on a different artifact. The first block rebuilds synthetic bindings for one arithmetic region. The second operates on local profile modules without dispatch. Named run directories must be fresh. Use the last two audit scripts to check saved experiments in place.
+
+```bash
+python3 rt/scripts/slice_memory.py
+python3 rt/scripts/slice_build.py
+python3 rt/scripts/slice_run.py slice-probe probe
+python3 rt/scripts/slice_extra.py build
+python3 rt/scripts/slice_partial.py build
+python3 rt/scripts/slice_cap.py build
+# Each suite runs the same programs in opposite submission orders.
+run_slice_pair() {
+    program="$1"
+    label="$2"
+    shift 2
+    python3 "rt/scripts/slice_${program}.py" run "${label}-fwd" "$@" &&
+    python3 "rt/scripts/slice_${program}.py" run "${label}-rev" "$@" reverse
+}
+run_slice_pair extra slice
+run_slice_pair mix mix
+run_slice_pair short short 4
+run_slice_pair short mid 16
+run_slice_pair spread full4 short
+run_slice_pair spread full
+run_slice_pair partial part
+run_slice_pair partial part16 mid
+run_slice_pair cap cap
+run_slice_pair cap cap4 short
+python3 rt/scripts/slice_cpu.py build slice-fwd mix-fwd short-fwd mid-fwd
+```
+
+```bash
+python3 rt/scripts/density_panel.py build
+python3 rt/scripts/density_panel.py archive
+python3 rt/scripts/slice_check.py
+python3 rt/scripts/slice_audit.py density
+```
+
+The audit reconciles the saved programs, CPU buffers, case manifests, all four tables, controls and archived body hashes. The one-record host function is compiled by Xcode clang for arm64. Its target triple override warning is expected. Metadata and resource indices for the isolated module follow the mask probe, independent of the full Resolve interface.

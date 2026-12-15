@@ -347,3 +347,27 @@
 - **rt · Pass-through ownership and low-bit clear ablation** Verified 180 buffers match. Preliminary, 01 dense union 239.54/240.10 µs, lane 255.73/255.10, both edits 244.10/244.77. Up to two bits 172.35/172.41 to 38.86/38.70. Dense still loses. This fixture cannot predict a real loop.
 
 - **rt · Profile and fixture audit** Verified the same 85 matches, 106 edited PSOs and no additional accepted sites. No profile dispatch.
+
+- **rt · Prove buffer ranges for isolated Resolve loop** Verified 18,169 addresses for 70 load instructions within three synthetic regions. Bytes 0..126863, 0..8191 and 1804..1807. First group must clear bits 0..7 to keep the negative displacement in bounds. No claim about actual game bindings.
+
+- **rt · Build a bounded AIR slice** Verified 2,401 normalized source and printed AIR lines match through the original outer increment and comparison. 27 labeled blocks and 43 distinct edges in wrapper. Seven libraries assembled including a deliberately wrong ownership control. Synthetic inputs replace upstream values.
+
+- **rt · Slice probe uncovers a second ownership path** Verified 84 outputs equal variant-for-variant with passing canaries, including the intended negative control wrong. Scattered dense had 1,536 nonzero components. The control only removed the branch and nine other predicate uses remain. It is inconclusive. Timings are a single sample only.
+
+- **rt · Retained Resolve arithmetic changes the density tradeoff** Verified 192 saved outputs including guards agree bitwise. Making the owner predicate always true on the union changes 335,146 words across both orders. Preliminary forward two-bit 540.06 to 129.00 µs on lanes, dense 610.54 to 1178.33, adaptive 128.08 and 593.88. Fast math, synthetic buffers, 21 blocks only.
+
+- **rt · Independent host traversal for the slice** Verified 5,583,404 record visits. 240,774 of 294,912 payload words bit-exact vs GPU, zero non-finite. Worst abs error / max(1,abs(cpu)) 6.55e-6. Arithmetic IR shared, traversal and math implementation independent. No game correctness claim.
+
+- **rt · Vary switch paths without changing masks** Verified all four paths reached on host (66,078 / 227,514 / 175,871 / 300,836), GPU 192 exact controls, 332,000 changed words on negative, CPU error at most 2.39e-6. Preliminary adaptive two-bit 135 vs 538 µs reverse, dense 603 vs 607. Both tables give 103,592,492 nested iterations on CPU due to float exponent as count.
+
+- **rt · Control nested loop bias** Verified nested counts fall to 990,134 and 10,485,639, all four switch arms reached, 384 accepted output buffers exact, 652,924 changed words for the negative. Worst host error below 2.39e-6. Short reverse sparse union 72.0 vs adaptive 24.7 µs. Dense 132.8 vs 130.8. Lane alone 151.0.
+
+- **rt · Break the twice-longest decision** Verified 288 outputs exact. Preliminary full union with 14 bits and long inner counts loses about 35% under adaptive vs original. With counts 0..3 the same rule saves about 34%. A given mask alone is insufficient to predict cost. First cases have GPU clock effects.
+
+- **rt · Holdout with partial overlap** Verified 288 buffers exact. Preliminary 31-way union of 11-bit masks costs 20% more with twice-longest at mid counts. Capping three-times-longest at eight still costs 10% on 27 of 8. Ratio four misses most wins. Case zero is clock-sensitive.
+
+- **rt · Conservative cap protects dense cases but misses wins** Verified 288 exact outputs. Preliminary reverse 2-bit 538.96 to 135.12 µs for 3× and maximum 4. Dense 605.60 to 605.38. Another sparse distribution 596.10 to 598.02, compared with 427.71 for 2×. Tradeoff unresolved.
+
+- **rt · Slice audit and profile integration** Verified 1,632 matching outputs, 1,320,070 changed words across negative controls, identical archive main for synthetic and rule-generated 2× selection. All 85 sites selected and typed AIR reprinted. Archive job in progress.
+
+- **rt · Retained Resolve loop milestone** Verified strict archive hits in all 53 eligible full programs. Native byte delta −808 to +1,736, median +22, 34 grew. Full RT dispatch remains unavailable. The 1,632 correct slice comparisons use synthetic data.

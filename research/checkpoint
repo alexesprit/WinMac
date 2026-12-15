@@ -4,5 +4,16 @@ cd "$(dirname "$0")"
 stamp=$(date -u '+%F %T')
 printf '\n### %s · %s · %s\n%s\n\nNext — %s\n' "$stamp" "$1" "$2" "$3" "$5" >> PROGRESS.md
 printf '\n- **%s · %s** %s\n' "$1" "$2" "$4" >> FINDINGS.md
-printf '\n- %s · %s — %s\n' "$stamp" "$1" "$2" >> INDEX.md
-printf '# Resume from %s UTC\nRead INDEX.md and the last entries of PROGRESS.md. Commands run from repository root unless noted. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.\n\nLast checkpoint — %s · %s\n\nNext — %s\n' "$stamp" "$1" "$2" "$5" > RESUME.md
+python3 - <<'PYINDEX'
+from pathlib import Path
+path=Path('INDEX.md')
+marker='## Latest checkpoints by direction'
+title=path.read_text().split(marker)[0]
+last={}
+for line in Path('PROGRESS.md').read_text().splitlines():
+    if not line.startswith('### '):continue
+    date,name,what=line[4:].split(' · ',2)
+    last[name]=f'- {date} · {name} — {what}'
+path.write_text(title+marker+'\n\n'+'\n'.join(sorted(last.values(),reverse=True))+'\n')
+PYINDEX
+printf '# Resume from %s UTC\nRead INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.\n\nLast checkpoint — %s · %s\n\nNext — %s\n' "$stamp" "$1" "$2" "$5" > RESUME.md

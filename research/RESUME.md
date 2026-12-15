@@ -1,6 +1,6 @@
-# Resume from 2026-12-15 02:18:06 UTC
-Read INDEX.md and the last entries of PROGRESS.md. Commands run from repository root unless noted. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
+# Resume from 2026-12-15 02:30:45 UTC
+Read INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — rt · Profile and fixture audit
+Last checkpoint — rt · Retained Resolve loop milestone
 
-Next — Prove memory bounds and input controls for a wrapper that reuses one actual 21-block loop.
+Next — Checkpoint before switching to native analysis. Assess conversion instruction decoding, specialization and post-link limitations against prior work. Keep the profile results local.
