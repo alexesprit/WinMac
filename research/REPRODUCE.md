@@ -879,3 +879,31 @@ python3 rt/scripts/whole_audit.py
 ```
 
 The run arguments are a fresh label, short hash 776d or 8bbc, profile, group count, trial count and optional rev. The serial- prefix selects the batched timestamp implementation. Use 1,024 groups with it. The last command specifically audits the retained sixteen full panels, rejection cases and clock pilots. For new runs use `python3 rt/scripts/whole_device.py audit LABEL` and `PYTHONPATH=rt/scripts python3 -c 'from whole_audit import save; save(["serial-check03","serial-check04"],"check")'`. The [report](WHOLE-GATHER.md) describes the two timing methods. Keep all generated files local.
+
+## Gather stress and exponentials
+
+Build the [whole Gather](#whole-gather) tools first. Use the MetalToolchain bin on PATH. These CPU-only commands document input selection. Frozen modes 2–5 in the driver can be used without a new search.
+
+```sh
+python3 rt/scripts/whole_search.py build pilot scan tuned grid
+python3 rt/scripts/whole_device.py run active-example 776d 3 1024 2
+python3 rt/scripts/whole_device.py run serial-example 776d 3 1024 9
+python3 rt/scripts/whole_trace.py host
+air/scripts/py rt/scripts/whole_trace.py build
+python3 rt/scripts/whole_trace.py run audit trace1
+air/scripts/py rt/scripts/whole_weights.py build
+python3 rt/scripts/whole_weights.py run audit
+python3 rt/scripts/whole_exp.py build run audit traced
+python3 rt/scripts/whole_exp_gfx.py rust
+python3 rt/scripts/whole_exp_gfx.py convert
+air/scripts/py rt/scripts/whole_exp_gfx.py air
+python3 rt/scripts/whole_exp_gfx.py prepare
+python3 rt/scripts/whole_exp_gfx.py device e0 e1
+python3 rt/scripts/whole_exp_check.py table
+python3 rt/scripts/whole_exp.py run audit observed
+python3 rt/scripts/whole_final.py active audit
+```
+
+Only the search and the host, build and audit steps are CPU-only. The last command rechecks all original saved panels including the exponential comparisons. For an audit without rebuilding also use `python3 rt/scripts/whole_trace.py audit trace1` and `python3 rt/scripts/whole_weights.py audit`. Preserve e0, e1 and all other existing labels. New e-series device runs need a fresh suffix ending in 0 or 1. The executable is derived from the full GFX10 streaming runner, so prepare that first. Trace probes skip existing directories.
+
+For the original labels, `whole_device.run` took both hashes with modes 2 through 5, n=1024, reps=2 and labels active-HASH4-MODE. Use kinds for 776d and the reversed kinds for 8bbc. All 776d modes and 8bbc mode 3 additionally used reps=9 in both orders, labels serial-HASH4-MODE-ORDER. See [numerical caveats](EXP.md).

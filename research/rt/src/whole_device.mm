@@ -50,7 +50,7 @@ int main(int argc,char **argv){@autoreleasepool {
     assert(argc>=7);
     NSString *dest=@(argv[1]);
     U mode=atoi(argv[3]),groups=atoi(argv[4]),reps=atoi(argv[5]),count=argc-6;
-    assert(mode<=1 && groups>=1 && groups<=1024 && reps<=32);
+    assert(mode<=5 && groups>=1 && groups<=1024 && reps<=32);
     Inputs in(argv[2],mode);
     auto dev=MTLCreateSystemDefaultDevice();auto q=[dev newCommandQueue];check(q!=nil,@"queue");
     auto shape=MTLSizeMake(8,4,1);

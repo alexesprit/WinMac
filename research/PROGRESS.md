@@ -1739,3 +1739,83 @@ Next — Finish smaller control panel for both programs. Build a nontrivial bran
 python3 rt/scripts/whole_audit.py verifies recovered CPU and GPU data, SHA-256 bodies, PSO metadata, input labels, all 312 ordered counter intervals and four negative controls. Results under rt/raw/whole/{whole,serial,clock}.csv.
 
 Next — Preserve the paired replay milestone. Use the interpreter to target branches with material nonzero output before exploring alternate lowerings.
+
+### 2026-12-15 05:32:12 · rt · Controlled branch toggles on CPU
+python3 rt/scripts/whole_search.py build pilot. Use an experiment-only interpreter copy with raw-word overrides and distinct-output diagnostics. Nine one-group combinations saved in rt/raw/whole/search-pilot.jsonl.
+
+Next — Test bounded nonzero table distributions, score valid outputs and branch coverage. Freeze chosen fixtures in the shared experiment input generator before timing.
+
+### 2026-12-15 05:33:18 · rt · Reject uniform and random raw table failures
+python3 rt/scripts/whole_search.py scan. Test 147 fixed and varying dyadic floating table profiles and branch toggles on the CPU. Keep per-profile logs and binary words in rt/raw/whole/search-tables.jsonl.
+
+Next — Restore integer texture extent words near slot 117 offset 2480 and adjust signed origin for the logarithm feeding the 1D texture sample.
+
+### 2026-12-15 05:33:39 · rt · Recover finite sampled coordinates
+python3 rt/scripts/whole_search.py tuned. Replace the three integer texture extent words with 8 and the corresponding float extents with 8.0. Move the signed origin at slot 292 byte 200 to −1. See rt/raw/whole/search-tuned.jsonl.
+
+Next — Screen 1,024 groups across the best profiles and reject any unsafe columns. Freeze a subset for paired execution.
+
+### 2026-12-15 05:33:57 · rt · A one-group pass does not establish grid safety
+The search-large.jsonl results extend six tuned profiles to 1,024 workgroups, using whole_search.trial(tuned(seed,change),1024). A rejected case stops at the first failing group past the first five.
+
+Next — Reduce the slot-116 scale and rescreen logarithm offsets across all tiles using whole_search.py grid.
+
+### 2026-12-15 05:34:19 · rt · Six full-grid seed controls pass
+python3 rt/scripts/whole_search.py grid. Test ten scale and origin settings across the entire tile list. Compare ownership, sample, first-lane and finite output checks and sum unique nonzero channel words per output.
+
+Next — Screen a deeper 13 variant and freeze diverse deterministic profiles in shared test inputs. Pilot device comparisons with one group then full groups.
+
+### 2026-12-15 05:34:41 · rt · Select stress data
+rt/raw/whole/search-deep.jsonl. Call whole_search.trial(safev(seed,change,origin),1024) for the four 7 and 13 controls.
+
+Next — Generate fixtures with the same dyadic pattern on CPU and GPU. Check lane operation counts against the search and gate all GPU runs individually.
+
+### 2026-12-15 05:34:56 · rt · Freeze deterministic stress cases
+Apply packed and dyadic table fixtures 2–5 in rt/src/whole_data.hpp. Rebuild whole_run, whole_device and whole_batch. CPU 1,024 tiles on both hashes and all four modes. Compare steps with earlier sparse input search.
+
+Next — Launch single-group stress probes, check outputs and initial CPU discrepancy sizes, then test all groups.
+
+### 2026-12-15 05:35:34 · rt · Full Gather stress pilots
+whole_device.run(776d,tiny2 through tiny5,mode,1,1). Run one group of the four fixed full-grid-screened profiles. Keep separate exact GPU and numerical host comparisons per image.
+
+Next — Check device equality at full grid size and diagnose slot 287 with intermediate values from the independent implementations.
+
+### 2026-12-15 05:36:20 · rt · All ten full outputs identical across device paths on four new profiles
+From whole_device.run use labels active-HASH4-MODE for modes 2–5, both hashes, n=1024 and 2 trials. Unmodified MSC, early-CSE and direct. Each output begins at the same initialized contents.
+
+Next — Identify the exact lanes and channels. Instrument direct AIR into an unused synthetic heap record and compare intermediates at the worst lane while checking unchanged original output.
+
+### 2026-12-15 05:38:06 · rt · One-tile value traces preserve output
+python3 rt/scripts/whole_trace.py host and air/scripts/py rt/scripts/whole_trace.py build. Run and audit trace1 on M5. Write 140 selected SSA values to unused heap record 319. Select one original class entry for each worst lane and compare full 8×4 tile of slot 287.
+
+Next — Trace the accumulation in iteration order, compare the operations feeding near-zero weights, and test a device scalar math oracle.
+
+### 2026-12-15 05:39:17 · rt · Per-iteration exp2 in the actual Gather loop
+air/scripts/py rt/scripts/whole_weights.py build and python3 rt/scripts/whole_weights.py run audit. Compare 19 observed values for the 32 lanes on each tile and up to 64 iterations. Require the instrumented and original output tile to match independently on both devices.
+
+Next — Use output substitution on the CPU to check causality and a single-intrinsic GPU counterfactual. Separate host rounding from device fast math.
+
+### 2026-12-15 05:40:17 · rt · Substitute only 54 measured exponential results
+python3 rt/scripts/whole_exp.py build run audit traced. Collect the exact argument map for the 774 live observations then replace only these 54 input bit patterns at three unary sites in the CPU model. Recheck original path visit counts.
+
+Next — Run a standalone exponential test on every argument. Cross-check hardware variants and a higher-precision reference. Repeat the CPU intervention with that table.
+
+### 2026-12-15 05:41:39 · rt · Synthetic V_EXP control through WinMac
+python3 rt/scripts/whole_exp_gfx.py rust. Copy the isolated WinMac test assembler and direct selector. Emit four v_exp_f32 operations between full resource loads and stores. Add precise opcode recognition to the private early selector.
+
+Next — Convert with PR58, compare against MSL and AIR and measure an independent exp2 mapping over observed arguments plus synthetic neighbors.
+
+### 2026-12-15 05:44:17 · rt · Independent exponential map explains whole-Gather numerical sensitivity
+With MetalToolchain on PATH run python3 rt/scripts/whole_exp_gfx.py convert, air/scripts/py rt/scripts/whole_exp_gfx.py air, then python3 rt/scripts/whole_exp_gfx.py prepare and device e0 e1. Audit whole_exp_check.py table and whole_exp.py run audit observed. Compare nearest binary32 from 70-digit exponentials. CPU scaled errors consistently use the host denominator.
+
+Next — Validate the small native exponential region with controlled kernel substitutions. Add timing for stronger full Gather profiles. Preserve numeric caveats and compare full outputs.
+
+### 2026-12-15 05:45:35 · rt · Stress timing and independent audit
+whole_device.run serial-<short>-<mode>-<rev> with 1,024 groups and nine rotations. All stress profiles 776d, plus mode 3 on 8bbc. python3 rt/scripts/whole_final.py active audit. See rt/raw/whole/{stress,stress-serial}.csv and active-audit.log.
+
+Next — Save findings and numerical reproduction. Switch to AGX validation on the compact standalone math regions.
+
+### 2026-12-15 05:46:39 · rt · Gather sensitivity milestone
+Commands and interpretation in EXP.md, WHOLE-GATHER.md, REPRODUCE.md. The full profile reports, raw clock controls, stress runs, independent estimator and device archives remain local and ignored.
+
+Next — Switch to native AGX. Validate the putative four scalar exponential regions with opcode and operand tests in controlled synthetic kernels only. Revisit a full Resolve synthetic fixture after that.

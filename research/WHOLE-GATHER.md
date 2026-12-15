@@ -1,6 +1,6 @@
 # Full Gather programs with synthetic bindings
 
-[Graph reader](rt/scripts/whole.py) · [Host interpreter](rt/src/whole_cpu.cpp) · [Inputs](rt/src/whole_data.hpp) · [Metal driver](rt/src/whole_device.mm) · [Reproduction](REPRODUCE.md#whole-gather)
+[Four further stress profiles](EXP.md) · [Graph reader](rt/scripts/whole.py) · [Host interpreter](rt/src/whole_cpu.cpp) · [Inputs](rt/src/whole_data.hpp) · [Metal driver](rt/src/whole_device.mm) · [Reproduction](REPRODUCE.md#whole-gather)
 
 **Verified.** The two unmodified MSC libraries corresponding to 776d and 8bbc now run with a synthetic classification buffer, synthetic descriptor tables and images. Together they accounted for 2.6124 ms of the old instrumented profile. Nothing here measures the original data or frame performance. The full direct AIR builds and the MSC early-CSE variants also ran. Full dispatch here means all instructions are present in the executable. Coverage depends on the fixture. Neither shader has been reproduced independently in MSL.
 

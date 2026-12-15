@@ -695,3 +695,35 @@
 - **rt · Ordered stage panel on whole 776d** Verified. Zero overlaps in either set of 39 timed encoders. Sample intervals sum to 45.0 of 72.0 and 46.7 of 74.5 ms. Eight copies of each final output agree with the CPU for all three. Preliminary per-dispatch medians 142/151 µs MSC, 138/142 identical early, 150/152 direct. No speed gain established.
 
 - **rt · Independent whole replay and timing audit** Verified. Both full graphs and profiles exactly match CPU and MSC in eight serial and eight original panels. Each serial final readback also compared the eight copies. All timed intervals disjoint. Preliminary active-path medians original 142–151 µs vs direct 150–153. Paired identical-body differences span −9.2% to +7.2%. No direct advantage.
+
+- **rt · Controlled branch toggles on CPU** Verified. Offsets 992, 1000 and 2848 in slot 117 plus slot 291 byte 60 increase blocks 55→70. No increased output variety. Initial reporting code tried to index owner metadata on read-only images after traversal. Fixed by skipping slots with no writes. Initial diagnostics in search-pilot-failed.jsonl.
+
+- **rt · Reject uniform and random raw table failures** Verified on host. 68 controls passed, 79 reported problems. 111 blocks reached across valid profiles. Uniform float injection produces unsuitable volume dimensions and negative log inputs. One rejected seed had 144 blocks and 331 summed distinct nonzero channel words. No rejected fixture dispatched.
+
+- **rt · Recover finite sampled coordinates** Verified host. 76 of 76 one-group profiles passed bounds, uniform first-lane and finite output checks. Seed 13 visits 144 blocks. Seed 7 with toggles 3 has 99 distinct nonzero words in slot 287 across the 32 lanes. No timing or device results yet.
+
+- **rt · A one-group pass does not establish grid safety** Verified negative. Five of six have an image bound or nonfinite sampled coordinate on the full grid. Group 24 of seed 13 reaches x=64 on the 64-wide slot 278. Seed 7 reaches a nonfinite 1D sample at group 193. Uniform 0.25 with corrected extents passes 116 blocks, >339 million executed host lane instructions.
+
+- **rt · Six full-grid seed controls pass** Verified CPU. Six pass. Seed 7 with change 3 and signed origin −16 reaches 135 blocks, 435,473,261 lane operations and 189,354 summed distinct nonzero output words. The −4 variant fails at group 710. No hardware speed result.
+
+- **rt · Select stress data** Verified host. Seed 13 reaches group 709 before a −16 failure, passes all groups at −32. Seed 7 passes with and without the branch changes at −16. Profiles 1,7,13 now combine different arithmetic, data variance and coverage.
+
+- **rt · Freeze deterministic stress cases** Verified. All eight runs exact search step counts and no rejected access, invalid numeric conversion or lane disagreement. Max 135 visited blocks and 435,473,261 steps. See rt/raw/whole/*-frozen*.txt.
+
+- **rt · Full Gather stress pilots** Verified device. All four stress pilots agree bitwise across all ten textures on the three independently built device paths. CPU and device differ numerically on some images. Differences over 1e−4 scaled absolute error confined to slot 287 in modes 2–4. Worst 0.003703 on mode 4. Original payloads, including untouched regions, preserved.
+
+- **rt · All ten full outputs identical across device paths on four new profiles** Verified device. All 240 saved image surfaces including the comparators agree byte for byte across the three paths. Zero observed finite/nonfinite disagreements. The independent CPU interpreter is not an exact oracle for the new inputs. Errors above 1e−4 only occur in slot 287, up to 1.73911 and 1.898224 for modes 3 and 4 respectively. Do not claim full CPU correctness.
+
+- **rt · One-tile value traces preserve output** Verified. Probe outputs all match the original device tile. Reassembled uninstrumented control exactly equals direct library. Mode 4 accumulator 3.4935e−7 host vs 3.5643e−7 GPU leads to projection denominator 0.0010474 vs 0.0016478 and final y 14.734 vs −13.235. Mode 3 shows similar amplification. Final scalar traces alone cannot identify the first faulty operation.
+
+- **rt · Per-iteration exp2 in the actual Gather loop** Verified. Iteration presence matches CPU/GPU on all four selected tiles. Among 774 identical exp2 inputs, 353 differ in result by exactly one binary32 step. Observed maximum trip counts 3,3,5,1. Probe outputs match unmodified tile. An association with the slot 287 errors is plausible but unproven.
+
+- **rt · Substitute only 54 measured exponential results** Verified intervention. 54 unique measured inputs map deterministically on four tiles. Mode 4 slot 287 max scaled error drops from 1.898 to 7.45e−9 on all 1,024 workgroups. Mode 3 drops from 1.739 to 0.001639. Modes 2 and 3 still have unseen arguments. 5,496 distinct full grid inputs total.
+
+- **rt · Synthetic V_EXP control through WinMac** Verified. 84-byte GFX10 compute program produced 2,496 bytes of DXIL and a direct body with four Apple fast_exp2 calls via real WinMac range and resource analysis. See rt/artifacts/whole/exp and rt/raw/whole/exp/rust.log. Device checks pending.
+
+- **rt · Independent exponential map explains whole-Gather numerical sensitivity** Verified device. All 1,048,576 outputs in all six variants identical in both orders. Original, direct, air.exp2 with flags and without all have identical 122-byte archive mains. MSL fast/precise share one 70-byte main. 5,496 observed inputs, 3,384 nearest, 1,974 one below, 136 one above and two two below. All 54 shader observations match. Substituting only these exp2 outputs over 670,848 calls in four host runs reduces slot 287 errors above 1e−4 from 30,679 to one. Median timings 48–52 µs no gain. No captured observation or RDNA2 hardware reference.
+
+- **rt · Stress timing and independent audit** Verified. All stress outputs agree bitwise against the original MSC shader, including the alternate Gather hash. 162/232 blocks reached on host over six profiles. All 300 new timed intervals ordered. Preliminary 776d mode 3 medians MSC 311/332 vs direct 331/320 µs. Near equality within identical-body noise, no demonstrated direct-path win.
+
+- **rt · Gather sensitivity milestone** Verified alongside the source report. The six standalone math runs and ten serial stress panels do not show an optimization. The numerical intervention is useful for validating later experiments.

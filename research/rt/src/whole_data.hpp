@@ -58,12 +58,34 @@ struct Inputs {
         }
         fclose(f);
         assert(buf.size()==11 && tex.size()==40 && classes.size()==1024);
+        if(mode>=2 && mode<=5){
+            U seed=mode==2?1:mode==3?7:mode==4?13:9;
+            for(auto &[i,vals]:buf)for(U j=0;j<vals.size()*4;j+=4){
+                if((i==117 && ((j>=2412 && j<=2424) || j==1200)) ||
+                   (i==24 && (j==592 || j==596))) continue;
+                U x=(seed*769+i*991+j*29)*0x7feb352du;
+                x=(x^(x>>16))*0x846ca68bu;
+                vals[j/4]=word(seed==1?0.25f:float(1+((x>>16)&15))/32.f);
+            }
+            for(U j=0;j<3;j++){
+                buf.at(117)[2480/4+j]=8;
+                buf.at(117)[2448/4+j]=word(8);
+            }
+            buf.at(292)[200/4]=word(mode==2?-1:mode==3?-16:mode==4?-32:-8);
+            if(mode==3 || mode==5) {
+                buf.at(291)[60/4]=1;
+                buf.at(117)[2568/4]=word(4);
+                buf.at(117)[992/4]=word(-0.25f);
+                buf.at(117)[1000/4]=word(1);
+                buf.at(117)[2848/4]=word(1.5f);
+            }
+        }
         buf[999].resize(8192);buf[999][273]=0x80000000u;
         // Legal synthetic dimensions, zero tile list start, finite normalization.
         buf.at(25)[900/4]=64;buf.at(25)[904/4]=64;
         buf.at(24)[576/4]=word(1);
         buf.at(117)[1048/4]=word(mode?0.5f:1.25f);
-        buf.at(116)[8/4]=word(8);buf.at(116)[12/4]=word(8);
+        buf.at(116)[8/4]=buf.at(116)[12/4]=word(mode>=2 && mode<=5?0.03125f:8.f);
     }
 };
 }

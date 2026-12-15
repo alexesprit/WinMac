@@ -250,3 +250,5 @@
 **Verified negative.** [Resolve widening](WIDEN.md) removes 4,314 repeated conversions without changing any of the 124 M5 archive mains. A separate isolated Resolve loop agrees across all five builds.
 
 **Verified on synthetic inputs.** [Complete Gather programs](WHOLE-GATHER.md) 776d and 8bbc now run with generated resources. Original, early-CSE and direct builds agree across ten textures on the first two fixtures. No full-capture inputs or consistent speed advantage.
+
+**Verified numerical result.** [Four further Gather profiles](EXP.md) match exactly among the three GPU builds on both programs. The host diverges in one texture. An independently measured exp2 table at three sites reduces significant host discrepancies from 30,679 to one. Neither dropping fast flags nor changing to the precise MSL intrinsic changed the standalone device outputs.

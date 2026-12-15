@@ -8,7 +8,7 @@ def lib(h,m):
     return {'msc':file(h,'.metallib'),'early':root/'air/artifacts/rtcv'/(h+'-early.metallib'),'direct':direct/(h+'-rt.metallib')}[m]
 def prepare(h,name,mode,n,reps,order):
     exe=a/('serial' if name.startswith('serial-') else 'batch' if name.startswith('batch-') else 'timer' if name.startswith('time-') else 'device')
-    assert h in [g,other] and mode in [0,1] and n in [1,32,1024] and sorted(order)==sorted(kinds)
+    assert h in [g,other] and mode in range(6) and n in [1,32,1024] and sorted(order)==sorted(kinds)
     d=r/name;dest=a/name
     assert not d.exists() and not dest.exists()
     z=cpu(h,mode,n,name,save=True)
