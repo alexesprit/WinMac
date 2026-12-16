@@ -2787,3 +2787,25 @@
 - **replay · Price the explicit negative-zero correction on nonzero segments** Verified laterPlain matches FP16 and laterNegative returns 35,792 negative zeros per path. Preliminary ordinary later-segment total µs FP16 637.25, SG with sign correction 460.25 vs 459.81 without, MPP 680.44 vs 681.94, typed direct 361.38, raw direct 253.75. All-pair recomputation SG 511.50, MPP 726.88. Different data across the two schedules.
 
 - **replay · Vector device checkpoint and separate native code question** Verified both wrapper audits. All three vector programs now have single dispatch and recorded-order comparisons at multiple assumed lengths. True K, contents and cross-call dependencies remain unavailable. The direct shader maintains the host path and outperforms both matrix variants.
+
+- **agx · Compare the archived native matrix bodies and public patterns** Verified 222 archives yield 77 distinct bodies. No otool -r entries here, no proof of post-link identity. MPP16 and MPP32 text is identical for all three ordinary tiled inputs. SG16 vs SG32 differs. The matrix signatures miss known programs. The SG rule hits 27 positions across repetitions, some with byte 1 equal to 02 for known half inputs. No CF hits. See agx/raw/matrix/bodies1.
+
+- **agx · First controlled SG and MPP native ladder** Verified 1,920 pilot words with no changes outside output. FP16 vs BF16 input with FP32 destination has equal length and only two changed bytes at +8/+10 from offset 142. Both have byte +1 zero. Eight dependent SG operations appear 14 bytes apart, seven missed by the public rule. Preliminary MPP 32³ has a cluster of 10-byte units differing from the G17g labeling. No acceleration-unit claim.
+
+- **agx · Complete 132 integer matrix controls and isolate donor pairs** Verified 30,976 outputs on 132 kernels. One-operand-order change in an 8×8 half-to-float SG product changes only offset 145, input type changes 150/152. At 16×16×16 MPP transpose changes only 178 and BF16 input changes 176/177. FP32 MPP has a separate 14-byte pattern. These correlations alone do not identify fields.
+
+- **agx · Exchange native SG and MPP regions on synthetic archives** Verified 140/140 strict substituted GPU hits equal the real donor on identical bytes. Total 264 executions. 35/38 paired programs qualified. Three transpose pairs skipped. Negative result, 14 differing CPU bytes all on FP16 SG with C, including unmodified donors. Neither round(dot+C) nor round(round(dot)+C) explains them all.
+
+- **agx · Identify SG rounding on unseen finite fractions** Verified SG matched ordered FP16 or FP32 FMA on 2,048 outputs per destination type. All 2,048 FP16 cases also fit FP32 intermediate with per-step narrowing, so midpoint discrimination remains open here. MPP FP16 matched round-wide on 8,192, FP32 disagreed with wide on 4,152 of 8,192. No inference of a full MPP arithmetic model. Only 825/2,048 SG half and 3,469/8,192 MPP half matched the modeled WinMac quartet.
+
+- **agx · Separate source FMA and translated rounding on two-term probes** Verified 0/6,144 random and 0/128 midpoint changes from single-rounded model for SG. Half SG diverges from WinMac on 48 tie outputs, and changes 24 signs on 128 zero probes. MPP misses both models on 3,466/24,576 random outputs despite matching translated ties. Source v_pk_fma_f16 is fused, while WinMac lower.rs takes FP32 FMad then narrow16. No source-device claim.
+
+- **agx · Produce real mixed BF16/half controls** Verified both paths compiled mixed operands. 32/32 original GPU programs matched the dyadic oracle with and without transpose and C. Preliminary 14-byte source patterns at +8 and +10, 10-byte source patterns at +6 and +7.
+
+- **agx · Validate four 16-bit matrix operand selectors** Verified 128/128 swaps plus 64 controls, zero incorrect bytes. Exactly one bit differs per pair. In these FP32 results SG half versus bfloat A uses byte 10 bit 2 and B byte 8 bit 3. MPP A uses byte 6 bit 2 and B byte 7 bit 6. Field interpretations are conditioned on these variants.
+
+- **agx · Execution map for 26 individual 10-byte MPP regions** Verified 26/26 unique positions identified and 78/78 held-out exchanges, including accumulation into C and transposed B, plus 16 original strict loads. Each changes one output block for one K block. Order varies with C. Evidence of 16³ work in these archives, no post-link identity or physical counter claim.
+
+- **agx · Bound the matrix scan on retained shaders** Verified 624/624 expected ladder candidates, all 32 mixed controls, correct presence on 105 positive and 117 negative replay entries. Raw mask alone falsely marks the direct h1 vector at 700. Filter rejects 8,812 loose hits in 6,660 background bodies (2,867 unique), zero tight hits. These templates remain limited to the examined encodings.
+
+- **agx · Matrix decoder checkpoint before returning to replay** Verified the read-only audit including 6,660 frozen background entries. Close this part with the 16-bit selectors and MPP block behavior measured. Exact runtime bytes, accelerator counters and unrelated opcodes remain open.

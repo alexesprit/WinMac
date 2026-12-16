@@ -1,6 +1,6 @@
-# Resume from 2026-12-16 00:42:00 UTC
+# Resume from 2026-12-16 00:59:51 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — replay · Vector device checkpoint and separate native code question
+Last checkpoint — agx · Matrix decoder checkpoint before returning to replay
 
-Next — Before assuming M5 accelerator dispatch, compare archived native bodies and known AIR operations with nearby outcomes. Then prioritize opportunities on dense recorded shapes.
+Next — Replay a single SG half operation per reversed pair. Compare with a separate fused-half CPU oracle and WinMac, control the routing overhead, and use the actual shape schedule.

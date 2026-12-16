@@ -6969,3 +6969,58 @@ Next — Audit the device evidence and write up the findings. Next isolate nativ
 Audit using bash replay/scripts/matrix_vectors.sh audit and bash replay/scripts/matrix_vector_device.sh audit. Results and limits are in MATRIX-VECTOR.md. Source in replay/src and replay/scripts, immutable readbacks and measurements in replay/{raw,artifacts}/matrix-hardware.
 
 Next — Before assuming M5 accelerator dispatch, compare archived native bodies and known AIR operations with nearby outcomes. Then prioritize opportunities on dense recorded shapes.
+
+### 2026-12-16 00:44:33 · agx · Compare the archived native matrix bodies and public patterns
+Run python3 agx/scripts/matrix_native.py run bodies1. Reuse study/controlled/metal-archive-extractor across eight varied deployment and replay tags. Compare complete text hashes and scan for the archived agx-re 2f/05/20 and cf/54,56 signatures at both parities.
+
+Next — Build a small source-verified ladder using the feasibility driver. Test FP16/FP32/BF16 input, accumulator precision, count, transpose and MPP. Validate complete compiler-emitted mutations in synthetic archives only.
+
+### 2026-12-16 00:47:06 · agx · First controlled SG and MPP native ladder
+Run python3 agx/scripts/matrix_probe.py run ladder2 pilot. Reuse the feasibility strict archive driver, installed Metal and local extractor. One 32-thread SIMD group, integer matrices, guard bytes and read-only inputs. Compare raw archived bodies.
+
+Next — Run the expanded control family. Cross-execute only complete compiler-emitted differences in synthetic archives. Distinguish operand effects from marker correlation.
+
+### 2026-12-16 00:48:13 · agx · Complete 132 integer matrix controls and isolate donor pairs
+Run python3 agx/scripts/matrix_probe.py run ladder2 full. Inputs include BF16, FP16, FP32, repetition counts zero to eight and four MPP tile shapes. See ladder2/full.csv. Inspect strict hit and all untouched bytes.
+
+Next — Cross-execute the exact compiler differences in both directions with common raw bytes that mean different numbers in the two input formats. Check field and shape transfers.
+
+### 2026-12-16 00:51:17 · agx · Exchange native SG and MPP regions on synthetic archives
+Run python3 agx/scripts/matrix_exchange.py run flip1 against ladder2. Inputs share bytes across operand orders, transposes and formats. Compare agx/raw/matrix/flip1/{windows,check}.csv, control and patched hashes by donor and seed.
+
+Next — Test partial K rounding against the FP16 differences. Isolate operand selectors using legal mixed control sources, then test individual K and output subtiles.
+
+### 2026-12-16 00:53:08 · agx · Identify SG rounding on unseen finite fractions
+Run python3 agx/scripts/matrix_round.py run round1. Reuse 8 strict archived kernels with/without C, 16 new seeds, compare 15 models under the same storage conversion in agx/raw/matrix/round1/models.csv. Save exact donor equivalence for flip1.
+
+Next — Use controlled halfway, zero and cancellation inputs and native donors. Check whether pairwise SG can preserve WinMac before timing any new path.
+
+### 2026-12-16 00:54:46 · agx · Separate source FMA and translated rounding on two-term probes
+Run python3 agx/scripts/matrix_pair.py run pair1. Put odd then even at the start or end of one cooperative dot. Use WinMac host16.rs midpoint witnesses, zeros and seeded dyadics. Inspect agx/raw/matrix/pair1/{summary,first}.csv.
+
+Next — Check whole recurrences with independent source and FP16 references on recorded shapes. Before moving to replay, finish bounds on actual matrix regions and mixed-input format evidence.
+
+### 2026-12-16 00:56:01 · agx · Produce real mixed BF16/half controls
+Run agx/scripts/matrix_mixed.py run mixsg1 sg build, then run in place of build. Repeat for mixmp1 mp. Save controls.csv and compiled source, AIR and archives. Test each input type independently with FP32 destination.
+
+Next — Test each individual selector by substituting complete donor differences with identical data. Verify transfer to multiple commands on the same tile.
+
+### 2026-12-16 00:56:26 · agx · Validate four 16-bit matrix operand selectors
+Run python3 agx/scripts/matrix_mixed.py run mixsg1 sg swap and mixmp1 mp swap. Compare the saved full donor in both directions with two fresh readings, in mixsg1sw and mixmp1sw.
+
+Next — Exchange complete isolated regions of 32³ and 16×16×32 controls. Predict the changed tile on another seed and the opposite exchange.
+
+### 2026-12-16 00:57:12 · agx · Execution map for 26 individual 10-byte MPP regions
+Run python3 agx/scripts/matrix_subtile.py run tile1. Substitute one exact archived 10-byte compiler region between mixed-format controls, preserving all other regions. Fit a 16³ affected region from 31, then predict seed 89 and reverse exchange on 53 and 107. See tile1/{tiles,runs}.csv.
+
+Next — Apply a bounded candidate recognizer to replay, negative and control archives and bound false positives. Then return to the paired execution experiment.
+
+### 2026-12-16 00:58:26 · agx · Bound the matrix scan on retained shaders
+Run python3 agx/scripts/matrix_regions.py run regions1. Compare expected control multiplicities, replay presence and negative controls, then scan unrelated archived bodies. See agx/raw/matrix/regions1/{inventory,regions}.csv.
+
+Next — Save the synthetic-only study and audit. Revisit SG pair routing and full workload cost with a source-aware CPU comparator.
+
+### 2026-12-16 00:59:51 · agx · Matrix decoder checkpoint before returning to replay
+Run bash agx/scripts/matrix_native.sh audit. Store raw checks in agx/raw/matrix/audit1.log, link MATRIX-NATIVE.md to controls, masks and failed predictions.
+
+Next — Replay a single SG half operation per reversed pair. Compare with a separate fused-half CPU oracle and WinMac, control the routing overhead, and use the actual shape schedule.
