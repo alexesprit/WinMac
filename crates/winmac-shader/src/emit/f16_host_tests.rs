@@ -981,6 +981,123 @@ mod gpu {
         }
     }
 
+    #[test]
+    fn export_native_bench_fp16() {
+        let Some(dir) = std::env::var_os("WINMAC_NATIVE_BENCH_DXIL") else {
+            return;
+        };
+        let dir = std::path::Path::new(&dir);
+        let mut workloads = Vec::from(cases());
+        let packed = (5..=8)
+            .flat_map(|dst| {
+                if dst % 2 == 1 {
+                    vop3p(0x0E, dst, [v(1), v(2), v(3)])
+                } else {
+                    vop3p(0x10, dst, [v(1), v(2), 128])
+                }
+            })
+            .collect();
+        let fma = [[1, 2, 3], [2, 3, 4], [3, 4, 1], [4, 1, 2]]
+            .into_iter()
+            .enumerate()
+            .flat_map(|(i, args)| vop3(0x34B, 5 + i as u8, args.map(v), false))
+            .collect();
+        // Eight four-term segments keep dependent half accumulators live.
+        // This exercises the same packed lowering in a longer contraction.
+        let mut chain = Vec::new();
+        for _ in 0..8 {
+            for dst in 5..=8 {
+                for (a, b) in [(1, 3), (2, 4), (3, 1), (4, 2)] {
+                    let a = (a + dst - 5 - 1) % 4 + 1;
+                    let b = (b + dst - 5 - 1) % 4 + 1;
+                    chain.extend(vop3p(0x0E, dst, [v(a), v(b), v(dst)]));
+                }
+            }
+        }
+        workloads.extend([("packed", packed), ("fma", fma), ("packed-chain", chain)]);
+
+        for (name, body) in workloads {
+            let variants = [(false, false), (true, false), (false, true), (true, true)]
+                .map(|(f16_host, native_f16_rne)| {
+                    probe(&body, Mac { f16_host, native_f16_rne, ..Mac::default() }).dxil
+                });
+            assert_eq!(variants[2], variants[3], "{name}: typed narrowing takes precedence");
+            assert_ne!(variants[0], variants[1], "{name}: legacy path must be exercised");
+            assert_eq!(variants[0] == variants[2], name == "rtz");
+            for (label, bytes) in ["A", "B", "C", "D"].into_iter().zip(variants) {
+                std::fs::write(dir.join(format!("{name}-{label}.dxil")), bytes).unwrap();
+            }
+        }
+
+        // PR #75, through the same lowering as the title. Each thread uses
+        // four independent words, so all results stay live at the store.
+        let norm = |format: u32| -> Vec<u32> {
+            (0..4).flat_map(|i| [
+                0xE800_0000 | (format << 19) | (1 << 12) | (i * 4),
+                0x8002_000A | ((5 + i) << 8), // offen v10, s[8:11]
+            ]).collect()
+        };
+        let class = |mask| -> Vec<u32> {
+            (0..4).flat_map(|i| [
+                0xD488_006A, u32::from(v(1 + i)) | (255 << 9), mask,
+                0xD501_0000 | u32::from(5 + i), 128 | (129 << 9) | (106 << 18),
+            ]).collect()
+        };
+        let median = (0..4)
+            .flat_map(|i| vop3(0x157, 5 + i, [v(1 + i), 128, 242], false))
+            .collect();
+        for (name, body) in [
+            ("finite", class(504)), ("infinity", class(516)), ("median", median),
+            ("unorm2", norm(44)), ("unorm8", norm(1)), ("unorm10", norm(50)),
+            ("snorm16", norm(8)),
+        ] {
+            let a = probe(&body, Mac::default()).dxil;
+            let b = probe(&body, Mac { native_metal: true, ..Mac::default() }).dxil;
+            assert_ne!(a, b, "{name}: Metal specialization must be exercised");
+            std::fs::write(dir.join(format!("{name}-A.dxil")), a).unwrap();
+            std::fs::write(dir.join(format!("{name}-B.dxil")), b).unwrap();
+        }
+
+        let mut vertex = vec![
+            0xE800_0000 | (50 << 19) | (1 << 12), 0x8002_050A,     // UNORM10
+            0xE800_0000 | (1 << 19) | (1 << 12) | 4, 0x8002_060A,  // UNORM8
+            0xE800_0000 | (8 << 19) | (1 << 12) | 8, 0x8002_070A,  // SNORM16
+        ];
+        vertex.extend(vop3(0x157, 8, [v(4), 128, 242], false)); // median
+        vertex.extend(vop3(0x14B, 8, [v(5), v(6), v(8)], false));
+        vertex.extend(vop3(0x14B, 8, [v(7), v(8), v(5)], false));
+        let a = probe(&vertex, Mac::default()).dxil;
+        let b = probe(&vertex, Mac { native_metal: true, ..Mac::default() }).dxil;
+        assert_ne!(a, b, "the packed vertex fixture must exercise PR #75");
+        std::fs::write(dir.join("packed-vertex-A.dxil"), a).unwrap();
+        std::fs::write(dir.join("packed-vertex-B.dxil"), b).unwrap();
+
+        // PR #114 uses these existing DXIL passes. Re-read an SRV within a
+        // block, then consume repeated expressions and both loads.
+        let mut body = mubuf(0x0E, 16, 10, 8).to_vec();
+        body.extend(vop3(0x14B, 21, [v(1), v(2), v(3)], false));
+        body.extend(vop3(0x14B, 22, [v(1), v(2), v(3)], false));
+        for i in 0..4 {
+            body.extend(vop3(0x103, 5 + i, [v(1 + i), v(16 + i), 0], false));
+        }
+        body.extend(vop3(0x103, 5, [v(5), v(21), 0], false));
+        body.extend(vop3(0x103, 6, [v(6), v(22), 0], false));
+        let mut variants = Vec::new();
+        for (label, passes) in [
+            ("A", 0), ("B", super::super::clean::REUSE),
+            ("C", super::super::clean::LOADS),
+            ("D", super::super::clean::REUSE | super::super::clean::LOADS),
+        ] {
+            let _scope = super::super::shader::CleanScope::new(passes);
+            let dxil = probe(&body, Mac::default()).dxil;
+            std::fs::write(dir.join(format!("reuse-loads-{label}.dxil")), &dxil).unwrap();
+            variants.push(dxil);
+        }
+        for candidate in &variants[1..] {
+            assert_ne!(&variants[0], candidate, "each cleanup must change the fixture");
+        }
+    }
+
     #[cfg(windows)]
     /// `shader` over `inputs` (four dwords a thread): v5..v8 of each.
     fn run(host: &Host, shader: &HostShader, inputs: &[[u32; 4]]) -> Vec<[u32; 4]> {
