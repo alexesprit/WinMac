@@ -106,6 +106,10 @@ SIMD step beats matching shuffles by 6%. Packing two pairs in registers saves an
 
 Reused SIMD beat FP16 on the 32 narrow sizes and 11 small aligned sizes with M ≤ 24. It lost all four f842 comparisons. For 200×128×128 the matched trial gave 36.96 µs SIMD and 16.31 FP16. Repeated masking of two 512-element inputs and handling the accumulator in this MPP variant cost more than reloading a single K position. No separate packing pass or new inter-dispatch barrier enters these times. To repeat, use `bash replay/scripts/matrix_reuse.sh audit` following the controls. This script includes the intentional old-target failure.
 
+## Other contractions
+
+The [FP32 survey and BC7 test](MATRIX-MATCH.md#do-the-fp32-hits-provide-a-second-matrix-dimension) found one small, genuinely two-dimensional Gram product. Both guarded cooperative implementations lost to local arithmetic once the exchange between threads was included. The recorded counts also make this a low priority.
+
 ## Reproduce
 
 From `research/` use `bash replay/scripts/matrix_hardware.sh audit`. With the prior inputs and a fresh local experiment directory run `bash replay/scripts/matrix_hardware.sh run` on the M5 Pro. [Driver](replay/scripts/matrix_hardware.sh) lists each individual command. Keep the saved binaries and inputs for the audit. All generated libraries, private sources, graphs and outputs remain ignored in [artifacts](replay/artifacts/matrix-hardware/) and [raw](replay/raw/matrix-hardware/). The script pins Apple LLVM 32023.922.4. Set input overrides in [matrix_inputs.py](replay/scripts/matrix_inputs.py) for the prior matrix, native-abc, isolation, scale, compiler-next and RT studies. The device adapters require the retained [shape harness](SHAPES.md) and the [direct graph exporter](SSA-AIR.md).

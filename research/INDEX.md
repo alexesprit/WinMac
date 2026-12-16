@@ -19,10 +19,10 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-15 23:59:21 · direct — Recognition, routing and cross-stage inventory audited
-- 2026-12-15 23:50:05 · replay — GPU poison test agrees with the predicted dead read
+- 2026-12-16 00:12:15 · replay — Checkpoint the FP32 screen and move to the active vector family
+- 2026-12-16 00:08:05 · msc — Ten guarded FP32 chains survive into MSC AIR
+- 2026-12-16 00:02:41 · direct — Recovered a ten-output Gram contraction and five nine-term channel products
 - 2026-12-15 23:05:32 · air — Residual study audited before the WinMac prototype
-- 2026-12-15 22:48:50 · msc — Trace census of all remaining FP16 repairs
 - 2026-12-15 22:23:41 · audit — Worktree cleanup complete with verified recovery
 - 2026-12-15 21:05:57 · rt — All 16650 synthetic Gather planes reverified after APFS sharing
 - 2026-12-15 20:39:41 · agx — Selector study audited before returning to direct AIR

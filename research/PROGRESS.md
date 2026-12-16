@@ -6804,3 +6804,43 @@ Next — Inspect skinning, the BC7 Gram product, and raymarch reconstruction sha
 Run bash replay/scripts/matrix_recognition.sh audit. Link MATRIX-MATCH.md to MATRIX.md and the index. Check compiler identities, mutation and census tables, repeat bounded CPU route tests and compare GPU array readbacks.
 
 Next — Continue with the non-GEMM candidates and the active vector reduction families. Give priority to shared weights, arithmetic order and actual group layout.
+
+### 2026-12-16 00:01:33 · direct · Cross-lane data dependencies limit skinning and lighting
+Run python3 replay/scripts/matrix_sharing.py run on 169 graphs. Trace lane-origin and indexed-load paths through the products of the most-reused four- and eight-term vectors. See replay/raw/matrix-hardware/sharing.csv and selected private graphs in artifacts/matrix-hardware/outside.
+
+Next — Verify complete versus partial dot paths and the Gram product, then prioritize actual 7de0, b22a and 3d65 vector geometry. Preserve the distinction between possible dependencies and per-lane inequality.
+
+### 2026-12-16 00:02:41 · direct · Recovered a ten-output Gram contraction and five nine-term channel products
+Run python3 replay/scripts/matrix_gram.py run after matrix_sharing.py. Verify first exponent-zero gate and product, 15 or 8 DXIL opcode-46 operations, exact vector identity and terminal uses. Per-source evidence in replay/raw/matrix-hardware/{contractions,symmetric}.csv.
+
+Next — Use a small numerical witness for all-FP32 matrix contraction order. Keep this low-coverage case distinct from FP16. Then recover the active vector layouts and test available M5 paths.
+
+### 2026-12-16 00:03:34 · replay · Strict MSL still permits multiply-add contraction
+Compile the Gram arithmetic witness with python3 replay/scripts/matrix_version.py run gram1 26.2 matrix_fp32.metal. Save gram1/original.metal privately. Rebuild with an explicit volatile product as gram2. Compare each shader.ll.
+
+Next — Run finite and exceptional values against CPU and GPU contraction-order controls using the same archive driver. Keep results separate from captured-program timing.
+
+### 2026-12-16 00:04:50 · replay · FP32 matrix contraction preserves finite fused cases in the witness
+Run python3 replay/scripts/matrix_fp32.py run gram2. A 16-sample Gram arithmetic control compares strict SIMD float, strict MPP float, fused and explicitly separate scalar paths with two CPU references. See replay/raw/matrix-hardware/gram2/{results,values}.csv.
+
+Next — Measure paid redistribution on a small control or show a complete guard. Check that the retained shader actually uses fused FP32 before inferring eligibility. Prioritize the active vector workloads next.
+
+### 2026-12-16 00:07:25 · msc · BC7 and vector routes reach MSC with the expected fused operations
+Run python3 replay/scripts/matrix_fixtures.py run cases1 build then run cases1 libraries. Reuse corpus conversion, PR58 and existing rooted dumps. Count AIR calls allowing optional fast-math flags. Retain the failed literal count in libraries-token-negative.csv.
+
+Next — Record BC7 dependency chains against AIR. Estimate the end-to-end cost of carrying register-resident panels through the shared matrix API, then return to the active vector hosts.
+
+### 2026-12-16 00:08:05 · msc · Ten guarded FP32 chains survive into MSC AIR
+Run python3 replay/scripts/matrix_gram_air.py run, parse the actual rooted retranslation, verify each exponent mask and first select, reconstruct operand series. See replay/raw/matrix-hardware/cases1/symmetric.csv.
+
+Next — Test register redistribution on identically supplied 8×8 groups and compare to lane-local FP32. Then switch to the higher-frequency vector work.
+
+### 2026-12-16 00:11:33 · replay · Measure the cost of sharing BC7 contraction inputs
+Test whether diagonal subtiles can amortize cross-thread exchange. Run python3 replay/scripts/matrix_gram_cost.py run cost1 measure on 16,384 four-by-sixteen panels at 64 threads per group. See replay/raw/matrix-hardware/cost1/{summary,diff,hashes}.csv.
+
+Next — Recheck artifacts, document the screening and then investigate vector–matrix dispatches.
+
+### 2026-12-16 00:12:15 · replay · Checkpoint the FP32 screen and move to the active vector family
+Run bash replay/scripts/matrix_secondary.sh audit. Link the graph screen, rooted DXIL, controlled FP32 fidelity and transfer-cost tests from MATRIX-MATCH.md.
+
+Next — Trace active vector dispatch layouts and reductions before deciding how to test both cooperative paths.

@@ -2721,3 +2721,19 @@
 - **direct · Observed graphics programs screened** Verified 821 pixel, 466 mesh and 197 vertex stage exports. No direct 4×4 SSA product grid and no FP16 recurrence hit. All six active pixel shaders with packed half multiplies are Octa variants. Seventeen mesh programs share at least one eight-term vector among multiple products. PSO binds measure presence, not vertex counts or GPU time.
 
 - **direct · Recognition, routing and cross-stage inventory audited** Verified audit exit 0. No runtime edits. Stage inventory build uses an isolated source copy and discards its build cache. Evidence labels and exclusions are in MATRIX-MATCH.md.
+
+- **direct · Cross-lane data dependencies limit skinning and lighting** Verified dependency paths in all 17 active mesh shaders with repeated eight-term sequences. The representative 0e21 case uses eight weights against 20 vectors at lane-dependent addresses. Common skeleton data cannot be assumed. Four compute and 110 pixel matches instead share one possibly uniform vector against three distinct varying vectors each. Geometrically this is N=1 when stacked, not three independent reusable coefficient columns.
+
+- **direct · Recovered a ten-output Gram contraction and five nine-term channel products** Verified. CompressBC7Mip0 uses exactly the 10 unordered pairs of four 16-component FP32 vectors, all 64 factors reach lane-indexed reads. First multiply selects +0 if either exponent is zero. The other five use a shared 9-vector against three distinct 9-vectors, counting a duplicated constant bitcast once. The input indexing excludes assuming common data between threads.
+
+- **replay · Strict MSL still permits multiply-add contraction** Verified in AIR. Under -fno-fast-math the source expression a*b+c still lowered to llvm.fmuladd.f32. The forced intermediate produces distinct fmul and fadd, while the explicit fused control calls air.fma.f32. Both hardware APIs accept float operands and a transposed second view.
+
+- **replay · FP32 matrix contraction preserves finite fused cases in the witness** Verified in a standalone arithmetic witness. Both hardware APIs matched all 1,280 finite fused and 320 small integer words. Separately rounded products differed on 610 finite words. Both ordinary matrix paths changed 24/320 gate-stress words including zero times infinity. Exponent-zero handling is a separate semantic condition. No representative BC7 resource or frame-time data.
+
+- **msc · BC7 and vector routes reach MSC with the expected fused operations** Verified. BC7 rooted DXIL is byte-identical to the recorded dump. It has 410 FMad calls, 410 AIR fma sites and no half truncation. Each active vector has eight such sites on both paths and its tagged DXIL agrees with the prior compiler-study lengths. FMA flags include reassociation and contract. This does not establish actual native rounding.
+
+- **msc · Ten guarded FP32 chains survive into MSC AIR** Verified. The complete unordered 4×16 structure is retained in 10 AIR outputs with 15 air.fma.f32 each after the guarded seed. Reassociation and signed-zero flags are present. The numerical witness checks fused implementation behavior only.
+
+- **replay · Measure the cost of sharing BC7 contraction inputs** Verified separate FP32 calculation at 14.15 µs vs matched staged scalar 56.90, SG 21.52, MPP 21.82 with 18,944 B static scratch on all three staged kernels. Bitwise equal in both 163,840-word normal and guarded stress checks. Preliminary contraction-only proxy using generated data. No BC7 frame claim.
+
+- **replay · Checkpoint the FP32 screen and move to the active vector family** Verified all six audit stages on the retained data. The symmetric contraction was sparse in the profiles. Graphics skinning and channel filters have no established second shared operand dimension.
