@@ -7179,3 +7179,23 @@ Next — Save a reproducible scheduling checkpoint. Address integration overhead
 Run bash replay/scripts/matrix_grid.sh audit. Preserve the isolated implementations and cross-run hashes. See MATRIX-GRID.md, grid-audit.log, grid-references.csv.
 
 Next — Inspect the retained isolated guard implementation closely before adding an eligibility and fallback-cost experiment. Preserve live runtime unchanged.
+
+### 2026-12-16 01:27:19 · replay · Admit a subdivided grid and indirect FP16 fallback
+Run python3 replay/scripts/matrix_admit.py run adm1 build then guardI 0 2 32 0. Extend the earlier same-view snapshot in the private study and use the original frame-replay guard tail. Guard inside each group, route at slot 3, compare actual indirect dimensions and five injected refusal reasons. See guardI/{decisions,medians,outputs}.csv.
+
+Next — Complement with float views. Assess barriers independently, validate a real valid-but-out-of-domain GPU input routed to FP16, and measure the influence of batching on the modeled workload.
+
+### 2026-12-16 01:27:43 · replay · Guard float views and distinguish extra fences
+Run python3 replay/scripts/matrix_admit.py run adm1 guardF 1 2 32 1. Same 16 arms on actual float textures in complemented order. Original three PR59 fences versus decision-to-indirect fence only (sgl08).
+
+Next — Use actual eligible and out-of-domain constant changes on valid buffer views and the earlier guard to bound failure behavior. Revisit layout opportunities after a checkpoint.
+
+### 2026-12-16 01:28:52 · replay · Force a real data-dependent fallback after the host snapshot
+Run python3 replay/scripts/matrix_late.py run adm1 build then lateK. A Metal blit changes the actual K on odd calls to 64 or 16 before execution. No injected test flags are sent. Compare against simultaneous FP16 with those headers and guardI unmodified headers.
+
+Next — Report the routing cost and output eligibility. Compare against prior typed ordinary baselines on the same dispatch schedule and reduce loading overhead without requiring raw pointers.
+
+### 2026-12-16 01:29:48 · replay · Admission study checkpoint
+Run bash replay/scripts/matrix_admit.sh audit. See MATRIX-ADMISSION.md, admit-audit.log and per-call reason codes in decisions.csv.
+
+Next — Investigate loading a typed four-channel element only once under the same admission conditions. Test the benefit of matrix operations against the best equal-access controls and close open coverage questions.

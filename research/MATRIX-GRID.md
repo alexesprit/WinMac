@@ -1,6 +1,6 @@
 # Tile scheduling, texture layout and arithmetic
 
-[Recorded coverage](MATRIX.md) · [Source versus translated arithmetic](MATRIX-PAIRS.md) · [Instruction evidence](MATRIX-NATIVE.md) · [Audit and reproduction](replay/scripts/matrix_grid.sh)
+[Validation and indirect fallback](MATRIX-ADMISSION.md) · [Recorded coverage](MATRIX.md) · [Source versus translated arithmetic](MATRIX-PAIRS.md) · [Instruction evidence](MATRIX-NATIVE.md) · [Audit and reproduction](replay/scripts/matrix_grid.sh)
 
 **Decision.** Exploit independent subtiles first. With exact WinMac arithmetic and the existing typed bindings, ordinary SIMD shuffles and SIMD-group (SG) matrices both deliver essentially the same improvement over the optimized FP16 baseline. MPP can also preserve WinMac's per-pair result, but repeated masking and typed reads cost enough to lose on all four dense f842 shapes. When raw addresses can safely replace texture access, MPP does better. No equivalence on unobserved game inputs or actual in-game improvement is inferred.
 

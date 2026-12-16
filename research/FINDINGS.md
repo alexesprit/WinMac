@@ -2871,3 +2871,11 @@
 - **replay · Check implementation identity across scheduling studies** Verified 144 body classifications and all 144 cross-check rows. Initial script incorrectly assigned mpr16 to FP16, producing nine expected failures in grid-checks.csv. Corrected grid-references.csv uses external controls even for the MPP and reversed representatives. Fourteen-byte candidates in typed exact SG, 10-byte ones in masked MPP, none in the shuffle control. See grid-stages.csv.
 
 - **replay · Checkpoint the expanded schedule** Verified the complete audit of mapped schedules, typed controls and MPP experiments. Correctness is on generated values. The older ordinary launch slopes are retained to show the impact of scheduling.
+
+- **replay · Admit a subdivided grid and indirect FP16 fallback** Verified every checked output matched FP16, including all and one-in-three forced refusals. Preliminary f842 GPU µs FP16 273.4, typed SG prevalidated 169.4, cached guard 219.9, typed shuffle guard 215.0, raw SG guard 153.4, masked typed MPP guard 314.1. Repeating host memory checks grew CPU encoding 7.8 to 93.7 versus 11.5 for cached proof. Assumes immutable views and same-base A/C proven by fixture.
+
+- **replay · Guard float views and distinguish extra fences** Verified every checked output and route. Preliminary f842 GPU µs FP16 272.8, cached typed SG 218.9 vs one-fence 219.3 and fresh CPU checks 222.5. All refusals 333.3, mixed 259.9. Mixed 0709 327.2 loses to FP16 315.5. No justification here for removing the surrounding fences.
+
+- **replay · Force a real data-dependent fallback after the host snapshot** Verified 39/81 genuine out-of-domain calls fell back and 42 were admitted for each guarded variant. Across 648 arrays, 312 changed against regular data and all exactly match simultaneous FP16. Checked both indirect counts and dimensions. lateK/late.csv records effective K. The common output file records nominal K. Timing includes blits and is excluded.
+
+- **replay · Admission study checkpoint** Verified complete guarded replay audit. Admission at real runtime remains unknown. The first cached proof is excluded from encoding. No game launch or shared code changes.
