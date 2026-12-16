@@ -2889,3 +2889,17 @@
 - **replay · Component-sharing correctness checkpoint** Verified each new translated variant matched all 456,240 GPU baseline words. Fused variants match single rounding except NaNs and differ in the expected 4,824 stress words from WinMac.
 
 - **replay · Direct dispatch coverage and independent historical controls** Verified 32/32 grid records share ordered lists of 81 tiled and 89 vector calls, all direct, four interleavings. Tiled attributed share 15.71–17.83% in separate samples of this scene. Original and reassembled f842 timings bracket removal, so no causal fence conclusion. No new coverage of other scenes or backing.
+
+- **replay · Normal-input witness at both rounding boundaries** Verified all 14,270 directed normal outputs differ between fused and translated targets for one dispatch. Fused SG matches the first and masked SG/MPP match the second. Both full-dot MPP variants disagree with both, so denormals do not explain the difference.
+
+- **replay · Invalid signed fixture detected by oracle** Negative result. The integer generator in mode 14 multiplied a signed value by a uint32_t, converting some negatives into overflowing half values. Exact oracle reported 4,027,212 special triples. Discard this trial for normal-domain conclusions, keep inputs and measurements locally. The two directed modes in dry are unaffected.
+
+- **replay · Finite normals and cancellation across both hardware paths** Verified all 152,080 directed words disagree between rounded models. Seven of 304,160 other words differ on these chosen seeds, up to 32 ULP after cancellation. Full SG half and full MPP differ vs FP16 on 244,921 and 194,477 of those 304,160. Exact SG, MPP and shuffles agree on all 456,240. No frequency claim on game values.
+
+- **replay · Normal data with split A view and float resource formats** Verified float and unsigned results identical across these bounded examples, including the seven non-directed WinMac to fused differences. No output change to guard regions.
+
+- **replay · Special values through split integer views** Verified all 456,240 words with translated-order SG and MPP agree with stock and optimized FP16. The fused model agrees with reversed pairs when ignoring NaN payload. No sentinel or split-A failure.
+
+- **replay · Signed integer stress control** Verified matching output bytes on this fixture for signed versus unsigned. The guarded runtime experiment continues to exclude signed views. Compatibility with arbitrary descriptor metadata is unverified.
+
+- **replay · Replay every non-directed rounding disagreement independently** Verified all seven disagreements arise from four distinct output locations, each with one differing pair. At row 83 column 7 of M151 K32 N32, a K=8 error survives into 0.156738 versus 0.157227. Adding C of −0.175171 separates the results by 32 ULP. No game data values implied.

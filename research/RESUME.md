@@ -1,6 +1,6 @@
-# Resume from 2026-12-16 01:36:22 UTC
+# Resume from 2026-12-16 01:42:40 UTC
 Read INDEX.md and the last entries of PROGRESS.md. Run experiments from research/ unless noted. Git commands use the repository root. Local artifacts and raw data are ignored. Preserve /tmp originals. No game launch, publishing, or runtime changes.
 
-Last checkpoint — replay · Direct dispatch coverage and independent historical controls
+Last checkpoint — replay · Replay every non-directed rounding disagreement independently
 
-Next — Keep fallback proof separate from direct grid multiplication. Audit components and windows before testing ordinary half inputs against both arithmetic targets.
+Next — Publish arithmetic constraints, audit the pack, then check the recognition and scheduling evidence for additional useful work.

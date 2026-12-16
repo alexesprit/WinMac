@@ -2,7 +2,7 @@
 
 [What runs](MATRIX.md) · [Native evidence](MATRIX-NATIVE.md) · [Implementation](replay/src/matrix_reversed.metal) · [Reproduce](replay/scripts/matrix_reversed.sh)
 
-**Decision.** The large regular product spends most of its useful arithmetic in the two wide shapes where a reversed pair is slower than FP16. A short dot can reproduce a model of the source packed operation on the tested data. That choice intentionally changes WinMac at double-rounding points. Keep the original path for bitwise compatibility.
+**Decision.** The original grid penalizes reversed pairs on both wide shapes. [The expanded grid](MATRIX-GRID.md) removes that penalty. A short dot can reproduce a model of the source packed operation on the tested data. That choice intentionally changes WinMac at double-rounding points. Keep the original path for bitwise compatibility.
 
 ## Two references
 
@@ -43,3 +43,22 @@ Use one native 8×8 SG half multiply per pair. Read A in adjacent pairs and swap
 **Preliminary.** [Historical weights](replay/raw/matrix-hardware/timingOrder-weights.csv). In the 2,592-call sample, SG reversed beat FP16 on 2,208 calls by size but lost all 384 f842 calls with N=128. These 384 calls alone represent 1.101 billion MACs. Same loss on all 509 such entries in the earlier 2,128-check distribution. FP16, reversed SG and direct WinMac give weighted standalone sums of 32.85, 20.37 and 15.88 ms in the former and 28.00, 18.35 and 14.73 ms in the latter. They are sums over samples, not measured gameplay time.
 
 From `research/` use `bash replay/scripts/matrix_reversed.sh audit`, or `run` with a fresh output set on the M5 Pro following the hardware and reuse packs. Read [the study inputs](replay/scripts/matrix_inputs.py) for local-only prerequisites.
+
+## Do normal inputs avoid the rounding problem?
+
+**Verified no.** [Inputs](replay/src/matrix_normals.inc) have magnitudes between 1/128 and 1, including initial C. In the first directed case the odd product is 1025/2048 and the even product is (1025 × 1023)/2³². This is 2⁻³² below the half midpoint added to the odd value. It lands on the midpoint in FP32. The second uses 1/2 and (1055 × 994)/2³², just above the lower midpoint. All remaining pairs contribute 2⁻¹⁴ each, too small to erase the difference in this order. The initial C is 1/32. In six shapes with one and three chained updates, **all 152,080** directed outputs differ between the two references. For one K=128 output the half bits were 0x3842 WinMac, 0x3841 fused and 0x3849 ordinary MPP.
+
+**Verified with generated data.** Four additional cases use signed inputs with varying exponents, values concentrated around unit magnitude, a 1/128 grid and positive inputs with varying exponents. The oracle counted 25,731,840 finite triples and zero special triples including directed cases. Results include repeated inputs. No distribution of gameplay tensor values is available. [By case](replay/raw/matrix-hardware/n2Oracle/normaln2IBase-modes.csv).
+
+| Path | Words differing from optimized WinMac out of 304,160 additional outputs |
+|---|---:|
+| Ordinary SG half | 244,921 |
+| Ordinary SG float | 194,479 |
+| Ordinary MPP half or float | 194,477 |
+| Reversed half SG pair | 7 |
+| Masked SG or masked MPP, WinMac order | 0 |
+| Matched shuffle, WinMac order | 0 |
+
+All seven [observed differences](replay/raw/matrix-hardware/n2Oracle/observed.csv) in reversed SG occurred in four locations. [Reconstructing just those cells](replay/scripts/matrix_divergence.py) matches both GPU outputs. For 0709 at row 83, column 7, K index 8, the exact pair is 0.3160400539636612. Its FP32 midpoint rounds down at the half step and the once-rounded pair goes up. After the rest of the reduction the accumulators are 0.15673828125 and 0.1572265625. Adding −0.1751708984375 separates the final values by 32 half ULPs. [Every step](replay/raw/matrix-hardware/n2Oracle/rounding.csv).
+
+**Controls.** [Equal readbacks](replay/raw/matrix-hardware/n2Oracle/equal_views.csv) for float with split A versus unsigned with shared backing and for signed versus unsigned on the special suite. These are tested fixtures only. Signed formats remain outside the guard. Discard the earlier n1 normal run, where an unsigned promotion in case 14 caused overflow. The retained n2 inputs trap on any value outside the specified range. Reproduce after the components pack via `bash replay/scripts/matrix_normals.sh audit` or `run`. [Audit log](replay/raw/matrix-hardware/normals-audit.log).

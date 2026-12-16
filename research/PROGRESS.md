@@ -7224,3 +7224,38 @@ Next — Before moving to the remaining high-value numerical boundary, evaluate 
 Run python3 replay/scripts/matrix_windows.py run. Compare direct tuples across five texture fence controls and three scale settings, preserving windows-*.csv. Check historical split timestamps separately.
 
 Next — Keep fallback proof separate from direct grid multiplication. Audit components and windows before testing ordinary half inputs against both arithmetic targets.
+
+### 2026-12-16 01:39:38 · replay · Normal-input witness at both rounding boundaries
+Run python3 replay/scripts/matrix_normals.py run n1 dry I 0. Reuse co1 and the PR replay. Compare integer-view results using matrix_normals.inc with the 128-bit half oracle. See n1Oracle/dryn1IBase.csv.
+
+Next — Expand across six sizes with less constrained normal data. Measure recurrence of observable differences and integer versus float backing.
+
+### 2026-12-16 01:40:11 · replay · Invalid signed fixture detected by oracle
+Run python3 replay/scripts/matrix_normals.py run n1 normal I 0. Check n1Oracle/normaln1IBase.counts before interpreting outputs.
+
+Next — Fix integer promotion explicitly, assert every finite input before replay and require zero special triples. Use a new input/version tag.
+
+### 2026-12-16 01:40:50 · replay · Finite normals and cancellation across both hardware paths
+Run python3 replay/scripts/matrix_normals.py run n2 normal I 0. Inputs are signed normal halves with magnitude [1/128,1], separately bounded signs, exponents and quantization with one and three chained calls. n2Oracle/normaln2IBase-modes.csv.
+
+Next — Cross-check float and integer typed views including split A offsets and special values. Trace a representative divergence to the original pair and quantify ordered differences.
+
+### 2026-12-16 01:41:27 · replay · Normal data with split A view and float resource formats
+Run python3 replay/scripts/matrix_normals.py run n2 normal F 1. Compare normaln2FAlt/outputs.bin with normaln2IBase/outputs.bin, retest guards including A with an independent offset.
+
+Next — Test the nonfinite and signed view boundary. Keep format specificity independent of rounding equivalence.
+
+### 2026-12-16 01:41:49 · replay · Special values through split integer views
+Run python3 replay/scripts/matrix_normals.py run n2 special I 1. See n2Edge/specialn2IAlt-sum.csv for payload counts.
+
+Next — Check a signed resource control and reconstruct all seven normal-input disagreements.
+
+### 2026-12-16 01:42:07 · replay · Signed integer stress control
+Run python3 replay/scripts/matrix_normals.py run n2 special S 1 with the signed conversion flag and same nonzero descriptor slot.
+
+Next — Compare actual C readbacks against a standalone pair-by-pair normal-input reconstruction.
+
+### 2026-12-16 01:42:40 · replay · Replay every non-directed rounding disagreement independently
+Run python3 replay/scripts/matrix_divergence.py run n2 and inspect n2Oracle/{observed,rounding,equal_views}.csv. Regenerate only normal-case streams and reconstruct changed cells in binary64, checking both GPU words.
+
+Next — Publish arithmetic constraints, audit the pack, then check the recognition and scheduling evidence for additional useful work.
