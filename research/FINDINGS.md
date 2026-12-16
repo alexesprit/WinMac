@@ -2809,3 +2809,25 @@
 - **agx · Bound the matrix scan on retained shaders** Verified 624/624 expected ladder candidates, all 32 mixed controls, correct presence on 105 positive and 117 negative replay entries. Raw mask alone falsely marks the direct h1 vector at 700. Filter rejects 8,812 loose hits in 6,660 background bodies (2,867 unique), zero tight hits. These templates remain limited to the examined encodings.
 
 - **agx · Matrix decoder checkpoint before returning to replay** Verified the read-only audit including 6,660 frozen background entries. Close this part with the 16-bit selectors and MPP block behavior measured. Exact runtime bytes, accelerator counters and unrelated opcodes remain open.
+
+- **replay · Classify the prior 4,824 SG half differences** Verified bitwise regeneration of stored CPU reference, 21,279,648 finite single-round checks and 135,922 intermediate differences. Earlier sghalf matches all 456,240 source-model results apart from 108,909 pairs of NaNs with different bits. FP16 matches WinMac bitwise and additionally differs from the single-round model in 4,824 non-NaNs. No original console execution.
+
+- **replay · Test both CPU contracts against all 68 recorded sizes** Verified exact regeneration. No rounding witness in the ordinary fractional grid with denominator 4096 or the small integers. Ordinary SG half changed 70,159, SG float 55,845 and MPP 55,849 outputs against both contracts. All step controls agree here.
+
+- **replay · Reverse adjacent K positions inside one SG operation** Verified forward order failed on 3,835/14,270 outputs. All three reversed paths match both contracts in this pilot, ordinary MPP misses 4,668. See replay/raw/matrix-hardware/fused1/pilotOrder-sum.csv.
+
+- **replay · One SG pair recovers the modeled fused operation through the entire tile** Verified sgrev, sgxor, sgfinite and scalar mxrdna have no differences from the source model except pairs of NaNs. All four differ from WinMac on 4,824 midpoints only. Matched translated mxwin and MPP step agree with WinMac bitwise. Ordinary MPP has 132,525 additional differences and 22 zero-sign errors versus the source model.
+
+- **replay · Time fused pairs on all recorded dimensions** Preliminary 200×128×128 µs 16.27 FP16, 22.84 reversed via address, 22.78 shuffle, 14.54 direct WinMac, 14.48 direct fused, 4.55 incorrect MPP. Reversed SG wins 66/68 vs FP16, yet loses 26% on weighted f842. Matched direct arithmetic wins all 68 in this trial. Whole serial sums 32.85, 20.37 and 15.88 ms FP16, SG and direct WinMac respectively.
+
+- **replay · Put reversed pairs in a modeled 81-dispatch sequence** Preliminary µs per 15/33/33 calls, FP16 273/555/313, flipped SG 352/126/251, direct translated 230/130/243. Reversal has little incremental overhead. A single quartet still needs two sparse matrix operations plus explicit horizontal/accumulator steps. Prior direct N=3 path is faster than SG.
+
+- **replay · Check all 68 paired dimensions with fractional and integer controls** Verified 195,850 raw output words match both models for each reversed treatment and arithmetic control. Same geometry in forward order changes 45,823 words. No changes to guards.
+
+- **replay · Separate the tiled A and C allocations** Verified 97,925 split words agree with both finite references for the reversed paths. Forward and MPP ordinary fail with the same counts as allOrder. No new binding is required in this fixture.
+
+- **replay · Complement the paired sequence with float views** Verified same differences. Preliminary FP16 273/554/315 µs and SG 352/126/253. The earlier live C checks concern a typed scalar implementation and an earlier FP16 translation. They cannot constrain new rounding errors.
+
+- **replay · Weight trials by two historical distributions and recheck attributed GPU spans** Verified historical data. Earlier B tiled 5.98% and vector 1.09% of attributed compute. Tiled 15.71–16.87% in the separate split dockside studies. Preliminary reversed SG beats FP16 on 2,208/2,592 parameter-weighted calls but loses all 384 wide f842 entries. Same direction on 509/509 wide live-check entries. Direct WinMac arithmetic cheaper in both weighted totals.
+
+- **replay · Checkpoint the two-contract replay** Verified audit succeeded. The 4,824 ties must be kept separate from failed reduction order. K reversal in one SG dot improves performance but changes one of the two contracts.

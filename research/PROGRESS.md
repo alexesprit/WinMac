@@ -7024,3 +7024,58 @@ Next — Save the synthetic-only study and audit. Revisit SG pair routing and fu
 Run bash agx/scripts/matrix_native.sh audit. Store raw checks in agx/raw/matrix/audit1.log, link MATRIX-NATIVE.md to controls, masks and failed predictions.
 
 Next — Replay a single SG half operation per reversed pair. Compare with a separate fused-half CPU oracle and WinMac, control the routing overhead, and use the actual shape schedule.
+
+### 2026-12-16 01:01:51 · replay · Classify the prior 4,824 SG half differences
+Run python3 replay/scripts/matrix_fused.py run fused1 stressReuse. Reuse fixture bytes, original CPU answer and device readback. Cross-check integer-scaled 128-bit rounding with scalar Arm FP16 on each finite triple. Inspect replay/raw/matrix-hardware/fused1/stressReuse*.
+
+Next — Check the ordinary and exact recorded-size runs, then fold odd/even values into one ordered SG instruction with arithmetic and data-layout controls.
+
+### 2026-12-16 01:02:09 · replay · Test both CPU contracts against all 68 recorded sizes
+Run python3 replay/scripts/matrix_fused.py run fused1 all allReuse splitReuse on existing retained outputs. Compare both models and original CPU bytes for every array. See fused1/all-sum.csv.
+
+Next — Use the directional tie panel plus ordinary and broad distributions. Compare a one-instruction pair and a scalar fused control against identical recorded shapes.
+
+### 2026-12-16 01:03:26 · replay · Reverse adjacent K positions inside one SG operation
+Run python3 replay/scripts/matrix_reversed.py run order1 build, then pilotOrder. Existing 3×2 shape pilot. Test reversing via lane load, shuffle and one-sided finite masking with fallback. Compare ordinary 4×4 fused and translated arithmetic controls.
+
+Next — Exercise midpoint, subnormal, nonfinite and broad random on real extents. Reject or repair any discrepancy before reporting a usable speedup.
+
+### 2026-12-16 01:03:52 · replay · One SG pair recovers the modeled fused operation through the entire tile
+Run python3 replay/scripts/matrix_reversed.py run order1 stressOrder. Use the retained stress generator on six sizes, modes 5/6/13/27/35/43, one and three C updates. Compare fused1/stressOrder-sum.csv and stressOrder/results.csv.
+
+Next — Time all 68 shapes with the equal-work controls, measure dockside sequences and verify split buffer ownership. Assess costs against both arithmetic references.
+
+### 2026-12-16 01:04:30 · replay · Time fused pairs on all recorded dimensions
+Run python3 replay/scripts/matrix_reversed.py run order1 timingOrder. Twelve rotated trials of 16 dependent dispatches, agreed ordinary input grid. See timingOrder/{rates,weights}.csv.
+
+Next — Run the dispatch schedule and split/ordinary validations. Separate one-time performance wins on tiny grids from a benefit attributable to matrix arithmetic.
+
+### 2026-12-16 01:04:56 · replay · Put reversed pairs in a modeled 81-dispatch sequence
+Run python3 replay/scripts/matrix_reversed.py run order1 dockOrder 0 2 24 0. Same allocations, dispatch boundaries, validation and every-third-call dependency as matrix_sequence.py. See dockOrder/medians.csv.
+
+Next — Check the split allocations and integer inputs, then evaluate schedule granularity with equivalent output ownership and honest launch assumptions.
+
+### 2026-12-16 01:05:15 · replay · Check all 68 paired dimensions with fractional and integer controls
+Run python3 replay/scripts/matrix_reversed.py run order1 allOrder. Compare allOrder/results.csv with fused1/allOrder-sum.csv.
+
+Next — Check split A and complemented timings. Assess how active grid size limits execution independently of the numerical rule.
+
+### 2026-12-16 01:05:39 · replay · Separate the tiled A and C allocations
+Run python3 replay/scripts/matrix_reversed.py run order1 splitOrder. PR71-derived shape harness, 68 fractional cases with independent A offset and write guards.
+
+Next — Check complemented trials. Compare the costs to ordinary arithmetic and historical participation before further tuning.
+
+### 2026-12-16 01:06:08 · replay · Complement the paired sequence with float views
+Run python3 replay/scripts/matrix_reversed.py run order1 complementOrder 1 2 24 1 for complemented order and float-view sensitivity. Check every measured result, older event logs and native-abc/report.md.
+
+Next — Quantify grid participation using actual opening traces and weight the matched results by the two historical dimension sources. Test scale and layout overhead on real recorded grids.
+
+### 2026-12-16 01:08:04 · replay · Weight trials by two historical distributions and recheck attributed GPU spans
+Run python3 replay/scripts/matrix_weight.py run timingOrder. Rejoin native-abc A/B/C unmixed spans after 1350, scale split frame IDs 22–41 and two independent dimension tables. See matrix-opening.csv, matrix-dock.csv and timingOrder-weights.csv.
+
+Next — Save a replay checkpoint, then investigate the underfilled-grid effect and equivalent view access. Preserve exactly the same numerical checks on adjusted internal scheduling.
+
+### 2026-12-16 01:09:11 · replay · Checkpoint the two-contract replay
+Run bash replay/scripts/matrix_reversed.sh audit. See order-audit.log and MATRIX-PAIRS.md. Verify prior, sidecar, SG, direct and serial weighting together.
+
+Next — Test a constrained launch subdivision for the same output grid. Distinguish it from an unchanged runtime launch and retain ordinary arithmetic as a matched control.
