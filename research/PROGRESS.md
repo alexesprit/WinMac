@@ -6844,3 +6844,48 @@ Next — Recheck artifacts, document the screening and then investigate vector�
 Run bash replay/scripts/matrix_secondary.sh audit. Link the graph screen, rooted DXIL, controlled FP32 fidelity and transfer-cost tests from MATRIX-MATCH.md.
 
 Next — Trace active vector dispatch layouts and reductions before deciding how to test both cooperative paths.
+
+### 2026-12-16 00:14:44 · replay · Bound adjacent eight-row vector batches using observed dispatch order
+Prior texture-fence survey confirms descriptor permutations and has no vector input dumps. Run python3 replay/scripts/matrix_vector_grid.py run. Check every direct grid in the three scale tables and the four shared-input recurrences against the live SSA. See vector-{runs,grids,bounds,source,profile}.csv under replay/raw/matrix-hardware.
+
+Next — Validate the ABI and K reduction on real FP16 and current MSC libraries with generated vectors, especially nonzero segments and the transpose boundary at 128.
+
+### 2026-12-16 00:17:28 · replay · Replay real vector DXIL and isolate the first 128 positions
+Run python3 replay/scripts/matrix_vectors.py run vec1 pilot with the existing PR71 archive helper. Bind separate A/B/C via slots 2/0/1, 1/0/2, 1/2/0, 256 terms, 32 outputs, current and optimized FP16. See vec1/timing.csv and records.bin.
+
+Next — Check the pair order, inputs, routed wave size and second segments before claiming numerical equivalence.
+
+### 2026-12-16 00:18:09 · replay · Validate descriptor orders, typed views and segmented vector writes
+Run python3 replay/scripts/matrix_vectors.py run vec2 views. Generate 48 columns, segments 0 and 1, two view and slot combinations and seven stimuli including nonfinites. Check replay/raw/matrix-hardware/vec2/diff.csv.
+
+Next — Identify a working reduction model using full bit patterns and separated finite counterexamples, retaining the GPU baseline as oracle.
+
+### 2026-12-16 00:19:06 · replay · Reject simple reduction-order explanations for b22a
+Run python3 replay/scripts/matrix_vector_order.py run vecorder1 vec1 vec2. Recreate deterministic pilot inputs with the retained generator and check 1,920 five-stage XOR-style FP32 or half-rounding schedules against the captured GPU words. See vecorder1/models.csv.
+
+Next — Compare the actual per-lane partial and per-wave sum with an independent scalar control, then inspect the source wave mode and rooted capture.
+
+### 2026-12-16 00:20:04 · replay · Locate all 187 ordinary b22a disagreements at a legacy conversion
+Run python3 replay/scripts/matrix_vector_trunc.py run trim1 vec1 vec2. Check the four DXIL waveActiveOp→legacyF32ToF16 edges and the corresponding AIR sum, finite clamp, mantissa mask and narrowing in current and optimized. Compare previously saved outputs, see trim1/models.csv.
+
+Next — Establish which original wave mode and conversion the captured program has and test K dependence. Then compare matrix implementations at common ABI and grid sizes.
+
+### 2026-12-16 00:22:09 · replay · Trace original Wave64 half reductions through WinMac’s simulator
+Run python3 replay/scripts/matrix_wave_tree.py run vectorTree1. Copy the existing experimental exporter into a temporary directory, log the masks entering half in wave.rs, decode actual native containers via range::build, retain only the study executable and logs.
+
+Next — Validate every level and simulate adjacent half additions for controlled finite inputs, with a distinct result column for the translated implementation. Check retained capture libraries separately.
+
+### 2026-12-16 00:22:59 · replay · Compare captured rooted vector shaders with both recompilations
+Run python3 replay/scripts/matrix_vector_capture.py run vcap1 vec3. Reuse the size-checked PR58 conversion, confirm identical root signatures for each program, and test current, FP16 and earlier DXIL at 12 transpose K choices including segments, pulses and subnormal distributions. See vcap1/layout.csv and vec3/diff.csv.
+
+Next — Quantify source tree differences at effective K≤128 separately. Use real WinMac as timing and translation reference and retain a distinct source model.
+
+### 2026-12-16 00:24:06 · replay · Quantify the difference between original wave dependencies and host arithmetic
+Run python3 replay/scripts/matrix_vector_rdna.py run vsource1 vec3. For the eight transpose sections check each mask pair, require the final live low lanes to combine both halves and reject duplicated high results. Recreate inputs and compare the host and adjacent-half software models. See vsource1/tree.csv and vec3.csv.
+
+Next — Record an audit for the active vector path and compare on-device ALU, segmented matrix and ordinary matrix alternatives. Keep captured and modeled references separate.
+
+### 2026-12-16 00:24:56 · replay · Checkpoint the vector ABI, Wave64 trace and reference data
+Run bash replay/scripts/matrix_vectors.sh audit after the secondary harness. See MATRIX-VECTOR.md and replay/raw/matrix-hardware/vectors-audit.log.
+
+Next — Benchmark single-call alternatives using the existing modeled ABI. Account for loading, extra lanes, shuffles and scratch in the hardware controls.

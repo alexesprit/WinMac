@@ -106,6 +106,10 @@ SIMD step beats matching shuffles by 6%. Packing two pairs in registers saves an
 
 Reused SIMD beat FP16 on the 32 narrow sizes and 11 small aligned sizes with M ≤ 24. It lost all four f842 comparisons. For 200×128×128 the matched trial gave 36.96 µs SIMD and 16.31 FP16. Repeated masking of two 512-element inputs and handling the accumulator in this MPP variant cost more than reloading a single K position. No separate packing pass or new inter-dispatch barrier enters these times. To repeat, use `bash replay/scripts/matrix_reuse.sh audit` following the controls. This script includes the intentional old-target failure.
 
+## One vector at a time
+
+[Vector coverage, wave semantics and replay](MATRIX-VECTOR.md) distinguishes 89 dockside calls from the 81 tiled products. Only 2.86% of vector groups fit complete adjacent panels of eight before any check for shared weights. The active transpose has a second correctness boundary. WinMac and its optimized FP16 path agree even where the recovered Wave64 arithmetic differs.
+
 ## Other contractions
 
 The [FP32 survey and BC7 test](MATRIX-MATCH.md#do-the-fp32-hits-provide-a-second-matrix-dimension) found one small, genuinely two-dimensional Gram product. Both guarded cooperative implementations lost to local arithmetic once the exchange between threads was included. The recorded counts also make this a low priority.

@@ -2737,3 +2737,21 @@
 - **replay · Measure the cost of sharing BC7 contraction inputs** Verified separate FP32 calculation at 14.15 µs vs matched staged scalar 56.90, SG 21.52, MPP 21.82 with 18,944 B static scratch on all three staged kernels. Bitwise equal in both 163,840-word normal and guarded stress checks. Preliminary contraction-only proxy using generated data. No BC7 frame claim.
 
 - **replay · Checkpoint the FP32 screen and move to the active vector family** Verified all six audit stages on the retained data. The symmetric contraction was sparse in the profiles. Graphics skinning and channel filters have no established second shared operand dimension.
+
+- **replay · Bound adjacent eight-row vector batches using observed dispatch order** Verified 89 calls with 2,237 groups per dockside sample in 12 samples. Among 462 runs only the 33-call width-two cluster fills panels of eight. Full eight-row panels with identical adjacent program and grid can cover 32 calls but just 64 groups per sample (2.86%). The seven-call width-121 run needs padding. No transpose run reaches two calls. Preliminary, groups only, before dependency and layout checks.
+
+- **replay · Replay real vector DXIL and isolate the first 128 positions** Verified current and optimized match in 672 outputs. 7de0 and 3d65 match the ordered six-stage CPU tree. In b22a K=256, unit pulses at 127 survive and at 128 and 255 disappear. The lower-only wave model still differs at 11 of 32 fractional outputs. Static wave and actual SIMD width 32. No claim that game K exceeds 128.
+
+- **replay · Validate descriptor orders, typed views and segmented vector writes** Verified all 4,032 outputs agree between current and FP16, including exceptional values. The two LDS shaders match the CPU tree in all 2,304 finite words. The sequential first-128 FP32 transpose model fails 176 of 384 fractional words. The CPU also differs on nonfinite encodings and is not the reference for those.
+
+- **replay · Reject simple reduction-order explanations for b22a** Verified all 120 all-FP32 trees reproduce the serial difference count of 187/416, and adding intermediate half rounding to the tree makes agreement worse. This rules out those five-stage ordering explanations on the finite test set. It does not isolate the arithmetic inside a lane.
+
+- **replay · Locate all 187 ordinary b22a disagreements at a legacy conversion** Verified first-128 active terms with FP32 accumulation and AIR-style trim reproduce 1,376/1,376 finite results. RNE differs on 187, full 256 terms with trim on 1,118. No nonzero subnormal sums in this set. Masking 13 bits agrees with RTZ here, but does not implement general subnormal RTZ. Lowering sources emit/lower.rs shape and emit/lower/halves.rs same_half distinguish approximation from exact wave semantics.
+
+- **replay · Trace original Wave64 half reductions through WinMac’s simulator** Verified the active b22a and unobserved a26a each have four whole-wave sections and four Half(AddH) reductions. The two active LDS cases have none. All three active containers request Wave64. Preliminary inspection finds six paired levels and a 64-lane combine on the live low half. The source emulator counts dependencies and does not prove device rounding.
+
+- **replay · Compare captured rooted vector shaders with both recompilations** Verified all 10,240 words agree across the three paths with guards intact. 7de0 and 3d65 also match the bounded tree. WinMac host lowering, independently of the FP16 optimization, reproduces the low-half behavior.
+
+- **replay · Quantify the difference between original wave dependencies and host arithmetic** Verified host model reproduces 7,680 finite outputs including 129 nonzero tiny sums. Source-based RNE Wave64 model differs on 2,985, including 498/896 fractional words at effective K≤128, peak 0.0078125. At >128, 619/640 fractional words differ and 97 signs change. No console GPU data or actual K counts. Agreement with FP16 is insufficient for a console-equivalence claim.
+
+- **replay · Checkpoint the vector ABI, Wave64 trace and reference data** Verified all vector checks pass and the two reference definitions are recorded. No runtime changes. The key unresolved deployment question is the vector K/segment and resource relationship in captured gameplay.
