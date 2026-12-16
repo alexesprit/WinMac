@@ -1,6 +1,6 @@
 # Cooperative matrix operations in the recorded WinMac workloads
 
-**Decision so far.** Keep the FP16 path. The best mathematical fit is f842, yet its intermediate roundings matter. On the M5 Pro a full MPP dot product was fast and numerically wrong. Forcing the rounding sequence erased the advantage. An exact SIMD variant beat FP16 on e457, the narrowest shape. [A direct arithmetic control](#what-accounts-for-the-three-column-result) was faster still.
+**Decision.** Keep optimized FP16 as fallback. Full cooperative dots fail raw correctness even on f842, the best mathematical fit. [Changing the group layout](MATRIX-GRID.md) lets a typed, WinMac-order SG implementation beat FP16 on 68 size comparisons. Typed shuffles were about as fast. MPP wins with exact register masks and raw addresses, but loses all four dense comparisons through the typed layout. The original-grid studies below explain why the launch change matters.
 
 [Full-shape fused and translated rounding tests](MATRIX-PAIRS.md) · [Execution-checked matrix encodings and rounding](MATRIX-NATIVE.md) · [Recognition, routing and counterexamples](MATRIX-MATCH.md) · [Capture join](replay/raw/matrix-hardware/profiles.csv) · [Per-shader evidence](replay/raw/matrix-hardware/coverage.csv) · [Code](replay/src/matrix_hardware.metal) · [Per-size comparisons](replay/raw/matrix-hardware/timing/rates.csv) · [Reproduce](#reproduce)
 

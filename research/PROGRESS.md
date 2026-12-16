@@ -7079,3 +7079,103 @@ Next — Save a replay checkpoint, then investigate the underfilled-grid effect 
 Run bash replay/scripts/matrix_reversed.sh audit. See order-audit.log and MATRIX-PAIRS.md. Verify prior, sidecar, SG, direct and serial weighting together.
 
 Next — Test a constrained launch subdivision for the same output grid. Distinguish it from an unchanged runtime launch and retain ordinary arithmetic as a matched control.
+
+### 2026-12-16 01:11:08 · replay · Prove output ownership for a grid subdivision model
+Run python3 replay/scripts/matrix_grid.py run g1 build. Generate private specializations of order1 kernels with 8×8 or 16×16 output blocks per 32-thread group. Multiply both source grid dimensions by the same static factor. No matrix dimension readback.
+
+Next — Compare a three-program GPU pilot against the same baseline and source models. Keep the original launch as control.
+
+### 2026-12-16 01:11:30 · replay · Verify the subdivided GPU launch against the pilot
+Run python3 replay/scripts/matrix_grid.py run g1 pilotGrid. All 48 pipelines created from the recorded descriptors with the new required thread dimensions set in isolation. See pilotGrid/load.log and fused1/pilotGrid-sum.csv.
+
+Next — Time compatible dispatch sequences then validate extended controls on all sizes if useful.
+
+### 2026-12-16 01:11:51 · replay · Strong grid sensitivity on the modeled 81 calls
+Run python3 replay/scripts/matrix_grid.py run g1 dockGrid 0 2 32 0. Same A/B/C and boundaries. Expand each original group to an array of 8×8 output tiles, 32 threads each. Compare to 16×16 tiles and old group mapping.
+
+Next — Run exactness and timing over all 68 shapes. Build a two-output arithmetic control with identical lane ownership, plus real texture access preserving typed views, before attributing gains to SG.
+
+### 2026-12-16 01:12:36 · replay · Expanded SG scheduling beats FP16 on 68 recorded extents
+Run python3 replay/scripts/matrix_grid.py run g1 timingGrid. 16 rotated trials of 16 dispatches per shape, including adverse tails. Compare timingGrid/rates.csv and timingGrid-weights.csv.
+
+Next — Run stress and independent allocation with this dispatch policy before interpreting any source compatibility. Validate the competing ordinary arithmetic and typed variant on the same 32-thread geometry.
+
+### 2026-12-16 01:13:01 · replay · Stress 8×8 execution against both references
+Run python3 replay/scripts/matrix_grid.py run g1 stressGrid. Use the same midpoint, denormal and special panels for full and reduced groups.
+
+Next — Check split allocation and float-view sequence. Proceed with the equal-lane arithmetic panel.
+
+### 2026-12-16 01:13:55 · replay · Tail and split allocation on the subdivided grid
+Run python3 replay/scripts/matrix_grid.py run g1 splitGrid. Separate A offset from the read/modify/write C allocation with bounds checks.
+
+Next — Test all-lane typed and raw controls. Measure effects of 4-channel load sharing and paired output writes on the 8×8 schedule.
+
+### 2026-12-16 01:14:46 · replay · Bind 32-lane controls to actual texture slots
+Run python3 replay/scripts/matrix_equal.py run eq2 build then pilotEq. Reuse retained Metal helpers for integer/float views. Check 68 shape pixel ownership, then 54 pipeline hits. eq1/compile.log preserves an original field-name mismatch corrected to w[4].
+
+Next — Measure integer and float view costs, stress NaN and signed-zero details, and compare live resource requirements to raw device loads.
+
+### 2026-12-16 01:15:07 · replay · Control for layout and lane reuse with 32 lanes
+Run python3 replay/scripts/matrix_equal.py run eq2 dockEq 0 2 36 0. Integer-format views. Same two outputs per lane, same ordering of loads for SG and shuffle controls. Compare 36 balanced trials with C restore.
+
+Next — Repeat complemented float views and independent 68-size sensitivity. Determine whether a cheaper typed access path is worthwhile.
+
+### 2026-12-16 01:15:27 · replay · Cross-check typed controls with float views
+Run python3 replay/scripts/matrix_equal.py run eq2 revEq 1 2 36 1. Use the existing float-view loader and complement the comparison order. See revEq/{medians,outputs}.csv.
+
+Next — Run all 68 shape comparisons and stress the typed paths, including correct output encoding across both view formats.
+
+### 2026-12-16 01:16:10 · replay · Equal-work timing on 68 shapes
+Run python3 replay/scripts/matrix_equal.py run eq2 timingEq. Compare full translated, FP16, raw, true typed and direct two-output variants. 18 rotated trials. See timingEq-weights.csv, timingEq/rates.csv and weights.csv.
+
+Next — Validate special, split and integer format data, and check the actual native classes for this schedule. Compare against typed MPP and inspect any alternate matching opportunities.
+
+### 2026-12-16 01:16:29 · replay · Compare stress through actual texture access
+Run python3 replay/scripts/matrix_equal.py run eq2 stressEq. Record both output and CPU references and the independent fused model. Payload comparisons in fused1/stressEq-sum.csv.
+
+Next — Check separate A/C with all the placements and explicit integer descriptors. Reuse coordinate proof for an MPP cooperative load from actual views.
+
+### 2026-12-16 01:16:59 · replay · Verify typed split and cooperative lane groupings
+Run python3 replay/scripts/matrix_equal.py run eq2 splitEq. Audit adjacent slots in coords2/locations.csv before designing MPP texture I/O.
+
+Next — Preflight all MPP coordinates in the build script. Compare direct typed loads with raw addresses, and two equivalent exact masks where useful. Include typed descriptor handling on both scalar and vector views.
+
+### 2026-12-16 01:18:36 · replay · Load cooperative MPP tiles from existing texture slots
+Run python3 replay/scripts/matrix_typed.py run tt1 build then pilotTT. Verify all 2,560 coordinate records at target 26.2 and use 4-channel typed fetches, scalar R16 or raw addresses with and without public helpers.
+
+Next — Compare both sequence formats and adversarial data. Investigate the real cost of admitting smaller launches with ABI safety checks.
+
+### 2026-12-16 01:18:56 · replay · Keep typed MPP data in cooperative registers
+Run python3 replay/scripts/matrix_typed.py run tt1 dockTT 0 2 24 0. Compare raw device tensor, raw cooperative vectors, texture vectors, coordinate helpers and per-position masked tensors.
+
+Next — Test stress first. Study raw masked and helper controls, especially 200×128×128. Inspect the actual archived operation choice.
+
+### 2026-12-16 01:19:17 · replay · Check typed MPP register masks against special values
+Run python3 replay/scripts/matrix_typed.py run tt1 stressTT. Regenerate the two oracles on 72 stress arrays per method. Inspect replay/raw/matrix-hardware/fused1/stressTT-sum.csv.
+
+Next — Add raw and public-coordinate mask controls, preserve the original tt1 pilot, and test the 68 shapes. Measure fallback cost with retained guard tooling.
+
+### 2026-12-16 01:20:24 · replay · Bound MPP overhead from actual resource views
+Run python3 replay/scripts/matrix_tensor_cases.py run tt2 build then timingTC. 14 rotated trials on 68 shapes, masked raw/typed/helper controls. See timingTC/{weights,rates}.csv.
+
+Next — Verify new raw controls on stress and split cases. Estimate guard and per-dispatch cost without changing the stock bridge.
+
+### 2026-12-16 01:20:46 · replay · Check raw versus accessor MPP masks
+Run python3 replay/scripts/matrix_tensor_cases.py run tt2 stressTC. Compare immutable output blobs with fused1/stressTC-sum.csv and CPU regeneration.
+
+Next — Recheck 68 split shapes, validate ABI and native transfers in saved outputs, checkpoint before the routing study.
+
+### 2026-12-16 01:21:12 · replay · Cross-check split allocation for all MPP routes
+Run python3 replay/scripts/matrix_tensor_cases.py run tt2 splitTC. Compare sizes, typed output encodings, raw guards and independent reference data.
+
+Next — Collect side-by-side AIR and archived signatures to check each implementation reached the expected hardware class. Verify and commit scheduling checkpoint, then extend the existing fallback guard.
+
+### 2026-12-16 01:22:26 · replay · Check implementation identity across scheduling studies
+Run python3 replay/scripts/matrix_grid_audit.py run. Traverse reachable AIR definitions. Apply the bounded AGX scans to 144 replay bodies. Compare every saved output digest with the older independent order1 FP16, half FMA or full MPP control.
+
+Next — Save a reproducible scheduling checkpoint. Address integration overhead and immutable descriptor requirements with an isolated experiment reusing existing guard work.
+
+### 2026-12-16 01:23:32 · replay · Checkpoint the expanded schedule
+Run bash replay/scripts/matrix_grid.sh audit. Preserve the isolated implementations and cross-run hashes. See MATRIX-GRID.md, grid-audit.log, grid-references.csv.
+
+Next — Inspect the retained isolated guard implementation closely before adding an eligibility and fallback-cost experiment. Preserve live runtime unchanged.

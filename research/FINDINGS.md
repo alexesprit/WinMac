@@ -2831,3 +2831,43 @@
 - **replay · Weight trials by two historical distributions and recheck attributed GPU spans** Verified historical data. Earlier B tiled 5.98% and vector 1.09% of attributed compute. Tiled 15.71–16.87% in the separate split dockside studies. Preliminary reversed SG beats FP16 on 2,208/2,592 parameter-weighted calls but loses all 384 wide f842 entries. Same direction on 509/509 wide live-check entries. Direct WinMac arithmetic cheaper in both weighted totals.
 
 - **replay · Checkpoint the two-contract replay** Verified audit succeeded. The 4,824 ties must be kept separate from failed reduction order. K reversal in one SG dot improves performance but changes one of the two contracts.
+
+- **replay · Prove output ownership for a grid subdivision model** Verified 952 enumerated shape/variant schedules and 1,370,950 output owners. Every word written once by the model. See g1/grids.csv including surplus groups. Apple Metal verified generated AIR.
+
+- **replay · Verify the subdivided GPU launch against the pilot** Verified 14,270 pilot words per treatment. Subdivision preserved exact and reversed pair outputs. Both ordinary MPP launches disagreed with 4,668 words. Original/expanded schedules used the same binding data.
+
+- **replay · Strong grid sensitivity on the modeled 81 calls** Preliminary SG float preserves WinMac, 114/115/120 µs vs 273/555/314 FP16. Reversed half 96/104/110, MPP 16 full fast and incorrect, MPP steps 1,601/792/964. The 4×4 register control wastes lanes on the 8×8 grid. Strong potential from exposing independent work.
+
+- **replay · Expanded SG scheduling beats FP16 on 68 recorded extents** Preliminary 200×128×128 µs FP16 16.25, exact SG 12.93, reversed 7.11, direct original 14.57, ordinary MPP 3.36 wrong on 17,295 outputs, exact MPP 90.43. Exact SG wins 68/68 with raw addresses. Weighted FP16 32.66 vs SG 10.97 ms in the synthetic sequence.
+
+- **replay · Stress 8×8 execution against both references** Verified WinMac SG with 8×8 or 16×16 output regions and MPP steps remain bit-identical to the baseline on 456,240 words. Reversed and scalar fused agree with the source model except NaN payloads, changing 4,824 words versus WinMac.
+
+- **replay · Tail and split allocation on the subdivided grid** Verified all 97,925 fractional words across 68 sizes for the separated exact and reversed implementations. Full MPP disagrees on 55,849 outputs again. See fused1/splitGrid-sum.csv.
+
+- **replay · Bind 32-lane controls to actual texture slots** Verified sgt08 typed replay, reversed sgb08, two-output direct and shuffles pass 14,270 ordinary pilot outputs per arm. No common ABI or utility changes. See eq2/pixels.csv and fused1/pilotEq-sum.csv.
+
+- **replay · Control for layout and lane reuse with 32 lanes** Preliminary f842 µs FP16 272.9, raw SG WinMac 114.0, raw shuffle 106.3, typed SG WinMac 169.5 and typed shuffle 164.9. All pass the ordinary checks. Reversed raw SG 96.1 and typed 155.0. Exact schedule and operand sharing explain most of the win. Repeated typed direct reads cost 634.4.
+
+- **replay · Cross-check typed controls with float views** Preliminary 272.7 µs f842 FP16, 169.1 typed SG WinMac, 164.9 typed shuffle. Same 55,692 ordinary MPP differences in that sequence. Typed SG is close to shuffle on both small workloads as well.
+
+- **replay · Equal-work timing on 68 shapes** Preliminary exact typed SG and typed shuffles win all 68 vs optimized FP16 and are effectively tied at 15.20 vs 15.19 ms weighted across the recorded sample. At 200×128×128 raw SG 12.91, direct raw 10.23, typed SG 14.80, typed shuffle 15.04, reversed typed 9.70 and raw 7.10 µs. Reversed still uses different rounding.
+
+- **replay · Compare stress through actual texture access** Verified all typed and raw WinMac controls matched 456,240 results bitwise. Reversed paths disagree only on the 4,824 directed midpoint outputs and match the modeled fused result except NaN payloads. No guard changes.
+
+- **replay · Verify typed split and cooperative lane groupings** Verified split 97,925 typed outputs. All 2,560 coordinate records in the existing 26.2 probe align in groups of four values on a single row for each role. This is a measured constraint of these cooperative configurations.
+
+- **replay · Load cooperative MPP tiles from existing texture slots** Verified direct pointer, raw cooperative, typed cooperative and helper-driven full dots have 4,668 errors each on 14,270 ordinary outputs. Masked typed MPP passed every pilot value. See tt1/proven.csv and fused1/pilotTT-sum.csv.
+
+- **replay · Keep typed MPP data in cooperative registers** Preliminary typed masked MPP 264/291/249 µs vs FP16 274/557/316. Fifteen dense ordinary MPP full-dot calls cost 59 µs raw cooperative or 141 typed and fail on the same 55,692 words. Masks in registers substantially outperform prior K=1 slices. SG and shuffles still faster.
+
+- **replay · Check typed MPP register masks against special values** Verified all 456,240 words from masked MPP match actual WinMac and optimized FP16. The same 4,824 differences against single rounding remain. All four full MPP routes disagree with WinMac on 127,723 words.
+
+- **replay · Bound MPP overhead from actual resource views** Preliminary 200×128×128 raw masked MPP 14.39 µs, typed masked 19.04 and helper 19.17 vs FP16 about 16.25. Correct raw wins all 68 and correct typed loses all four f842 shapes. Weighted costs 15.19 / 23.35 vs 32.70 ms. Ordinary raw and typed full dots 3.4 and 8.37 µs fail 17,295 words.
+
+- **replay · Check raw versus accessor MPP masks** Verified 456,240 words per masked MPP version, raw and typed, agree with WinMac and FP16. Directed source differences persist. Reference FP16 was 16.23 µs for 200×128×128 in timingTC.
+
+- **replay · Cross-check split allocation for all MPP routes** Verified 97,925 split words for each masked route. All full dots fail 55,849 words. No off-range writes. Preserved per-case raw inputs, outputs and compiled archives.
+
+- **replay · Check implementation identity across scheduling studies** Verified 144 body classifications and all 144 cross-check rows. Initial script incorrectly assigned mpr16 to FP16, producing nine expected failures in grid-checks.csv. Corrected grid-references.csv uses external controls even for the MPP and reversed representatives. Fourteen-byte candidates in typed exact SG, 10-byte ones in masked MPP, none in the shuffle control. See grid-stages.csv.
+
+- **replay · Checkpoint the expanded schedule** Verified the complete audit of mapped schedules, typed controls and MPP experiments. Correctness is on generated values. The older ordinary launch slopes are retained to show the impact of scheduling.
