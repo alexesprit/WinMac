@@ -4,6 +4,8 @@
 
 **Decision.** Selection and typed access materially change the result. In the dockside model an expanded-grid SG path retains a benefit with a cached validation record. The same schedule using shuffles matches it. Guarded typed MPP loses to FP16 for two of three sequences. A fresh host proof per call is expensive. None of these tests establishes the actual admission rate.
 
+The initial panel below used plain byte lengths. For the WinMac encoding and the later shared-read kernels, use [the tagged descriptor experiment](#tagged-descriptor-experiment).
+
 ## Method
 
 **Source.** The [private build](replay/scripts/matrix_admit.py) reuses the prior matrix isolation study's backing and same-view checks and [the original indirect dispatch and fences](../tools/metal/frame-replay/matmul-native.h). The existing [PR59 guard](../tools/metal/frame-replay/matmul-guard.metal) is narrowly scoped. The isolated experiment extends validation to R16 and RGBA16 float and unsigned views, the original slots for each layout, and the [subdivided grids](MATRIX-GRID.md). No runtime edits.
@@ -38,3 +40,26 @@
 CPU encoding for FP16 took 7.8/16.3/16.0 µs. A cached proof and indirect SG fallback took 11.5/23.0/22.7. Repeating the backing checks on every call took 93.7/203.9/206.2. CPU and GPU times overlap and should not be added. Historical captures contain no reliable denominator for these guard decisions.
 
 Run `bash replay/scripts/matrix_admit.sh audit` from `research/`. For fresh `run` outputs first complete the grid pack. It uses the retained panel.m and the local headers checked in [source identities](replay/raw/matrix-hardware/adm1/sources.csv). [Audit log](replay/raw/matrix-hardware/admit-audit.log).
+
+## Tagged descriptor experiment
+
+**Source.** [WinMac's mirror](../crates/winmac-gpu/src/native_metal.rs#L3106) uses [texel::entry](../crates/winmac-metal-proto/src/texel.rs#L170) for typed buffers. The byte count is in bits 0–31, the leading element count in 32–39, and bit 63 marks a typed buffer. [The separate flags](../crates/winmac-shader/src/emit/shader.rs#L72) also encode a gap at bit 22. The three retained FP16 implementations have `typed_gap: false`. The inherited admission check compares the whole metadata word with the view width in bytes. That explains its refusal even with correct aligned backing. The initial panel is useful for cost isolation only.
+
+**Verified.** [Call the Rust encoder directly](replay/src/matrix_texel.rs) on 120 combinations, then [import the actual words](replay/scripts/matrix_descriptors.py) in a separate replay. Use root slot 39 and start A/C and B views at 64 and 128 bytes. Adjust parameter offsets to preserve actual tensor values. The host requires a typed entry, no gap or reserved bits, matching full view geometry and flags, physical backing and lifetime. The GPU still compares the full snapshot, then uses only the low 32 bits to bound each range. Constant descriptors retain their byte count. No runtime change.
+
+* In each cohort the previous check rejected all 81 aligned bindings, the updated one accepted all of them, and all 648 host negative controls were refused. These include a consistent folded slot, a short extent and malformed tag, flags or handle. [Individual checks](replay/src/matrix_descriptor_checks.inc) · [Reasons](replay/raw/matrix-hardware/taggedI/descriptors.csv).
+* [Late GPU rebinding](replay/scripts/matrix_rebind.py) separately kept two valid views resident, changing actual heap and stride words after snapshot via blit. Each candidate admitted 27 of 81 calls and used indirect FP16 for 54. Switching format with matching flags retained all output words. Shifting B changed all 216 affected arrays. [All 648 arrays](replay/raw/matrix-hardware/rebind/binding.csv) agreed with the live FP16 comparator. The descriptors are stable while the dispatch runs.
+* [Cached proof sweep](replay/scripts/matrix_acceptance.py) prepares valid current and superseded records for every call before timing. In each cohort 32 balanced trials per variant and six fractions including all hit and all miss. Integer views and float views use complementary assignment and order. All 5,184 output arrays agree with the earlier reference after offset compensation. No blits in the measured sequences.
+
+**Preliminary.** GPU µs with the corrected snapshots, one original dispatch per call as indirect fallback. [Integer sequences](replay/raw/matrix-hardware/taggedI/medians.csv) · [Float check](replay/raw/matrix-hardware/taggedF/medians.csv). The last column gives the **first measured accepted counts** with a lower median than FP16 in both [integer](replay/raw/matrix-hardware/acceptI/accept.csv) and [float](replay/raw/matrix-hardware/acceptF/accept.csv) sweeps. These are coarse sensitivity tests. Rejected calls pay for the candidate and the fallback.
+
+| Method | f842 ×15 | e457 ×33 | 0709 ×33 | Accepted counts in that order |
+|---|---:|---:|---:|---|
+| Optimized FP16 | 272.9 | 564.3 | 314.9 | — |
+| Typed SG, shared reads | 207.4 | 277.4 | 254.7 | 9, 13, 26 |
+| Typed shuffles, shared reads | 204.5 | 281.4 | 256.2 | 9, 13, 26 |
+| Raw SG | 155.7 | 209.9 | 211.0 | 6, 7, 20 |
+| Raw masked MPP | 219.3 | 255.9 | 260.3 | 9, 13, 26 |
+| Typed masked MPP | 314.5 | 395.4 | 338.1 | never, 13, never |
+
+Cached typed SG CPU encoding took 10.9/22.2/20.6 µs versus 7.3/14.5/14.3 for FP16. A fresh check with the earlier SG kernel took 96.6/206.6/205.1. The sweep models a stale but otherwise valid cached resource, not all possible fallback causes. The actual rate and descriptor lifetimes remain unknown. Reproduce via `bash replay/scripts/matrix_descriptors.sh audit` after the components and admission packs, or use `run` with the same local Rust sources, Apple compiler and Metal device. [Audit output](replay/raw/matrix-hardware/descriptors-audit.log).

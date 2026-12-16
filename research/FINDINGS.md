@@ -2903,3 +2903,19 @@
 - **replay · Signed integer stress control** Verified matching output bytes on this fixture for signed versus unsigned. The guarded runtime experiment continues to exclude signed views. Compatibility with arbitrary descriptor metadata is unverified.
 
 - **replay · Replay every non-directed rounding disagreement independently** Verified all seven disagreements arise from four distinct output locations, each with one differing pair. At row 83 column 7 of M151 K32 N32, a K=8 error survives into 0.156738 versus 0.157227. Adding C of −0.175171 separates the results by 32 ULP. No game data values implied.
+
+- **replay · Descriptor contract checkpoint** Source. WinMac typed entries retain the high bit, low 32-bit byte count and 8-bit gap. adm1 uses the plain byte lengths of the panel fixture. The inherited admission predicate would refuse a conforming tagged descriptor. The offline timings remain conditional on simplified layouts.
+
+- **replay · Reuse real Rust typed descriptor encoder** Verified 120/120 entries using aligned and folded starting positions at the Metal 16-byte alignment model, including 24 aligned entries. All three FP16 references set typed_gap false. Do not introduce gap indexing that the fallback does not implement.
+
+- **replay · Tagged Metal views with nonzero root slot and real offsets** Verified old predicate refused every tagged case. New one accepted 81/81 aligned, rejected 648/648 unsupported. All 1,296 output arrays match earlier optimized baseline. Preliminary guarded typed shared SG 207/277/255 µs vs FP16 273/564/315. Masked MPP 315/395/338 typed, 219/256/260 raw. These fixtures have immutable descriptors.
+
+- **replay · Complemented float descriptor cohort** Verified same 810/810 classifications and all 1,296 arrays across both replay orderings. Preliminary guarded typed SG 208/282/254 µs, typed MPP 314/397/335, raw SG 157/213/208. No new user-facing runtime assumptions.
+
+- **replay · Stale GPU-visible view and stride metadata** Verified each guarded arm selected 27 and rejected 54 via real descriptor changes. Moving B by 64 bytes changed all 216 applicable arrays. Swapping format with consistent flags changed none. All 648 arrays matched the simultaneous FP16 runs. Do not treat the blit sequence as a runtime speed estimate.
+
+- **replay · Admission sweep with actual competing cached snapshots** Verified 2,592 arrays identical to original FP16. Preliminary GPU-only tradeoff. For aligned SmallMatMul typed SG first beats FP16 at 26/33, and raw SG at 20/33. Typed MPP wins only for the three-column sequence. Earlier proof creation remains outside timings.
+
+- **replay · Reverse stale call order, view type and iteration order** Verified 2,592 further exact arrays. Preliminary first faster median across both sweeps for typed SG or typed shuffles was 9/15 f842, 13/33 e457 and 26/33 0709. Typed MPP wins only e457 at 13/33, raw MPP needs 9/15, 13/33 and 26/33. No admission frequency estimated.
+
+- **replay · Descriptor experiment checkpoint before coverage review** Both audits pass. The revised tagged checks and stale selection reduce two uncertainties. No actual game tensor contents, resource lifetimes, admission fraction or end-to-end timing are known.

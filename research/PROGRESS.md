@@ -7259,3 +7259,43 @@ Next — Compare actual C readbacks against a standalone pair-by-pair normal-inp
 Run python3 replay/scripts/matrix_divergence.py run n2 and inspect n2Oracle/{observed,rounding,equal_views}.csv. Regenerate only normal-case streams and reconstruct changed cells in binary64, checking both GPU words.
 
 Next — Publish arithmetic constraints, audit the pack, then check the recognition and scheduling evidence for additional useful work.
+
+### 2026-12-16 01:45:01 · replay · Descriptor contract checkpoint
+Review crates/winmac-metal-proto/src/texel.rs metadata and entry, crates/winmac-gpu/src/native_metal.rs mirror::write, crates/winmac-shader/src/emit/shader.rs VIEW_GAP_SHIFT and the retained snapshot at adm1seq/host.m. No runtime edits.
+
+Next — Generate runtime-format entries with the actual Rust encoder, test previous refusal and a corrected private gate, check GPU fallback on tag, byte count and shifted backing cases.
+
+### 2026-12-16 01:46:05 · replay · Reuse real Rust typed descriptor encoder
+Run python3 replay/scripts/matrix_descriptors.py run de1 metadata. Compile the isolated matrix_texel.rs probe against WinMac texel.rs and check FP16 options. Preserve de1/entries.csv and rust.json.
+
+Next — Check old and adapted resource validator on Metal handles at slot 39 and nonzero buffer offsets. Compare timing and guards with runtime-format metadata.
+
+### 2026-12-16 01:47:31 · replay · Tagged Metal views with nonzero root slot and real offsets
+Run python3 replay/scripts/matrix_descriptors.py run de1 build then taggedI 0 2 32 0. Generate Metal from co1 and corrected bounds checks. Validate Rust metadata for 64 and 128 byte offsets, root slot 39 and ten tests per call. See taggedI/{marks,descriptors,medians,outputs}.csv.
+
+Next — Confirm with float views and reversed order. Test correct refusal and exact fallback after one actual descriptor change, not just test-bit differences.
+
+### 2026-12-16 01:47:51 · replay · Complemented float descriptor cohort
+Run python3 replay/scripts/matrix_descriptors.py run de1 taggedF 1 2 32 1. Compare de1 float cohort with tag-preserving bounds and guard against uniform historical FP16 readback.
+
+Next — Exercise real descriptor rebinding at the boundary of cached and revalidated decisions. Document historical limitations.
+
+### 2026-12-16 01:49:09 · replay · Stale GPU-visible view and stride metadata
+Run python3 replay/scripts/matrix_rebind.py run de1 build then rebind. Bind and keep resident alternate B texture views. Restore before each sample, blit a different offset or format after the CPU snapshot with no test bits. See rebind/{binding,decisions}.csv.
+
+Next — Quantify stale admission tolerance without blits inside the timed region. Measure under the tagged ABI to distinguish the user-visible implementation risks.
+
+### 2026-12-16 01:50:19 · replay · Admission sweep with actual competing cached snapshots
+Run python3 replay/scripts/matrix_acceptance.py run de1 build then acceptI 0 2 32 0. Build a valid older B snapshot with a different offset for each call and choose a reproducible subset. Compare 32 balanced variants across six admission levels. See acceptI/accept.csv.
+
+Next — Repeat with float views, reversed rank assignment and order to bound sensitivity. Avoid extrapolating to actual admission rates.
+
+### 2026-12-16 01:50:55 · replay · Reverse stale call order, view type and iteration order
+Run python3 replay/scripts/matrix_acceptance.py run de1 acceptF 1 2 32 1. Compare acceptF/accept.csv with acceptI/accept.csv on the six measured levels.
+
+Next — Audit the tagged replay and threshold tables. Revisit scene coverage from cross-block and loop accumulators.
+
+### 2026-12-16 01:51:42 · replay · Descriptor experiment checkpoint before coverage review
+Audit bash replay/scripts/matrix_descriptors.sh audit and bash replay/scripts/matrix_normals.sh audit. Read MATRIX-ADMISSION.md and MATRIX-PAIRS.md.
+
+Next — Check cross-block FP32 and half recurrence candidates missed by the same-block screen before final reporting.
