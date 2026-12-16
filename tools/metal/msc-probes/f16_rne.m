@@ -1,5 +1,6 @@
 // Reuse the MSC bindings and descriptor layout from the bridge probes.
 // Each translated thread reads four input words and stores four results.
+#include <math.h>
 #define main original_main
 #include "msc_probes.m"
 #undef main
@@ -21,7 +22,7 @@ static id<MTLComputePipelineState> make(id<MTLFunction> f) {
   }
   return p;
 }
-static id<MTLComputePipelineState> program(const char *path) {
+static id<MTLComputePipelineState> program(const char *path, uint32_t family) {
   RootParameter1 rp = {KIND_CONSTANTS, 0, {0, 0, 8, 0}, VIS_ALL, 0};
   P root = make_root(&rp, 1, NULL, 0, HEAP_DIRECT);
   NSData *d = read_file(".", path);
@@ -29,7 +30,7 @@ static id<MTLComputePipelineState> program(const char *path) {
     c = msc.compiler_create(), err = NULL;
   require(root && input && c, "Could not initialize MSC");
   msc.set_root_signature(c, root);
-  msc.set_gpu_family(c, 1010);
+  msc.set_gpu_family(c, family);
   msc.set_compat(c, 2 | 4 | 16 | 0x80 | 0x600);
   msc.set_entry(c, "winmac_main");
   P output = msc.compile(c, NULL, input, &err);
@@ -55,24 +56,103 @@ static id<MTLBuffer> buf(NSUInteger size) {
   require(b != nil, "Metal buffer allocation failed");
   return b;
 }
+
+static void dispatch(id<MTLComputeCommandEncoder> e,
+                     id<MTLComputePipelineState> pipeline, id<MTLBuffer> heap,
+                     id<MTLBuffer> dummy, id<MTLBuffer> input,
+                     id<MTLBuffer> output, uint32_t words) {
+  uint32_t zero[8] = {};
+  [e setComputePipelineState:pipeline];
+  [e setBuffer:heap offset:0 atIndex:0];
+  [e setBuffer:dummy offset:0 atIndex:1];
+  [e setBytes:zero length:sizeof zero atIndex:2];
+  [e useResource:input usage:MTLResourceUsageRead];
+  [e useResource:output usage:MTLResourceUsageWrite];
+  [e dispatchThreadgroups:MTLSizeMake(words / 256, 1, 1)
+      threadsPerThreadgroup:MTLSizeMake(64, 1, 1)];
+}
+
+static void complete(id<MTLCommandBuffer> cb) {
+  [cb commit];
+  [cb waitUntilCompleted];
+  if (cb.status != MTLCommandBufferStatusCompleted) {
+    NSLog(@"Metal command buffer failed: %@", cb.error);
+    exit(2);
+  }
+}
+
+static int compare_times(const void *lhs, const void *rhs) {
+  double a = *(const double *)lhs, b = *(const double *)rhs;
+  return (a > b) - (a < b);
+}
+
+static void benchmark(const char *name, id<MTLComputePipelineState> integer,
+                      id<MTLComputePipelineState> native, id<MTLBuffer> heap,
+                      id<MTLBuffer> dummy, id<MTLBuffer> input,
+                      id<MTLBuffer> output, uint32_t words) {
+  enum { Blocks = 15, WarmupBlocks = 3, Samples = 2 * Blocks };
+  const unsigned order[] = {0, 1, 1, 0};
+  double times[2][Samples];
+  unsigned count[2] = {};
+  for (int block = -WarmupBlocks; block < Blocks; block++) {
+    for (unsigned j = 0; j < sizeof order / sizeof order[0]; j++)
+      @autoreleasepool {
+        unsigned variant = order[j];
+        id<MTLCommandBuffer> cb = [queue commandBuffer];
+        id<MTLComputeCommandEncoder> e = [cb computeCommandEncoder];
+        require(e != nil, "No compute encoder");
+        // Only the pipeline changes. Both variants use the same buffers
+        // and each command buffer contains exactly one dispatch.
+        dispatch(e, variant ? native : integer, heap, dummy, input, output,
+                 words);
+        [e endEncoding];
+        complete(cb);
+        if (block >= 0) {
+          double start = cb.GPUStartTime, end = cb.GPUEndTime;
+          require(start > 0 && end > start && isfinite(end),
+                  "Metal GPU timestamps unavailable");
+          times[variant][count[variant]++] = (end - start) * 1e6;
+        }
+      }
+  }
+  double median[2];
+  printf("%s GPU time per dispatch (%u threads, %d samples per variant)\n",
+         name, words / 4, Samples);
+  for (unsigned j = 0; j < 2; j++) {
+    qsort(times[j], Samples, sizeof times[j][0], compare_times);
+    median[j] = (times[j][Samples / 2 - 1] + times[j][Samples / 2]) / 2;
+    printf("  %-7s %8.2f us median, %.2f–%.2f us p10–p90\n",
+           j ? "native" : "integer", median[j], times[j][Samples / 10 - 1],
+           times[j][Samples * 9 / 10 - 1]);
+  }
+  printf("  native GPU time change: %+.1f%%\n",
+         (median[1] / median[0] - 1) * 100);
+}
+
 int main(int argc, char **argv) {
   @autoreleasepool {
-    require(argc == 4 &&
+    require((argc == 4 || (argc == 5 && !strcmp(argv[4], "--bench"))) &&
                 (!strcmp(argv[1], "arithmetic") || !strcmp(argv[1], "rne")),
-            "usage: probe rne|arithmetic integer.dxil native.dxil");
+            "usage: probe rne|arithmetic integer.dxil native.dxil [--bench]");
     bool arithmetic = !strcmp(argv[1], "arithmetic");
+    bool timing = argc == 5;
     load_msc();
     dev = MTLCreateSystemDefaultDevice();
     queue = [dev newCommandQueue];
     require(queue != nil, "Metal queue unavailable");
-    id<MTLComputePipelineState> ps[] = {program(argv[2]), program(argv[3])};
+    uint32_t family = 1010;
+    while (family >= 1001 && ![dev supportsFamily:(MTLGPUFamily)family])
+      family--;
+    require(family >= 1001, "No supported Apple GPU family");
+    id<MTLComputePipelineState> ps[] = {program(argv[2], family),
+                                        program(argv[3], family)};
     NSError *error = nil;
     // Different sentinels catch missed stores. Arithmetic inputs mix bits
     // across lanes and include a deliberate double-rounding case.
     NSString *msl = [NSString
         stringWithFormat:
             @"#include <metal_stdlib>\nusing namespace metal;\n"
-             "uint inputWord(uint i){if(!%u)return i; if(i<4)return "
+             "uint inputWord(uint i){if(!%u)return i; if(%u && i<4)return "
              "uint4(0x3e00,0x3956,1,0)[i]; "
              "i^=i>>16;i*=0x7feb352du;i^=i>>15;i*=0x846ca68bu;return "
              "i^(i>>16);}\n"
@@ -87,7 +167,8 @@ int main(int argc, char **argv) {
              "a[i]>65535)){atomic_fetch_add_explicit(diff,1u,memory_order_"
              "relaxed);atomic_fetch_min_explicit(diff+1,i,memory_order_relaxed)"
              ";}}",
-            (unsigned)arithmetic, (unsigned)arithmetic];
+            (unsigned)(arithmetic || timing), (unsigned)arithmetic,
+            (unsigned)arithmetic];
     id<MTLLibrary> lib = [dev newLibraryWithSource:msl
                                            options:nil
                                              error:&error];
@@ -98,7 +179,7 @@ int main(int argc, char **argv) {
     id<MTLComputePipelineState> gen = make([lib newFunctionWithName:@"fill"]),
                                 check =
                                     make([lib newFunctionWithName:@"compare"]);
-    const uint32_t n = 1 << 23;
+    const uint32_t n = timing ? 1 << 20 : 1 << 23;
     id<MTLBuffer> x = buf(n * 4), a = buf(n * 4), b = buf(n * 4), c = buf(8),
                   heap[2] = {buf(48), buf(48)}, dummy = buf(256);
     for (int j = 0; j < 2; j++) {
@@ -106,10 +187,10 @@ int main(int argc, char **argv) {
       memcpy(heap[j].contents, tab, sizeof tab);
     }
     // 512 batches of 2^23 contiguous values cover every f32 encoding.
-    uint32_t reps = arithmetic ? 8 : 512;
+    uint32_t reps = timing ? 1 : (arithmetic ? 8 : 512);
     for (uint32_t t = 0; t < reps; t++)
       @autoreleasepool {
-        uint32_t base = t * n, zero[8] = {};
+        uint32_t base = t * n;
         uint32_t *fail = c.contents;
         fail[0] = 0;
         fail[1] = ~0u;
@@ -125,14 +206,7 @@ int main(int argc, char **argv) {
             threadsPerThreadgroup:MTLSizeMake(256, 1, 1)];
         for (int j = 0; j < 2; j++) {
           [e memoryBarrierWithScope:MTLBarrierScopeBuffers];
-          [e setComputePipelineState:ps[j]];
-          [e setBuffer:heap[j] offset:0 atIndex:0];
-          [e setBuffer:dummy offset:0 atIndex:1];
-          [e setBytes:zero length:32 atIndex:2];
-          [e useResource:x usage:MTLResourceUsageRead];
-          [e useResource:j ? b : a usage:MTLResourceUsageWrite];
-          [e dispatchThreadgroups:MTLSizeMake(n / 256, 1, 1)
-              threadsPerThreadgroup:MTLSizeMake(64, 1, 1)];
+          dispatch(e, ps[j], heap[j], dummy, x, j ? b : a, n);
         }
         [e memoryBarrierWithScope:MTLBarrierScopeBuffers];
         [e setComputePipelineState:check];
@@ -144,12 +218,7 @@ int main(int argc, char **argv) {
         [e dispatchThreads:MTLSizeMake(n, 1, 1)
             threadsPerThreadgroup:MTLSizeMake(256, 1, 1)];
         [e endEncoding];
-        [cb commit];
-        [cb waitUntilCompleted];
-        if (cb.error) {
-          NSLog(@"%@", cb.error);
-          return 2;
-        }
+        complete(cb);
         if (!arithmetic && t == 127)
           require(((uint32_t *)a.contents)[0] == 0x3c00,
                   "Incorrect conversion of +1");
@@ -170,7 +239,10 @@ int main(int argc, char **argv) {
           return 1;
         }
       }
-    printf("%s %s %llu words, 0 mismatches\n", argv[1], dev.name.UTF8String,
+    printf("%s %s (Apple%u) %llu words, 0 mismatches\n", argv[1],
+           dev.name.UTF8String, family - 1000,
            (unsigned long long)reps * n);
+    if (timing)
+      benchmark(argv[1], ps[0], ps[1], heap[0], dummy, x, a, n);
   }
 }
