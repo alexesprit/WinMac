@@ -4047,6 +4047,25 @@ static const char *CLAMP_SOURCE =
     "    threadgroup uint costs[64];\n"
     "    uint walked = r.counted ? min(r.records, count[0]) : r.records;\n"
     "    uint words = r.kind >= 4 ? 8u : 5u;\n"
+    "#ifdef CLAMP_SINGLE_GRAPHICS\n"
+    "    if (r.records == 1 && r.kind != 2) {\n"
+    "        if (lane == 0) {\n"
+    "            if (!walked) {\n"
+    "                for (uint j = 0; j < words; ++j) dest[j] = 0;\n"
+    "            } else {\n"
+    "                uint cost = clamped((device const uint *)args, dest, r.kind, r.widest, r.vertices);\n"
+    "                uint used = atomic_load_explicit(budget, memory_order_relaxed);\n"
+    "                if (cost > (1u << 27) - min(used, 1u << 27)) {\n"
+    "                    dest[0] = 0;\n"
+    "                    if (r.kind >= 4) { dest[5] = 0; dest[6] = 0; dest[7] = 0; }\n"
+    "                } else if (cost) {\n"
+    "                    atomic_fetch_add_explicit(budget, cost, memory_order_relaxed);\n"
+    "                }\n"
+    "            }\n"
+    "        }\n"
+    "        return;\n"
+    "    }\n"
+    "#endif\n"
     "    for (uint tile = 0; tile < (r.records + 63) / 64; tile++) {\n"
     "        uint record = tile * 64 + lane;\n"
     "        device uint *d = dest + record * words;\n"
@@ -5108,16 +5127,34 @@ static id<MTLComputePipelineState> clamp_batch_pipeline(void)
         // WINMAC_METAL_MESH_N00=1: a mesh record whose first
         // count is not zero runs as (n, 1, 1). The title writes such records as (n, 0, 0), which the clamp of the other two
         // counts to at most 1 left at no groups at all: the sand next to the camera drew black. (0, y, z) stays empty.
-        MTLCompileOptions *co = nil;
         const char *n00 = getenv("WINMAC_METAL_MESH_N00");
+        const char *singleton = getenv("WINMAC_METAL_CLAMP_SINGLE_GRAPHICS");
+        const bool fast = singleton && !strcmp(singleton, "1");
+        NSMutableDictionary *macros = [NSMutableDictionary new];
         if (n00 && atoi(n00)) {
-            co = [MTLCompileOptions new];
-            co.preprocessorMacros = @{ @"MESH_N00": @1 };
+            macros[@"MESH_N00"] = @1;
             fprintf(stderr, "winmac_metal: mesh records (n, 0, 0) run as (n, 1, 1) (WINMAC_METAL_MESH_N00)\n");
         }
-        id<MTLLibrary> l = [device newLibraryWithSource:[NSString stringWithUTF8String:CLAMP_SOURCE] options:co error:&e];
-        id<MTLFunction> f = [l newFunctionWithName:@"clamp_batch"];
-        made = f ? [device newComputePipelineStateWithFunction:f error:&e] : nil;
+        if (fast) macros[@"CLAMP_SINGLE_GRAPHICS"] = @1;
+        MTLCompileOptions *co = [MTLCompileOptions new];
+        NSString *source = [NSString stringWithUTF8String:CLAMP_SOURCE];
+        for (int attempt = 0; attempt < (fast ? 2 : 1); ++attempt) {
+            co.preprocessorMacros = macros;
+            id<MTLLibrary> l = [device newLibraryWithSource:source options:macros.count ? co : nil error:&e];
+            id<MTLFunction> f = [l newFunctionWithName:@"clamp_batch"];
+            made = f ? [device newComputePipelineStateWithFunction:f error:&e] : nil;
+            if (made) {
+                if (fast && !attempt)
+                    fprintf(stderr, "winmac_metal: singleton graphics clamp enabled (WINMAC_METAL_CLAMP_SINGLE_GRAPHICS=1)\n");
+                break;
+            }
+            if (fast && !attempt) {
+                fprintf(stderr, "winmac_metal: singleton graphics clamp unavailable, retrying general clamp: %s\n",
+                        e.localizedDescription.UTF8String ?: "?");
+                [macros removeObjectForKey:@"CLAMP_SINGLE_GRAPHICS"];
+                e = nil;
+            }
+        }
         if (!made) fprintf(stderr, "winmac_metal: indirect clamp did not build: %s\n", e.localizedDescription.UTF8String ?: "?");
     });
     return made;
