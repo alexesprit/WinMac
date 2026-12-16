@@ -108,7 +108,7 @@ Reused SIMD beat FP16 on the 32 narrow sizes and 11 small aligned sizes with M �
 
 ## One vector at a time
 
-[Vector coverage, wave semantics and replay](MATRIX-VECTOR.md) distinguishes 89 dockside calls from the 81 tiled products. Only 2.86% of vector groups fit complete adjacent panels of eight before any check for shared weights. The active transpose has a second correctness boundary. WinMac and its optimized FP16 path agree even where the recovered Wave64 arithmetic differs.
+[Vector coverage, wave semantics and replay](MATRIX-VECTOR.md) distinguishes 89 dockside calls from the 81 tiled products. Only 2.86% of vector groups fit complete adjacent panels of eight before any check for shared weights. The active transpose has a second correctness boundary. WinMac and its optimized FP16 path agree even where the recovered Wave64 arithmetic differs. [In a disjoint 89-dispatch replay](MATRIX-VECTOR.md#recorded-order-sensitivity) at an assumed K=128, sign-corrected SIMD and MPP scaling took 382 and 490 µs. FP16 took 534 µs, direct arithmetic with typed access 268 and raw addresses 193. These are length sensitivities on generated data.
 
 ## Other contractions
 

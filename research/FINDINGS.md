@@ -2755,3 +2755,35 @@
 - **replay · Quantify the difference between original wave dependencies and host arithmetic** Verified host model reproduces 7,680 finite outputs including 129 nonzero tiny sums. Source-based RNE Wave64 model differs on 2,985, including 498/896 fractional words at effective K≤128, peak 0.0078125. At >128, 619/640 fractional words differ and 97 signs change. No console GPU data or actual K counts. Agreement with FP16 is insufficient for a console-equivalence claim.
 
 - **replay · Checkpoint the vector ABI, Wave64 trace and reference data** Verified all vector checks pass and the two reference definitions are recorded. No runtime changes. The key unresolved deployment question is the vector K/segment and resource relationship in captured gameplay.
+
+- **replay · Direct one-row MPP vector descriptor fails on the target** Verified M=1 fails a multiple-of-eight requirement in the selected MPP implementation, for both transpose modes. M=8 with a one-row logical tensor and restricted store compiles. No speed claim from compilation.
+
+- **replay · First actual vector GPU alternatives at both references** Verified ordinary SG and MPP variants load successfully but each misses 22, 32 and 26 fractional words out of 32 against the host for the three shaders. Against the source model transpose misses 21/32. Direct mxwave and mxsource match their respective fractional references. No performance conclusion from cold pilot.
+
+- **replay · Single-call vector tradeoffs with all measured group counts** Verified mxwave matches the host and mxsource matches the finite model in 87,136 words per path, with identical host outputs also on the separate special-value arm for mxwave. Ordinary MPP and SG miss 3,572/10,240 host and 1,960 model words in the sweep. Preliminary at 7de0 1,936×256, FP16 8.03 µs, mxwave 4.14, split MPP 3.73 (incorrect) and split SG 5.39 (incorrect). The direct result includes raw-address specialization.
+
+- **replay · Recover exact per-product rounding with diagonal scaling** Verified both paths match at their respective reference for all 672 pilot words. One threadgroup barrier and 16,384 bytes of scratch for full segments, 8,192 for the host transpose. One useful term per row of the diagonal. The native full dot failed these same tests.
+
+- **replay · Measure single-vector diagonal scaling and shared-memory costs** Verified all host-preserving paths and all source-model paths matched their respective 87,136 finite words. Preliminary 7de0 K=256 N=1,936 µs, FP16 8.08, mxwave 4.15, mxpaid 6.91, sgdiag 6.83, mpdiag 13.09. Preserving the tree permits matrix execution but no advantage over direct. Dense nonfinite stimuli may hide off-diagonal zero times infinity contamination.
+
+- **replay · Recheck the typed ABI and find a sparse nonfinite failure** Verified correcting the synthetic lower stride bits from byte lengths to element widths and moving the backing addresses changes 0/3,204 result blocks. Source confirms raw address and texture ID coexist in 24-byte entries. A single infinity in B changes 18 of 1,728 outputs for each diagonal variant via masked 0×infinity, missed by dense NaN stress. No such failures for mxwave.
+
+- **replay · Guard matrix scaling and disentangle raw addresses from arithmetic** Verified sgsafe and mpsafe close all 18 sparse mismatches. Typed mxtex and raw mxquad both match all tested host words. Preliminary at 1,936 outputs, K=256 on 7de0, FP16 8.02 µs, guarded SIMD 8.02, guarded MPP 14.88, direct raw four-output 3.60, same mapping with typed views 4.36. The improvement survives typed access.
+
+- **replay · Pilot short K on the LDS variants** Verified 192 outputs agree between both original PSOs, CPU model and 10 other paths with intact guards on this device. This is an empirical result and does not imply portability of early exits around barriers.
+
+- **replay · Short-K sensitivity and legal whole-subgroup controls** Verified zero errors per path over 493,920 validation outputs and 13,344 timed outputs. At 1,936 outputs for K=32/128/256 the typed arithmetic control takes 2.56/3.23/4.38 µs vs FP16 5.57/6.21/8.01, guarded SG 6.69/7.23/8.00 and MPP 7.71/10.38/14.88. These are preliminary length sensitivities, not an observed K distribution.
+
+- **replay · Replay recorded vector order at one conditional length** Verified readback matches selected host or source reference and is stable. Preliminary total µs, FP16 540.13, duplicate 540.31, raw direct 192.88, typed direct 279.85, guarded SG 387.65, guarded MPP 495.92. All generated K, binding and buffer contents, no frame claim.
+
+- **replay · Vary assumed K and scheduling on the captured grid order** Verified 35,792 words per variant and sequence against the two chosen device references. Preliminary K=32 to K=256 total µs, FP16 526–592, guarded SG 373–452, guarded MPP 448–668, typed direct 273–333, raw direct 185–233. Reversed variant ordering on a second schedule and explicit inter-call barriers at K=128 preserve ranking. No measured frame speedup.
+
+- **replay · Check both CPU references over all five measured schedules** Verified zero differences from the appropriate model across 2,147,520 outputs. This includes duplicate and shuffled trials at related lengths. A real console or captured tensor comparison remains unavailable.
+
+- **replay · Find a signed-zero corner surviving the nonfinite guard** Verified current, FP16 and arithmetic controls agree over all 8,064 words. Each diagonal method changes 288 negative zeros to positive zeros for an all-negative-zero vector with B=1 and negative-zero C on the second segment. The separate source target also diverges at clamp and cross-wave cancellation.
+
+- **replay · Correct later-segment negative zeros on the device** Verified both corrected versions pass the 8,064-word extremes, 1,728 sparse words and 4,608 other view words. Both reproduce all 35,792 CPU outputs at K=128. Preliminary first-segment FP16 534.33 µs, corrected SG 381.92, MPP 490.17, typed/direct 267.56/193.40. The correction predicate is skipped for segment zero.
+
+- **replay · Price the explicit negative-zero correction on nonzero segments** Verified laterPlain matches FP16 and laterNegative returns 35,792 negative zeros per path. Preliminary ordinary later-segment total µs FP16 637.25, SG with sign correction 460.25 vs 459.81 without, MPP 680.44 vs 681.94, typed direct 361.38, raw direct 253.75. All-pair recomputation SG 511.50, MPP 726.88. Different data across the two schedules.
+
+- **replay · Vector device checkpoint and separate native code question** Verified both wrapper audits. All three vector programs now have single dispatch and recorded-order comparisons at multiple assumed lengths. True K, contents and cross-call dependencies remain unavailable. The direct shader maintains the host path and outperforms both matrix variants.

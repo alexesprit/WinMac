@@ -6889,3 +6889,83 @@ Next — Record an audit for the active vector path and compare on-device ALU, s
 Run bash replay/scripts/matrix_vectors.sh audit after the secondary harness. See MATRIX-VECTOR.md and replay/raw/matrix-hardware/vectors-audit.log.
 
 Next — Benchmark single-call alternatives using the existing modeled ABI. Account for loading, extra lanes, shuffles and scratch in the hardware controls.
+
+### 2026-12-16 00:27:24 · replay · Direct one-row MPP vector descriptor fails on the target
+Compile python3 replay/scripts/matrix_version.py run vmetal1 26.2 matrix_vector.metal on the preserved vmetal1/original.metal, then vmetal2 on the updated source. Keep dynamic K and N=16.
+
+Next — Run both whole-block and partitioned native dot products and a matched single-SIMD arithmetic alternative against captured-library references.
+
+### 2026-12-16 00:27:48 · replay · First actual vector GPU alternatives at both references
+Run python3 replay/scripts/matrix_vector_call.py run vmetal2 vone1 pilot. Same descriptors and dispatch geometry, 32 columns, K=256. Compare current, optimized, one SIMD arithmetic for both orders, and one or eight subgroups via SG or MPP at M=8 with logical M=1.
+
+Next — Broaden K and segment coverage, stress large widths and time the paths. Test diagonal scaling to preserve per-term rounding.
+
+### 2026-12-16 00:28:23 · replay · Single-call vector tradeoffs with all measured group counts
+Run matrix_vector_call.py run vmetal2 with voneSweep sweep, voneEdges edges, and voneTime timing in replay/scripts. Check separate host and source comparisons in fidelity.csv. All trials on full 16-column grids at sampled group counts, generated K, separate inputs and output.
+
+Next — Scale the rows of B with a diagonal tensor and keep the source rounding and reduction boundaries. Compare against matching ordinary staging, then investigate the raw-address assumption.
+
+### 2026-12-16 00:29:46 · replay · Recover exact per-product rounding with diagonal scaling
+Run python3 replay/scripts/matrix_vector_diag.py run vdiag2 diag1 pilot. Form diag(A) × B by segments. Keep raw float products in shared memory, then combine with the two distinct trees. Prior vdiag1/original.metal failed the MPP 16×16×16 dual-cooperative constraint. Use a device right operand in vdiag2.
+
+Next — Check numerical stress, small K and measured grid counts. Compare to a staged ALU control and seek a way to avoid intermediate shared storage.
+
+### 2026-12-16 00:30:41 · replay · Measure single-vector diagonal scaling and shared-memory costs
+Run matrix_vector_diag.py run vdiag2 with diagSweep sweep, diagEdges edges and diagTime timing. Compare host and source targets for two native and two scalar controls. Inspect diagTime/summary.csv and per-stimulus fidelity.csv.
+
+Next — Challenge with sparse exceptional values and seek a lower-traffic path. Verify raw pointer viability and texture-only alternatives for deployment.
+
+### 2026-12-16 00:32:51 · replay · Recheck the typed ABI and find a sparse nonfinite failure
+Run matrix_vector_abi.py run vdiag2 for vstrictSweep sweep, vstrictEdges edges, vstrictViews views and vstrictSparse sparse. Recreate descriptor/host.rs view_stride and view_kind, offsets 256/512/768 in backing objects, signed and unsigned integer and float. See vstrictSparse/special.csv, the abi.csv checks and input guards.
+
+Next — Test a guarded implementation with no uncharged prepacking, and a texture-only arithmetic control with an equivalent four-output mapping.
+
+### 2026-12-16 00:34:26 · replay · Guard matrix scaling and disentangle raw addresses from arithmetic
+Run matrix_vector_guard.py run vg2 with vgpilot pilot, vgViews views, vgSparse sparse and vgTime timing. Use synthetic ABI-correct signed, uint, float view data, nonzero physical offsets, and per-panel nonfinite checks. Compare typed and raw four-output kernels against the same replay.
+
+Next — Measure shorter lengths and exact timing at the captured grids with an interleaved, disjoint replay. Review additional approaches to avoid threadgroup staging.
+
+### 2026-12-16 00:35:03 · replay · Pilot short K on the LDS variants
+Run python3 replay/scripts/matrix_vector_short.py run vg2 vsPilot pilot. K=32,128,224 and two groups per dispatch, integer inputs. The original AIR can exit before its barriers so whole device SIMD-group participation is the initial boundary.
+
+Next — Stress K across all six short choices and 32, 1,936 or 1,952 columns. Measure full mixed dispatch counts.
+
+### 2026-12-16 00:35:31 · replay · Short-K sensitivity and legal whole-subgroup controls
+Run python3 replay/scripts/matrix_vector_short.py run vg2 with vsCheck check and vsTime time. Across the two LDS programs, vary K=32,64,96,128,192,224 across generated cases and use actual full-width grid counts at K=32,128,256 for timings.
+
+Next — Use the exact recorded order for 89 disjoint generated dispatches to reduce repeated-buffer timing bias. Compare typed/raw and a duplicate FP16 control.
+
+### 2026-12-16 00:36:50 · replay · Replay recorded vector order at one conditional length
+Run python3 replay/scripts/matrix_vector_schedule.py run vsBatch128 128 0 0 -1 2. Use 89 separate fixtures in observed lo frame 42 order, N=16×groups, K=128, disjoint resources and a single serial encoder. Rotate 12 variants over 24 trials. See vsBatch128/{summary,diff}.csv.
+
+Next — Test short and full K and the reverse order, with and without inter-dispatch barriers. Preserve sequence records, then check sparse and subnormal numerical corners.
+
+### 2026-12-16 00:37:25 · replay · Vary assumed K and scheduling on the captured grid order
+Run matrix_vector_schedule.py run vsBatch32 32 0 0 -1 2, vsBatch256 256 0 0 -1 2, vsBatchRev 128 0 1 -1 2 and vsBatchSync 128 1 0 -1 2. Same 89-call schedule and stable-output checks, no extra CPU packing pass.
+
+Next — Compare these outputs with independent CPU models and check signed zero, finite overflow, payloads and cancellation. Capture the schedule and interface assessment in MATRIX-VECTOR.md.
+
+### 2026-12-16 00:38:18 · replay · Check both CPU references over all five measured schedules
+Run python3 replay/scripts/matrix_vector_model.py run vm1. Rebuild generated inputs from the recorded dispatch plans and evaluate both finite reference trees offline. Compare raw words with each archived readback, see vm1/diff.csv and vm1/schedule.csv.
+
+Next — Challenge extreme finite values and signed-zero propagation. Finish the vector report, audit and commit before switching to a further hardware or coverage question.
+
+### 2026-12-16 00:39:33 · replay · Find a signed-zero corner surviving the nonfinite guard
+Run python3 replay/scripts/matrix_vector_stress.py run vg2 vse1. Test 14 added stimuli including large cancellation, signed zeros, clamp thresholds, arbitrary finite bits, overflows and payloads. See vse1/extremes.csv.
+
+Next — Test a precise second-segment fallback at the output and rerun device and schedule checks. Preserve a result showing when matrices were actually used.
+
+### 2026-12-16 00:40:35 · replay · Correct later-segment negative zeros on the device
+Run python3 replay/scripts/matrix_vector_signed.py run vsign1 with signStress stress, signSparse sparse, signViews views and signBatch batch. Verify the schedule independently with matrix_vector_model.py run vm2 signBatch. The writer detects a zero sum plus negative-zero prior C, broadcasts one predicate and re-evaluates that output pair.
+
+Next — Time the second-segment predicate and an all-fallback stress case explicitly. Then audit and commit the vector results.
+
+### 2026-12-16 00:41:05 · replay · Price the explicit negative-zero correction on nonzero segments
+Run matrix_vector_later.py run laterPlain 0 and matrix_vector_later.py run laterNegative 18. Set K=512, segment=1, 89-dispatch replay. Use a case with all output pairs requiring correction and retain laterNegative/actual.bin.
+
+Next — Audit the device evidence and write up the findings. Next isolate native library code families and revisit practical dense-tile optimization.
+
+### 2026-12-16 00:42:00 · replay · Vector device checkpoint and separate native code question
+Audit using bash replay/scripts/matrix_vectors.sh audit and bash replay/scripts/matrix_vector_device.sh audit. Results and limits are in MATRIX-VECTOR.md. Source in replay/src and replay/scripts, immutable readbacks and measurements in replay/{raw,artifacts}/matrix-hardware.
+
+Next — Before assuming M5 accelerator dispatch, compare archived native bodies and known AIR operations with nearby outcomes. Then prioritize opportunities on dense recorded shapes.

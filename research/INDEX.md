@@ -19,7 +19,7 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-16 00:24:56 · replay — Checkpoint the vector ABI, Wave64 trace and reference data
+- 2026-12-16 00:42:00 · replay — Vector device checkpoint and separate native code question
 - 2026-12-16 00:08:05 · msc — Ten guarded FP32 chains survive into MSC AIR
 - 2026-12-16 00:02:41 · direct — Recovered a ten-output Gram contraction and five nine-term channel products
 - 2026-12-15 23:05:32 · air — Residual study audited before the WinMac prototype
