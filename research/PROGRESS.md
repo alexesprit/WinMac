@@ -7199,3 +7199,28 @@ Next — Report the routing cost and output eligibility. Compare against prior t
 Run bash replay/scripts/matrix_admit.sh audit. See MATRIX-ADMISSION.md, admit-audit.log and per-call reason codes in decisions.csv.
 
 Next — Investigate loading a typed four-channel element only once under the same admission conditions. Test the benefit of matrix operations against the best equal-access controls and close open coverage questions.
+
+### 2026-12-16 01:31:34 · replay · Load four-channel texture elements once and preserve odd-even order
+Run python3 replay/scripts/matrix_components.py run co1 build then pilotCo. Two choices, share the second B pair across neighbors or calculate four full output components per thread. Check all input shuffle selections and original rectangular ownership in co1/{map,coverage}.csv.
+
+Next — Measure whether fewer texture fetches pay for an extra lane shuffle or two SG output tiles per group. Test the winning variants on the full panel.
+
+### 2026-12-16 01:31:52 · replay · Share complete texture reads in the dockside model
+Run python3 replay/scripts/matrix_components.py run co1 dockCo 0 2 32 0. One A quartet per lane with paired B lanes versus 8×16 four-output scheduling. Compare 32 balanced trials per arm.
+
+Next — Check stress, 68 shape-weighted sensitivity and special cases. Investigate realistic eligibility across recorded resource/dispatch traces.
+
+### 2026-12-16 01:32:42 · replay · Check the four-component controls at all sizes
+Run python3 replay/scripts/matrix_components.py run co1 timingCo. Use timingCo/rates.csv and timingCo-weights.csv.
+
+Next — Verify the improvements with stress data, then check the independent ablation control captures for evidence of sensitivity to barriers and direct versus indirect launch.
+
+### 2026-12-16 01:33:03 · replay · Component-sharing correctness checkpoint
+Run python3 replay/scripts/matrix_components.py run co1 stressCo. Compare replay/raw/matrix-hardware/fused1/stressCo-sum.csv.
+
+Next — Before moving to the remaining high-value numerical boundary, evaluate historical ablation capture grids if compatible and characterize the setup.
+
+### 2026-12-16 01:36:22 · replay · Direct dispatch coverage and independent historical controls
+Run python3 replay/scripts/matrix_windows.py run. Compare direct tuples across five texture fence controls and three scale settings, preserving windows-*.csv. Check historical split timestamps separately.
+
+Next — Keep fallback proof separate from direct grid multiplication. Audit components and windows before testing ordinary half inputs against both arithmetic targets.

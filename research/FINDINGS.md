@@ -2879,3 +2879,13 @@
 - **replay · Force a real data-dependent fallback after the host snapshot** Verified 39/81 genuine out-of-domain calls fell back and 42 were admitted for each guarded variant. Across 648 arrays, 312 changed against regular data and all exactly match simultaneous FP16. Checked both indirect counts and dimensions. lateK/late.csv records effective K. The common output file records nominal K. Timing includes blits and is excluded.
 
 - **replay · Admission study checkpoint** Verified complete guarded replay audit. Admission at real runtime remains unknown. The first cached proof is excluded from encoding. No game launch or shared code changes.
+
+- **replay · Load four-channel texture elements once and preserve odd-even order** Verified all 128 lane/pair relations, 136 grid shapes and pilot outputs. All 14,270 ordinary words per implementation matched the two reference models. Conditions include K divisible by 16.
+
+- **replay · Share complete texture reads in the dockside model** Preliminary f842 exact shuffle 165.5→156.1 µs, typed SG 170.5→160.8, reversed 155→142.0. Wider SG 185.6 µs despite fewer repeated reads. Similar direction on small shapes. All ordinary outputs agree with optimized FP16.
+
+- **replay · Check the four-component controls at all sizes** Preliminary 200×128×128 µs FP16 16.22, shared-read shuffle 14.77, SG WinMac 14.67, reversed SG 9.12 and wider SG WinMac 16.35. The first two optimized exact totals 14.97 and 14.99 ms weighted. Wider scheduling yields no clear benefit.
+
+- **replay · Component-sharing correctness checkpoint** Verified each new translated variant matched all 456,240 GPU baseline words. Fused variants match single rounding except NaNs and differ in the expected 4,824 stress words from WinMac.
+
+- **replay · Direct dispatch coverage and independent historical controls** Verified 32/32 grid records share ordered lists of 81 tiled and 89 vector calls, all direct, four interleavings. Tiled attributed share 15.71–17.83% in separate samples of this scene. Original and reassembled f842 timings bracket removal, so no causal fence conclusion. No new coverage of other scenes or backing.

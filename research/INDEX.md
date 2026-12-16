@@ -19,7 +19,7 @@ Timings are exploratory. The reports distinguish device evidence, source analysi
 
 ## Latest checkpoints by direction
 
-- 2026-12-16 01:29:48 · replay — Admission study checkpoint
+- 2026-12-16 01:36:22 · replay — Direct dispatch coverage and independent historical controls
 - 2026-12-16 00:59:51 · agx — Matrix decoder checkpoint before returning to replay
 - 2026-12-16 00:08:05 · msc — Ten guarded FP32 chains survive into MSC AIR
 - 2026-12-16 00:02:41 · direct — Recovered a ten-output Gram contraction and five nine-term channel products
