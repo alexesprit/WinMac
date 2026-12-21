@@ -183,7 +183,7 @@ RAYS=1 WINMAC_UPSCALER_MODE=balanced tools/macos/repro-native.sh "/path/to/<titl
 
 At 1920×1080 output this asks the game for 1120×624 internal rendering instead of 1280×720, about 24% fewer pixels. The window, UI output resolution and lighting selection stay the same. Fine details may look softer. Balanced (58%) is the default for all lighting modes. Choose **Graphics → Render quality → Quality** or set `WINMAC_UPSCALER_MODE=quality` for the game’s original render dimensions.
 
-This startup option uses the FidelityFX render-size function on the supported executable. It checks the executable hash and function entry before installing the hook. Other builds keep their own dimensions. The balanced size is 58% per side rounded to 16 pixels, capped at the game's own size. Check `MetalFX upscaling first dispatch` in the log to verify input and output dimensions.
+This startup option uses the FidelityFX render-size function on the supported executable. It checks the function entry before installing the hook. Other builds keep their own dimensions. The balanced size is 58% per side rounded to 16 pixels, capped at the game's own size. Check `MetalFX upscaling first dispatch` in the log to verify input and output dimensions.
 
 For experiments, `WINMAC_UPSCALER_MODE` also accepts whole percentages from `50%` through `66%`. Below Balanced the game runs faster where the GPU is the limit and looks softer: `52%` requests 992×560 and `50%` 960×544 at 1080p output (FSR 4 Lite's GPU check passes at 960×544). For a little more detail, `RAYS=1 WINMAC_UPSCALER_MODE=60%` requests 1152×656 at 1080p output. Include the percent sign. `balanced` is equivalent to `58%`. `quality` keeps the original size, which is slightly higher than `66%`.
 
@@ -268,7 +268,7 @@ remembered one, for the usual fixed-size RGBA16Float, Depth32Float_Stencil8 and 
 extra flags. `WINMAC_METALFX_PREWARM=0` makes none in the background. Compare the first temporal frame and
 earlier menu frames with `WINMAC_METAL_HITCH_MS=1` on repeated warm-cache starts.
 
-`WINMAC_OUTPUT=<width>x<height>` makes the title's output that size, one of its display modes; on the Series S profile at most 1920x1080 (its back buffers hold no more). At 1280×720 output, Balanced renders at 736×416 on the supported build. It is the way to run `RAYS=compute` faster:
+`WINMAC_OUTPUT=<width>x<height>` sets the title's output. Series S uses its stock back buffers through 1920×1080 at the original render sizes. See [Series S render sizes](#series-s-render-sizes) for larger sizes on Metal. At 1280×720 output, Balanced renders at 736×416 on the supported build. It is the way to run `RAYS=compute` faster:
 
 ```bash
 RAYS=compute WINMAC_OUTPUT=1280x720 tools/macos/repro-native.sh "/path/to/<title executable>.exe"
@@ -294,7 +294,7 @@ Another "looks like" size moves the drawable with it (1710x1112 on the 13-inch A
 
 The first starts at a new size translate shaders again (about 4,200 programs over two starts at 1280x720 here). The first of them stopped by itself about a minute into play: the title's own hang check, which ends the title when frames stall that long while shaders are translated. Start it again; `WINMAC_NO_HANG_WATCHDOG=1` turns that check off.
 
-It changes the title's code at load (`crates/winmac-loader/src/resolution.rs`), at places built in for the supported build, or named by a **title profile**'s `[resolution]` in their place (`docs/asset-policy.md`). Every place is compared before anything is written: on another build the run says `resolution not applied` and the title keeps its own size. The section, every offset an RVA in the executable and every `bytes` what is there in your copy:
+It changes the title's code at load (`crates/winmac-loader/src/resolution.rs`), at places built in for the supported build, or named by a **title profile**'s `[resolution]` in their place (`docs/asset-policy.md`). Standard overrides skip a mismatched patch. The combined Series S patches described below stop startup on mismatch. The section, every offset an RVA in the executable and every `bytes` what is there in your copy:
 
 ```toml
 [resolution]
@@ -309,11 +309,46 @@ padding = { rva = 0x..., bytes = [0xcc, ...] }                             # 15 
 modes = [[1280, 720], [1664, 936], [1920, 1080]]                           # the title's display modes
 ```
 
-The run checks that each place holds those instructions and compares every byte before it writes any; one that differs leaves the title as it is (`resolution not applied`, with the reason). The start-up lines say which profile was read (`title profile`) and what came of it (`resolution on: the title's output is 1280x720`).
+For standard output overrides, the loader compares the expected bytes before writing changes. A mismatch leaves the title as it is (`resolution not applied`, with the reason). The start-up lines say which profile was read (`title profile`) and what came of it (`resolution on: the title's output is 1280x720`).
+
+### Series S render sizes
+
+**Applies to Apple family 10, measured on M5 Pro only.** MetalFX 900p → 1440p was observed in gameplay. Windowless tests with synthetic textures verified FSR 4 Lite at 1600×900 and 1706×960 → 2560×1440, and 1280×720 and 1600×900 → 3840×2160. Higher-output FSR 4 on Series S, virtual UI scaling and 4K reconstruction still need gameplay validation. Other Apple families are untested.
+
+With the macOS launcher, Series S and temporal MetalFX or FSR 4 Lite, choose an output and either a fixed input or a preset. Changing the drawable alone only changes presentation.
+
+```sh
+WINMAC_FSR4=1 WINMAC_FSR4_MODE=lite WINMAC_OUTPUT=2560x1440 WINMAC_RENDER_SIZE=1600x900 tools/macos/repro-native.sh "/path/to/game.exe"
+WINMAC_OUTPUT=3840x2160 WINMAC_RENDER_SIZE=1600x900 tools/macos/repro-native.sh "/path/to/game.exe"
+WINMAC_OUTPUT=3840x2160 WINMAC_UPSCALER_MODE=ultra-performance tools/macos/repro-native.sh "/path/to/game.exe"
+```
+
+| `WINMAC_UPSCALER_MODE` | 1920×1080 | 2560×1440 | 3840×2160 |
+|---|---:|---:|---:|
+| `native` | 1920×1080 | 2560×1440 | unavailable |
+| `ultra-quality` | 1472×832 | 1968×1104 | unavailable |
+| `quality` | 1280×720 | 1712×960 | 2560×1440 |
+| `balanced` (default) | 1120×624 | 1488×832 | 2224×1248 |
+| `performance` | 960×544 | 1280×720 | 1920×1088 |
+| `ultra-performance` | 640×368 | 864×480 | 1280×720 |
+
+The first applicable choice wins.
+
+1. `WINMAC_RENDER_SIZE` requests an exact even size consistent with the output aspect ratio, including sizes rounded separately to 16-pixel tiles. For example, `1920x1080` at 4K gives exactly 1080 lines.
+2. `WINMAC_RENDER_SCALE` is a per-axis multiplier from one third to 1. The loader adjusts fractional results to even dimensions.
+3. `WINMAC_UPSCALER_MODE` uses the table or a whole percentage from 50% through 66%. Scaled presets round each axis to the nearest 16 pixels that keeps the ratio at or below 3×. At 1440p, MetalFX rejected 848×480 and accepted 864×480. An explicit 854×480 also works in the standalone test. Native requests equal input and output dimensions. At 1080p, the existing Balanced, Quality and percentage paths remain in use when no explicit override is set.
+
+At 1080p, explicit sizes and scales already handled within the original 720p pools keep the existing loader behavior. The new path assumes 1920×1080 if output is omitted. Above 720p input or 1080p output, it increases the guest render heap and alias pool to 2199 and 710 MiB and sizes the back buffers for the scene and a possible 4K UI. This can increase memory pressure. The input limit is 2560×1440. Larger requests fail at startup. The loader honors the profile’s `[resolution]` modes and `[upscaler]` sites. Pool adjustments and the optional size hook use built-in locations. A missing mode or a byte mismatch stops startup before the title runs.
+
+**FSR 4 above 1080p.** Use `WINMAC_FSR4=1` with `WINMAC_FSR4_MODE=lite` (default), `lite-pixfix` or `lite-rg`. Full models are rejected at startup on this path. Install the [2160 tier](../tools/macos/fsr4/README.md) for higher outputs. Near 3×, reduced-grid Lite can require additional Ultra Performance graphs, weights and a heads table that the standard installer omits. Use regular Lite for 720p → 4K with a standard installation. Check for `first FSR 4 frame encoded` and the dimensions in the log. Missing model files can cause `winmac_fsr4: fallback` to MetalFX temporal.
+
+**Virtual UI.** Series S leaves this off by default. At 1440p and on the expanded 1080p path, `WINMAC_VIRTUAL_4K_UI=1` checks the UI and pause-map patches together with the render patches. A mismatch stops startup. On the original 1080p path, set `WINMAC_OUTPUT=1920x1080` explicitly to request the UI patches. They run separately and a failure allows startup to continue. Omitting the output on that path skips the UI patches. At 4K the switch has no effect.
+
+Leave `WINMAC_UPSCALER` unset or use `metalfx`. The title's own upscaler, forced ultrawide, smaller outputs and Series X use their existing paths. Frame generation and the settings menu keep their launcher defaults. Compare the startup request (`Series S MetalFX`) with the input and output in `MetalFX upscaling first dispatch`. The first dispatch alone cannot confirm sustained gameplay resolution or direct presentation.
 
 ### Upscaler routing and render scale (`WINMAC_UPSCALER`, `WINMAC_RENDER_SCALE`, `WINMAC_RENDER_SIZE`)
 
-All three switches are off by default and apply pure in-place x86-64 guest patches at load time (`crates/winmac-loader/src/upscaler.rs`), so they work identically under both Rosetta and native ARM64/ARM64EC Wine:
+Outside the Series S path above, all three switches are off by default and apply pure in-place x86-64 guest patches at load time (`crates/winmac-loader/src/upscaler.rs`), so they work identically under both Rosetta and native ARM64/ARM64EC Wine:
 
 - **`WINMAC_UPSCALER=fsr|metalfx|ffx|fidelityfx|own|title`** *(numeric aliases `7|6`; default off)*: Forces both copies of the title's upscaler picker to return type `6` (`own`/`title`, the title's own upscaler) or type `7` (`fsr`/`metalfx`/`ffx`/`fidelityfx`). The Series X profile takes `WINMAC_UPSCALER=metalfx` by default from `play-main-mac.sh` and WinMac.app (played on Apple family 10 at 2560×1440; `WINMAC_UPSCALER=own` gives the title's own upscaler back, and with it no FSR 4 or frame generation). There `metalfx` (or `fsr` / `7`) routes upscaling through WinMac's FidelityFX / MetalFX path (`WINMAC_FIDELITYFX_METALFX`); if neither `WINMAC_RENDER_SCALE` nor `WINMAC_RENDER_SIZE` is set, a render scale is automatically derived from `WINMAC_UPSCALER_MODE` (`quality` = `0.67`, `balanced` = `0.58`, `performance` = `0.50`, or `50%..99%`, defaulting to `0.67`) so the title does not assert at `1.0x` on init. With a 16:10 or ultrawide `WINMAC_OUTPUT` (such as `1728x1080`) the title takes its own upscaler, and MetalFX frame generation, which starts from the FidelityFX path, stays off; `metalfx` brings both back (Series S profile, `1728x1080`, Apple family 10). Not measured on other Apple families.
 - **`WINMAC_RENDER_SCALE=<0.2..2.0>`** *(default off)*: Sets an explicit render-scale multiplier for both the title's own upscaler and the FidelityFX path (scales above `1.0` lift the 1.0 upper clamp on the title's own path; render dimensions are capped at 3840×2160). When active, it takes precedence over `WINMAC_UPSCALER_MODE`. Not measured on any Apple family yet.
@@ -402,7 +437,7 @@ If memory is tight or textures turn to coloured noise:
 | Variable | Default | Effect |
 |---|---|---|
 | `WINMAC_FIDELITYFX_METALFX` | `temporal` | `spatial`, `bilinear`, or `0` for the title's own upscaler |
-| `WINMAC_FSR4` | off; WinMac.app: on once installed (M1 to M4 too, where it costs more GPU time) | `1`: AMD's FSR 4 upscales in MetalFX temporal's place, which keeps thin things such as wires whole in motion. Optional: WinMac.app's **System → FSR 4 upscaler → Install FSR 4**, or `sh tools/macos/fsr4/install.sh`, sets it up once ([tools/macos/fsr4/README.md](../tools/macos/fsr4/README.md)). Frame generation works with it as with MetalFX temporal. Needs 1920×1080 output |
+| `WINMAC_FSR4` | off; WinMac.app: on once installed (M1 to M4 too, where it costs more GPU time) | `1`: AMD's FSR 4 upscales in MetalFX temporal's place, which keeps thin things such as wires whole in motion. Optional: WinMac.app's **System → FSR 4 upscaler → Install FSR 4**, or `sh tools/macos/fsr4/install.sh`, sets it up once ([tools/macos/fsr4/README.md](../tools/macos/fsr4/README.md)). Frame generation works with it as with MetalFX temporal. Above 1080p use [Lite with the 2160 tier](#series-s-render-sizes) |
 | `WINMAC_FSR4_MODE` | `lite` | The FSR 4 model: `lite` (4.1.2 INT8 Lite), `lite-pixfix` (Lite with the port's pixelization fix), `full` (the 4.1.1 model), `full-exact` (the same with exact math), `full-lossy` (the 4.1.1 model on fewer frames), and with the port's v4.7 release `lite-rg` and `full-rg` (Lite and the 4.1.1 model on the port's reduced grid, which is lossy and not yet played here). The full models cost more GPU time |
 | `WINMAC_METALFX_FG` | `1` | MetalFX frame generation; `0` off |
 | `WINMAC_METALFX_FG_SPACING` | `1` on Apple family 10 (M5), `0` on other GPUs | Targets half the smoothed render interval, with feedback from actual drawable presentation times. Feedback starts at 46 ms per rendered frame and stops below 42 ms. Requests stay within 4–35 ms. A longer delay may increase latency or expose interpolation artifacts. `0` goes back to the fixed delay. On an M4 Max (#250) it held pacing at 50 ms / 20 fps, so other GPUs keep it off unless it is set to `1`. |
@@ -523,7 +558,19 @@ When the title supplies a separate overlay plane, the bridge projects the scene 
 
 For a single picture, the bridge looks for one final, blended six-vertex draw into the presented RGBA8 texture. It keeps a copy of the scene just before that draw and projects motion toward the middle of the frame interval. Nearer samples win overlaps. Where the final draw changed a pixel, the generated picture uses the current composite. A cut or a change between separated and combined pictures starts a new history.
 
-Eligible motion grids are 1120×624 and 1280×720 for 1920×1080 output, 1008×624 for 1728×1080 output (16:10, Balanced), 1344×840 for 2304×1440 output (16:10 on the Series X profile, Balanced), 1280×720, 1472×828 (the Series X profile at Balanced), 1600×900 and 1706×960 for 2560×1440 output, and 2560×1440 for 3840×2160 output. Other sizes and unrecognized single-plane final passes use the regular MetalFX path. This switch does not select a resolution. The extra motion and depth history plus scratch buffers take about 14 MiB at 1280×720 with RG16F motion (18 MiB with RG32F), or about 56 MiB at 2560×1440 with RG16F motion (70 MiB with RG32F).
+The bridge checks the motion grid against the output dimensions on both console profiles.
+
+| Output | Eligible motion grids |
+|---|---|
+| 1920×1080 | 1120×624, 1280×720, and 960×544 only with `WINMAC_FRAME_BUDGET=adaptive` |
+| 1728×1080 | 1008×624 |
+| 2304×1440 | 1344×840 |
+| 2560×1440 | 1280×720, 1472×828, 1488×832, 1600×900, 1706×960, 1712×960 |
+| 3840×2160 | 2224×1248, 2560×1440 |
+
+The 1488×832, 1712×960 and 2224×1248 grids passed synthetic motion tests on M5 Pro only (Apple family 10). Gameplay remains unverified for these grids. The usual GPU and motion checks still apply. Other sizes and unrecognized single-plane final passes use the regular MetalFX path. This switch does not select a resolution.
+
+The extra motion and depth history plus scratch buffers take about 14 MiB at 1280×720 with RG16F motion (18 MiB with RG32F), or about 56 MiB at 2560×1440 with RG16F motion (70 MiB with RG32F).
 
 The final draw is a heuristic. Earlier UI, transparent details, newly visible surfaces and quick changes of direction can still produce artifacts. The colour guard is skipped on separated pictures because comparing the two scenes can erase the HUD.
 

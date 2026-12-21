@@ -298,6 +298,29 @@ pub fn draw_scale(base: usize) {
 
 static RENDER_SIZE: AtomicUsize = AtomicUsize::new(0);
 
+// The Series S MetalFX path uses the existing size detour only when
+// independent tile rounding cannot be expressed with one multiplier.
+static FIXED_RENDER: OnceLock<crate::series_s_output::Plan> = OnceLock::new();
+
+pub(crate) static SIZE_ENTRY: winmac_game::hooks::Function = winmac_game::hooks::Function {
+    rva: 0x28E_F680,
+    entry: &[0x41, 0x56, 0x56, 0x57, 0x53],
+    rip_relative: &[],
+};
+
+fn render_size_group() -> [TitleHook<'static>; 1] {
+    [("render size", &SIZE_ENTRY, scaled_size as *const () as usize, &RENDER_SIZE)]
+}
+
+pub(crate) fn series_s_render_size(base: usize, plan: crate::series_s_output::Plan) -> Result<(), String> {
+    // The caller checked this entry against the image and all other patch ranges.
+    let group = render_size_group();
+    if !group_matches(base, &group) || FIXED_RENDER.set(plan).is_err() || !place_group(base, &group) {
+        return Err("Series S output: unable to install the render-size hook".into());
+    }
+    Ok(())
+}
+
 static RENDER_PERCENT: OnceLock<i32> = OnceLock::new();
 
 // From half size (FSR 4's Performance ratio; FSR 4 Lite's GPU check passes 960x544 -> 1920x1080) up to the title's
@@ -322,24 +345,32 @@ extern "system" fn scaled_size(context: usize, width: *mut i32, height: *mut i32
     if width.is_null() || height.is_null() || x < 16 || y < 16 {
         return result;
     }
-    let Some(&percent) = RENDER_PERCENT.get() else { return result };
-    let base = RESIZE_BASE.load(Ordering::Acquire);
-    let percent = if base != 0 && (x, y) == (1920, 1080) {
-        let allocating = width as usize == base + TARGET_WIDTH && height as usize == base + TARGET_WIDTH + 4;
-        winmac_gpu::frame_budget::balanced_size(allocating, || {
-            // SAFETY: `resize_matches` checked this whole function: it sets the title's resize flag and returns.
-            let request: extern "system" fn() = unsafe { std::mem::transmute(base + REQUEST_RESIZE) };
-            request();
-        })
+    // SAFETY: the verified function has written both non-null outputs.
+    let allocated = unsafe { (width.read(), height.read()) };
+    let (w, h) = if let Some(plan) = FIXED_RENDER.get() {
+        let Some(size) = plan.hook_size((x, y), allocated, result) else { return result };
+        size
     } else {
-        percent
-    };
-    let (w, h) = (scaled_side(x, percent), scaled_side(y, percent));
-    // SAFETY: the verified function writes these two output dimensions and returns the height.
-    unsafe {
-        if result != height.read() || w > width.read() || h > result {
+        let Some(&percent) = RENDER_PERCENT.get() else { return result };
+        let base = RESIZE_BASE.load(Ordering::Acquire);
+        let percent = if base != 0 && (x, y) == (1920, 1080) {
+            let allocating = width as usize == base + TARGET_WIDTH && height as usize == base + TARGET_WIDTH + 4;
+            winmac_gpu::frame_budget::balanced_size(allocating, || {
+                // SAFETY: `resize_matches` checked this whole function: it sets the title's resize flag and returns.
+                let request: extern "system" fn() = unsafe { std::mem::transmute(base + REQUEST_RESIZE) };
+                request();
+            })
+        } else {
+            percent
+        };
+        let size = (scaled_side(x, percent), scaled_side(y, percent));
+        if result != allocated.1 || size.0 > allocated.0 || size.1 > result {
             return result;
         }
+        size
+    };
+    // SAFETY: the verified function writes these two output dimensions and returns the height.
+    unsafe {
         width.write(w);
         height.write(h);
     }
@@ -494,12 +525,7 @@ pub fn render_mode(base: usize, image_size: usize) {
         tracing::warn!("WINMAC_UPSCALER_MODE accepts balanced, quality or 50% through 66%, keeping the title's size");
         return;
     };
-    let size = winmac_game::hooks::Function {
-        rva: 0x28E_F680,
-        entry: &[0x41, 0x56, 0x56, 0x57, 0x53],
-        rip_relative: &[],
-    };
-    let group = [("render size", &size, scaled_size as *const () as usize, &RENDER_SIZE)];
+    let group = render_size_group();
     if !group_matches(base, &group) {
         tracing::warn!("render scale override unavailable for this title build");
         return;

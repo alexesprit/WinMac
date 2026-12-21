@@ -22,6 +22,8 @@ mod prebuild;
 mod rain;
 mod replay;
 mod run;
+#[cfg(any(windows, test))]
+mod series_s_output;
 mod shader;
 #[cfg(windows)]
 mod pager;

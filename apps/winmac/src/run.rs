@@ -444,10 +444,19 @@ pub fn run(
         .is_ok_and(|v| !matches!(v.trim().to_ascii_lowercase().as_str(), "" | "0" | "off" | "false" | "no"));
     let output_env = std::env::var(winmac_loader::resolution::SWITCH).ok();
     let series_s = matches!(console, Console::SeriesS);
+    let series_s_output = crate::series_s_output::requested(
+        series_s,
+        winmac_gpu::wine_darwin(),
+        |key| std::env::var(key).ok(),
+    )
+    .map_err(anyhow::Error::msg)?;
     let mut output_size: Option<(u32, u32)> = None;
     // The ultrawide and 16:10 patches are in, at a size they change the upscaler for.
     let mut over_ultrawide = false;
-    if let Some(asked) = output_env {
+    if let Some(plan) = series_s_output {
+        crate::series_s_output::apply(&image, plan).map_err(anyhow::Error::msg)?;
+        output_size = Some(plan.output);
+    } else if let Some(asked) = output_env {
         let standard = if ultrawide_env {
             None
         } else {
@@ -535,7 +544,9 @@ pub fn run(
     // Opt-in upscaler routing (`WINMAC_UPSCALER`) and flexible render scale
     // (`WINMAC_RENDER_SCALE`, `WINMAC_RENDER_SIZE`); off unless asked for.
     let mut forced_upscaler_kind: Option<u32> = None;
-    if let Ok(asked) = std::env::var(winmac_loader::upscaler::UPSCALER_SWITCH) {
+    if series_s_output.is_none()
+        && let Ok(asked) = std::env::var(winmac_loader::upscaler::UPSCALER_SWITCH)
+    {
         match winmac_loader::upscaler::wanted_upscaler(&asked) {
             Ok(kind) => match crate::tables::upscaler(None) {
                 Ok((table, origin)) => match winmac_loader::upscaler::patch_upscaler(
@@ -558,8 +569,8 @@ pub fn run(
             Err(why) => println!("upscaler       not applied: {why}"),
         }
     }
-    let mut custom_render_scale = false;
-    {
+    let mut custom_render_scale = series_s_output.is_some();
+    if series_s_output.is_none() {
         let size_env = std::env::var(winmac_loader::upscaler::RENDER_SIZE_SWITCH).ok();
         let scale_env = std::env::var(winmac_loader::upscaler::RENDER_SCALE_SWITCH).ok();
         if size_env.is_some() && scale_env.is_some() {
